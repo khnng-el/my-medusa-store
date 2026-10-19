@@ -1,0 +1,121 @@
+import { randomUUID } from "node:crypto"
+import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
+import { z } from "@medusajs/framework/zod"
+import { IdSchema } from "../lib/ai/contracts"
+import { AiError, AiErrorCodeSchema } from "../lib/ai/errors"
+import { turnContextDigest } from "../lib/ai/execution/contracts"
+import type { Authority } from "../lib/ai/python-bridge/contracts"
+import { callPython, validatePythonResult } from "../lib/ai/python-bridge/client"
+import { loadPolicySnapshot, assertPolicyFresh } from "../lib/ai/python-bridge/policy-snapshot"
+import { vectorFromEnv } from "../lib/ai/python-bridge/vector-authority"
+import { checkpointFromEnv, issueExecution, sha256 } from "../lib/ai/python-bridge/checkpoint"
+import { AI_CONVERSATION_MODULE } from "../modules/ai-conversation"
+import AiConversationModuleService from "../modules/ai-conversation/service"
+import { SessionError, SESSION_MAX_TURNS } from "../modules/ai-conversation/contracts"
+import { metadataObserver } from "../lib/ai/telemetry/metadata"
+import { readAiSessionWorkflow } from "./ai-session"
+
+export const PythonTurnSchema = z.strictObject({ sessionId: IdSchema, capability: z.string().max(128),
+  customerId: IdSchema.optional(), allowedSalesChannelIds: z.array(IdSchema).max(100),
+  requestId: IdSchema, expectedRevision: z.number().int().min(0).max(60), message: z.string().trim().min(1).max(4000) })
+type PythonTurnInput = z.infer<typeof PythonTurnSchema>
+
+const pythonAiTurnStep = createStep("python-ai-turn", async (value: PythonTurnInput, { container }) => {
+  const input = PythonTurnSchema.parse(value)
+  const { result: { session } } = await readAiSessionWorkflow(container).run({ input: {
+    sessionId: input.sessionId, capability: input.capability, customerId: input.customerId,
+    allowedSalesChannelIds: input.allowedSalesChannelIds,
+  } })
+  const service = container.resolve<AiConversationModuleService>(AI_CONVERSATION_MODULE)
+  const credentials = { capability: input.capability, customerId: input.customerId,
+    allowedSalesChannelIds: input.allowedSalesChannelIds }
+  const commit = { sessionId: input.sessionId, credentials, requestId: input.requestId,
+    expectedRevision: input.expectedRevision, message: input.message }
+  const prior = await service.findCommittedTurn(commit)
+  if (prior) {
+    const replayTrace = metadataObserver().start(randomUUID())
+    replayTrace.link(prior.result.traceId)
+    replayTrace.event("replay", { replayed: true, status: "ok" })
+    replayTrace.finish({ replayed: true, status: "ok", modelCalls: 0, toolCalls: 0, retries: 0 })
+    return new StepResponse(prior)
+  }
+  if (session.revision !== input.expectedRevision) { throw new SessionError("SESSION_REVISION_CONFLICT") }
+  if (session.revision >= SESSION_MAX_TURNS) { throw new SessionError("SESSION_LIMIT") }
+  if (session.configurationId !== "B1") { throw new AiError("configuration") }
+  const traceId = randomUUID()
+  const trace = metadataObserver().start(traceId)
+  const toolLeases = service.pythonToolLeases
+  const policy = process.env.AI_POLICY_DOCUMENTS ? await loadPolicySnapshot(process.env.AI_POLICY_DOCUMENTS, session.sales.salesChannelId) : null
+  const configured = vectorFromEnv()
+  const execute = async () => {
+    const checkpoint = checkpointFromEnv()
+    if (checkpoint && !policy) { throw new AiError("configuration") }
+    if (configured && !policy) { throw new AiError("configuration") }
+    const manifest = configured && policy ? await configured.vector.assertFresh(policy) : null
+    const vectorAuthority = configured && manifest ? { mode: configured.mode, indexGeneration: manifest.generation,
+      policyGeneration: manifest.policyGeneration, modelId: manifest.modelId } : undefined
+    const memory = await service.loadSessionMemory(session.id, credentials)
+    const reservation = await service.reservePythonTurn({ ...commit, traceId, native: checkpoint !== null,
+      sessionDigest: sha256(session), memoryDigest: memory ? sha256(memory) : null,
+      contextDigest: turnContextDigest({ sessionId: session.id, sales: session.sales, state: session.state,
+        configurationId: session.configurationId, promptVersion: session.promptVersion,
+        policyGeneration: policy?.generation ?? null, vectorAuthority: vectorAuthority ?? null,
+        memory: memory ?? null, checkpointRuntime: checkpoint?.runtimeVersion ?? null }) })
+    const action = { sessionId: session.id, credentials, reservation }
+    let authority: Authority | undefined
+    try {
+      authority = toolLeases.issue(session, credentials, traceId, policy, vectorAuthority, memory, reservation.deadlineAt)
+      toolLeases.get(authority.leaseId).reservation = reservation
+      const chat = {
+        version: "python-chat-v1", traceId, message: input.message, sales: session.sales, state: session.state,
+      } as const
+      const execution = checkpoint && policy ? issueExecution({ session, authority, chat, requestId: input.requestId,
+        policyGeneration: policy.generation, vectorAuthority, memory, ...checkpoint }) : undefined
+      if (execution) { toolLeases.get(authority.leaseId).execution = execution }
+      await service.dispatchPythonTurn(action)
+      const dispatchSpan = trace.begin("dispatch")
+      let result: Awaited<ReturnType<typeof callPython>>
+      try { result = await callPython({ version: "python-medusa-v1", authority, ...(vectorAuthority ? { vectorAuthority } : {}),
+        ...(execution ? { execution } : {}), ...(memory ? { memory } : {}), chat }, process.env.AI_PYTHON_URL ?? "", process.env.AI_SERVICE_TOKEN ?? "")
+        trace.end("dispatch", dispatchSpan, { status: "ok" })
+      } catch (error) {
+        trace.end("dispatch", dispatchSpan, { status: "error", code: (error as { code?: unknown })?.code })
+        throw error
+      }
+      const validationSpan = trace.begin("validation")
+      const checked = validatePythonResult(result, toolLeases.get(authority.leaseId), execution, checkpoint?.key)
+      if (toolLeases.get(authority.leaseId).policyAttested && policy) {
+        await assertPolicyFresh(policy, process.env.AI_POLICY_DOCUMENTS ?? "")
+      }
+      if (configured && policy) { await configured.vector.assertFresh(policy, vectorAuthority) }
+      await readAiSessionWorkflow(container).run({ input: { sessionId: input.sessionId, ...credentials,
+        allowedSalesChannelIds: input.allowedSalesChannelIds } })
+      toolLeases.get(authority.leaseId)
+      await service.assertSessionMemory(session.id, credentials, memory)
+      await service.assertPythonTurn(action)
+      trace.end("validation", validationSpan, { status: "ok" })
+      const commitSpan = trace.begin("commit")
+      const committed = await service.commitTurn({ ...commit, result: checked,
+        reservation: { id: reservation.id, fence: reservation.fence }, ...(memory ? { memory } : {}) })
+      trace.end("commit", commitSpan, { status: "ok" })
+      trace.finish({ status: "ok", ...checked.usage })
+      return committed
+    } catch (error) {
+      const parsed = AiErrorCodeSchema.safeParse((error as { code?: unknown })?.code)
+      try { await service.failPythonTurn({ ...action, code: parsed.success ? parsed.data : "configuration" }) } catch {}
+      trace.event("validation", { status: "error", code: parsed.success ? parsed.data : "configuration" })
+      trace.finish({ status: "error", code: parsed.success ? parsed.data : "configuration" })
+      throw error
+    } finally { if (authority) { toolLeases.revoke(authority.leaseId) } }
+  }
+  try {
+    return new StepResponse(configured ? await configured.vector.withLock({ salesChannelId: session.sales.salesChannelId, locale: "vi" }, execute) : await execute())
+  } catch (error) {
+    trace.event("reservation", { status: "error", code: (error as { code?: unknown })?.code })
+    trace.finish({ status: "error", code: (error as { code?: unknown })?.code ?? "configuration" })
+    throw error
+  }
+})
+
+export const pythonAiTurnWorkflow = createWorkflow({ name: "ai-python-turn-workflow", store: false },
+  (input: PythonTurnInput) => new WorkflowResponse(pythonAiTurnStep(input)))
