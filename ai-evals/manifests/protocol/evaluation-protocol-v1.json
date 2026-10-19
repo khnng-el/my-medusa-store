@@ -103,7 +103,7 @@
     }
   },
   "readiness": {
-    "b2Implemented": false,
+    "b2Implemented": true,
     "liveProviderPilotDone": false,
     "humanRubricAvailable": false,
     "allEngineeringGatesVerified": false

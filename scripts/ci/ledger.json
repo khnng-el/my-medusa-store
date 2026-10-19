@@ -7,7 +7,7 @@
     "uv": "0.12.5"
   },
   "minimums": {
-    "backendUnit": 509,
+    "backendUnit": 521,
     "storefrontUnit": 8,
     "pytest": 418
   },

@@ -47,7 +47,7 @@ export function prepareAdvisorEvidence(
 }
 type PreparedAdvice = ReturnType<typeof prepareAdvisorEvidence>
 
-function eligible(fact: ProductFact, quote: VariantQuote, conditions: ProductQuery) {
+export function eligible(fact: ProductFact, quote: VariantQuote, conditions: ProductQuery) {
   return (!conditions.maxBudget || withinBudget(quote.amount, quote.quantity, conditions.maxBudget)) &&
     Object.entries(conditions.attributes).every(([key, values]) => {
       const value = Object.prototype.hasOwnProperty.call(fact.attributes, key) ? fact.attributes[key] : null

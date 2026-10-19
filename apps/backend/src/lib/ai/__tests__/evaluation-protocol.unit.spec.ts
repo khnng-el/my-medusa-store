@@ -35,9 +35,11 @@ describe("evaluation protocol check and freeze (PL12-S2)", () => {
     expect(result.freezable).toBe(false)
     expect(result.pending).toEqual(expect.arrayContaining([
       "shared.model", "shared.toolContractVersion", "perConfig.B0.promptVersion", "perConfig.B1.promptVersion", "perConfig.B2.promptVersion", "shared.generation", "shared.ceilings", "shared.pricing", "audit.seed",
-      "studies.memory.cases", "readiness.b2Implemented", "readiness.liveProviderPilotDone",
+      "studies.memory.cases", "readiness.liveProviderPilotDone",
       "readiness.humanRubricAvailable", "readiness.allEngineeringGatesVerified",
     ]))
+    expect(result.pending).not.toContain("readiness.b2Implemented")
+    expect(draft().readiness.b2Implemented).toBe(true)
     expect(draft().protocolVersion).toBe(PROTOCOL_VERSION)
     expect(draft().status).toBe("draft")
   })

@@ -7,6 +7,8 @@ import { FixtureCommerce } from "./adapters/fixture-commerce"
 import { FixtureKnowledge } from "./adapters/fixture-knowledge"
 import { runBaseline } from "./baseline"
 import { runMultiAgent } from "./orchestrator"
+import { runMultiAgentNoAdvisor } from "./orchestrator-b2"
+import { NO_ADVISOR_COMPOSER_VERSION } from "./no-advisor"
 import { Budget } from "./budget"
 import { IdSchema } from "./contracts"
 import type { AiProvider, ConversationState, ModelResponse, RunContext } from "./contracts"
@@ -44,7 +46,10 @@ export function sourceHashes(dir: string, prefix = ""): Record<string, string> {
   }))
 }
 
-export async function runScenario(item: EvalCase, makeProvider: () => AiProvider, configurationId: "B0" | "B1" = "B0") {
+export type EvalConfiguration = "B0" | "B1" | "B2"
+const EXECUTORS = { B0: runBaseline, B1: runMultiAgent, B2: runMultiAgentNoAdvisor } as const
+
+export async function runScenario(item: EvalCase, makeProvider: () => AiProvider, configurationId: EvalConfiguration = "B0") {
   let state: ConversationState = { conditions: null, history: [] }
   const turns: Array<Record<string, unknown>> = []
   let passed = true
@@ -70,7 +75,7 @@ export async function runScenario(item: EvalCase, makeProvider: () => AiProvider
       } },
     }
     try {
-      const result = await (configurationId === "B0" ? runBaseline : runMultiAgent)(turn.message, context)
+      const result = await EXECUTORS[configurationId](turn.message, context)
       const score = scoreHardConstraints(turn.expected ?? item.expected, result, evidence, telemetry.events)
       turns.push({ index: index + 1, message: turn.message, result, evidence, trace: telemetry.events,
         usage: budget.summary(), hardConstraints: score, errorCode: null, semanticAudit: "pending" })
@@ -89,20 +94,20 @@ export async function runScenario(item: EvalCase, makeProvider: () => AiProvider
     scheduledTurns: item.turns.length, attemptedTurns: turns.length, hardConstraintsPassed: passed, turns }
 }
 
-function scriptedOfflineProvider(configurationId: "B0" | "B1"): AiProvider {
+function scriptedOfflineProvider(configurationId: EvalConfiguration): AiProvider {
   let step = 0
   return { complete: async (request): Promise<ModelResponse> => {
     step++
     const common = { model: "scripted-offline", usage: { inputTokens: null, outputTokens: null } }
     const query = { terms: ["áo thun"], attributes: { color: ["trắng"] },
       maxBudget: { amount: "30.00", currency: "USD" }, productIds: [], limit: 5 }
-    if (configurationId === "B1" && step === 1) {
+    if (configurationId !== "B0" && step === 1) {
       return { ...common, finishReason: "stop", toolCalls: [], content: JSON.stringify({
         branch: "product", conditionsUpdate: query, resetConditions: false,
         quantity: 1, policyQuery: null, clarification: null,
       }) }
     }
-    const toolStep = step - (configurationId === "B1" ? 1 : 0)
+    const toolStep = step - (configurationId !== "B0" ? 1 : 0)
     if (toolStep === 1) {
       return { ...common, content: null, finishReason: "tool_calls", toolCalls: [{
         id: "offline_search", name: "catalog_search", arguments: {
@@ -139,13 +144,13 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
   let limit = 20
   let validate = false
   let offline = false
-  let configurationId: "B0" | "B1" = "B0"
+  let configurationId: EvalConfiguration = "B0"
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--validate") { validate = true }
     else if (args[i] === "--offline-smoke") { offline = true }
     else if (args[i] === "--configuration") {
       const value = args[++i]
-      if (value !== "B0" && value !== "B1") { throw new AiError("configuration") }
+      if (value !== "B0" && value !== "B1" && value !== "B2") { throw new AiError("configuration") }
       configurationId = value
     }
     else if (args[i] === "--limit") {
@@ -165,14 +170,20 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
   const heldFile = path.join(evalRoot, "cases/held-out.jsonl")
   const dev = readCases(devFile)
   const split = validateCaseSet(dev, readCases(heldFile))
-  const prompts = configurationId === "B0" ? { baseline: BASELINE_PROMPT } : {
+  const prompts = configurationId === "B0" ? { baseline: BASELINE_PROMPT } : configurationId === "B2" ? {
+    coordinator: COORDINATOR_PROMPT, product: PRODUCT_PROMPT, support: SUPPORT_PROMPT,
+  } : {
     coordinator: COORDINATOR_PROMPT, product: PRODUCT_PROMPT, advisor: ADVISOR_PROMPT, support: SUPPORT_PROMPT,
   }
-  const promptVersion = configurationId === "B0" ? BASELINE_PROMPT_VERSION : "b1-pl01-v1"
-  const promptVersions = configurationId === "B0" ? { baseline: BASELINE_PROMPT_VERSION } : {
+  const promptVersion = configurationId === "B0" ? BASELINE_PROMPT_VERSION : configurationId === "B2" ? "b2-pl12-v1" : "b1-pl01-v1"
+  const promptVersions = configurationId === "B0" ? { baseline: BASELINE_PROMPT_VERSION } : configurationId === "B2" ? {
+    coordinator: COORDINATOR_PROMPT_VERSION, product: PRODUCT_PROMPT_VERSION, support: SUPPORT_PROMPT_VERSION,
+    composer: NO_ADVISOR_COMPOSER_VERSION,
+  } : {
     coordinator: COORDINATOR_PROMPT_VERSION, product: PRODUCT_PROMPT_VERSION, advisor: ADVISOR_PROMPT_VERSION,
     support: SUPPORT_PROMPT_VERSION,
   }
+  const handoffFiles = configurationId === "B2" ? ["handoff.ts", "orchestrator-b2.ts", "no-advisor.ts"] : ["handoff.ts", "orchestrator.ts"]
   const hashes = {
     dev: sha256(fs.readFileSync(devFile)), heldOut: sha256(fs.readFileSync(heldFile)),
     products: sha256(fs.readFileSync(path.join(process.cwd(), "src/lib/ai/fixtures/products.json"))),
@@ -186,17 +197,17 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
     semantics: sha256(JSON.stringify(["contracts.ts", "agent-contracts.ts", "commerce-semantics.ts", "money.ts",
       "validation.ts", "adapters/fixture-catalog.ts", "tools/catalog.ts", "tools/commerce.ts"]
       .map((file) => fs.readFileSync(path.join(process.cwd(), "src/lib/ai", file), "utf8")))),
-    handoff: configurationId === "B1" ? sha256(JSON.stringify(["handoff.ts", "orchestrator.ts"]
+    handoff: configurationId !== "B0" ? sha256(JSON.stringify(handoffFiles
       .map((file) => fs.readFileSync(path.join(process.cwd(), "src/lib/ai", file), "utf8")))) : null,
   }
-  const manifestVersion = `pl01-${configurationId.toLowerCase()}-split-v1`
+  const manifestVersion = `${configurationId === "B2" ? "pl12" : "pl01"}-${configurationId.toLowerCase()}-split-v1`
   const manifestPath = path.join(evalRoot, "manifests", `${manifestVersion}.json`)
   if (validate) {
     fs.mkdirSync(path.dirname(manifestPath), { recursive: true })
     fs.writeFileSync(manifestPath, JSON.stringify({ version: manifestVersion, status: "provisional",
       generatedAt: new Date().toISOString(), configurationId, promptVersion, promptVersions,
       semanticVersion: COMMERCE_SEMANTICS_VERSION,
-      handoffVersion: configurationId === "B1" ? HANDOFF_VERSION : null,
+      handoffVersion: configurationId !== "B0" ? HANDOFF_VERSION : null,
       retrieval: RETRIEVAL_CONFIG, hashes, ...split,
       familyReview: "synthetic scenario groups; semantic near-duplicate review remains a P05 freeze gate",
       heldOutModelRuns: 0,
@@ -221,7 +232,7 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
     makeProvider = () => client
   }
   const selected = offline ? dev.slice(0, 1) : dev.slice(0, limit)
-  const runId = `pl01-${configurationId.toLowerCase()}-${offline ? "offline" : "dev"}-${new Date().toISOString().replace(/[^0-9]/g, "")}`
+  const runId = `${configurationId === "B2" ? "pl12" : "pl01"}-${configurationId.toLowerCase()}-${offline ? "offline" : "dev"}-${new Date().toISOString().replace(/[^0-9]/g, "")}`
   IdSchema.parse(runId)
   const runDir = path.join(evalRoot, "runs", runId)
   fs.mkdirSync(path.dirname(runDir), { recursive: true })
@@ -230,7 +241,7 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
     runId, configurationId, adapter: "fixture", providerKind: offline ? "scripted-offline" : "live-candidate",
     model, pricingVerifiedForRun: false, costUsd: null, promptVersion, promptVersions,
     semanticVersion: COMMERCE_SEMANTICS_VERSION,
-    handoffVersion: configurationId === "B1" ? HANDOFF_VERSION : null,
+    handoffVersion: configurationId !== "B0" ? HANDOFF_VERSION : null,
     configurationScope: "PL-01 fixture evaluation; P03 session persistence verified separately, not exercised by this runner",
     retrieval: RETRIEVAL_CONFIG,
     hashes, sourceHashes: sourceHashes(path.join(process.cwd(), "src/lib/ai")),

@@ -136,3 +136,7 @@ Theo user07/10, AI target chuyểnPython/FastAPI/Pydantic/LangGraph Python ở [
 ## Review (PL-12-S1)
 
 `pnpm run ai:review -- validate|join|audit-sample|candidate` từ `apps/backend` (chỉ đọc). Schema, rubric và giới hạn: [review-rubric](../docs/implementation/review-rubric.md). Không ghi `runs/` hay `cases/`.
+
+## B2 (PL-12-S3)
+
+`--configuration B2` chạy B1 không có Advisor riêng (code composer). Xem [b2-ablation](../docs/implementation/b2-ablation.md). Manifest `pl12-b2-split-v1.json` do `--validate` sinh; manifest B0/B1 cũ đã lệch hash với source hiện tại.
