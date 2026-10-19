@@ -1,0 +1,115 @@
+{
+  "protocolVersion": "eval-protocol-v1",
+  "status": "draft",
+  "caseSets": {
+    "devSha256": "459f9b5d71c0725d55beecb4eebcdb4624d4306912b1a46b6ee70be449dce5b4",
+    "heldOutSha256": "c2992ab27342a6cb8dab5f5aa6f6804a5c1c5a895c623e54e81491dc641e0b33",
+    "devCount": 60,
+    "heldOutCount": 60
+  },
+  "configurations": {
+    "B0": {
+      "kind": "single-agent",
+      "removed": [],
+      "validatorRetained": true
+    },
+    "B1": {
+      "kind": "multi-agent",
+      "removed": [],
+      "validatorRetained": true
+    },
+    "B2": {
+      "kind": "multi-agent-ablation",
+      "removed": [
+        "advisor-agent"
+      ],
+      "validatorRetained": true
+    }
+  },
+  "shared": {
+    "model": null,
+    "generation": null,
+    "retrievalVersion": "bm25-vi-v1",
+    "memoryPolicy": "off-by-default; authenticated opt-in preferences only; identical for all configurations",
+    "ceilings": null,
+    "pricing": null,
+    "dataSha256": {
+      "products": "bebe8c57eea15682fa02e6f2e18b844cae2a1940549631b62852806945e59ce4",
+      "policies": "3c4768de2e78c2a5249a81d5a32a38309ab0f0dc532eed3e1424b83486f0ef51"
+    },
+    "toolContractVersion": null
+  },
+  "perConfig": {
+    "B0": {
+      "promptVersion": null
+    },
+    "B1": {
+      "promptVersion": null
+    },
+    "B2": {
+      "promptVersion": null
+    }
+  },
+  "runs": {
+    "heldOutRunsPerConfiguration": 2,
+    "scenariosPerRun": 60,
+    "minimumTotalRuns": 360
+  },
+  "statistics": {
+    "confidence": 0.95,
+    "intervalMethod": "wilson",
+    "comparisonMethod": "paired-cluster-bootstrap",
+    "clusterBy": "family",
+    "resamples": 10000,
+    "seed": "pl12-s2-bootstrap-v1"
+  },
+  "audit": {
+    "minHumanAuditRate": 0.2,
+    "seed": null
+  },
+  "studies": {
+    "retrieval": {
+      "version": "retrieval-study-v1",
+      "split": "dev",
+      "protocolManifest": "ai-evals/manifests/retrieval/protocol-v1.json",
+      "fixed": [
+        "model",
+        "agents",
+        "graph",
+        "prompts",
+        "corpus",
+        "chunking",
+        "scope"
+      ],
+      "varies": [
+        "retriever: bm25 vs e5-vector",
+        "similarity threshold"
+      ]
+    },
+    "memory": {
+      "version": "memory-study-v1",
+      "split": "dev",
+      "fixed": [
+        "model",
+        "agents",
+        "graph",
+        "prompts",
+        "retriever"
+      ],
+      "varies": [
+        "memory: off vs opt-in preferences"
+      ],
+      "cases": null
+    }
+  },
+  "readiness": {
+    "b2Implemented": false,
+    "liveProviderPilotDone": false,
+    "humanRubricAvailable": false,
+    "allEngineeringGatesVerified": false
+  },
+  "heldOutPolicy": {
+    "executedBeforeFreeze": false,
+    "tuneOnHeldOut": false
+  }
+}

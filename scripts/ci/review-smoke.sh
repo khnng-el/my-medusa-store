@@ -24,6 +24,11 @@ cli validate "$run_id" --reviews-file "$tmp/good.jsonl" >/dev/null || { echo "FA
 cli join "$run_id" --reviews-file "$tmp/good.jsonl" >/dev/null || { echo "FAIL good join"; rc=1; }
 cli audit-sample "$run_id" --seed ci-smoke >/dev/null || { echo "FAIL audit-sample"; rc=1; }
 if cli validate "$run_id" --reviews-file "$tmp/bad.jsonl" >/dev/null 2>&1; then echo "FAIL bad review not blocked"; rc=1; else echo "bad review blocked (ok)"; fi
+# Evaluation protocol: draft must check clean, and freezing it must be refused while items are pending.
+cli_protocol() { node_modules/.bin/ts-node --project tsconfig.json --transpile-only ../../ai-evals/scripts/protocol.ts "$@"; }
+cli_protocol check >/dev/null || { echo "FAIL protocol check"; rc=1; }
+if cli_protocol freeze >/dev/null 2>&1; then echo "FAIL premature freeze not refused"; rc=1; else echo "premature freeze refused (ok)"; fi
+[ ! -e ../../ai-evals/manifests/protocol/evaluation-protocol-v1.frozen.json ] || { echo "FAIL frozen file exists"; rc=1; }
 cd ../..
 after="$(cat "$raw/records.jsonl" "$raw/manifest.json" | node -e "process.stdin.pipe(require('crypto').createHash('sha256').setEncoding('hex')).on('data',d=>console.log(d))")"
 [ "$before" = "$after" ] && echo "raw run files unchanged (ok)" || { echo "FAIL raw run files changed"; rc=1; }
