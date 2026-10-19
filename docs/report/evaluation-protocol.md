@@ -12,7 +12,7 @@ Ngày 20/10/2026. Trạng thái: **draft**. Manifest máy đọc: [`ai-evals/man
 |---|---|---|
 | B0 | Một agent + tools/RAG, cùng schema output | không |
 | B1 | Multi-agent đầy đủ: Coordinator, Product, Support, Advisor | không |
-| B2 | B1 bỏ Advisor riêng (policy branch giữ nguyên) | `advisor-agent` |
+| B2 | B1 bỏ Advisor riêng (policy branch giữ nguyên); phần soạn câu trả lời do code đảm nhiệm, xem [b2-ablation](../implementation/b2-ablation.md) | `advisor-agent` |
 
 Validator bằng code và quyền an toàn luôn được giữ ở cả ba (`validatorRetained: true`). Chỉ **một** thành phần được bỏ để ablation đủ phân tích. B0/B1/B2 dùng chung một khối `shared`: model, generation settings, retrieval version, memory policy, tool contract, trần ngân sách (số model call, tool call, deadline), pricing, hash dữ liệu. Chỉ prompt khác theo cấu hình. Tính công bằng được kiểm bằng cấu trúc manifest (không có chỗ đặt giá trị riêng theo cấu hình).
 
@@ -49,7 +49,7 @@ Chất lượng tư vấn và độ hỗ trợ của citation chấm bằng rubr
 
 ## 7. Quy trình freeze
 
-Trước khi freeze: mọi cổng engineering của agent xong, B2 đã được implement, live pilot (10-20 dev case mỗi vai trò) xong để chốt model/generation/ceilings/pricing, có rubric (của trường nếu được cung cấp), seed audit được ghi. Hiện **chưa** đạt các điều kiện này; manifest liệt kê chúng ở mục `pending` và `readiness`.
+Trước khi freeze: mọi cổng engineering của agent xong, B2 đã được implement, live pilot (10-20 dev case mỗi vai trò) xong để chốt model/generation/ceilings/pricing, có rubric (của trường nếu được cung cấp), seed audit được ghi. Hiện **chưa** đạt các điều kiện còn lại (B2 đã implement ở mức engineering, xem [b2-ablation](../implementation/b2-ablation.md)); manifest liệt kê chúng ở mục `pending` và `readiness`.
 
 `ai:protocol freeze` chỉ chạy khi `check` sạch và không còn pending, ghi **file mới** có `status: frozen`, `frozenAt`, `protocolSha256` (hash nội dung, bỏ phần ghi thời điểm), không sửa bản draft. Sau freeze: sửa nội dung làm hash lệch (`frozen_hash_mismatch`); mọi thay đổi cần protocol version mới và công khai lý do. Held-out chưa từng chạy trước freeze (`held_out_executed_before_freeze` chặn). Nếu sau khi xem held-out mà phải sửa cấu hình, run mới được version hóa, ghi rõ reuse/leakage; không ghi đè kết quả xấu.
 
@@ -59,4 +59,6 @@ Số mẫu và mẫu số, khoảng tin cậy, kết quả từng lần chạy, 
 
 ## 9. Điều còn thiếu (blocker cho freeze)
 
-B2 chưa được implement trong runner (hiện chỉ có B0/B1); chưa có live provider pilot, model, generation, trần ngân sách, pricing; chưa có memory-study cases; chưa có tool contract/prompt version chốt; chưa có rubric của trường; chưa có seed audit. Danh sách đầy đủ do `pnpm run ai:protocol -- check` in ra.
+chưa có live provider pilot, model, generation, trần ngân sách, pricing; chưa có memory-study cases; chưa có tool contract/prompt version chốt; chưa có rubric của trường; chưa có seed audit. Danh sách đầy đủ do `pnpm run ai:protocol -- check` in ra.
+
+Manifest B0/B1 cũ (06/10) đã lệch hash so với source hiện tại (lockfile, retrieval, semantics, prompt, handoff). Vì vậy manifest B0/B1/B2 phải được sinh lại cùng một lúc ngay trước freeze, và prompt version của ba cấu hình được điền từ các manifest mới đó.
