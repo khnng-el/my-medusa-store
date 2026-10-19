@@ -1,0 +1,36 @@
+# Overlay: Python/Medusa vector retrieval (E5 local, offline, read-only cache) against the stack's own Qdrant.
+# The vector stores require a fixed loopback origin, so the sidecar forwards 127.0.0.1:6333 to the internal qdrant service.
+# Needs PL10_E5_CACHE (absolute path of the 5 pinned E5 files) in the env file. Use with compose.yaml and compose.scripted.yaml.
+services:
+  locks-init:
+    image: ${PL10_AI_IMAGE:-pl10s1/ai-service:staging}
+    user: "0"
+    entrypoint: ["sh", "-c", "chmod 1777 /locks"]
+    volumes: [locks:/locks]
+    labels: {ai.phase: pl10-s2, ai.owner: "${PL10_PROJECT}"}
+    restart: "no"
+  backend:
+    depends_on:
+      locks-init: {condition: service_completed_successfully}
+    environment:
+      AI_PYTHON_RETRIEVAL_MODE: vector
+      AI_PYTHON_QDRANT_URL: http://127.0.0.1:6333
+      AI_PYTHON_QDRANT_COLLECTION: ai_py_knowledge_demo_staging
+      AI_PYTHON_KNOWLEDGE_LOCK_ROOT: /locks
+    volumes: [locks:/locks]
+  ai-service:
+    environment:
+      AI_PYTHON_RETRIEVAL_MODE: vector
+      AI_PYTHON_QDRANT_URL: http://127.0.0.1:6333
+      AI_PYTHON_QDRANT_COLLECTION: ai_py_knowledge_demo_staging
+      AI_PYTHON_KNOWLEDGE_LOCK_ROOT: /locks
+      AI_PYTHON_E5_CACHE: /e5
+      FORWARD: "6333:qdrant:6333"
+    depends_on:
+      qdrant: {condition: service_healthy}
+    volumes:
+      - locks:/locks
+      - ${PL10_E5_CACHE:?}:/e5:ro
+volumes:
+  locks:
+    labels: {ai.phase: pl10-s2, ai.owner: "${PL10_PROJECT}"}

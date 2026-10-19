@@ -1,0 +1,287 @@
+{
+  "services": {
+    "postgres": {
+      "image": "postgres:17.6-alpine",
+      "environment": {
+        "POSTGRES_USER": "postgres",
+        "POSTGRES_PASSWORD": "${PL09_PG_PASSWORD}",
+        "POSTGRES_DB": "langfuse"
+      },
+      "volumes": [
+        "pg:/var/lib/postgresql/data"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "pg_isready",
+          "-U",
+          "postgres"
+        ],
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 40,
+        "start_period": "10s"
+      },
+      "mem_limit": "512m",
+      "labels": {
+        "ai.phase": "pl09-s1",
+        "ai.owner": "${PL09_PROJECT}"
+      },
+      "restart": "no"
+    },
+    "redis": {
+      "image": "redis:7.2.10-alpine",
+      "command": [
+        "redis-server",
+        "--requirepass",
+        "${PL09_REDIS_PASSWORD}",
+        "--maxmemory-policy",
+        "noeviction"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "redis-cli -a \"$${PL09_REDIS_PASSWORD}\" ping | grep PONG"
+        ],
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 40,
+        "start_period": "10s"
+      },
+      "environment": {
+        "PL09_REDIS_PASSWORD": "${PL09_REDIS_PASSWORD}"
+      },
+      "mem_limit": "256m",
+      "labels": {
+        "ai.phase": "pl09-s1",
+        "ai.owner": "${PL09_PROJECT}"
+      },
+      "restart": "no"
+    },
+    "clickhouse": {
+      "image": "clickhouse/clickhouse-server:25.3.6.56-alpine",
+      "environment": {
+        "CLICKHOUSE_USER": "clickhouse",
+        "CLICKHOUSE_PASSWORD": "${PL09_CH_PASSWORD}",
+        "CLICKHOUSE_DB": "default"
+      },
+      "volumes": [
+        "ch:/var/lib/clickhouse",
+        "chlogs:/var/log/clickhouse-server"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "wget",
+          "--spider",
+          "-q",
+          "http://127.0.0.1:8123/ping"
+        ],
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 40,
+        "start_period": "10s"
+      },
+      "mem_limit": "2g",
+      "labels": {
+        "ai.phase": "pl09-s1",
+        "ai.owner": "${PL09_PROJECT}"
+      },
+      "restart": "no"
+    },
+    "minio": {
+      "image": "cgr.dev/chainguard/minio@sha256:dc455cdd4db6e390b1b26514f15ff37681a777bf8dab41aac445a0259f751e56",
+      "entrypoint": [
+        "sh"
+      ],
+      "command": [
+        "-c",
+        "mkdir -p /data/langfuse && minio server --address :9000 /data"
+      ],
+      "environment": {
+        "MINIO_ROOT_USER": "minio",
+        "MINIO_ROOT_PASSWORD": "${PL09_MINIO_PASSWORD}"
+      },
+      "volumes": [
+        "minio:/data"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "mc",
+          "ready",
+          "local"
+        ],
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 40,
+        "start_period": "10s"
+      },
+      "mem_limit": "512m",
+      "labels": {
+        "ai.phase": "pl09-s1",
+        "ai.owner": "${PL09_PROJECT}"
+      },
+      "restart": "no"
+    },
+    "worker": {
+      "image": "langfuse/langfuse-worker:3.137.0",
+      "environment": {
+        "NEXTAUTH_URL": "http://127.0.0.1:13090",
+        "DATABASE_URL": "postgresql://postgres:${PL09_PG_PASSWORD}@postgres:5432/langfuse",
+        "SALT": "${PL09_SALT}",
+        "ENCRYPTION_KEY": "${PL09_ENCRYPTION_KEY}",
+        "TELEMETRY_ENABLED": "false",
+        "LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES": "false",
+        "CLICKHOUSE_MIGRATION_URL": "clickhouse://clickhouse:9000",
+        "CLICKHOUSE_URL": "http://clickhouse:8123",
+        "CLICKHOUSE_USER": "clickhouse",
+        "CLICKHOUSE_PASSWORD": "${PL09_CH_PASSWORD}",
+        "CLICKHOUSE_CLUSTER_ENABLED": "false",
+        "LANGFUSE_S3_EVENT_UPLOAD_BUCKET": "langfuse",
+        "LANGFUSE_S3_EVENT_UPLOAD_REGION": "auto",
+        "LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID": "minio",
+        "LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY": "${PL09_MINIO_PASSWORD}",
+        "LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT": "http://minio:9000",
+        "LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE": "true",
+        "LANGFUSE_S3_EVENT_UPLOAD_PREFIX": "events/",
+        "LANGFUSE_S3_MEDIA_UPLOAD_BUCKET": "langfuse",
+        "LANGFUSE_S3_MEDIA_UPLOAD_REGION": "auto",
+        "LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID": "minio",
+        "LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY": "${PL09_MINIO_PASSWORD}",
+        "LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT": "http://minio:9000",
+        "LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE": "true",
+        "LANGFUSE_S3_BATCH_EXPORT_ENABLED": "false",
+        "REDIS_HOST": "redis",
+        "REDIS_PORT": "6379",
+        "REDIS_AUTH": "${PL09_REDIS_PASSWORD}",
+        "REDIS_TLS_ENABLED": "false",
+        "LANGFUSE_INGESTION_QUEUE_DELAY_MS": "50",
+        "LANGFUSE_INGESTION_CLICKHOUSE_WRITE_INTERVAL_MS": "1000"
+      },
+      "mem_limit": "1g",
+      "labels": {
+        "ai.phase": "pl09-s1",
+        "ai.owner": "${PL09_PROJECT}"
+      },
+      "restart": "no",
+      "depends_on": {
+        "postgres": {
+          "condition": "service_healthy"
+        },
+        "redis": {
+          "condition": "service_healthy"
+        },
+        "clickhouse": {
+          "condition": "service_healthy"
+        },
+        "minio": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    "web": {
+      "image": "langfuse/langfuse:3.137.0",
+      "environment": {
+        "NEXTAUTH_URL": "http://127.0.0.1:13090",
+        "DATABASE_URL": "postgresql://postgres:${PL09_PG_PASSWORD}@postgres:5432/langfuse",
+        "SALT": "${PL09_SALT}",
+        "ENCRYPTION_KEY": "${PL09_ENCRYPTION_KEY}",
+        "TELEMETRY_ENABLED": "false",
+        "LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES": "false",
+        "CLICKHOUSE_MIGRATION_URL": "clickhouse://clickhouse:9000",
+        "CLICKHOUSE_URL": "http://clickhouse:8123",
+        "CLICKHOUSE_USER": "clickhouse",
+        "CLICKHOUSE_PASSWORD": "${PL09_CH_PASSWORD}",
+        "CLICKHOUSE_CLUSTER_ENABLED": "false",
+        "LANGFUSE_S3_EVENT_UPLOAD_BUCKET": "langfuse",
+        "LANGFUSE_S3_EVENT_UPLOAD_REGION": "auto",
+        "LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID": "minio",
+        "LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY": "${PL09_MINIO_PASSWORD}",
+        "LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT": "http://minio:9000",
+        "LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE": "true",
+        "LANGFUSE_S3_EVENT_UPLOAD_PREFIX": "events/",
+        "LANGFUSE_S3_MEDIA_UPLOAD_BUCKET": "langfuse",
+        "LANGFUSE_S3_MEDIA_UPLOAD_REGION": "auto",
+        "LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID": "minio",
+        "LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY": "${PL09_MINIO_PASSWORD}",
+        "LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT": "http://minio:9000",
+        "LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE": "true",
+        "LANGFUSE_S3_BATCH_EXPORT_ENABLED": "false",
+        "REDIS_HOST": "redis",
+        "REDIS_PORT": "6379",
+        "REDIS_AUTH": "${PL09_REDIS_PASSWORD}",
+        "REDIS_TLS_ENABLED": "false",
+        "LANGFUSE_INGESTION_QUEUE_DELAY_MS": "50",
+        "LANGFUSE_INGESTION_CLICKHOUSE_WRITE_INTERVAL_MS": "1000",
+        "NEXTAUTH_SECRET": "${PL09_AUTH_SECRET}",
+        "LANGFUSE_INIT_ORG_ID": "pl09-test-org",
+        "LANGFUSE_INIT_ORG_NAME": "PL09 Local Test",
+        "LANGFUSE_INIT_PROJECT_ID": "pl09-test-project",
+        "LANGFUSE_INIT_PROJECT_NAME": "PL09 Metadata",
+        "LANGFUSE_INIT_PROJECT_PUBLIC_KEY": "${PL09_PUBLIC_KEY}",
+        "LANGFUSE_INIT_PROJECT_SECRET_KEY": "${PL09_SECRET_KEY}",
+        "LANGFUSE_INIT_USER_EMAIL": "pl09-local@example.test",
+        "LANGFUSE_INIT_USER_NAME": "PL09 Reviewer",
+        "LANGFUSE_INIT_USER_PASSWORD": "${PL09_USER_PASSWORD}"
+      },
+      "ports": [
+        "127.0.0.1:13090:3000"
+      ],
+      "mem_limit": "2g",
+      "labels": {
+        "ai.phase": "pl09-s1",
+        "ai.owner": "${PL09_PROJECT}"
+      },
+      "restart": "no",
+      "depends_on": {
+        "postgres": {
+          "condition": "service_healthy"
+        },
+        "redis": {
+          "condition": "service_healthy"
+        },
+        "clickhouse": {
+          "condition": "service_healthy"
+        },
+        "minio": {
+          "condition": "service_healthy"
+        }
+      }
+    }
+  },
+  "volumes": {
+    "pg": {
+      "labels": {
+        "ai.phase": "pl09-s1",
+        "ai.owner": "${PL09_PROJECT}"
+      }
+    },
+    "ch": {
+      "labels": {
+        "ai.phase": "pl09-s1",
+        "ai.owner": "${PL09_PROJECT}"
+      }
+    },
+    "chlogs": {
+      "labels": {
+        "ai.phase": "pl09-s1",
+        "ai.owner": "${PL09_PROJECT}"
+      }
+    },
+    "minio": {
+      "labels": {
+        "ai.phase": "pl09-s1",
+        "ai.owner": "${PL09_PROJECT}"
+      }
+    }
+  },
+  "networks": {
+    "default": {
+      "labels": {
+        "ai.phase": "pl09-s1",
+        "ai.owner": "${PL09_PROJECT}"
+      }
+    }
+  }
+}
