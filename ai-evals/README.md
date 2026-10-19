@@ -132,3 +132,7 @@ Trước P05freeze phải triển khai/chốt B0/B2 equivalent/shared structured
 Theo user07/10, AI target chuyểnPython/FastAPI/Pydantic/LangGraph Python ở [app](../apps/ai-service/README.md), [runbook](../docs/implementation/python-ai-runbook.md), [evidence](../docs/evidence/2026-10-07-PY-01.md). ExistingTSruns/prompt/source manifests giữ làm lịch sử, không tự chuyển labels/scores thành Python evidence.90Python tests/32TSgolden probes/4branchsmoke +375TSregression đạt offline. Python service/provider/Medusa/Qdrant integration chưa nối; graph khôngdurablecheckpoint/memory ởPY01.
 
 [Python smoke](../docs/evidence/logs/2026-10-07-py01/python-smoke-release.json) là explicit scripted model/test-double tools vớiLangGraph thật, không LLMquality. Target fairB0/B1/B2 phải chuyển chungPython guardrails/tools/retrieval/memory/budgets vàfreeze sauPY02–04/live/E2E; chưa dùng existingTSprotocol đểclaimso sánhngôn ngữ. Noevalsplit/heldout reads trongPY01;goldenfixturesexporter chỉhand-authoreddevdata/pureTSfunctions. BM25 default giữ đến Python retrieval benchmark;32probes khôngfullsemantic/APIparity.
+
+## Review (PL-12-S1)
+
+`pnpm run ai:review -- validate|join|audit-sample|candidate` từ `apps/backend` (chỉ đọc). Schema, rubric và giới hạn: [review-rubric](../docs/implementation/review-rubric.md). Không ghi `runs/` hay `cases/`.

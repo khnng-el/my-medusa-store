@@ -1,6 +1,6 @@
 # PL12-S1 — Design và task plan: review record, scoring join, human audit
 
-Ngày 19/10/2026. Trạng thái: **draft chờ user duyệt, chưa implement.** Nguồn: [review-feedback](../../implementation/review-feedback.md), [master plan PL-12](../plans/2026-10-06-complete-pipeline.md), [testing-strategy](../../implementation/testing-strategy.md), [ai-evals/README](../../../ai-evals/README.md), [ci-runbook](../../implementation/ci-runbook.md).
+Ngày 19/10/2026. Trạng thái: **đã duyệt 20/10/2026 và implement xong T0-T9 (xem evidence PL-12-S1).** Nguồn: [review-feedback](../../implementation/review-feedback.md), [master plan PL-12](../plans/2026-10-06-complete-pipeline.md), [testing-strategy](../../implementation/testing-strategy.md), [ai-evals/README](../../../ai-evals/README.md), [ci-runbook](../../implementation/ci-runbook.md).
 
 ## 1. Hiện trạng
 
