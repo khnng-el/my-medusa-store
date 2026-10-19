@@ -1,0 +1,2820 @@
+{
+  "version": "python-grounding-parity-v1",
+  "level": "pure-typescript-development-oracle",
+  "heldOutRead": false,
+  "llmApiCalls": 0,
+  "sourceHashes": {
+    "advisor-grounding.ts": "bad481905e62550e8c6c75af4d41809ba7862f10a0a607918d549f139c2a9c42",
+    "policy-grounding.ts": "22a31d59609dbe02c3480f3899ba58813e4dde47109862fa54745d06e22e8aab",
+    "contracts.ts": "1dfdb769f166b85970483ca90153ffa5a8fd4bbcdb9c6bbfa10bae1fdf24ef29",
+    "commerce-semantics.ts": "ecc9bf32ba663e9f9ea848ef438c48c32ba8fb5c9f344dfbac38e65738861ea3",
+    "money.ts": "81303863f1886dccfb4906a5385f3bd51ca6ca1d187b3bd6dd52e58b95954244"
+  },
+  "cases": [
+    {
+      "id": "quantity-unknown-attrs",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "answer": {
+          "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; size: M\nMột số yêu cầu chưa đủ dữ liệu đối chiếu.\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+          "productIds": [
+            "p1"
+          ],
+          "citations": []
+        },
+        "status": "selected",
+        "selectionCount": 1,
+        "supportStatus": "insufficient",
+        "claimCount": 0
+      }
+    },
+    {
+      "id": "compare",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "compare",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "answer": {
+          "reply": "So sánh từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; size: M\nMột số yêu cầu chưa đủ dữ liệu đối chiếu.\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+          "productIds": [
+            "p1"
+          ],
+          "citations": []
+        },
+        "status": "selected",
+        "selectionCount": 1,
+        "supportStatus": "insufficient",
+        "claimCount": 0
+      }
+    },
+    {
+      "id": "free-prose-denied",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "reply": "Chống nước",
+        "productIds": [
+          "p1"
+        ],
+        "citations": []
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    },
+    {
+      "id": "forged-attribute-denied",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        },
+        "attributes": {
+          "waterproof": true
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    },
+    {
+      "id": "old-ref-denied",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "old",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    },
+    {
+      "id": "old-observed-at-denied",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-06T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    },
+    {
+      "id": "duplicate-selection-denied",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          },
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    },
+    {
+      "id": "false-no-match-denied",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "no-match",
+        "products": [],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    },
+    {
+      "id": "insufficient",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "insufficient",
+        "products": [],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "answer": {
+          "reply": "Chưa có đủ bằng chứng để chọn sản phẩm tư vấn. Bạn có thể bổ sung nhu cầu hoặc kiểm tra lại dữ liệu sản phẩm.",
+          "productIds": [],
+          "citations": []
+        },
+        "status": "insufficient",
+        "selectionCount": 0,
+        "supportStatus": "insufficient",
+        "claimCount": 0
+      }
+    },
+    {
+      "id": "true-no-match",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [],
+        "quotes": []
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "no-match",
+        "products": [],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "answer": {
+          "reply": "Chưa tìm thấy lựa chọn có báo giá đáp ứng điều kiện hiện tại. Bạn có thể nới điều kiện màu, kích thước hoặc ngân sách.",
+          "productIds": [],
+          "citations": []
+        },
+        "status": "no-match",
+        "selectionCount": 0,
+        "supportStatus": "insufficient",
+        "claimCount": 0
+      }
+    },
+    {
+      "id": "strict-budget-denied",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lt"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    },
+    {
+      "id": "unit-budget",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "250000",
+          "currency": "VND",
+          "scope": "unit",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "answer": {
+          "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; size: M\nMột số yêu cầu chưa đủ dữ liệu đối chiếu.\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+          "productIds": [
+            "p1"
+          ],
+          "citations": []
+        },
+        "status": "selected",
+        "selectionCount": 1,
+        "supportStatus": "insufficient",
+        "claimCount": 0
+      }
+    },
+    {
+      "id": "attribute-mismatch-denied",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "L"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    },
+    {
+      "id": "zero-price",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "0",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "answer": {
+          "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; size: M\nMột số yêu cầu chưa đủ dữ liệu đối chiếu.\nBáo giá: 0 VND (tổng cho 2 sản phẩm)\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+          "productIds": [
+            "p1"
+          ],
+          "citations": []
+        },
+        "status": "selected",
+        "selectionCount": 1,
+        "supportStatus": "insufficient",
+        "claimCount": 0
+      }
+    },
+    {
+      "id": "unknown-price",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": null,
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": null,
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "answer": {
+          "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; size: M\nMột số yêu cầu chưa đủ dữ liệu đối chiếu.\nGiá: chưa có dữ liệu\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+          "productIds": [
+            "p1"
+          ],
+          "citations": []
+        },
+        "status": "selected",
+        "selectionCount": 1,
+        "supportStatus": "insufficient",
+        "claimCount": 0
+      }
+    },
+    {
+      "id": "unknown-price-budget-denied",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": null,
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    },
+    {
+      "id": "unavailable",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unavailable",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "answer": {
+          "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; size: M\nMột số yêu cầu chưa đủ dữ liệu đối chiếu.\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: không đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+          "productIds": [
+            "p1"
+          ],
+          "citations": []
+        },
+        "status": "selected",
+        "selectionCount": 1,
+        "supportStatus": "insufficient",
+        "claimCount": 0
+      }
+    },
+    {
+      "id": "bad-quantity",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 1,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    },
+    {
+      "id": "bad-currency",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "USD"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [],
+      "policyRequested": false,
+      "expected": {
+        "errorCode": "currency_mismatch"
+      }
+    },
+    {
+      "id": "combined-supported",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "supported",
+          "claims": [
+            {
+              "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+              "citation": {
+                "sourceId": "policy",
+                "version": "v1",
+                "passageId": "returns"
+              }
+            }
+          ]
+        }
+      },
+      "passages": [
+        {
+          "sourceId": "policy",
+          "version": "v1",
+          "passageId": "returns",
+          "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+          "demo": true
+        }
+      ],
+      "policyRequested": true,
+      "expected": {
+        "answer": {
+          "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; size: M\nMột số yêu cầu chưa đủ dữ liệu đối chiếu.\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nThông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+          "productIds": [
+            "p1"
+          ],
+          "citations": [
+            {
+              "passageId": "returns",
+              "sourceId": "policy",
+              "version": "v1"
+            }
+          ]
+        },
+        "status": "selected",
+        "selectionCount": 1,
+        "supportStatus": "supported",
+        "claimCount": 1
+      }
+    },
+    {
+      "id": "combined-partial",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "partial",
+          "claims": [
+            {
+              "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+              "citation": {
+                "sourceId": "policy",
+                "version": "v1",
+                "passageId": "returns"
+              }
+            }
+          ]
+        }
+      },
+      "passages": [
+        {
+          "sourceId": "policy",
+          "version": "v1",
+          "passageId": "returns",
+          "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+          "demo": true
+        }
+      ],
+      "policyRequested": true,
+      "expected": {
+        "answer": {
+          "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; size: M\nMột số yêu cầu chưa đủ dữ liệu đối chiếu.\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nThông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.\n\nNguồn hiện có chỉ hỗ trợ một phần câu hỏi; phần còn lại chưa có đủ dữ liệu để xác minh.",
+          "productIds": [
+            "p1"
+          ],
+          "citations": [
+            {
+              "passageId": "returns",
+              "sourceId": "policy",
+              "version": "v1"
+            }
+          ]
+        },
+        "status": "selected",
+        "selectionCount": 1,
+        "supportStatus": "partial",
+        "claimCount": 1
+      }
+    },
+    {
+      "id": "combined-insufficient-with-source",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "insufficient",
+          "claims": []
+        }
+      },
+      "passages": [
+        {
+          "sourceId": "policy",
+          "version": "v1",
+          "passageId": "returns",
+          "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+          "demo": true
+        }
+      ],
+      "policyRequested": true,
+      "expected": {
+        "answer": {
+          "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; size: M\nMột số yêu cầu chưa đủ dữ liệu đối chiếu.\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nChưa có đủ nguồn chính sách phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau.",
+          "productIds": [
+            "p1"
+          ],
+          "citations": []
+        },
+        "status": "selected",
+        "selectionCount": 1,
+        "supportStatus": "insufficient",
+        "claimCount": 0
+      }
+    },
+    {
+      "id": "unsolicited-policy-denied",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "size": "M",
+              "color": null
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "supported",
+          "claims": [
+            {
+              "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+              "citation": {
+                "sourceId": "policy",
+                "version": "v1",
+                "passageId": "returns"
+              }
+            }
+          ]
+        }
+      },
+      "passages": [
+        {
+          "sourceId": "policy",
+          "version": "v1",
+          "passageId": "returns",
+          "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+          "demo": true
+        }
+      ],
+      "policyRequested": false,
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    },
+    {
+      "id": "utf16-overflow",
+      "kind": "advisor",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "p1",
+            "variantIds": [
+              "v1"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "key0": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "key1": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "key2": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "key3": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "key4": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "key5": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "key6": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "key7": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "key8": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "key9": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "key10": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "key11": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "key12": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "key13": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "key14": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "key15": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+            },
+            "evidence": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "conditions": {
+        "terms": [
+          "ao"
+        ],
+        "attributes": {
+          "size": [
+            "M"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "quantity": 2,
+        "maxBudget": {
+          "amount": "500000",
+          "currency": "VND",
+          "scope": "total",
+          "operator": "lte"
+        },
+        "productIds": [],
+        "limit": 5
+      },
+      "sales": {
+        "regionId": "reg1",
+        "salesChannelId": "sc1",
+        "currency": "VND"
+      },
+      "decision": {
+        "version": "advisor-evidence-v1",
+        "mode": "recommend",
+        "status": "selected",
+        "products": [
+          {
+            "productId": "p1",
+            "variantId": "v1",
+            "factRef": {
+              "sourceId": "catalog",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            },
+            "quoteRef": {
+              "sourceId": "commerce",
+              "version": "v1",
+              "observedAt": "2026-10-07T00:00:00Z",
+              "demo": true
+            }
+          }
+        ],
+        "policy": {
+          "version": "support-evidence-v1",
+          "status": "supported",
+          "claims": [
+            {
+              "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+              "citation": {
+                "sourceId": "policy",
+                "version": "v1",
+                "passageId": "returns"
+              }
+            }
+          ]
+        }
+      },
+      "passages": [
+        {
+          "sourceId": "policy",
+          "version": "v1",
+          "passageId": "returns",
+          "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+          "demo": true
+        }
+      ],
+      "policyRequested": true,
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    },
+    {
+      "id": "support-supported",
+      "kind": "support",
+      "decision": {
+        "version": "support-evidence-v1",
+        "status": "supported",
+        "claims": [
+          {
+            "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+            "citation": {
+              "sourceId": "policy",
+              "version": "v1",
+              "passageId": "returns"
+            }
+          }
+        ]
+      },
+      "passages": [
+        {
+          "sourceId": "policy",
+          "version": "v1",
+          "passageId": "returns",
+          "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+          "demo": true
+        }
+      ],
+      "expected": {
+        "answer": {
+          "reply": "Thông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+          "productIds": [],
+          "citations": [
+            {
+              "passageId": "returns",
+              "sourceId": "policy",
+              "version": "v1"
+            }
+          ]
+        },
+        "status": "supported",
+        "claimCount": 1
+      }
+    },
+    {
+      "id": "support-partial",
+      "kind": "support",
+      "decision": {
+        "version": "support-evidence-v1",
+        "status": "partial",
+        "claims": [
+          {
+            "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+            "citation": {
+              "sourceId": "policy",
+              "version": "v1",
+              "passageId": "returns"
+            }
+          }
+        ]
+      },
+      "passages": [
+        {
+          "sourceId": "policy",
+          "version": "v1",
+          "passageId": "returns",
+          "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+          "demo": true
+        }
+      ],
+      "expected": {
+        "answer": {
+          "reply": "Thông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.\n\nNguồn hiện có chỉ hỗ trợ một phần câu hỏi; phần còn lại chưa có đủ dữ liệu để xác minh.",
+          "productIds": [],
+          "citations": [
+            {
+              "passageId": "returns",
+              "sourceId": "policy",
+              "version": "v1"
+            }
+          ]
+        },
+        "status": "partial",
+        "claimCount": 1
+      }
+    },
+    {
+      "id": "support-insufficient",
+      "kind": "support",
+      "decision": {
+        "version": "support-evidence-v1",
+        "status": "insufficient",
+        "claims": []
+      },
+      "passages": [
+        {
+          "sourceId": "policy",
+          "version": "v1",
+          "passageId": "returns",
+          "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+          "demo": true
+        }
+      ],
+      "expected": {
+        "answer": {
+          "reply": "Chưa có đủ nguồn chính sách phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau.",
+          "productIds": [],
+          "citations": []
+        },
+        "status": "insufficient",
+        "claimCount": 0
+      }
+    },
+    {
+      "id": "support-invented-days-denied",
+      "kind": "support",
+      "decision": {
+        "version": "support-evidence-v1",
+        "status": "supported",
+        "claims": [
+          {
+            "text": "Đổi trả trong 30 ngày.",
+            "citation": {
+              "sourceId": "policy",
+              "version": "v1",
+              "passageId": "returns"
+            }
+          }
+        ]
+      },
+      "passages": [
+        {
+          "sourceId": "policy",
+          "version": "v1",
+          "passageId": "returns",
+          "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+          "demo": true
+        }
+      ],
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    },
+    {
+      "id": "support-truncated-condition-denied",
+      "kind": "support",
+      "decision": {
+        "version": "support-evidence-v1",
+        "status": "supported",
+        "claims": [
+          {
+            "text": "Đổi trả trong 14 ngày",
+            "citation": {
+              "sourceId": "policy",
+              "version": "v1",
+              "passageId": "returns"
+            }
+          }
+        ]
+      },
+      "passages": [
+        {
+          "sourceId": "policy",
+          "version": "v1",
+          "passageId": "returns",
+          "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+          "demo": true
+        }
+      ],
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    },
+    {
+      "id": "support-old-citation-denied",
+      "kind": "support",
+      "decision": {
+        "version": "support-evidence-v1",
+        "status": "supported",
+        "claims": [
+          {
+            "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+            "citation": {
+              "sourceId": "policy",
+              "version": "old",
+              "passageId": "returns"
+            }
+          }
+        ]
+      },
+      "passages": [
+        {
+          "sourceId": "policy",
+          "version": "v1",
+          "passageId": "returns",
+          "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+          "demo": true
+        }
+      ],
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    },
+    {
+      "id": "support-duplicate-denied",
+      "kind": "support",
+      "decision": {
+        "version": "support-evidence-v1",
+        "status": "supported",
+        "claims": [
+          {
+            "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+            "citation": {
+              "sourceId": "policy",
+              "version": "v1",
+              "passageId": "returns"
+            }
+          },
+          {
+            "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+            "citation": {
+              "sourceId": "policy",
+              "version": "v1",
+              "passageId": "returns"
+            }
+          }
+        ]
+      },
+      "passages": [
+        {
+          "sourceId": "policy",
+          "version": "v1",
+          "passageId": "returns",
+          "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+          "demo": true
+        }
+      ],
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    },
+    {
+      "id": "support-source-conflict-denied",
+      "kind": "support",
+      "decision": {
+        "version": "support-evidence-v1",
+        "status": "insufficient",
+        "claims": []
+      },
+      "passages": [
+        {
+          "sourceId": "policy",
+          "version": "v1",
+          "passageId": "returns",
+          "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+          "demo": true
+        },
+        {
+          "sourceId": "policy",
+          "version": "v2",
+          "passageId": "returns2",
+          "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+          "demo": true
+        }
+      ],
+      "expected": {
+        "errorCode": "invalid_output"
+      }
+    }
+  ]
+}
