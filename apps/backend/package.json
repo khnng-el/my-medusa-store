@@ -19,6 +19,7 @@
     "lint": "medusa lint",
     "ai:eval": "ts-node --project tsconfig.json --transpile-only ../../ai-evals/scripts/run.ts",
     "ai:smoke": "ts-node --project tsconfig.json --transpile-only src/scripts/ai-smoke.ts",
+    "ai:review": "ts-node --project tsconfig.json --transpile-only ../../ai-evals/scripts/review.ts",
     "ai:retrieval": "ts-node --project tsconfig.json --transpile-only ../../ai-evals/scripts/retrieval.ts",
     "ai:policy-smoke": "ts-node --project tsconfig.json --transpile-only src/scripts/ai-policy-smoke.ts",
     "ai:index:knowledge": "ts-node --project tsconfig.json --transpile-only src/scripts/ai-index-knowledge.ts",
