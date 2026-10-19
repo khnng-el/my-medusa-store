@@ -1,0 +1,148 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+______ test_native_graph_four_branches_persist_only_progress[clarify-1-0] ______
+
+branch = 'clarify', models = 1, tools = 0
+
+    @pytest.mark.parametrize("branch,models,tools", [("clarify", 1, 0), ("policy", 3, 1), ("product", 4, 2), ("combined", 4, 3)])
+    async def test_native_graph_four_branches_persist_only_progress(branch, models, tools):
+>       execution = implementation()
+                    ^^^^^^^^^^^^^^^^
+
+tests/test_checkpoint_execution.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def implementation():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints.execution") is not None, "Missing native execution"
+E       AssertionError: Missing native execution
+E       assert None is not None
+E        +  where None = <function find_spec at 0x1038cf9c0>('medusa_ai.checkpoints.execution')
+E        +    where <function find_spec at 0x1038cf9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_execution.py:17: AssertionError
+______ test_native_graph_four_branches_persist_only_progress[policy-3-1] _______
+
+branch = 'policy', models = 3, tools = 1
+
+    @pytest.mark.parametrize("branch,models,tools", [("clarify", 1, 0), ("policy", 3, 1), ("product", 4, 2), ("combined", 4, 3)])
+    async def test_native_graph_four_branches_persist_only_progress(branch, models, tools):
+>       execution = implementation()
+                    ^^^^^^^^^^^^^^^^
+
+tests/test_checkpoint_execution.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def implementation():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints.execution") is not None, "Missing native execution"
+E       AssertionError: Missing native execution
+E       assert None is not None
+E        +  where None = <function find_spec at 0x1038cf9c0>('medusa_ai.checkpoints.execution')
+E        +    where <function find_spec at 0x1038cf9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_execution.py:17: AssertionError
+______ test_native_graph_four_branches_persist_only_progress[product-4-2] ______
+
+branch = 'product', models = 4, tools = 2
+
+    @pytest.mark.parametrize("branch,models,tools", [("clarify", 1, 0), ("policy", 3, 1), ("product", 4, 2), ("combined", 4, 3)])
+    async def test_native_graph_four_branches_persist_only_progress(branch, models, tools):
+>       execution = implementation()
+                    ^^^^^^^^^^^^^^^^
+
+tests/test_checkpoint_execution.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def implementation():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints.execution") is not None, "Missing native execution"
+E       AssertionError: Missing native execution
+E       assert None is not None
+E        +  where None = <function find_spec at 0x1038cf9c0>('medusa_ai.checkpoints.execution')
+E        +    where <function find_spec at 0x1038cf9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_execution.py:17: AssertionError
+_____ test_native_graph_four_branches_persist_only_progress[combined-4-3] ______
+
+branch = 'combined', models = 4, tools = 3
+
+    @pytest.mark.parametrize("branch,models,tools", [("clarify", 1, 0), ("policy", 3, 1), ("product", 4, 2), ("combined", 4, 3)])
+    async def test_native_graph_four_branches_persist_only_progress(branch, models, tools):
+>       execution = implementation()
+                    ^^^^^^^^^^^^^^^^
+
+tests/test_checkpoint_execution.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def implementation():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints.execution") is not None, "Missing native execution"
+E       AssertionError: Missing native execution
+E       assert None is not None
+E        +  where None = <function find_spec at 0x1038cf9c0>('medusa_ai.checkpoints.execution')
+E        +    where <function find_spec at 0x1038cf9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_execution.py:17: AssertionError
+_ test_native_ainvoke_none_after_cancel_refetches_policy_with_cumulative_budget _
+
+    async def test_native_ainvoke_none_after_cancel_refetches_policy_with_cumulative_budget():
+>       execution = implementation()
+                    ^^^^^^^^^^^^^^^^
+
+tests/test_checkpoint_execution.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def implementation():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints.execution") is not None, "Missing native execution"
+E       AssertionError: Missing native execution
+E       assert None is not None
+E        +  where None = <function find_spec at 0x1038cf9c0>('medusa_ai.checkpoints.execution')
+E        +    where <function find_spec at 0x1038cf9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_execution.py:17: AssertionError
+______________ test_authority_denied_before_any_storage_or_charge ______________
+
+    async def test_authority_denied_before_any_storage_or_charge():
+>       execution = implementation()
+                    ^^^^^^^^^^^^^^^^
+
+tests/test_checkpoint_execution.py:157: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def implementation():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints.execution") is not None, "Missing native execution"
+E       AssertionError: Missing native execution
+E       assert None is not None
+E        +  where None = <function find_spec at 0x1038cf9c0>('medusa_ai.checkpoints.execution')
+E        +    where <function find_spec at 0x1038cf9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_execution.py:17: AssertionError
+_________ test_legacy_async_reserve_and_recovery_never_truncates_query _________
+
+    async def test_legacy_async_reserve_and_recovery_never_truncates_query():
+>       implementation()
+
+tests/test_checkpoint_execution.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def implementation():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints.execution") is not None, "Missing native execution"
+E       AssertionError: Missing native execution
+E       assert None is not None
+E        +  where None = <function find_spec at 0x1038cf9c0>('medusa_ai.checkpoints.execution')
+E        +    where <function find_spec at 0x1038cf9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_execution.py:17: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_checkpoint_execution.py::test_native_graph_four_branches_persist_only_progress[clarify-1-0]
+FAILED tests/test_checkpoint_execution.py::test_native_graph_four_branches_persist_only_progress[policy-3-1]
+FAILED tests/test_checkpoint_execution.py::test_native_graph_four_branches_persist_only_progress[product-4-2]
+FAILED tests/test_checkpoint_execution.py::test_native_graph_four_branches_persist_only_progress[combined-4-3]
+FAILED tests/test_checkpoint_execution.py::test_native_ainvoke_none_after_cancel_refetches_policy_with_cumulative_budget
+FAILED tests/test_checkpoint_execution.py::test_authority_denied_before_any_storage_or_charge
+FAILED tests/test_checkpoint_execution.py::test_legacy_async_reserve_and_recovery_never_truncates_query
+7 failed in 0.07s

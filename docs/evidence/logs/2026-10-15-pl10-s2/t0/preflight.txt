@@ -1,0 +1,61 @@
+2026-10-15T07:56:17Z
+b08e6d9
+      53
+/dev/disk3s5   228Gi   172Gi    17Gi    92%    1.8M  176M    1%   /System/Volumes/Data
+mem=8217059328 containers=9 images=16
+port 8443 listeners: 0
+port 8444 listeners: 0
+port 6379 listeners: 0
+port 6333 listeners: 0
+port 9000 listeners: 0
+port 9100 listeners: 0
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          16        6         9.398GB   3.574GB (38%)
+Containers      9         0         6.713MB   6.713MB (100%)
+Local Volumes   8         5         951.5MB   692.4MB (72%)
+Build Cache     0         0         0B        0B
+## containers
+qdrant Exited (255) 2 weeks ago
+so-hoa-tai-lieu-dong-y-backend-1 Exited (255) 8 days ago
+so-hoa-tai-lieu-dong-y-db-1 Exited (255) 8 days ago
+so-hoa-tai-lieu-dong-y-migrate-1 Exited (0) 2 weeks ago
+so-hoa-tai-lieu-dong-y-opensearch-1 Exited (255) 8 days ago
+so-hoa-tai-lieu-dong-y-web-1 Exited (255) 8 days ago
+yhct-local-check-db-1 Exited (255) 6 days ago
+yhct-local-check-mailhog-1 Exited (255) 6 days ago
+yhct-local-check-opensearch-1 Exited (255) 6 days ago
+## volumes
+ai-voicecopy_qdrant_storage
+ai-voicee_qdrant_storage
+aiteacher-smartconversation-poc_qdrant_storage
+so-hoa-tai-lieu-dong-y_opensearch_data
+so-hoa-tai-lieu-dong-y_pgdata
+so-hoa-tai-lieu-dong-y_uploads
+yhct-local-check_opensearch_data
+yhct-local-check_pgdata
+## networks
+ai-voicecopy_default
+ai-voicee_default
+bridge
+host
+none
+so-hoa-tai-lieu-dong-y_default
+yhct-local-check_default
+## images
+axllent/mailpit:latest
+cgr.dev/chainguard/minio:latest
+clickhouse/clickhouse-server:25.3.6.56-alpine
+docker:29-cli
+hello-world:latest
+langfuse/langfuse-worker:3.137.0
+langfuse/langfuse:3.137.0
+mailhog/mailhog:latest
+opensearchproject/opensearch:2.17.1
+postgres:16-alpine
+postgres:17.6-alpine
+qdrant/qdrant:latest
+qdrant/qdrant:v1.16.3
+redis:7.2.10-alpine
+yhct-backend:local
+yhct-web:local
+pl10 leftovers: 0

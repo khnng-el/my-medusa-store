@@ -1,0 +1,12 @@
+### B4 replace the previous target (down -v of owned pl10s2tgt152111) and restore bK2 into a NEW database
+ Network pl10s2tgt152111_edge Removed 
+new target pl10s2tgt154130 image=PL10_BACKEND_IMAGE=pl10s2/backend:staging
+ Container pl10s2tgt154130-redis-1 Started 
+restored {'ai_py_knowledge_demo_staging': 12, 'pl10s2_probe': 5}
+verified True failed: []
+migrations in restored DB include the additive one, not the breaking one:
+Migration20261020000001
+state
+ Container pl10s2tgt154130-ai-service-1 Started 
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true,"vectorRuntime":true},"providerValidation":"not_probed"}

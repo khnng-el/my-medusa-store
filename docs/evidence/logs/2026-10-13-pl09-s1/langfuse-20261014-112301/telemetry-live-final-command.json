@@ -1,0 +1,23 @@
+{
+  "command": [
+    "rtk",
+    "proxy",
+    "corepack",
+    "pnpm",
+    "exec",
+    "node",
+    "integration-tests/ai-pipeline-runner.cjs",
+    "telemetry"
+  ],
+  "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+  "testEnvironment": {
+    "AI_TEST_DASHBOARD": "1",
+    "AI_PYTHON_CHECKPOINT_MODE": "off",
+    "AI_PYTHON_RETRIEVAL_MODE": "bm25",
+    "XDG_CONFIG_HOME": "/private/tmp/medusa-pl09-s1-config",
+    "MEDUSA_DISABLE_TELEMETRY": "true",
+    "AI_PYTHON_TEST_EVIDENCE_DIR": "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-13-pl09-s1/langfuse-20261014-112301/telemetry-live-final"
+  },
+  "exitCode": 0,
+  "elapsedSeconds": 14.724808541999664
+}

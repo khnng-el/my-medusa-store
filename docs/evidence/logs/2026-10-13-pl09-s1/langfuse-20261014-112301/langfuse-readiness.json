@@ -1,0 +1,73 @@
+{
+  "project": "medusa-pl09-s1-5f321476",
+  "healthHTTP": 200,
+  "authenticatedTraceAPI": 200,
+  "images": [
+    {
+      "id": "d063672b900a",
+      "name": "/medusa-pl09-s1-5f321476-web-1",
+      "imageId": "sha256:e8207fd6152625a79e141f6060f5587c05ea559cec4b2cad2a05911b796fb615",
+      "image": "langfuse/langfuse:3.137.0",
+      "digests": [
+        "langfuse/langfuse@sha256:e8207fd6152625a79e141f6060f5587c05ea559cec4b2cad2a05911b796fb615"
+      ],
+      "health": null,
+      "status": "running"
+    },
+    {
+      "id": "0896663732d6",
+      "name": "/medusa-pl09-s1-5f321476-worker-1",
+      "imageId": "sha256:3eb1858e0e4a947698b275a15c97eb30715754651a06dfb833f96bcad28f20ff",
+      "image": "langfuse/langfuse-worker:3.137.0",
+      "digests": [
+        "langfuse/langfuse-worker@sha256:3eb1858e0e4a947698b275a15c97eb30715754651a06dfb833f96bcad28f20ff"
+      ],
+      "health": null,
+      "status": "running"
+    },
+    {
+      "id": "c40d9e51df8a",
+      "name": "/medusa-pl09-s1-5f321476-postgres-1",
+      "imageId": "sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94",
+      "image": "postgres:17.6-alpine",
+      "digests": [
+        "postgres@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94"
+      ],
+      "health": "healthy",
+      "status": "running"
+    },
+    {
+      "id": "a89d3a21fdb6",
+      "name": "/medusa-pl09-s1-5f321476-redis-1",
+      "imageId": "sha256:395ccd7ee4db0867de0d0410f4712a9e0331cff9fdbd864f71ec0f7982d3ffe6",
+      "image": "redis:7.2.10-alpine",
+      "digests": [
+        "redis@sha256:395ccd7ee4db0867de0d0410f4712a9e0331cff9fdbd864f71ec0f7982d3ffe6"
+      ],
+      "health": "healthy",
+      "status": "running"
+    },
+    {
+      "id": "1d981d32d13b",
+      "name": "/medusa-pl09-s1-5f321476-clickhouse-1",
+      "imageId": "sha256:157423fca52f596b62a1bf301b037b9f74bfca38089aa57d1bd36c9025f7ecef",
+      "image": "clickhouse/clickhouse-server:25.3.6.56-alpine",
+      "digests": [
+        "clickhouse/clickhouse-server@sha256:157423fca52f596b62a1bf301b037b9f74bfca38089aa57d1bd36c9025f7ecef"
+      ],
+      "health": "healthy",
+      "status": "running"
+    },
+    {
+      "id": "3a2a7674cf35",
+      "name": "/medusa-pl09-s1-5f321476-minio-1",
+      "imageId": "sha256:dc455cdd4db6e390b1b26514f15ff37681a777bf8dab41aac445a0259f751e56",
+      "image": "cgr.dev/chainguard/minio@sha256:dc455cdd4db6e390b1b26514f15ff37681a777bf8dab41aac445a0259f751e56",
+      "digests": [
+        "cgr.dev/chainguard/minio@sha256:dc455cdd4db6e390b1b26514f15ff37681a777bf8dab41aac445a0259f751e56"
+      ],
+      "health": "healthy",
+      "status": "running"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "changedPriorFiles": [
+    "apps/backend/src/api/middlewares.ts",
+    "apps/backend/src/modules/ai-conversation/service.ts",
+    "apps/ai-service/src/medusa_ai/graph.py",
+    "apps/ai-service/src/medusa_ai/ports.py",
+    "apps/ai-service/src/medusa_ai/runtime.py",
+    "apps/ai-service/src/medusa_ai/api.py",
+    "apps/ai-service/src/medusa_ai/testing.py",
+    "apps/ai-service/src/medusa_ai/agents/product.py",
+    "apps/ai-service/tests/test_api.py",
+    "apps/ai-service/uv.lock"
+  ],
+  "priorFilesUnchanged": 139,
+  "pnpmLockAndBackendPackageUnchanged": true,
+  "wheelProductionFilesMatch": 20,
+  "ownedPythonProcessIds": [
+    68834,
+    70358,
+    71678,
+    72637,
+    73924,
+    76307,
+    77596,
+    78608,
+    88534
+  ],
+  "aliveOwnedProcesses": [],
+  "traceRecords": 35,
+  "pythonVersion": "3.12.14",
+  "runtimeVersions": {
+    "fastapi": "0.142.2",
+    "pydantic": "2.13.5",
+    "langgraph": "1.2.14",
+    "httpx": "0.28.1",
+    "uvicorn": "0.54.0",
+    "pytest": "9.1.1",
+    "ruff": "0.16.10",
+    "mypy": "1.20.2"
+  }
+}

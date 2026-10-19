@@ -1,0 +1,33 @@
+### refusal: unowned/unknown project
+command failed: docker inspect: error: no such object: pl10s2nothere-postgres-1
+
+ls: /private/tmp/claude-501/-Users-ngockhanh-Documents-my-medusa-store/86c7094d-2da6-4af7-9c76-8df4d141b800/scratchpad/pl10s2-state/backups/bx: No such file or directory
+### second backup while a turn runs against the source
+backup exit=0
+turns during backup: {'product': 200, 'policy': 200, 'combined': 200, 'clarify': 200}
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true},"providerValidation":"not_probed"}
+gateway /health 200
+### checksum stability b1 vs b2 (b2 taken after 4 more committed turns, so only unchanged tables must match)
+ai_conversation 12 13 changed
+ai_message 24 24 same
+ai_preference 0 0 same
+ai_turn_execution 12 13 changed
+api_key 2 2 same
+mikro_orm_migrations 180 180 same
+product 3 3 same
+product_variant 6 6 same
+region 1 1 same
+sales_channel 2 2 same
+schemaHash same: True | migrations same: True
+qdrant pointsChecksum same: True
+dump sha differs (pg_dump embeds timestamps): True
+### SHA256SUMS verify
+manifest.json: OK
+postgres-medusa_staging.dump: OK
+qdrant-pl10s2_probe.snapshot: OK
+drwx------ /private/tmp/claude-501/-Users-ngockhanh-Documents-my-medusa-store/86c7094d-2da6-4af7-9c76-8df4d141b800/scratchpad/pl10s2-state/backups/b2
+-rw------- /private/tmp/claude-501/-Users-ngockhanh-Documents-my-medusa-store/86c7094d-2da6-4af7-9c76-8df4d141b800/scratchpad/pl10s2-state/backups/b2/SHA256SUMS
+-rw------- /private/tmp/claude-501/-Users-ngockhanh-Documents-my-medusa-store/86c7094d-2da6-4af7-9c76-8df4d141b800/scratchpad/pl10s2-state/backups/b2/manifest.json
+-rw------- /private/tmp/claude-501/-Users-ngockhanh-Documents-my-medusa-store/86c7094d-2da6-4af7-9c76-8df4d141b800/scratchpad/pl10s2-state/backups/b2/postgres-medusa_staging.dump
+-rw------- /private/tmp/claude-501/-Users-ngockhanh-Documents-my-medusa-store/86c7094d-2da6-4af7-9c76-8df4d141b800/scratchpad/pl10s2-state/backups/b2/qdrant-pl10s2_probe.snapshot

@@ -1,0 +1,36 @@
+### readiness target (port 8444) and source (8443)
+postgres health=healthy
+redis health=healthy
+qdrant health=healthy
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true},"providerValidation":"not_probed"}
+gateway /health 200
+--- source
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true},"providerValidation":"not_probed"}
+gateway /health 200
+### 4 branch turns on target via gateway 8444 with the SOURCE publishable key (restored api_key)
+product turn 200 products 1 citations 0 replayed-on-retry True
+policy turn 200 products 0 citations 1 replayed-on-retry True
+combined turn 200 products 1 citations 1 replayed-on-retry True
+clarify turn 200 products 0 citations 0 replayed-on-retry True
+### old source session continues on target (capability from before the backup)
+replay of the pre-backup request on target: (409, 'SESSION_REQUEST_CONFLICT', None)
+new turn on old session at target: (200, 2, False)
+wrong capability on target: (401, 'SESSION_UNAUTHORIZED', None)
+same new request on SOURCE is independent (revision still 1 there): (200, 2, False)
+### independence: source vs target counts after target turns
+pl10s2src1459 25
+pl10s2tgt151324 29
+pl10s2src1459-ai-service-1 95.27MiB / 512MiB
+pl10s2src1459-backend-1 270.9MiB / 1GiB
+pl10s2src1459-gateway-1 19.44MiB / 96MiB
+pl10s2src1459-postgres-1 101.1MiB / 512MiB
+pl10s2src1459-qdrant-1 267.8MiB / 512MiB
+pl10s2src1459-redis-1 20.53MiB / 160MiB
+pl10s2tgt151324-ai-service-1 82.41MiB / 512MiB
+pl10s2tgt151324-backend-1 256.1MiB / 1GiB
+pl10s2tgt151324-gateway-1 16.52MiB / 96MiB
+pl10s2tgt151324-postgres-1 43.14MiB / 512MiB
+pl10s2tgt151324-qdrant-1 234.1MiB / 512MiB
+pl10s2tgt151324-redis-1 9.305MiB / 160MiB

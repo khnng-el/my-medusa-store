@@ -1,0 +1,21 @@
+{
+  "checkedAtUnix": 1791880163.121687,
+  "evidenceDirectory": "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-13-pl09-s1/continuation-20261013-082922",
+  "hostFreeBytes": 2797199360,
+  "requiredFreeBytes": 10737418240,
+  "changesSinceLastVerifiedManifest": [],
+  "unchangedRuntimeSource": true,
+  "docker": {
+    "daemonReady": false,
+    "memoryBytes": null,
+    "resourcesChecked": false,
+    "failureOperation": "info",
+    "timeoutSeconds": 10
+  },
+  "loopback13090Available": true,
+  "diskGatePassed": false,
+  "memoryGatePassed": false,
+  "canStart": false,
+  "imagePullAttempted": false,
+  "composeUpAttempted": false
+}

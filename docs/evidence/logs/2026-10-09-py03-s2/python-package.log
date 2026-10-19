@@ -1,0 +1,8 @@
+warning: The cache directory `.cache/uv` is inside the build source directory `.` and may be included in distributions
+Building source distribution...
+error: Failed to build `/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service`
+  Caused by: Invalid tar file
+  Caused by: failed to unpack `/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv/sdists-v9/.tmpBaf7Uv/medusa_ai_service-0.1.0/.cache/uv/builds-v0/.tmp2jekh9/bin/python`
+  Caused by: symlink path `/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python/cpython-3.12.14-macos-aarch64-none/bin/python3.12` is absolute, but external symlinks are not allowed
+
+hint: The source distribution includes a virtual environment. Virtual environments must be excluded from source distributions.

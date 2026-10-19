@@ -1,0 +1,20 @@
+{
+  "runId": "ag02-support-20261007073741810-fa7621a0",
+  "cases": 16,
+  "contractPassed": 16,
+  "contractFailures": 0,
+  "embedding": {
+    "id": "e5small_761b726dd34fb83930e26aab4e9ac3899aa1fa78_q8_tjs381_mean_l2_prefix512_v1",
+    "dimension": 384,
+    "maxChars": 1200,
+    "kind": "semantic"
+  },
+  "modelLoadMs": 648.538,
+  "providerKind": "scripted-offline",
+  "llmApiCalls": 0,
+  "heldOutRead": false,
+  "outputDir": "/Users/ngockhanh/Documents/my-medusa-store/ai-evals/runs/ag02-support-20261007073741810-fa7621a0",
+  "modelQuality": "not-measured",
+  "selectionPolicy": "oracle expected passage within actual retrieved top-3 for topic cases",
+  "limits": "Scripted decisions/coverage; real local embeddings/Qdrant. Not live Support reasoning, retrieval benchmark or answer-quality acceptance."
+}

@@ -1,0 +1,18 @@
+{
+  "label": "backend-types-final",
+  "command": [
+    "rtk",
+    "proxy",
+    "env",
+    "AI_TEST_NO_DOTENV=1",
+    "corepack",
+    "pnpm",
+    "exec",
+    "tsc",
+    "--noEmit",
+    "--incremental",
+    "false"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 5.999347915989347
+}

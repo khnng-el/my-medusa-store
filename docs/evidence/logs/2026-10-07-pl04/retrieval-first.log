@@ -1,0 +1,27 @@
+
+> @dtc/backend@0.0.1 ai:test:pipeline /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> node integration-tests/ai-pipeline-runner.cjs -- retrieval
+
+Owned Qdrant test resource: {"namespace":"ai_knowledge_test_20261007055732_b1ff64c3","id":"826aa94244a71efcc61248c83b1bc57489acf1f18bd3f582d2520f10621304fc","url":"http://127.0.0.1:57144","image":"qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46","version":"1.16.3"}
+PASS integration-tests/ai-pipeline/retrieval.spec.ts
+  real Qdrant retrieval fallback integrity (test-double vectors)
+    ✓ returns ranked validated vector scores with exact source provenance (85 ms)
+    ✓ uses BM25 only after fresh equivalent manifests around query transport failure (32 ms)
+    ✓ reports vector success without activating fallback for empty results (31 ms)
+    ✓ does not use old local documents after update/delete; refreshed fallback preserves v2 citation (91 ms)
+    ✓ returns no source for an absent scope and rejects different non-empty corpus (27 ms)
+    ✓ does not mask corrupt query payload with fallback (29 ms)
+    ✓ fails closed on total outage despite a previous successful fallback (29 ms)
+    ✓ requires a fresh reread even when the first manifest was equivalent (30 ms)
+    ✓ fails closed during a concurrent ingest lock then releases the reader lock (46 ms)
+    ✓ rejects invalid input/config before fallback and isolates caller mutation (27 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        1.241 s
+Ran all test suites within paths "integration-tests/ai-pipeline/retrieval.spec.ts".
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+AI runner failed: configuration
+Owned Qdrant test resource cleaned: ai_knowledge_test_20261007055732_b1ff64c3
+ ELIFECYCLE  Command failed with exit code 1.

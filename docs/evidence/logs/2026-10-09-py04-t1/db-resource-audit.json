@@ -1,0 +1,43 @@
+{
+  "developmentDatabase": "medusa_ai_dev_20261005_clean",
+  "catalogCounts": {
+    "product": 0,
+    "product_variant": 0,
+    "region": 0,
+    "inventory_item": 0,
+    "stock_location": 0,
+    "product_category": 0,
+    "product_collection": 0
+  },
+  "ownedDatabasesAudited": [
+    "medusa_ai_checkpoint_test_20261009044411_45f567cb",
+    "medusa_ai_checkpoint_test_20261009044447_88905b75",
+    "medusa_ai_checkpoint_test_20261009044553_f1a98622",
+    "medusa_ai_checkpoint_test_20261009044624_29c67822",
+    "medusa_ai_checkpoint_test_20261009044655_03a13852",
+    "medusa_ai_checkpoint_test_20261009045517_44cd1b75"
+  ],
+  "residualOwnedDatabases": [],
+  "readOnlySameDayCheckpointNamespace": [],
+  "ownedRunnerAndWorkerPidsAudited": [
+    16838,
+    16842,
+    16843,
+    17947,
+    17951,
+    17952,
+    18488,
+    18492,
+    18493,
+    19174,
+    19178,
+    19179,
+    27663,
+    27709,
+    27713,
+    27714
+  ],
+  "aliveOwnedProcesses": [],
+  "dockerResourcesCreated": 0,
+  "persistentServicesStarted": 0
+}

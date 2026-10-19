@@ -1,0 +1,9 @@
+[32minfo[39m:    redisUrl not found. A fake redis instance will be used.
+[32minfo[39m:    No link to load from /Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+draft-order@2.19.0_@medusajs+admin-sdk@2.19.0_@medusajs+cli@2.19.0_@types+nod_ab547186112aa2cacb92323532778ff2/node_modules/@medusajs/draft-order/.medusa/server/src/links. skipped.
+[32minfo[39m:    Generating migrations...
+[32minfo[39m:    
+[32minfo[39m:    
+[32minfo[39m:    MODULE: ai_conversation
+[32minfo[39m:    Generated successfully (Migration20261006065239.ts).
+[32minfo[39m:    
+[32minfo[39m:    Migrations generated

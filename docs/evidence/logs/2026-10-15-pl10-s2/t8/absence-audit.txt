@@ -1,0 +1,28 @@
+Untagged: pl10s2/backend:staging
+Untagged: pl10s2/ai-service:staging
+Untagged: caddy@sha256:4c6e91c6ed0e2fa03efd5b44747b625fec79bc9cd06ac5235a779726618e530d
+Untagged: node@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+Untagged: python@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e
+Total:	0B
+### absence audit vs T0 baseline
+images now: 16 (baseline 16)
+containers now: 9 (baseline 9)
+volumes now: 8 (baseline 8)
+networks now: 7 (baseline 7)
+owned by name: containers 0, networks 0, volumes 0, images 0
+owned by label: 0
+port 8443 listeners: 0
+port 8444 listeners: 0
+port 6379 listeners: 0
+port 6333 listeners: 0
+port 9000 listeners: 0
+port 9100 listeners: 0
+processes: 0
+(eval):1: no matches found: /private/tmp/claude-501/-Users-ngockhanh-Documents-my-medusa-store/86c7094d-2da6-4af7-9c76-8df4d141b800/scratchpad/*state*
+state dirs left: 0
+/dev/disk3s5   228Gi   174Gi    13Gi    93%    1.8M  138M    1%   /System/Volumes/Data
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          16        6         9.398GB   3.574GB (38%)
+Containers      9         0         6.713MB   6.713MB (100%)
+Local Volumes   8         5         951.5MB   692.4MB (72%)
+Build Cache     0         0         0B        0B

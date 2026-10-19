@@ -1,0 +1,208 @@
+{
+  "level": "Medusa-PGtest-Uvicorn-real-HTTP-scripted-LLM",
+  "dbName": "medusa_ai_test_p04_20261009134534_5e353645",
+  "processStopped": true,
+  "cases": [
+    {
+      "case": "product-commit-replay",
+      "result": {
+        "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+        "productIds": [
+          "prod_01M4GEK61J1T52RK2HRR5ZN5K5"
+        ],
+        "citations": [],
+        "nextState": {
+          "conditions": {
+            "terms": [
+              "ao"
+            ],
+            "attributes": {
+              "size": [
+                "M"
+              ]
+            },
+            "maxBudget": null,
+            "quantity": 2,
+            "productIds": [],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "product"
+            },
+            {
+              "role": "assistant",
+              "content": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."
+            }
+          ]
+        },
+        "traceId": "bc4dab6a-7792-4493-878e-98623b30c877",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "retries": 0,
+          "totalMs": 154.42337499553105,
+          "costUsd": null
+        }
+      },
+      "revision": 1,
+      "messages": 2
+    },
+    {
+      "case": "no-match",
+      "result": {
+        "reply": "Chưa tìm thấy lựa chọn có báo giá đáp ứng điều kiện hiện tại. Bạn có thể nới điều kiện màu, kích thước hoặc ngân sách.",
+        "productIds": [],
+        "citations": [],
+        "nextState": {
+          "conditions": {
+            "terms": [
+              "nonexistentterm"
+            ],
+            "attributes": {
+              "size": [
+                "M"
+              ]
+            },
+            "maxBudget": null,
+            "quantity": 2,
+            "productIds": [],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "no-match"
+            },
+            {
+              "role": "assistant",
+              "content": "Chưa tìm thấy lựa chọn có báo giá đáp ứng điều kiện hiện tại. Bạn có thể nới điều kiện màu, kích thước hoặc ngân sách."
+            }
+          ]
+        },
+        "traceId": "93db592f-b890-43ac-8377-645eede92111",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 1,
+          "retries": 0,
+          "totalMs": 54.197167002712376,
+          "costUsd": null
+        }
+      }
+    },
+    {
+      "case": "clarify",
+      "result": {
+        "reply": "Bạn cần tìm sản phẩm gì?",
+        "productIds": [],
+        "citations": [],
+        "nextState": {
+          "conditions": null,
+          "history": [
+            {
+              "role": "user",
+              "content": "clarify"
+            },
+            {
+              "role": "assistant",
+              "content": "Bạn cần tìm sản phẩm gì?"
+            }
+          ]
+        },
+        "traceId": "cceb5978-2e70-4983-a870-90f4d6e0a442",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "retries": 0,
+          "totalMs": 6.753875000867993,
+          "costUsd": null
+        }
+      }
+    },
+    {
+      "case": "ownership-revision",
+      "committed": false
+    },
+    {
+      "case": "service-errors",
+      "committed": false
+    },
+    {
+      "case": "id-only-quantity-scope",
+      "result": {
+        "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Bộ phụ kiện (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nBáo giá: 200000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+        "productIds": [
+          "prod_01M4GEK61J1JMQQTYSM0DP100M"
+        ],
+        "citations": [],
+        "nextState": {
+          "conditions": {
+            "terms": [],
+            "attributes": {},
+            "maxBudget": null,
+            "quantity": 2,
+            "productIds": [
+              "prod_01M4GEK61J1JMQQTYSM0DP100M"
+            ],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "get:prod_01M4GEK61J1JMQQTYSM0DP100M"
+            },
+            {
+              "role": "assistant",
+              "content": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Bộ phụ kiện (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nBáo giá: 200000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."
+            }
+          ]
+        },
+        "traceId": "804d6caa-71f3-4656-90b2-ec42934f4734",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "retries": 0,
+          "totalMs": 133.01083399710478,
+          "costUsd": null
+        }
+      },
+      "foreignIds": []
+    },
+    {
+      "case": "auth-before-body",
+      "wrongStatus": 401,
+      "malformedStatus": 422
+    },
+    {
+      "case": "callback-auth-scope-sequence",
+      "statuses": [
+        401,
+        422,
+        200,
+        401,
+        422
+      ]
+    },
+    {
+      "case": "stale-authority",
+      "disabledStatus": 401
+    },
+    {
+      "case": "HTTP-deadline",
+      "errorCode": "timeout"
+    },
+    {
+      "case": "workflow-no-secret-persistence",
+      "executions": 0
+    }
+  ]
+}

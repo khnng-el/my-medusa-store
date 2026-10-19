@@ -1,0 +1,13 @@
+{
+  "lintLedgerWriteFailed": "ENOSPC: backend-lint1.log",
+  "pullTerminated": true,
+  "terminatedOwnedPids": [
+    62033,
+    62054,
+    62112
+  ],
+  "dockerDaemonUnavailable": true,
+  "volumesContainersNotCreatedByComposeUp": true,
+  "downloadedImageCacheMayRemain": true,
+  "notPrunedSharedDockerDisk": true
+}

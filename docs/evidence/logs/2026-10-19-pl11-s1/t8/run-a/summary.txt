@@ -1,0 +1,12 @@
+JOB node-install exit=0
+JOB node-offline-probe exit=0
+JOB node-static exit=0
+JOB node-unit exit=0
+JOB node-docs exit=0
+JOB python-install exit=0
+JOB python-offline-probe exit=0
+JOB python-checks exit=0
+JOB db-tools exit=0
+JOB db-install exit=0
+JOB db-run exit=0
+OVERALL exit=0

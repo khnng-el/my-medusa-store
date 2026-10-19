@@ -1,0 +1,34 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- python-policy
+
+FAIL src/lib/ai/__tests__/python-policy.unit.spec.ts
+  ● Python policy snapshot authority › sorts source IDs as tuples even when one is a prefix of another
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "a",
+        "a-",
+    +   "a",
+      ]
+
+      31 |       scopes: [{ ...registry.scopes[0], documents }] }, "sc_test")
+      32 |     const docs = [{ ...document, sourceId: "a-" }, { ...document, sourceId: "a" }]
+    > 33 |     expect(build(docs).passages.map((p) => p.sourceId)).toEqual(["a", "a-"])
+         |                                                         ^
+      34 |     expect(build(docs).generation).toBe(build([...docs].reverse()).generation)
+      35 |   })
+      36 |
+
+      at Object.toEqual (src/lib/ai/__tests__/python-policy.unit.spec.ts:33:57)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        0.847 s, estimated 1 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

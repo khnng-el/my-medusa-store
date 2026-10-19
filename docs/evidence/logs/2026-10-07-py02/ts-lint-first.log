@@ -1,0 +1,15 @@
+
+> @dtc/backend@0.0.1 lint /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> medusa lint
+
+[32minfo[39m:    Linting project...
+
+/Users/ngockhanh/Documents/my-medusa-store/apps/backend/src/workflows/ai-python-tools.ts
+  11:39  warning  Step id `ai-python-read-tool` should match the enclosing variable name or filename (expected `read-python-tool`)  @medusajs/step-id-kebab-case
+
+/Users/ngockhanh/Documents/my-medusa-store/apps/backend/src/workflows/ai-python-turn.ts
+  18:37  warning  Step id `ai-python-turn` should match the enclosing variable name or filename (expected `python-ai-turn`)  @medusajs/step-id-kebab-case
+
+✖ 2 problems (0 errors, 2 warnings)
+  0 errors and 2 warnings potentially fixable with the `--fix` option.
+[33mwarn[39m:    Lint produced 2 warning(s).

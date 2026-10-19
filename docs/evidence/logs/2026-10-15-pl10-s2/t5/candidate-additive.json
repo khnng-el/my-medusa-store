@@ -1,0 +1,36 @@
+{
+  "composeSha256": "35362a88d4133dd94f41d0715697405c2799cc4b30d353a92cc4aeb665657acf",
+  "createdAtUtc": "2026-10-15T08:36:22Z",
+  "customModuleMigrations": [
+    "Migration20261006065239",
+    "Migration20261009132538",
+    "Migration20261011145309",
+    "Migration20261020000001"
+  ],
+  "images": {
+    "aiService": {
+      "id": "sha256:c96f86f008db58b8fc946c0029ae261a768e5e32361c8062315b1f2562d2e4ce",
+      "ref": "pl10s2/ai-service:staging"
+    },
+    "backend": {
+      "id": "sha256:cd7ec9af0e944775a827ec3e06c1c54370a112d9d573db01f2685051d314561f",
+      "ref": "pl10s2/backend:cand-additive"
+    }
+  },
+  "limits": [
+    "custom-module migrations only; core Medusa migrations are unchanged between releases built from the same lockfile",
+    "compatibility annotations are operator input and must be confirmed empirically"
+  ],
+  "manifestVersion": 1,
+  "migrationCompatibility": {
+    "Migration20261020000001": "additive"
+  },
+  "name": "candidate-additive",
+  "purpose": "REHEARSAL: repo tree + synthetic additive migration (temporary copy)",
+  "source": {
+    "backendPackageSha256": "6c6999d015091a31bf8243137214d126ae803674abd6ea27dc69dc707599a06c",
+    "backendSrcSha256": "1aff22696f891e2456ac7749b6412e18e19c77e6cbc737ff8ec5a6f2b735a54b",
+    "gitHead": "b08e6d9d3a8b75de2902e8a0cf4f9f179237b40c",
+    "note": "working tree is not committed; the tree hash identifies the exact source built into the image"
+  }
+}

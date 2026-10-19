@@ -1,0 +1,26 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- python-bridge.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/python-bridge.unit.spec.ts
+  ● Test suite failed to run
+
+    Cannot find module '../python-bridge/lease' from 'src/lib/ai/__tests__/python-bridge.unit.spec.ts'
+
+      3 | import { ToolRequestSchema } from "../python-bridge/contracts"
+      4 |
+    > 5 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "VND" }
+        |                ^
+      6 | const session = { id: "aic_test", sales, revision: 0, configurationId: "B1" as const,
+      7 |   promptVersion: "test", expiresAt: new Date(Date.now() + 100000), state: { conditions: null, history: [] } }
+      8 | const credentials = { capability: "private-capability", allowedSalesChannelIds: ["sc_test"] }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/lib/ai/__tests__/python-bridge.unit.spec.ts:5:16)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.197 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

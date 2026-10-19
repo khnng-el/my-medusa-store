@@ -1,0 +1,6 @@
+src/medusa_ai/observability.py:258: error: No overload variant of "get" of "dict" matches argument types "str", "str"  [call-overload]
+src/medusa_ai/observability.py:258: note: Possible overload variants:
+src/medusa_ai/observability.py:258: note:     def get(self, Literal['coordinator', 'product', 'support', 'advisor'], None = ..., /) -> str | None
+src/medusa_ai/observability.py:258: note:     def get(self, Literal['coordinator', 'product', 'support', 'advisor'], str, /) -> str
+src/medusa_ai/observability.py:258: note:     def [_T] get(self, Literal['coordinator', 'product', 'support', 'advisor'], _T, /) -> str | _T
+Found 1 error in 1 file (checked 47 source files)

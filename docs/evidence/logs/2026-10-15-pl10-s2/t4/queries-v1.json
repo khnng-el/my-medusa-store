@@ -1,0 +1,40 @@
+[
+  {
+    "query": "Chính sách đổi trả hàng như thế nào?",
+    "status": 200,
+    "code": null,
+    "citations": 1,
+    "sources": [
+      "policy@v1"
+    ],
+    "reply": "Thông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày kể từ ngày nhận hàng."
+  },
+  {
+    "query": "Thời gian bảo hành là bao lâu?",
+    "status": 200,
+    "code": null,
+    "citations": 1,
+    "sources": [
+      "policy@v1"
+    ],
+    "reply": "Thông tin từ nguồn chính sách demo:\nBảo hành chính hãng 12 tháng cho sản phẩm điện tử."
+  },
+  {
+    "query": "Giao hàng có miễn phí không?",
+    "status": 200,
+    "code": null,
+    "citations": 1,
+    "sources": [
+      "policy@v1"
+    ],
+    "reply": "Thông tin từ nguồn chính sách demo:\nGiao hàng miễn phí cho đơn hàng từ 500.000 đồng."
+  },
+  {
+    "query": "Cửa hàng bán thịt bò không?",
+    "status": 200,
+    "code": null,
+    "citations": 0,
+    "sources": [],
+    "reply": "Chưa có nguồn chính sách demo phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau."
+  }
+]

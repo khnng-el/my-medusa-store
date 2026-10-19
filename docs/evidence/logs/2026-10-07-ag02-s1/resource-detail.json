@@ -1,0 +1,11 @@
+{
+  "writerLocks": [],
+  "modelCacheRetained": true,
+  "postgresAllocatedThisBatch": false,
+  "persistentComposeStarted": false,
+  "resourceCountsSee": [
+    "resources-final.log",
+    "pg-test-audit.log",
+    "dev-audit.log"
+  ]
+}

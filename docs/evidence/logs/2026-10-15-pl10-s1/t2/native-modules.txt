@@ -1,0 +1,3 @@
+sharp FAIL Cannot find module 'sharp'
+onnxruntime-node FAIL Cannot find module 'onnxruntime-node'
+esbuild FAIL Cannot find module 'esbuild'

@@ -1,0 +1,112 @@
+{
+  "method": "fixed error classification only; no raw log copied",
+  "logs": [
+    {
+      "log": "com.docker.backend.log",
+      "modifiedUnix": 1791890093.693423,
+      "tailBytesExamined": 180000,
+      "matchedLines": 210,
+      "recentClassifications": [
+        {
+          "timestamp": "2026-10-13T07:18:17.563317000Z",
+          "errorClasses": [
+            "engine-connectivity"
+          ]
+        },
+        {
+          "timestamp": "2026-10-13T07:18:27.566318000Z",
+          "errorClasses": [
+            "engine-connectivity"
+          ]
+        },
+        {
+          "timestamp": "2026-10-13T07:18:37.568868000Z",
+          "errorClasses": [
+            "engine-connectivity"
+          ]
+        },
+        {
+          "timestamp": "2026-10-13T07:18:47.570696000Z",
+          "errorClasses": [
+            "engine-connectivity"
+          ]
+        },
+        {
+          "timestamp": "2026-10-13T07:18:57.572664000Z",
+          "errorClasses": [
+            "engine-connectivity"
+          ]
+        },
+        {
+          "timestamp": "2026-10-13T07:19:07.574689000Z",
+          "errorClasses": [
+            "engine-connectivity"
+          ]
+        },
+        {
+          "timestamp": "2026-10-13T07:19:17.576769000Z",
+          "errorClasses": [
+            "engine-connectivity"
+          ]
+        },
+        {
+          "timestamp": "2026-10-13T07:19:27.579553000Z",
+          "errorClasses": [
+            "engine-connectivity"
+          ]
+        },
+        {
+          "timestamp": "2026-10-13T07:19:37.581704000Z",
+          "errorClasses": [
+            "engine-connectivity"
+          ]
+        },
+        {
+          "timestamp": "2026-10-13T07:19:47.583211000Z",
+          "errorClasses": [
+            "engine-connectivity"
+          ]
+        },
+        {
+          "timestamp": "2026-10-13T07:19:57.586102000Z",
+          "errorClasses": [
+            "engine-connectivity"
+          ]
+        },
+        {
+          "timestamp": "2026-10-13T07:20:02.902826000Z",
+          "errorClasses": [
+            "disk-full"
+          ]
+        }
+      ]
+    },
+    {
+      "log": "com.docker.virtualization.log",
+      "modifiedUnix": 1791875822.9889421,
+      "tailBytesExamined": 101299,
+      "matchedLines": 3,
+      "recentClassifications": [
+        {
+          "timestamp": "2026-05-28T07:31:02.439734000Z",
+          "errorClasses": [
+            "disk-full"
+          ]
+        },
+        {
+          "timestamp": "2026-10-06T09:58:21.203772000Z",
+          "errorClasses": [
+            "disk-full"
+          ]
+        },
+        {
+          "timestamp": "2026-10-13T07:17:02.983063000Z",
+          "errorClasses": [
+            "disk-full"
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "historical host logs; not proof of current root cause"
+}

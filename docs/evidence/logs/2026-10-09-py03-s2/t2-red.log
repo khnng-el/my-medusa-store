@@ -1,0 +1,302 @@
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+__________ test_dry_run_is_pure_and_apply_verifies_before_activation ___________
+
+tmp_path = PosixPath('/private/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/pytest-of-ngockhanh/pytest-8/test_dry_run_is_pure_and_apply0')
+
+    async def test_dry_run_is_pure_and_apply_verifies_before_activation(tmp_path):
+>       index_module, manifest_module, _ = modules()
+                                           ^^^^^^^^^
+
+tests/test_knowledge_index.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_knowledge_index.py:13: in modules
+    return (importlib.import_module("medusa_ai.knowledge.index"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge', import_ = <function _gcd_import at 0x105d7c0e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+________________ test_staging_failure_preserves_active_manifest ________________
+
+tmp_path = PosixPath('/private/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/pytest-of-ngockhanh/pytest-8/test_staging_failure_preserves0')
+
+    async def test_staging_failure_preserves_active_manifest(tmp_path):
+>       index_module, _, _ = modules()
+                             ^^^^^^^^^
+
+tests/test_knowledge_index.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_knowledge_index.py:13: in modules
+    return (importlib.import_module("medusa_ai.knowledge.index"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge', import_ = <function _gcd_import at 0x105d7c0e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+___________ test_ambiguous_activation_is_reconciled_and_old_retired ____________
+
+tmp_path = PosixPath('/private/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/pytest-of-ngockhanh/pytest-8/test_ambiguous_activation_is_r0')
+
+    async def test_ambiguous_activation_is_reconciled_and_old_retired(tmp_path):
+>       index_module, _, _ = modules()
+                             ^^^^^^^^^
+
+tests/test_knowledge_index.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_knowledge_index.py:13: in modules
+    return (importlib.import_module("medusa_ai.knowledge.index"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge', import_ = <function _gcd_import at 0x105d7c0e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+___________ test_version_history_survives_delete_and_new_index[text] ___________
+
+tmp_path = PosixPath('/private/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/pytest-of-ngockhanh/pytest-8/test_version_history_survives_0')
+change = 'text'
+
+    @pytest.mark.parametrize("change", ["text", "demo"])
+    async def test_version_history_survives_delete_and_new_index(tmp_path, change):
+>       index_module, _, _ = modules()
+                             ^^^^^^^^^
+
+tests/test_knowledge_index.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_knowledge_index.py:13: in modules
+    return (importlib.import_module("medusa_ai.knowledge.index"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge', import_ = <function _gcd_import at 0x105d7c0e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+___________ test_version_history_survives_delete_and_new_index[demo] ___________
+
+tmp_path = PosixPath('/private/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/pytest-of-ngockhanh/pytest-8/test_version_history_survives_1')
+change = 'demo'
+
+    @pytest.mark.parametrize("change", ["text", "demo"])
+    async def test_version_history_survives_delete_and_new_index(tmp_path, change):
+>       index_module, _, _ = modules()
+                             ^^^^^^^^^
+
+tests/test_knowledge_index.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_knowledge_index.py:13: in modules
+    return (importlib.import_module("medusa_ai.knowledge.index"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge', import_ = <function _gcd_import at 0x105d7c0e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+___________________ test_manifest_detects_passage_corruption ___________________
+
+    def test_manifest_detects_passage_corruption():
+>       _, m, _ = modules()
+                  ^^^^^^^^^
+
+tests/test_knowledge_index.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_knowledge_index.py:13: in modules
+    return (importlib.import_module("medusa_ai.knowledge.index"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge', import_ = <function _gcd_import at 0x105d7c0e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+________________ test_cross_process_lock_contention_and_cleanup ________________
+
+tmp_path = PosixPath('/private/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/pytest-of-ngockhanh/pytest-8/test_cross_process_lock_conten0')
+
+    async def test_cross_process_lock_contention_and_cleanup(tmp_path):
+>       _, _, lock = modules()
+                     ^^^^^^^^^
+
+tests/test_knowledge_index.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_knowledge_index.py:13: in modules
+    return (importlib.import_module("medusa_ai.knowledge.index"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge', import_ = <function _gcd_import at 0x105d7c0e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+__________________ test_lock_rejects_relative_or_symlink_root __________________
+
+tmp_path = PosixPath('/private/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/pytest-of-ngockhanh/pytest-8/test_lock_rejects_relative_or_0')
+
+    async def test_lock_rejects_relative_or_symlink_root(tmp_path):
+>       _, _, lock = modules()
+                     ^^^^^^^^^
+
+tests/test_knowledge_index.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_knowledge_index.py:13: in modules
+    return (importlib.import_module("medusa_ai.knowledge.index"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1310: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge', import_ = <function _gcd_import at 0x105d7c0e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_knowledge_index.py::test_dry_run_is_pure_and_apply_verifies_before_activation
+FAILED tests/test_knowledge_index.py::test_staging_failure_preserves_active_manifest
+FAILED tests/test_knowledge_index.py::test_ambiguous_activation_is_reconciled_and_old_retired
+FAILED tests/test_knowledge_index.py::test_version_history_survives_delete_and_new_index[text]
+FAILED tests/test_knowledge_index.py::test_version_history_survives_delete_and_new_index[demo]
+FAILED tests/test_knowledge_index.py::test_manifest_detects_passage_corruption
+FAILED tests/test_knowledge_index.py::test_cross_process_lock_contention_and_cleanup
+FAILED tests/test_knowledge_index.py::test_lock_rejects_relative_or_symlink_root
+8 failed in 0.11s

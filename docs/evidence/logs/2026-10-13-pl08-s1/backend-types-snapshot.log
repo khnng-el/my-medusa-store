@@ -1,0 +1,18 @@
+integration-tests/ai-pipeline/storefront-ui.spec.ts(135,21): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(id: string, data: UpdatePriceSetDTO, sharedContext?: Context | undefined): Promise<PriceSetDTO>', gave the following error.
+    Type '{ id: string; currency_code: string | undefined; amount: BigNumberValue | undefined; rules: { [k: string]: string; }; }[]' is not assignable to type 'CreatePricesDTO[]'.
+      Type '{ id: string; currency_code: string | undefined; amount: BigNumberValue | undefined; rules: { [k: string]: string; }; }' is not assignable to type 'CreatePricesDTO'.
+        Types of property 'currency_code' are incompatible.
+          Type 'string | undefined' is not assignable to type 'string'.
+            Type 'undefined' is not assignable to type 'string'.
+  Overload 2 of 2, '(selector: FilterablePriceSetProps, data: UpdatePriceSetDTO, sharedContext?: Context | undefined): Promise<PriceSetDTO[]>', gave the following error.
+    Type 'string' has no properties in common with type 'FilterablePriceSetProps'.
+integration-tests/ai-pipeline/storefront-ui.spec.ts(139,31): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(id: string, data: UpdatePriceSetDTO, sharedContext?: Context | undefined): Promise<PriceSetDTO>', gave the following error.
+    Type '{ id: string; currency_code: string | undefined; amount: BigNumberValue | undefined; rules: { [k: string]: string; }; }[]' is not assignable to type 'CreatePricesDTO[]'.
+      Type '{ id: string; currency_code: string | undefined; amount: BigNumberValue | undefined; rules: { [k: string]: string; }; }' is not assignable to type 'CreatePricesDTO'.
+        Types of property 'currency_code' are incompatible.
+          Type 'string | undefined' is not assignable to type 'string'.
+            Type 'undefined' is not assignable to type 'string'.
+  Overload 2 of 2, '(selector: FilterablePriceSetProps, data: UpdatePriceSetDTO, sharedContext?: Context | undefined): Promise<PriceSetDTO[]>', gave the following error.
+    Type 'string' has no properties in common with type 'FilterablePriceSetProps'.

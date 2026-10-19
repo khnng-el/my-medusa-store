@@ -1,0 +1,18 @@
+{
+  "markdownFiles": 110,
+  "localLinks": 1127,
+  "brokenLinks": [
+    [
+      "docs/evidence/2026-10-09-PY-04-T1.md",
+      14,
+      "logs/2026-10-09-py04-t1/docs-qa.log"
+    ]
+  ],
+  "codeFilesWhitespaceChecked": 162,
+  "trailingWhitespace": []
+}
+Traceback (most recent call last):
+  File "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-09-py04-t1/docs-qa.py", line 26, in <module>
+    assert not broken and not whitespace
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

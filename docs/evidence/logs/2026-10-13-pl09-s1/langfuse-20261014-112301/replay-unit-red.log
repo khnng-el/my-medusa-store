@@ -1,0 +1,56 @@
+FAIL src/lib/ai/__tests__/observability.unit.spec.ts
+  ✓ defaults off and rejects cloud or credential-bearing endpoints (2 ms)
+  ✓ exports one safe Medusa hierarchy with correlation and no arbitrary payload (2 ms)
+  ✓ bounds exporter rejection and overflow without surfacing errors (1 ms)
+  ✓ reports metric count/window and nullable zero-sample percentiles (1 ms)
+  ✓ drains an uncooperative fetch within the timeout and never retries (11 ms)
+  ✓ exports a final span enqueued while the idle worker promise is settling (1 ms)
+  ✕ links committed replay to its previous server trace without duplicating dispatch (1 ms)
+  ✕ derives replay reference metadata only from the first trusted link, never caller attributes (1 ms)
+
+  ● links committed replay to its previous server trace without duplicating dispatch
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "cbbf17d08946fe720f9d10b4f7b520cf"
+    Received: undefined
+
+       96 |   expect(spans.find((s: any) => s.name === "medusa.turn").links).toHaveLength(1)
+       97 |   const rootAttributes = Object.fromEntries(spans.find((s: any) => s.name === "medusa.turn").attributes.map((a: any) => [a.key, a.value.stringValue]))
+    >  98 |   expect(rootAttributes["langfuse.observation.metadata.replayOfTraceId"]).toBe(telemetryTraceId("previous-server-id"))
+          |                                                                           ^
+       99 |   expect(rootAttributes["langfuse.observation.metadata.replayOfSpanId"]).toBe(telemetryBoundaryId("previous-server-id", "turn"))
+      100 |   expect(spans.some((s: any) => s.name === "medusa.dispatch")).toBe(false)
+      101 |   expect(JSON.stringify(bodies)).not.toContain("previous-server-id")
+
+      at Object.toBe (src/lib/ai/__tests__/observability.unit.spec.ts:98:75)
+
+  ● derives replay reference metadata only from the first trusted link, never caller attributes
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 1
+
+    - Object {
+    -   "langfuse.observation.metadata.replayOfSpanId": "c05f314e4fcb9eaa",
+    -   "langfuse.observation.metadata.replayOfTraceId": "0d78711ff38bea38d019e6bb6ddee48b",
+    - }
+    + Object {}
+
+      118 |   const references = (root: any) => Object.fromEntries(root.attributes.filter((a: any) => a.key.includes("replayOf")).map((a: any) => [a.key, a.value.stringValue]))
+      119 |   expect(references(roots[0])).toEqual({})
+    > 120 |   expect(references(roots[1])).toEqual({
+          |                                ^
+      121 |     "langfuse.observation.metadata.replayOfTraceId": telemetryTraceId("first-trusted-server-id"),
+      122 |     "langfuse.observation.metadata.replayOfSpanId": telemetryBoundaryId("first-trusted-server-id", "turn"),
+      123 |   })
+
+      at Object.toEqual (src/lib/ai/__tests__/observability.unit.spec.ts:120:32)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 6 passed, 8 total
+Snapshots:   0 total
+Time:        0.255 s, estimated 1 s
+Ran all test suites within paths "src/lib/ai/__tests__/observability.unit.spec.ts".
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

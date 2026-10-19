@@ -1,0 +1,363 @@
+_                 _    
+  __ _  __| |_ __ __ _ _ __ | |_  
+ / _` |/ _` | '__/ _` | '_ \| __| 
+| (_| | (_| | | | (_| | | | | |_  
+ \__, |\__,_|_|  \__,_|_| |_|\__| 
+    |_|                           
+
+Version: 1.16.3, build: bd49f45a
+Access web UI at http://localhost:6333/dashboard
+
+2026-10-09T04:17:19.461336Z  WARN qdrant: There is a potential issue with the filesystem for storage path ./storage. Details: Unrecognized filesystem - cannot guarantee data safety
+2026-10-09T04:17:19.461570Z  INFO storage::content_manager::consensus::persistent: Initializing new raft state at ./storage/raft_state.json
+2026-10-09T04:17:19.468732Z  INFO qdrant: Distributed mode disabled
+2026-10-09T04:17:19.468765Z  INFO qdrant: Telemetry reporting enabled, id: 2ea93194-1154-4484-abcd-78fff174375f
+2026-10-09T04:17:19.484649Z  INFO qdrant::actix: TLS disabled for REST API
+2026-10-09T04:17:19.484718Z  INFO qdrant::actix: Qdrant HTTP listening on 6333
+2026-10-09T04:17:19.484731Z  INFO actix_server::builder: starting 9 workers
+2026-10-09T04:17:19.484744Z  INFO actix_server::server: Actix runtime found; starting in Actix runtime
+2026-10-09T04:17:19.484751Z  INFO actix_server::server: starting service: "actix-web-service-0.0.0.0:6333", workers: 9, listening on: 0.0.0.0:6333
+2026-10-09T04:17:19.485401Z  INFO qdrant::tonic: Qdrant gRPC listening on 6334
+2026-10-09T04:17:19.485410Z  INFO qdrant::tonic: TLS disabled for gRPC API
+2026-10-09T04:17:20.097777Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 404 122 "-" "python-httpx/0.28.1" 0.000269
+2026-10-09T04:17:20.100025Z  INFO storage::content_manager::toc::collection_meta_ops: Creating collection ai_py_knowledge_test_20261009041719_e8a9ee30
+2026-10-09T04:17:20.163614Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 55 "-" "python-httpx/0.28.1" 0.063927
+2026-10-09T04:17:20.166558Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 83 "-" "python-httpx/0.28.1" 0.001529
+2026-10-09T04:17:20.168110Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 423 "-" "python-httpx/0.28.1" 0.000155
+2026-10-09T04:17:20.169466Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.000400
+2026-10-09T04:17:20.170419Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 55 "-" "python-httpx/0.28.1" 0.000080
+2026-10-09T04:17:20.171076Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 55 "-" "python-httpx/0.28.1" 0.000069
+2026-10-09T04:17:20.172865Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 83 "-" "python-httpx/0.28.1" 0.001102
+2026-10-09T04:17:20.173823Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 258 "-" "python-httpx/0.28.1" 0.000100
+2026-10-09T04:17:20.182999Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 82 "-" "python-httpx/0.28.1" 0.001450
+2026-10-09T04:17:20.184178Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/count HTTP/1.1" 200 61 "-" "python-httpx/0.28.1" 0.000258
+2026-10-09T04:17:20.185752Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 83 "-" "python-httpx/0.28.1" 0.000915
+2026-10-09T04:17:20.186452Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 573 "-" "python-httpx/0.28.1" 0.000105
+2026-10-09T04:17:20.187422Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 573 "-" "python-httpx/0.28.1" 0.000093
+2026-10-09T04:17:20.189951Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 425 "-" "python-httpx/0.28.1" 0.000100
+2026-10-09T04:17:20.190727Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.000100
+2026-10-09T04:17:20.192153Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 573 "-" "python-httpx/0.28.1" 0.000091
+2026-10-09T04:17:20.196143Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 365 "-" "python-httpx/0.28.1" 0.000648
+2026-10-09T04:17:20.196884Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 573 "-" "python-httpx/0.28.1" 0.000078
+2026-10-09T04:17:20.198891Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 425 "-" "python-httpx/0.28.1" 0.000096
+2026-10-09T04:17:20.200026Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 425 "-" "python-httpx/0.28.1" 0.000079
+2026-10-09T04:17:20.201168Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.000495
+2026-10-09T04:17:20.201998Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 573 "-" "python-httpx/0.28.1" 0.000089
+2026-10-09T04:17:20.202672Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 257 "-" "python-httpx/0.28.1" 0.000070
+2026-10-09T04:17:20.203308Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 258 "-" "python-httpx/0.28.1" 0.000075
+2026-10-09T04:17:20.203982Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/count HTTP/1.1" 200 64 "-" "python-httpx/0.28.1" 0.000092
+2026-10-09T04:17:20.277453Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 424 "-" "python-httpx/0.28.1" 0.000120
+2026-10-09T04:17:20.278879Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 424 "-" "python-httpx/0.28.1" 0.000092
+2026-10-09T04:17:20.281034Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.001411
+2026-10-09T04:17:20.281962Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 573 "-" "python-httpx/0.28.1" 0.000111
+2026-10-09T04:17:20.282718Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 55 "-" "python-httpx/0.28.1" 0.000070
+2026-10-09T04:17:20.284519Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 83 "-" "python-httpx/0.28.1" 0.001117
+2026-10-09T04:17:20.286659Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 260 "-" "python-httpx/0.28.1" 0.000121
+2026-10-09T04:17:20.291198Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 83 "-" "python-httpx/0.28.1" 0.000387
+2026-10-09T04:17:20.292023Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/count HTTP/1.1" 200 64 "-" "python-httpx/0.28.1" 0.000123
+2026-10-09T04:17:20.293005Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 81 "-" "python-httpx/0.28.1" 0.000326
+2026-10-09T04:17:20.293639Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 576 "-" "python-httpx/0.28.1" 0.000110
+2026-10-09T04:17:20.294410Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 576 "-" "python-httpx/0.28.1" 0.000092
+2026-10-09T04:17:20.295349Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/payload?wait=true HTTP/1.1" 200 83 "-" "python-httpx/0.28.1" 0.000287
+2026-10-09T04:17:20.296319Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 576 "-" "python-httpx/0.28.1" 0.000114
+2026-10-09T04:17:20.308614Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 427 "-" "python-httpx/0.28.1" 0.000701
+2026-10-09T04:17:20.319187Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.000717
+2026-10-09T04:17:20.328151Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.001020
+2026-10-09T04:17:20.334384Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 575 "-" "python-httpx/0.28.1" 0.000900
+2026-10-09T04:17:20.339906Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 55 "-" "python-httpx/0.28.1" 0.000451
+2026-10-09T04:17:20.345764Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 83 "-" "python-httpx/0.28.1" 0.000817
+2026-10-09T04:17:20.350936Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 260 "-" "python-httpx/0.28.1" 0.000378
+2026-10-09T04:17:20.355724Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 576 "-" "python-httpx/0.28.1" 0.000398
+2026-10-09T04:17:20.369183Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.000245
+2026-10-09T04:17:20.387253Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 425 "-" "python-httpx/0.28.1" 0.000297
+2026-10-09T04:17:20.393816Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.000370
+2026-10-09T04:17:20.399984Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 576 "-" "python-httpx/0.28.1" 0.000519
+2026-10-09T04:17:20.407546Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 259 "-" "python-httpx/0.28.1" 0.000435
+2026-10-09T04:17:20.422171Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 259 "-" "python-httpx/0.28.1" 0.004120
+2026-10-09T04:17:20.435296Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 85 "-" "python-httpx/0.28.1" 0.002061
+2026-10-09T04:17:20.445277Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/count HTTP/1.1" 200 64 "-" "python-httpx/0.28.1" 0.002352
+2026-10-09T04:17:20.451842Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 83 "-" "python-httpx/0.28.1" 0.000809
+2026-10-09T04:17:20.458399Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 575 "-" "python-httpx/0.28.1" 0.001472
+2026-10-09T04:17:20.472180Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 575 "-" "python-httpx/0.28.1" 0.001361
+2026-10-09T04:17:20.478363Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 575 "-" "python-httpx/0.28.1" 0.000468
+2026-10-09T04:17:20.485169Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/payload?wait=true HTTP/1.1" 200 82 "-" "python-httpx/0.28.1" 0.000910
+2026-10-09T04:17:20.486915Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 575 "-" "python-httpx/0.28.1" 0.000402
+2026-10-09T04:17:20.489297Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 425 "-" "python-httpx/0.28.1" 0.000228
+2026-10-09T04:17:20.490876Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 423 "-" "python-httpx/0.28.1" 0.000219
+2026-10-09T04:17:20.492057Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.000314
+2026-10-09T04:17:20.493408Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 575 "-" "python-httpx/0.28.1" 0.000282
+2026-10-09T04:17:20.494466Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 260 "-" "python-httpx/0.28.1" 0.000179
+2026-10-09T04:17:20.495470Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 258 "-" "python-httpx/0.28.1" 0.000211
+2026-10-09T04:17:20.500959Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 84 "-" "python-httpx/0.28.1" 0.000920
+2026-10-09T04:17:20.502536Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/count HTTP/1.1" 200 63 "-" "python-httpx/0.28.1" 0.000345
+2026-10-09T04:17:20.504310Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 86 "-" "python-httpx/0.28.1" 0.000819
+2026-10-09T04:17:20.505843Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 576 "-" "python-httpx/0.28.1" 0.000413
+2026-10-09T04:17:20.507124Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 576 "-" "python-httpx/0.28.1" 0.000262
+2026-10-09T04:17:20.509131Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/payload?wait=true HTTP/1.1" 200 84 "-" "python-httpx/0.28.1" 0.000903
+2026-10-09T04:17:20.510799Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/count HTTP/1.1" 200 64 "-" "python-httpx/0.28.1" 0.000271
+2026-10-09T04:17:20.513220Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 425 "-" "python-httpx/0.28.1" 0.000269
+2026-10-09T04:17:20.517669Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.000384
+2026-10-09T04:17:20.519055Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 576 "-" "python-httpx/0.28.1" 0.000292
+2026-10-09T04:17:20.523723Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 366 "-" "python-httpx/0.28.1" 0.000632
+2026-10-09T04:17:20.525527Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 576 "-" "python-httpx/0.28.1" 0.000320
+2026-10-09T04:17:20.596228Z  INFO actix_server::server: SIGTERM received; starting graceful shutdown
+2026-10-09T04:17:20.596299Z  INFO actix_server::worker: shutting down idle worker
+2026-10-09T04:17:20.596312Z  INFO actix_server::worker: shutting down idle worker
+2026-10-09T04:17:20.596335Z  INFO actix_server::worker: shutting down idle worker
+2026-10-09T04:17:20.596374Z  INFO actix_server::worker: graceful worker shutdown; finishing 1 connections
+2026-10-09T04:17:20.596380Z  INFO actix_server::worker: shutting down idle worker
+           _                 _    
+  __ _  __| |_ __ __ _ _ __ | |_  
+ / _` |/ _` | '__/ _` | '_ \| __| 
+| (_| | (_| | | | (_| | | | | |_  
+ \__, |\__,_|_|  \__,_|_| |_|\__| 
+    |_|                           
+
+Version: 1.16.3, build: bd49f45a
+Access web UI at http://localhost:6333/dashboard
+
+2026-10-09T04:17:20.835259Z  WARN qdrant: There is a potential issue with the filesystem for storage path ./storage. Details: Unrecognized filesystem - cannot guarantee data safety
+2026-10-09T04:17:20.835938Z  INFO storage::content_manager::consensus::persistent: Loading raft state from ./storage/raft_state.json
+2026-10-09T04:17:20.840596Z  INFO storage::content_manager::toc: Loading collection: ai_py_knowledge_test_20261009041719_e8a9ee30
+2026-10-09T04:17:20.956191Z  INFO collection::shards::local_shard: Recovering shard ./storage/collections/ai_py_knowledge_test_20261009041719_e8a9ee30/0: 0/16 (0%)
+2026-10-09T04:17:20.965270Z  INFO collection::shards::local_shard: Recovered collection ai_py_knowledge_test_20261009041719_e8a9ee30: 16/16 (100%)
+2026-10-09T04:17:20.965673Z  INFO qdrant: Distributed mode disabled
+2026-10-09T04:17:20.965682Z  INFO qdrant: Telemetry reporting enabled, id: f268f93f-2a04-4e90-b4ef-f6338c52aaeb
+2026-10-09T04:17:20.968147Z  INFO qdrant::actix: TLS disabled for REST API
+2026-10-09T04:17:20.968182Z  INFO qdrant::actix: Qdrant HTTP listening on 6333
+2026-10-09T04:17:20.968184Z  INFO actix_server::builder: starting 9 workers
+2026-10-09T04:17:20.968186Z  INFO actix_server::server: Actix runtime found; starting in Actix runtime
+2026-10-09T04:17:20.968188Z  INFO actix_server::server: starting service: "actix-web-service-0.0.0.0:6333", workers: 9, listening on: 0.0.0.0:6333
+2026-10-09T04:17:20.969866Z  INFO qdrant::tonic: Qdrant gRPC listening on 6334
+2026-10-09T04:17:20.969877Z  INFO qdrant::tonic: TLS disabled for gRPC API
+2026-10-09T04:17:20.997993Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 576 "-" "python-httpx/0.28.1" 0.000548
+2026-10-09T04:17:21.003141Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 425 "-" "python-httpx/0.28.1" 0.000180
+2026-10-09T04:17:21.005487Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 424 "-" "python-httpx/0.28.1" 0.000131
+2026-10-09T04:17:21.006709Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 183 "-" "python-httpx/0.28.1" 0.000115
+2026-10-09T04:17:21.008239Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 577 "-" "python-httpx/0.28.1" 0.000112
+2026-10-09T04:17:21.009604Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/count HTTP/1.1" 200 64 "-" "python-httpx/0.28.1" 0.000153
+2026-10-09T04:17:21.011253Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 85 "-" "python-httpx/0.28.1" 0.000516
+2026-10-09T04:17:21.012655Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 401 "-" "python-httpx/0.28.1" 0.000180
+2026-10-09T04:17:21.014235Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 401 "-" "python-httpx/0.28.1" 0.000075
+2026-10-09T04:17:21.015780Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/payload?wait=true HTTP/1.1" 200 83 "-" "python-httpx/0.28.1" 0.000339
+2026-10-09T04:17:21.017489Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 401 "-" "python-httpx/0.28.1" 0.000114
+2026-10-09T04:17:21.024554Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.000105
+2026-10-09T04:17:21.026313Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.000070
+2026-10-09T04:17:21.027378Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.000113
+2026-10-09T04:17:21.028718Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 401 "-" "python-httpx/0.28.1" 0.000105
+2026-10-09T04:17:21.029630Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 258 "-" "python-httpx/0.28.1" 0.000089
+2026-10-09T04:17:21.031046Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 401 "-" "python-httpx/0.28.1" 0.000089
+2026-10-09T04:17:21.032570Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/payload?wait=true HTTP/1.1" 200 82 "-" "python-httpx/0.28.1" 0.000350
+2026-10-09T04:17:21.036295Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 425 "-" "python-httpx/0.28.1" 0.000247
+2026-10-09T04:17:21.038220Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.000208
+2026-10-09T04:17:21.039699Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 401 "-" "python-httpx/0.28.1" 0.000122
+2026-10-09T04:17:21.041044Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/count HTTP/1.1" 200 63 "-" "python-httpx/0.28.1" 0.000162
+2026-10-09T04:17:21.042319Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/delete?wait=true HTTP/1.1" 200 85 "-" "python-httpx/0.28.1" 0.000338
+2026-10-09T04:17:21.043408Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/count HTTP/1.1" 200 64 "-" "python-httpx/0.28.1" 0.000097
+2026-10-09T04:17:21.046122Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 400 "-" "python-httpx/0.28.1" 0.001383
+2026-10-09T04:17:21.047270Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/count HTTP/1.1" 200 64 "-" "python-httpx/0.28.1" 0.000092
+2026-10-09T04:17:21.050857Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 425 "-" "python-httpx/0.28.1" 0.000076
+2026-10-09T04:17:21.052617Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.000073
+2026-10-09T04:17:21.053629Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.000106
+2026-10-09T04:17:21.054906Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 401 "-" "python-httpx/0.28.1" 0.000076
+2026-10-09T04:17:21.056055Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 259 "-" "python-httpx/0.28.1" 0.000097
+2026-10-09T04:17:21.057881Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 260 "-" "python-httpx/0.28.1" 0.000062
+2026-10-09T04:17:21.064385Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 83 "-" "python-httpx/0.28.1" 0.001610
+2026-10-09T04:17:21.065505Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/count HTTP/1.1" 200 64 "-" "python-httpx/0.28.1" 0.000139
+2026-10-09T04:17:21.066633Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 84 "-" "python-httpx/0.28.1" 0.000337
+2026-10-09T04:17:21.067409Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 576 "-" "python-httpx/0.28.1" 0.000097
+2026-10-09T04:17:21.068187Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 576 "-" "python-httpx/0.28.1" 0.000078
+2026-10-09T04:17:21.069070Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/payload?wait=true HTTP/1.1" 200 82 "-" "python-httpx/0.28.1" 0.000234
+2026-10-09T04:17:21.070023Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 575 "-" "python-httpx/0.28.1" 0.000111
+2026-10-09T04:17:21.081506Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 424 "-" "python-httpx/0.28.1" 0.000303
+2026-10-09T04:17:21.087549Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 186 "-" "python-httpx/0.28.1" 0.000533
+2026-10-09T04:17:21.094260Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 576 "-" "python-httpx/0.28.1" 0.000694
+2026-10-09T04:17:21.105637Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 576 "-" "python-httpx/0.28.1" 0.000714
+           _                 _    
+  __ _  __| |_ __ __ _ _ __ | |_  
+ / _` |/ _` | '__/ _` | '_ \| __| 
+| (_| | (_| | | | (_| | | | | |_  
+ \__, |\__,_|_|  \__,_|_| |_|\__| 
+    |_|                           
+
+Version: 1.16.3, build: bd49f45a
+Access web UI at http://localhost:6333/dashboard
+
+2026-10-09T04:17:21.491572Z  WARN qdrant: There is a potential issue with the filesystem for storage path ./storage. Details: Unrecognized filesystem - cannot guarantee data safety
+2026-10-09T04:17:21.491978Z  INFO storage::content_manager::consensus::persistent: Loading raft state from ./storage/raft_state.json
+2026-10-09T04:17:21.495327Z  INFO storage::content_manager::toc: Loading collection: ai_py_knowledge_test_20261009041719_e8a9ee30
+2026-10-09T04:17:21.545799Z  INFO collection::shards::local_shard: Recovering shard ./storage/collections/ai_py_knowledge_test_20261009041719_e8a9ee30/0: 0/23 (0%)
+2026-10-09T04:17:21.552101Z  INFO collection::shards::local_shard: Recovered collection ai_py_knowledge_test_20261009041719_e8a9ee30: 23/23 (100%)
+2026-10-09T04:17:21.552818Z  INFO qdrant: Distributed mode disabled
+2026-10-09T04:17:21.552829Z  INFO qdrant: Telemetry reporting enabled, id: 77401e37-60b1-4c5a-bfdd-520ba0720ceb
+2026-10-09T04:17:21.555877Z  INFO qdrant::actix: TLS disabled for REST API
+2026-10-09T04:17:21.555921Z  INFO qdrant::actix: Qdrant HTTP listening on 6333
+2026-10-09T04:17:21.555924Z  INFO actix_server::builder: starting 9 workers
+2026-10-09T04:17:21.555926Z  INFO actix_server::server: Actix runtime found; starting in Actix runtime
+2026-10-09T04:17:21.555931Z  INFO actix_server::server: starting service: "actix-web-service-0.0.0.0:6333", workers: 9, listening on: 0.0.0.0:6333
+2026-10-09T04:17:21.557271Z  INFO qdrant::tonic: Qdrant gRPC listening on 6334
+2026-10-09T04:17:21.557280Z  INFO qdrant::tonic: TLS disabled for gRPC API
+2026-10-09T04:17:21.614617Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 427 "-" "python-httpx/0.28.1" 0.000274
+2026-10-09T04:17:21.616845Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 424 "-" "python-httpx/0.28.1" 0.000110
+2026-10-09T04:17:21.622777Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 186 "-" "python-httpx/0.28.1" 0.000435
+2026-10-09T04:17:21.624546Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 54 "-" "python-httpx/0.28.1" 0.000095
+2026-10-09T04:17:21.625723Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 55 "-" "python-httpx/0.28.1" 0.000091
+2026-10-09T04:17:21.629594Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 84 "-" "python-httpx/0.28.1" 0.002283
+2026-10-09T04:17:21.630956Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 918 "-" "python-httpx/0.28.1" 0.000216
+2026-10-09T04:17:21.735715Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 84 "-" "python-httpx/0.28.1" 0.000995
+2026-10-09T04:17:21.752275Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 81 "-" "python-httpx/0.28.1" 0.000494
+2026-10-09T04:17:21.753463Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/count HTTP/1.1" 200 65 "-" "python-httpx/0.28.1" 0.000243
+2026-10-09T04:17:21.754578Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 84 "-" "python-httpx/0.28.1" 0.000441
+2026-10-09T04:17:21.755494Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 2108 "-" "python-httpx/0.28.1" 0.000246
+2026-10-09T04:17:21.799195Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 2108 "-" "python-httpx/0.28.1" 0.000557
+2026-10-09T04:17:21.854377Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 770 "-" "python-httpx/0.28.1" 0.001550
+2026-10-09T04:17:21.905113Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 793 "-" "python-httpx/0.28.1" 0.001172
+2026-10-09T04:17:21.952888Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 769 "-" "python-httpx/0.28.1" 0.000910
+2026-10-09T04:17:22.009384Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 777 "-" "python-httpx/0.28.1" 0.000684
+2026-10-09T04:17:22.065478Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 774 "-" "python-httpx/0.28.1" 0.000747
+2026-10-09T04:17:22.127048Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 771 "-" "python-httpx/0.28.1" 0.001237
+2026-10-09T04:17:22.183823Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 794 "-" "python-httpx/0.28.1" 0.001774
+2026-10-09T04:17:22.250491Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 798 "-" "python-httpx/0.28.1" 0.000732
+2026-10-09T04:17:22.305294Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 793 "-" "python-httpx/0.28.1" 0.001497
+2026-10-09T04:17:22.373327Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 782 "-" "python-httpx/0.28.1" 0.001470
+2026-10-09T04:17:22.435906Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 762 "-" "python-httpx/0.28.1" 0.001327
+2026-10-09T04:17:22.500757Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 781 "-" "python-httpx/0.28.1" 0.001398
+2026-10-09T04:17:22.558874Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 827 "-" "python-httpx/0.28.1" 0.001598
+2026-10-09T04:17:22.623539Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 843 "-" "python-httpx/0.28.1" 0.001174
+2026-10-09T04:17:22.684367Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 804 "-" "python-httpx/0.28.1" 0.001076
+2026-10-09T04:17:22.753030Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 784 "-" "python-httpx/0.28.1" 0.001330
+2026-10-09T04:17:22.815822Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 788 "-" "python-httpx/0.28.1" 0.001441
+2026-10-09T04:17:22.881497Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 849 "-" "python-httpx/0.28.1" 0.001144
+2026-10-09T04:17:22.947783Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 816 "-" "python-httpx/0.28.1" 0.001153
+2026-10-09T04:17:23.019718Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 833 "-" "python-httpx/0.28.1" 0.001403
+2026-10-09T04:17:23.079677Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 776 "-" "python-httpx/0.28.1" 0.001416
+2026-10-09T04:17:23.147858Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 782 "-" "python-httpx/0.28.1" 0.001460
+2026-10-09T04:17:23.211205Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 795 "-" "python-httpx/0.28.1" 0.001544
+2026-10-09T04:17:23.273359Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 787 "-" "python-httpx/0.28.1" 0.001121
+2026-10-09T04:17:23.331460Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 830 "-" "python-httpx/0.28.1" 0.001169
+2026-10-09T04:17:23.390472Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 794 "-" "python-httpx/0.28.1" 0.001086
+2026-10-09T04:17:23.450946Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 795 "-" "python-httpx/0.28.1" 0.001288
+2026-10-09T04:17:23.511660Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 767 "-" "python-httpx/0.28.1" 0.001346
+2026-10-09T04:17:23.571243Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 812 "-" "python-httpx/0.28.1" 0.001716
+2026-10-09T04:17:23.630615Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 811 "-" "python-httpx/0.28.1" 0.001124
+2026-10-09T04:17:23.696117Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 833 "-" "python-httpx/0.28.1" 0.001539
+2026-10-09T04:17:23.759473Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 810 "-" "python-httpx/0.28.1" 0.001889
+2026-10-09T04:17:23.826419Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 812 "-" "python-httpx/0.28.1" 0.001698
+2026-10-09T04:17:23.887357Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 791 "-" "python-httpx/0.28.1" 0.001426
+2026-10-09T04:17:23.950557Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 837 "-" "python-httpx/0.28.1" 0.001042
+2026-10-09T04:17:24.012173Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 772 "-" "python-httpx/0.28.1" 0.001719
+2026-10-09T04:17:29.978490Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.003005
+2026-10-09T04:17:29.980999Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.000248
+2026-10-09T04:17:29.985594Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 186 "-" "python-httpx/0.28.1" 0.002476
+2026-10-09T04:17:29.987466Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 55 "-" "python-httpx/0.28.1" 0.000356
+2026-10-09T04:17:29.988818Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 55 "-" "python-httpx/0.28.1" 0.000305
+2026-10-09T04:17:29.993333Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 83 "-" "python-httpx/0.28.1" 0.002531
+2026-10-09T04:17:29.995117Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 287 "-" "python-httpx/0.28.1" 0.000690
+2026-10-09T04:17:30.003194Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 80 "-" "python-httpx/0.28.1" 0.001098
+2026-10-09T04:17:30.005439Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/count HTTP/1.1" 200 63 "-" "python-httpx/0.28.1" 0.000576
+2026-10-09T04:17:30.006932Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 82 "-" "python-httpx/0.28.1" 0.000645
+2026-10-09T04:17:30.007763Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 645 "-" "python-httpx/0.28.1" 0.000153
+2026-10-09T04:17:30.765789Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.000975
+2026-10-09T04:17:30.768315Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.000236
+2026-10-09T04:17:30.771918Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 184 "-" "python-httpx/0.28.1" 0.001614
+2026-10-09T04:17:30.773763Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 55 "-" "python-httpx/0.28.1" 0.000305
+2026-10-09T04:17:30.775947Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 55 "-" "python-httpx/0.28.1" 0.000227
+2026-10-09T04:17:30.777863Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 84 "-" "python-httpx/0.28.1" 0.000948
+2026-10-09T04:17:30.779107Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 294 "-" "python-httpx/0.28.1" 0.000250
+2026-10-09T04:17:30.788042Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 84 "-" "python-httpx/0.28.1" 0.001035
+2026-10-09T04:17:30.790537Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/count HTTP/1.1" 200 64 "-" "python-httpx/0.28.1" 0.000652
+2026-10-09T04:17:30.792520Z  INFO actix_web::middleware::logger: 172.17.0.1 "PUT /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points?wait=true HTTP/1.1" 200 83 "-" "python-httpx/0.28.1" 0.000789
+2026-10-09T04:17:30.793827Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 629 "-" "python-httpx/0.28.1" 0.000358
+2026-10-09T04:17:31.954556Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 425 "-" "python-httpx/0.28.1" 0.001946
+2026-10-09T04:17:31.965986Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 186 "-" "python-httpx/0.28.1" 0.005544
+2026-10-09T04:17:31.976213Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 643 "-" "python-httpx/0.28.1" 0.003645
+2026-10-09T04:17:31.985892Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 629 "-" "python-httpx/0.28.1" 0.003214
+2026-10-09T04:17:32.551389Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 432 "-" "node" 0.001296
+2026-10-09T04:17:32.562208Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 727 "-" "node" 0.004518
+2026-10-09T04:17:32.619361Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.000493
+2026-10-09T04:17:32.624933Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 183 "-" "python-httpx/0.28.1" 0.000961
+2026-10-09T04:17:32.632825Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 644 "-" "python-httpx/0.28.1" 0.003014
+2026-10-09T04:17:32.659084Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 425 "-" "python-httpx/0.28.1" 0.000480
+2026-10-09T04:17:32.664898Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 183 "-" "python-httpx/0.28.1" 0.000437
+2026-10-09T04:17:32.669895Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 643 "-" "python-httpx/0.28.1" 0.000367
+2026-10-09T04:17:32.682997Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 436 "-" "python-httpx/0.28.1" 0.001346
+2026-10-09T04:17:32.690242Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 644 "-" "python-httpx/0.28.1" 0.001267
+2026-10-09T04:17:32.714113Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 431 "-" "node" 0.000377
+2026-10-09T04:17:32.717877Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 727 "-" "node" 0.000875
+2026-10-09T04:17:32.787676Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 432 "-" "node" 0.000455
+2026-10-09T04:17:32.791649Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 727 "-" "node" 0.001083
+2026-10-09T04:17:33.384919Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 429 "-" "node" 0.000782
+2026-10-09T04:17:33.389807Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 725 "-" "node" 0.001150
+2026-10-09T04:17:33.461045Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 423 "-" "python-httpx/0.28.1" 0.000718
+2026-10-09T04:17:33.474252Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 186 "-" "python-httpx/0.28.1" 0.000979
+2026-10-09T04:17:33.486422Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 645 "-" "python-httpx/0.28.1" 0.002847
+2026-10-09T04:17:33.668061Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.000972
+2026-10-09T04:17:33.673360Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.000513
+2026-10-09T04:17:33.678984Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 644 "-" "python-httpx/0.28.1" 0.000700
+2026-10-09T04:17:33.688292Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 437 "-" "python-httpx/0.28.1" 0.001428
+2026-10-09T04:17:33.694166Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 645 "-" "python-httpx/0.28.1" 0.000824
+2026-10-09T04:17:33.711870Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 431 "-" "node" 0.000482
+2026-10-09T04:17:33.715897Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 727 "-" "node" 0.001070
+2026-10-09T04:17:33.775234Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 430 "-" "node" 0.000325
+2026-10-09T04:17:33.779301Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 727 "-" "node" 0.000753
+2026-10-09T04:17:34.356216Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 430 "-" "node" 0.000363
+2026-10-09T04:17:34.362337Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 726 "-" "node" 0.001096
+2026-10-09T04:17:34.429974Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.000933
+2026-10-09T04:17:34.438230Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.000447
+2026-10-09T04:17:34.445159Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 644 "-" "python-httpx/0.28.1" 0.000473
+2026-10-09T04:17:34.473392Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.001052
+2026-10-09T04:17:34.480700Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.000921
+2026-10-09T04:17:34.488956Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 645 "-" "python-httpx/0.28.1" 0.000685
+2026-10-09T04:17:34.498975Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 66 "-" "python-httpx/0.28.1" 0.001079
+2026-10-09T04:17:34.505241Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 645 "-" "python-httpx/0.28.1" 0.000816
+2026-10-09T04:17:34.520866Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 430 "-" "node" 0.000332
+2026-10-09T04:17:34.524124Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 727 "-" "node" 0.000641
+2026-10-09T04:17:34.575957Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 432 "-" "node" 0.000436
+2026-10-09T04:17:34.580378Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 726 "-" "node" 0.000961
+2026-10-09T04:17:34.930630Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 432 "-" "node" 0.000639
+2026-10-09T04:17:34.935095Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 727 "-" "node" 0.001123
+2026-10-09T04:17:35.003468Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.000383
+2026-10-09T04:17:35.013254Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.000485
+2026-10-09T04:17:35.022432Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 645 "-" "python-httpx/0.28.1" 0.000613
+2026-10-09T04:17:35.053647Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 423 "-" "python-httpx/0.28.1" 0.000604
+2026-10-09T04:17:35.058706Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 186 "-" "python-httpx/0.28.1" 0.000515
+2026-10-09T04:17:35.065293Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 644 "-" "python-httpx/0.28.1" 0.000501
+2026-10-09T04:17:35.073403Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 436 "-" "python-httpx/0.28.1" 0.000762
+2026-10-09T04:17:35.079014Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 645 "-" "python-httpx/0.28.1" 0.000768
+2026-10-09T04:17:35.095916Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 429 "-" "node" 0.000539
+2026-10-09T04:17:35.099396Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 727 "-" "node" 0.000645
+2026-10-09T04:17:35.469783Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 431 "-" "node" 0.000404
+2026-10-09T04:17:35.475545Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 727 "-" "node" 0.001270
+2026-10-09T04:17:35.538366Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.000509
+2026-10-09T04:17:35.547920Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.000396
+2026-10-09T04:17:35.553811Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 645 "-" "python-httpx/0.28.1" 0.000601
+2026-10-09T04:17:35.837821Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 429 "-" "node" 0.000280
+2026-10-09T04:17:35.841584Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 727 "-" "node" 0.000501
+2026-10-09T04:17:35.906490Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.000770
+2026-10-09T04:17:35.911624Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 186 "-" "python-httpx/0.28.1" 0.000351
+2026-10-09T04:17:35.916596Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 644 "-" "python-httpx/0.28.1" 0.000515
+2026-10-09T04:17:35.954632Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 425 "-" "python-httpx/0.28.1" 0.000531
+2026-10-09T04:17:35.960940Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 186 "-" "python-httpx/0.28.1" 0.000599
+2026-10-09T04:17:35.965608Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 644 "-" "python-httpx/0.28.1" 0.000481
+2026-10-09T04:17:35.974539Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 437 "-" "python-httpx/0.28.1" 0.001094
+2026-10-09T04:17:35.978990Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 644 "-" "python-httpx/0.28.1" 0.000461
+2026-10-09T04:17:35.992277Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 432 "-" "node" 0.000517
+2026-10-09T04:17:35.995609Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 727 "-" "node" 0.000750
+2026-10-09T04:17:36.049764Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 432 "-" "node" 0.000473
+2026-10-09T04:17:36.053214Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 727 "-" "node" 0.000797
+2026-10-09T04:17:37.251638Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 431 "-" "node" 0.000261
+2026-10-09T04:17:37.255021Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 727 "-" "node" 0.000440
+2026-10-09T04:17:37.323021Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 427 "-" "python-httpx/0.28.1" 0.000263
+2026-10-09T04:17:37.328713Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 186 "-" "python-httpx/0.28.1" 0.000616
+2026-10-09T04:17:37.334156Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 645 "-" "python-httpx/0.28.1" 0.000577
+2026-10-09T04:17:37.359432Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 426 "-" "python-httpx/0.28.1" 0.000527
+2026-10-09T04:17:37.364244Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 185 "-" "python-httpx/0.28.1" 0.000423
+2026-10-09T04:17:37.370001Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 644 "-" "python-httpx/0.28.1" 0.000466
+2026-10-09T04:17:37.378449Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points/query HTTP/1.1" 200 437 "-" "python-httpx/0.28.1" 0.001136
+2026-10-09T04:17:37.383079Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 644 "-" "python-httpx/0.28.1" 0.000395
+2026-10-09T04:17:37.396688Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 431 "-" "node" 0.000484
+2026-10-09T04:17:37.400251Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 727 "-" "node" 0.000786
+2026-10-09T04:17:38.320880Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 432 "-" "node" 0.000592
+2026-10-09T04:17:38.326785Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 726 "-" "node" 0.000818
+2026-10-09T04:17:38.387033Z  INFO actix_web::middleware::logger: 172.17.0.1 "GET /collections/ai_py_knowledge_test_20261009041719_e8a9ee30 HTTP/1.1" 200 431 "-" "node" 0.000568
+2026-10-09T04:17:38.391470Z  INFO actix_web::middleware::logger: 172.17.0.1 "POST /collections/ai_py_knowledge_test_20261009041719_e8a9ee30/points HTTP/1.1" 200 725 "-" "node" 0.000892

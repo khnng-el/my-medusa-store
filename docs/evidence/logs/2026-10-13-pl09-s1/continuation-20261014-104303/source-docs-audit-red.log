@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-13-pl09-s1/continuation-20261014-104303/source_docs_audit.py", line 33, in <module>
+    assert set(changed) == allowed_docs and not new and not deleted
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

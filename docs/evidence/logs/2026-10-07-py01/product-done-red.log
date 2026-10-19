@@ -1,0 +1,21 @@
+F...                                                                     [100%]
+=================================== FAILURES ===================================
+______ test_product_done_requires_literal_boolean_and_exact_schema[done0] ______
+
+done = {'done': 1}
+
+    @pytest.mark.parametrize("done", [{"done": 1}, {"done": False}, {"done": True, "extra": "field"}, {}])
+    async def test_product_done_requires_literal_boolean_and_exact_schema(done):
+        from medusa_ai.errors import AiError
+        from medusa_ai.graph import run_chat
+    
+>       with pytest.raises(AiError, match="invalid_output"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'invalid_output'
+E         Actual message: "AI request failed: configuration\nDuring task with name 'advisor' and id 'd7c30fca-550a-8ffb-c708-72860b06dd89'"
+
+tests/test_graph.py:387: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_graph.py::test_product_done_requires_literal_boolean_and_exact_schema[done0]
+1 failed, 3 passed, 31 deselected in 0.22s

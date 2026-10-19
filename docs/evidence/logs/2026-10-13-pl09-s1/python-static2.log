@@ -1,0 +1,37 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/medusa_ai/checkpoints/safe_graph.py:1:1
+   |
+ 1 | / from typing import TypedDict
+ 2 | |
+ 3 | | from langgraph.graph import END, START, StateGraph
+ 4 | | from langgraph.runtime import Runtime
+ 5 | |
+ 6 | | from ..agents.coordinator import coordinate
+ 7 | | from ..contracts import Branch, ChatRequest, ChatResult, CoordinatorPlan, utf16_length
+ 8 | | from ..errors import AiError
+ 9 | | from ..graph import (
+10 | |     GraphState,
+11 | |     instrument_node,
+12 | |     advisor_node,
+13 | |     coordinator_node,
+14 | |     finalize_node,
+15 | |     product_node,
+16 | |     support_node,
+17 | | )
+18 | | from ..runtime import RunContext
+19 | | from .execution import NativeExecution
+20 | | from .saver import SafeNativeSaver
+   | |__________________________________^
+help: Organize imports
+   |
+10 |     GraphState,
+   -     instrument_node,
+11 |     advisor_node,
+12 |     coordinator_node,
+13 |     finalize_node,
+14 +     instrument_node,
+15 |     product_node,
+   |
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.

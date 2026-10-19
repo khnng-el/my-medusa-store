@@ -1,0 +1,48 @@
+### all up
+postgres health=healthy
+redis health=healthy
+qdrant health=healthy
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true},"providerValidation":"not_probed"}
+gateway /health 200
+exit=0
+### postgres stopped
+postgres health=unhealthy
+redis health=healthy
+qdrant health=healthy
+backend 503 {"status":"not_ready","checks":{"database":false}}
+ai-service 503 {"status":"not_ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":false},"providerValidation":"not_probed"}
+gateway /health 200
+exit=1
+### postgres restarted
+postgres health=healthy
+redis health=healthy
+qdrant health=healthy
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true},"providerValidation":"not_probed"}
+gateway /health 200
+exit=0
+### redis stopped
+postgres health=healthy
+redis health=unhealthy
+qdrant health=healthy
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true},"providerValidation":"not_probed"}
+gateway /health 200
+exit=1
+### qdrant stopped
+postgres health=healthy
+redis health=healthy
+qdrant health=unhealthy
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true},"providerValidation":"not_probed"}
+gateway /health 200
+exit=1
+### all restarted
+postgres health=healthy
+redis health=healthy
+qdrant health=healthy
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true},"providerValidation":"not_probed"}
+gateway /health 200
+exit=0

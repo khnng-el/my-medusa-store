@@ -1,0 +1,6 @@
+postgres health=healthy
+redis health=healthy
+qdrant health=healthy
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true,"vectorRuntime":true},"providerValidation":"not_probed"}
+gateway /health 200

@@ -1,0 +1,12 @@
+### guard RED: no DB marker yet
+fixture failed (see /private/tmp/claude-501/-Users-ngockhanh-Documents-my-medusa-store/86c7094d-2da6-4af7-9c76-8df4d141b800/scratchpad/pl10s1-state/fixture.json.err)
+ Container pl10s1t41017-backend-run-6f714d7ea308 Creating 
+ Container pl10s1t41017-backend-run-6f714d7ea308 Created 
+
+exit=1
+0
+1
+Default Sales Channel
+1
+0
+"message":"Error running script: staging target refused"

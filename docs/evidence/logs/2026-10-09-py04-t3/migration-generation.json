@@ -1,0 +1,34 @@
+{
+  "database": "medusa_ai_test_p04_20261009132501_0860803d",
+  "temporaryProject": "/private/tmp/medusa-py04-t3-pqo00p1j",
+  "dotenv": "SDK config disabled by preload; temp config has no loadEnv",
+  "before": {
+    ".snapshot-medusa_ai_test_p03_20261006070707_1acd3b1b.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+    ".snapshot-medusa_ai_test_p03_20261006070616_b6ae97c2.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+    ".snapshot-medusa_ai_test_p03_20261006065442_9b9e7a32.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+    ".snapshot-medusa_ai_test_p03_20261006084624_4899891f.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+    ".snapshot-medusa_ai_test_p03_20261006070749_011fe90f.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+    ".snapshot-medusa_ai_test_p03_20261006070525_8fc3f914.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+    ".snapshot-medusa_ai_test_p03_20261006065341_87d6b007.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+    ".snapshot-medusa_ai_test_p03_20261007101031_841e377e.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+    ".snapshot-ai-conversation.json": "6602c34a1fef7f35bbe6430409f879351657c713d1c71320d4e26dda2fa7fa73",
+    "Migration20261006065239.ts": "daf9c3cd97864d334a41347cddb5e319c30f3baae1696fdb35067ee738ebcd87",
+    ".snapshot-medusa_ai_test_p03_20261006070311_4a884c24.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f"
+  },
+  "newMigrations": [],
+  "command": [
+    "rtk",
+    "proxy",
+    "corepack",
+    "pnpm",
+    "--dir",
+    "/private/tmp/medusa-py04-t3-pqo00p1j",
+    "exec",
+    "medusa",
+    "db:generate",
+    "ai_conversation"
+  ],
+  "exitCode": 1,
+  "remainingTestDatabases": "0",
+  "temporaryProjectRemoved": true
+}

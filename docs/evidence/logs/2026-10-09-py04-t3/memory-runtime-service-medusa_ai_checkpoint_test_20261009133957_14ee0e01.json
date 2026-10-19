@@ -1,0 +1,59 @@
+{
+  "level": "Medusa-PGtest-own-checkpoint-PG-Uvicorn-provider-HTTP-double",
+  "dbName": "medusa_ai_test_p04_20261009133954_005dcd95",
+  "checkpointDb": "medusa_ai_checkpoint_test_20261009133957_14ee0e01",
+  "checkpointCleaned": true,
+  "runtimeVersion": "py_rt_af35eef358ad918918fa16a86210d475fd7cf6f3b9bfc80189ce01b470cad527",
+  "ownedProcessIds": [
+    80584,
+    80754,
+    80923,
+    80950,
+    81295
+  ],
+  "processStopped": true,
+  "cases": [
+    {
+      "case": "native-production-readiness",
+      "result": {
+        "status": "ready",
+        "checks": {
+          "configuration": true,
+          "policySnapshot": true,
+          "medusaHealth": true,
+          "checkpointStorage": true
+        },
+        "providerValidation": "not_probed"
+      }
+    },
+    {
+      "case": "fresh-memory-changed-denied"
+    },
+    {
+      "case": "fresh-memory-withdrawn-denied"
+    },
+    {
+      "case": "fresh-memory-expired-denied"
+    },
+    {
+      "case": "fresh-memory-cross-customer-denied"
+    },
+    {
+      "case": "fresh-memory-cross-channel-denied"
+    },
+    {
+      "case": "tampered-memory-no-storage-no-model"
+    },
+    {
+      "case": "SIGKILL-memory-withdraw-false-no-budget-reset",
+      "before": "d863ac21-0d93-484b-b873-88166c7fb9ad,88a21585-295d-4a71-9fce-1c39e01008b6,1791553207144,1791553227144,{\"retries\": 0, \"toolCalls\": 0, \"modelCalls\": 2}"
+    },
+    {
+      "case": "SIGKILL-memory-withdraw-true-no-budget-reset",
+      "before": "35a3a0e3-7ca4-4968-93bb-433c83d910dd,5453e6bc-09de-41b6-a5a8-b3167af3083c,1791553211131,1791553231131,{\"retries\": 0, \"toolCalls\": 0, \"modelCalls\": 2}"
+    },
+    {
+      "case": "conversation-delete-pending-denies-preserves-account-memory"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/shopping-memory.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/shopping-memory.unit.spec.ts
+  ● shopping memory contracts › accepts only closed preference values and a bounded positive decimal budget
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      3 |
+      4 | const helper = () => {
+    > 5 |   expect(existsSync(resolve(__dirname, "../memory/contracts.ts"))).toBe(true)
+        |                                                                    ^
+      6 |   return require("../memory/contracts")
+      7 | }
+      8 | const now = 1791531000000
+
+      at toBe (src/lib/ai/__tests__/shopping-memory.unit.spec.ts:5:68)
+      at Object.helper (src/lib/ai/__tests__/shopping-memory.unit.spec.ts:17:15)
+
+  ● shopping memory contracts › requires explicit consent on enable and version CAS on every mutation
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      3 |
+      4 | const helper = () => {
+    > 5 |   expect(existsSync(resolve(__dirname, "../memory/contracts.ts"))).toBe(true)
+        |                                                                    ^
+      6 |   return require("../memory/contracts")
+      7 | }
+      8 | const now = 1791531000000
+
+      at toBe (src/lib/ai/__tests__/shopping-memory.unit.spec.ts:5:68)
+      at Object.helper (src/lib/ai/__tests__/shopping-memory.unit.spec.ts:26:15)
+
+  ● shopping memory contracts › derives a purpose-bound pseudonymous subject per customer and channel
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      3 |
+      4 | const helper = () => {
+    > 5 |   expect(existsSync(resolve(__dirname, "../memory/contracts.ts"))).toBe(true)
+        |                                                                    ^
+      6 |   return require("../memory/contracts")
+      7 | }
+      8 | const now = 1791531000000
+
+      at toBe (src/lib/ai/__tests__/shopping-memory.unit.spec.ts:5:68)
+      at Object.helper (src/lib/ai/__tests__/shopping-memory.unit.spec.ts:36:15)
+
+  ● shopping memory contracts › denies inconsistent/expired snapshots and bounds retention to thirty days
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      3 |
+      4 | const helper = () => {
+    > 5 |   expect(existsSync(resolve(__dirname, "../memory/contracts.ts"))).toBe(true)
+        |                                                                    ^
+      6 |   return require("../memory/contracts")
+      7 | }
+      8 | const now = 1791531000000
+
+      at toBe (src/lib/ai/__tests__/shopping-memory.unit.spec.ts:5:68)
+      at Object.helper (src/lib/ai/__tests__/shopping-memory.unit.spec.ts:48:15)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 4 total
+Snapshots:   0 total
+Time:        0.456 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

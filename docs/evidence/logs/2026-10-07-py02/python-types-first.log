@@ -1,0 +1,8 @@
+src/medusa_ai/handoff.py:70: error: "WireModel" has no attribute "version"  [attr-defined]
+src/medusa_ai/handoff.py:70: error: "WireModel" has no attribute "demo"  [attr-defined]
+src/medusa_ai/handoff.py:71: error: "WireModel" has no attribute "source_id"  [attr-defined]
+src/medusa_ai/handoff.py:73: error: "WireModel" has no attribute "source_id"  [attr-defined]
+src/medusa_ai/medusa_tools.py:119: error: "object" has no attribute "__iter__"; maybe "__dir__" or "__str__"? (not iterable)  [attr-defined]
+src/medusa_ai/medusa_tools.py:123: error: "object" has no attribute "__iter__"; maybe "__dir__" or "__str__"? (not iterable)  [attr-defined]
+src/medusa_ai/medusa_tools.py:125: error: "object" has no attribute "__iter__"; maybe "__dir__" or "__str__"? (not iterable)  [attr-defined]
+Found 7 errors in 2 files (checked 20 source files)

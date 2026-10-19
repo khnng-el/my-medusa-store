@@ -1,0 +1,33 @@
+{
+  "level": "Medusa-PGtest-real-HTTP-customer-auth",
+  "dbName": "medusa_ai_test_p04_20261009133000_0fda5897",
+  "cases": [
+    {
+      "case": "default-off-get-no-renew"
+    },
+    {
+      "case": "auth-channel-client-identity-denied"
+    },
+    {
+      "case": "durable-consent-provenance-no-pii"
+    },
+    {
+      "case": "other-customer-concurrent-initialize"
+    },
+    {
+      "case": "version-cas-one-writer-max-ttl"
+    },
+    {
+      "case": "withdraw-delete-no-version-reset"
+    },
+    {
+      "case": "expiry-clear-without-reconsent"
+    },
+    {
+      "case": "bounded-expiry-cleanup"
+    },
+    {
+      "case": "active-channel-required"
+    }
+  ]
+}

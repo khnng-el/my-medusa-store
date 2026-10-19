@@ -1,0 +1,10 @@
+{
+  "extends": "../apps/backend/tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "noEmit": true,
+    "typeRoots": ["../apps/backend/node_modules/@types"]
+  },
+  "include": ["scripts/**/*.ts"],
+  "exclude": ["node_modules", "runs"]
+}

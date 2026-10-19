@@ -1,0 +1,1 @@
+src/modules/ai-conversation/turn-execution-service.ts(26,39): error TS2353: Object literal may only specify known properties, and 'deleted_at' does not exist in type 'RegExp | ObjectQuery<TurnRow> | NonNullable<EntityProps<TurnRow> & OperatorMap<TurnRow>> | FilterQuery<...>[]'.

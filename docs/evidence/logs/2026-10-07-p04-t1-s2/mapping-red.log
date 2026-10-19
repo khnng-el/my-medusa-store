@@ -1,0 +1,340 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/medusa-mapping.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/medusa-mapping.unit.spec.ts
+  ● Medusa adapter mappings › preserves major-unit raw price 12.34 in USD without cents conversion
+
+    Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'
+
+    > 1 | const mapping = () => require("../adapters/medusa-common")
+        |                       ^
+      2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+      3 | const price = (value: string | number, currency = "usd") => ({
+      4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:21:14)
+
+  ● Medusa adapter mappings › preserves major-unit raw price 250000 in VND without cents conversion
+
+    Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'
+
+    > 1 | const mapping = () => require("../adapters/medusa-common")
+        |                       ^
+      2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+      3 | const price = (value: string | number, currency = "usd") => ({
+      4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:21:14)
+
+  ● Medusa adapter mappings › preserves major-unit raw price 1.23e2 in USD without cents conversion
+
+    Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'
+
+    > 1 | const mapping = () => require("../adapters/medusa-common")
+        |                       ^
+      2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+      3 | const price = (value: string | number, currency = "usd") => ({
+      4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:21:14)
+
+  ● Medusa adapter mappings › preserves major-unit raw price 0 in USD without cents conversion
+
+    Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'
+
+    > 1 | const mapping = () => require("../adapters/medusa-common")
+        |                       ^
+      2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+      3 | const price = (value: string | number, currency = "usd") => ({
+      4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:21:14)
+
+  ● Medusa adapter mappings › preserves major-unit raw price 0.0001 in KWD without cents conversion
+
+    Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'
+
+    > 1 | const mapping = () => require("../adapters/medusa-common")
+        |                       ^
+      2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+      3 | const price = (value: string | number, currency = "usd") => ({
+      4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:21:14)
+
+  ● Medusa adapter mappings › uses exact raw price rather than the numeric approximation
+
+    Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'
+
+    > 1 | const mapping = () => require("../adapters/medusa-common")
+        |                       ^
+      2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+      3 | const price = (value: string | number, currency = "usd") => ({
+      4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at Object.mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:25:12)
+
+  ● Medusa adapter mappings › does not invent missing or ex-tax prices
+
+    Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'
+
+    > 1 | const mapping = () => require("../adapters/medusa-common")
+        |                       ^
+      2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+      3 | const price = (value: string | number, currency = "usd") => ({
+      4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:32:14)
+
+  ● Medusa adapter mappings › does not invent missing or ex-tax prices
+
+    Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'
+
+    > 1 | const mapping = () => require("../adapters/medusa-common")
+        |                       ^
+      2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+      3 | const price = (value: string | number, currency = "usd") => ({
+      4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:32:14)
+
+  ● Medusa adapter mappings › does not invent missing or ex-tax prices
+
+    Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'
+
+    > 1 | const mapping = () => require("../adapters/medusa-common")
+        |                       ^
+      2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+      3 | const price = (value: string | number, currency = "usd") => ({
+      4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:32:14)
+
+  ● Medusa adapter mappings › does not invent missing or ex-tax prices
+
+    Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'
+
+    > 1 | const mapping = () => require("../adapters/medusa-common")
+        |                       ^
+      2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+      3 | const price = (value: string | number, currency = "usd") => ({
+      4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:32:14)
+
+  ● Medusa adapter mappings › rejects unrepresentable amounts without rounding: -1
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI request failed: invalid_output"
+    Received message:   "Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'"
+
+        > 1 | const mapping = () => require("../adapters/medusa-common")
+            |                       ^
+          2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+          3 | const price = (value: string | number, currency = "usd") => ({
+          4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:37:20)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:37:63)
+      at toThrow (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:37:63)
+
+  ● Medusa adapter mappings › rejects unrepresentable amounts without rounding: NaN
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI request failed: invalid_output"
+    Received message:   "Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'"
+
+        > 1 | const mapping = () => require("../adapters/medusa-common")
+            |                       ^
+          2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+          3 | const price = (value: string | number, currency = "usd") => ({
+          4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:37:20)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:37:63)
+      at toThrow (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:37:63)
+
+  ● Medusa adapter mappings › rejects unrepresentable amounts without rounding: Infinity
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI request failed: invalid_output"
+    Received message:   "Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'"
+
+        > 1 | const mapping = () => require("../adapters/medusa-common")
+            |                       ^
+          2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+          3 | const price = (value: string | number, currency = "usd") => ({
+          4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:37:20)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:37:63)
+      at toThrow (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:37:63)
+
+  ● Medusa adapter mappings › rejects unrepresentable amounts without rounding: 1000000000000
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI request failed: invalid_output"
+    Received message:   "Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'"
+
+        > 1 | const mapping = () => require("../adapters/medusa-common")
+            |                       ^
+          2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+          3 | const price = (value: string | number, currency = "usd") => ({
+          4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:37:20)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:37:63)
+      at toThrow (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:37:63)
+
+  ● Medusa adapter mappings › rejects unrepresentable amounts without rounding: 0.00001
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI request failed: invalid_output"
+    Received message:   "Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'"
+
+        > 1 | const mapping = () => require("../adapters/medusa-common")
+            |                       ^
+          2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+          3 | const price = (value: string | number, currency = "usd") => ({
+          4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:37:20)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:37:63)
+      at toThrow (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:37:63)
+
+  ● Medusa adapter mappings › rejects a price returned in a foreign currency
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI request failed: invalid_output"
+    Received message:   "Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'"
+
+        > 1 | const mapping = () => require("../adapters/medusa-common")
+            |                       ^
+          2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+          3 | const price = (value: string | number, currency = "usd") => ({
+          4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:41:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at Object.toThrow (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:41:70)
+      at Object.toThrow (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:41:70)
+
+  ● Medusa adapter mappings › maps explicit metadata and same-variant options without exposing arbitrary metadata
+
+    Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'
+
+    > 1 | const mapping = () => require("../adapters/medusa-common")
+        |                       ^
+      2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+      3 | const price = (value: string | number, currency = "usd") => ({
+      4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at Object.mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:45:12)
+
+  ● Medusa adapter mappings › marks conflicting variant values unknown rather than choosing the first option
+
+    Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'
+
+    > 1 | const mapping = () => require("../adapters/medusa-common")
+        |                       ^
+      2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+      3 | const price = (value: string | number, currency = "usd") => ({
+      4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at Object.mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:50:12)
+
+  ● Medusa adapter mappings › versions only exposed fact content and separates variant/product provenance sources
+
+    Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'
+
+    > 1 | const mapping = () => require("../adapters/medusa-common")
+        |                       ^
+      2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+      3 | const price = (value: string | number, currency = "usd") => ({
+      4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at Object.mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:58:19)
+
+  ● Medusa adapter mappings › rejects malformed explicit attributes instead of guessing/coercing them
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI request failed: invalid_output"
+    Received message:   "Cannot find module '../adapters/medusa-common' from 'src/lib/ai/__tests__/medusa-mapping.unit.spec.ts'"
+
+        > 1 | const mapping = () => require("../adapters/medusa-common")
+            |                       ^
+          2 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "USD" }
+          3 | const price = (value: string | number, currency = "usd") => ({
+          4 |   calculated_amount: Number(value), raw_calculated_amount: { value: String(value) },
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:1:23)
+      at mapping (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:69:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at Object.toThrow (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:70:8)
+      at Object.toThrow (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:70:8)
+
+Test Suites: 1 failed, 1 total
+Tests:       20 failed, 20 total
+Snapshots:   0 total
+Time:        0.225 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

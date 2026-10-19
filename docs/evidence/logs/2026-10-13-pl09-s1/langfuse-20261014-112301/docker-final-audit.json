@@ -1,0 +1,95 @@
+{
+  "checkedAtUnix": 1791952803.422482,
+  "auditedProjects": [
+    "medusa-pl09-s1-5f321476",
+    "medusa-pl09-s1-3462cd36",
+    "medusa-pl09-s1-e3ee537c"
+  ],
+  "ownedResiduals": {
+    "medusa-pl09-s1-5f321476": {
+      "containers": [],
+      "volumes": [],
+      "networks": []
+    },
+    "medusa-pl09-s1-3462cd36": {
+      "containers": [],
+      "volumes": [],
+      "networks": []
+    },
+    "medusa-pl09-s1-e3ee537c": {
+      "containers": [],
+      "volumes": [],
+      "networks": []
+    }
+  },
+  "sharedNamesComparedToBeforeHarness": {
+    "containers": {
+      "missing": [],
+      "added": []
+    },
+    "networks": {
+      "missing": [],
+      "added": []
+    },
+    "volumes": {
+      "missing": [],
+      "added": []
+    }
+  },
+  "sharedNamesUnchanged": true,
+  "loopback13090Available": true,
+  "retainedPinnedImageCache": [
+    {
+      "reference": "cgr.dev/chainguard/minio@sha256:dc455cdd4db6e390b1b26514f15ff37681a777bf8dab41aac445a0259f751e56",
+      "id": "sha256:dc455cdd4db6e390b1b26514f15ff37681a777bf8dab41aac445a0259f751e56",
+      "digests": [
+        "cgr.dev/chainguard/minio@sha256:dc455cdd4db6e390b1b26514f15ff37681a777bf8dab41aac445a0259f751e56"
+      ],
+      "size": 58379969
+    },
+    {
+      "reference": "clickhouse/clickhouse-server:25.3.6.56-alpine",
+      "id": "sha256:157423fca52f596b62a1bf301b037b9f74bfca38089aa57d1bd36c9025f7ecef",
+      "digests": [
+        "clickhouse/clickhouse-server@sha256:157423fca52f596b62a1bf301b037b9f74bfca38089aa57d1bd36c9025f7ecef"
+      ],
+      "size": 163966465
+    },
+    {
+      "reference": "langfuse/langfuse-worker:3.137.0",
+      "id": "sha256:3eb1858e0e4a947698b275a15c97eb30715754651a06dfb833f96bcad28f20ff",
+      "digests": [
+        "langfuse/langfuse-worker@sha256:3eb1858e0e4a947698b275a15c97eb30715754651a06dfb833f96bcad28f20ff"
+      ],
+      "size": 558090412
+    },
+    {
+      "reference": "langfuse/langfuse:3.137.0",
+      "id": "sha256:e8207fd6152625a79e141f6060f5587c05ea559cec4b2cad2a05911b796fb615",
+      "digests": [
+        "langfuse/langfuse@sha256:e8207fd6152625a79e141f6060f5587c05ea559cec4b2cad2a05911b796fb615"
+      ],
+      "size": 304627349
+    },
+    {
+      "reference": "postgres:17.6-alpine",
+      "id": "sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94",
+      "digests": [
+        "postgres@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94"
+      ],
+      "size": 106582257
+    },
+    {
+      "reference": "redis:7.2.10-alpine",
+      "id": "sha256:395ccd7ee4db0867de0d0410f4712a9e0331cff9fdbd864f71ec0f7982d3ffe6",
+      "digests": [
+        "redis@sha256:395ccd7ee4db0867de0d0410f4712a9e0331cff9fdbd864f71ec0f7982d3ffe6"
+      ],
+      "size": 17303247
+    }
+  ],
+  "imageCachePruned": false,
+  "possibleResidualTestChromePids": [],
+  "freeGiB": 12.283,
+  "limitations": "comparison verifies shared resource names/presence, not their complete internal data; image cache remains; screenshots/receipts persist after owned dashboard removal"
+}

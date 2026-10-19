@@ -1,0 +1,54 @@
+### down -v both owned compose projects
+sed: 1: "s/^/pl10s2src1459 /priv ...": bad flag in substitute command: 'r'
+sed: 1: "s/^/pl10s2tgt154130 /pr ...": bad flag in substitute command: 'r'
+### remove owned images (bases pulled by this task: python/node/caddy)
+untagged pl10s2 images: 2
+untagged base images: 0
+### anonymous volumes leaked by drill targets: dangling AND created in the drill window (09:00-09:10Z) only
+removed: 24
+Total:	0B
+### state dirs (outside repo) removed
+### slip: zsh did not word-split my project/state pair, so compose down did not run and I had already removed the state dirs; tearing down by owner label instead
+containers still present: 14
+Error response from daemon: 404 page not found
+Error response from daemon: error while removing network: network pl10s2src1459_edge has active endpoints (name:"pl10s2src1459-gateway-1" id:"8decb8892ffa")
+exit status 1
+Error response from daemon: error while removing network: network pl10s2src1459_internal has active endpoints (name:"pl10s2src1459-qdrant-1" id:"6cb5d541be02", name:"pl10s2src1459-redis-1" id:"905033ac8843", name:"pl10s2src1459-postgres-1" id:"65c49b027236", name:"pl10s2src1459-backend-1" id:"5d1895a8a5c6", name:"pl10s2src1459-gateway-1" id:"c574470108f0")
+exit status 1
+Error response from daemon: remove pl10s2src1459_caddy-data: volume is in use - [8ca9426bcf459a74290ae79b117dfee0adfce6acdbefc3b98c24ba0241c5e95d]
+Error response from daemon: remove pl10s2src1459_locks: volume is in use - [2b0105991bab9556d00bee65541e59e5654413d276ce0221376bf91b0de8cff8, 9a8ae6ad1ce883344b1800d07b960a0d6c8681dfa5825a3e235d55dd601e98f6, c763aa36ce0d83ce9a8130641ab4870604583a275c24c5e2f923c17ec01713d7]
+Error response from daemon: remove pl10s2src1459_pg: volume is in use - [b4f449f243f7cf31309cdafb9faf290d10192f0f2f66b0690e53ccf26c2f2717]
+Error response from daemon: remove pl10s2src1459_qdrant: volume is in use - [6f4832cc407fe1f90685bd6857d826b49b3192907cab7b0715e20d023b88f659]
+Error response from daemon: remove pl10s2src1459_redis: volume is in use - [42ba5154b729cc6ced64b0bdce9be1fb232718be14f0e8c0c4277e6dc89f1aff]
+pl10s2src1459 torn down
+Error response from daemon: 404 page not found
+Error response from daemon: error while removing network: network pl10s2tgt154130_edge has active endpoints (name:"pl10s2tgt154130-gateway-1" id:"b7395eccc37b")
+exit status 1
+Error response from daemon: error while removing network: network pl10s2tgt154130_internal has active endpoints (name:"pl10s2tgt154130-qdrant-1" id:"e3b325296d13", name:"pl10s2tgt154130-backend-1" id:"3dca3daf84ae", name:"pl10s2tgt154130-gateway-1" id:"76c408469262", name:"pl10s2tgt154130-postgres-1" id:"5c334513eb06", name:"pl10s2tgt154130-redis-1" id:"fb46d966e1b8")
+exit status 1
+Error response from daemon: remove pl10s2tgt154130_caddy-data: volume is in use - [f0023f0f3e1ed36903be40f065d5bc96c5f9f93e0f11342485fa363e0fb8e80b]
+Error response from daemon: remove pl10s2tgt154130_locks: volume is in use - [6e8d52eb3177f05958ba36662bb9d8a3b6f0cfdb7098030bd307dd52045987c0, 06123224a9d15d9974dd9772a0182f5fab91f1bcbbac24e05b749ff338c0817a, aab22fac0786c708382338fa5fa7cf8513689cf57640bd2092bc942fb6d23116]
+Error response from daemon: remove pl10s2tgt154130_pg: volume is in use - [05eb746a1907d2363dd06687360af89a3ba2a064bcf01ca5b7c0e779d5f46246]
+Error response from daemon: remove pl10s2tgt154130_qdrant: volume is in use - [846ebe7d935a58fa73fac38741a93bba8e37d4f6dfcf721353cabfe9b086fc03]
+Error response from daemon: remove pl10s2tgt154130_redis: volume is in use - [6045bf1d3c791ea450a518665851ec5a0ca4c0b3ac89a513f77ed925cb5d4191]
+pl10s2tgt154130 torn down
+leftover containers/networks/volumes named pl10: 14 / 4 / 10
+### images
+untagged pl10s2 images: 0
+untagged base images: 0
+owned images left: 3
+Total:	0B
+### retry with xargs (zsh does not split unquoted multi-line variables)
+pl10s2src1459 torn down
+pl10s2tgt154130 torn down
+left (containers/networks/volumes named pl10): 0 / 0 / 0
+pl10s2/backend:staging a662710663d4
+pl10s2/ai-service:staging c96f86f008db
+caddy:<none> 4c6e91c6ed0e
+### images not in the T0 baseline
+(baseline count:       16)
+caddy:<none>
+node:<none>
+pl10s2/ai-service:staging
+pl10s2/backend:staging
+python:<none>

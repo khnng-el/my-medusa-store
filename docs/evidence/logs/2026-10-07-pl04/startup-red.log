@@ -1,0 +1,28 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- retrieval-startup
+
+FAIL src/lib/ai/__tests__/retrieval-startup.unit.spec.ts
+  ● preserves failed embedding startup with scheduled/attempted counts instead of losing failure evidence
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      20 |     expect(created).toHaveLength(1)
+      21 |     const failurePath = path.join(runs, created[0], "failure.json")
+    > 22 |     expect(fs.existsSync(failurePath)).toBe(true)
+         |                                        ^
+      23 |     expect(JSON.parse(fs.readFileSync(failurePath, "utf8"))).toMatchObject({
+      24 |       scheduled: 48, attempted: 0, errorCode: "configuration", llmCalls: 0, heldOutRead: false,
+      25 |     })
+
+      at Object.toBe (src/lib/ai/__tests__/retrieval-startup.unit.spec.ts:22:40)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        1.035 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

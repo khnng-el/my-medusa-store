@@ -1,0 +1,27 @@
+### suite
+{
+  "sharedRate": {
+    "attempts": 30,
+    "admitted": 20,
+    "expected": 20
+  },
+  "allOrNothing": {
+    "blockedByB": true,
+    "aStillHadFullQuota": true
+  },
+  "sharedConcurrency": {
+    "attempts": 10,
+    "acquired": 4,
+    "expected": 4
+  },
+  "stillFull": true,
+  "leases": {
+    "blockedWhileHeld": true,
+    "freeAfterTtl": true,
+    "freeAfterRelease": true
+  }
+}
+SUITE PASS
+exit=0
+### probe (redis up)
+{"status":"ok","ms":9}

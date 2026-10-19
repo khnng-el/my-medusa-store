@@ -1,0 +1,29 @@
+{
+  "label": "metadata-wrapper-inspection",
+  "command": [
+    "rtk",
+    "proxy",
+    "uv",
+    "run",
+    "--project",
+    "apps/ai-service",
+    "--frozen",
+    "--offline",
+    "python",
+    "docs/evidence/logs/2026-10-13-pl09-s1/langfuse-20261014-112301/owned_langfuse.py",
+    "run",
+    "--",
+    "rtk",
+    "proxy",
+    "uv",
+    "run",
+    "--project",
+    "apps/ai-service",
+    "--frozen",
+    "--offline",
+    "python",
+    "docs/evidence/logs/2026-10-13-pl09-s1/langfuse-20261014-112301/inspect_metadata_wrappers.py"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 0.6638937089883257
+}

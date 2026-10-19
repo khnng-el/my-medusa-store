@@ -1,0 +1,7 @@
+{
+  "python": "Python 3.12.14",
+  "node": "v24.19.0",
+  "pnpm": "10.11.1",
+  "uv": "uv 0.12.5 (Homebrew 2026-08-14 aarch64-apple-darwin)",
+  "packageManager": "pnpm@10.11.1"
+}

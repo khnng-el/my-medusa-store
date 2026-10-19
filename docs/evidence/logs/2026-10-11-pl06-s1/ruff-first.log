@@ -1,0 +1,35 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/reservation_test_server.py:3:1
+   |
+ 1 |   """Loopback integration fault server; never used by the production runtime."""
+ 2 |
+ 3 | / import asyncio
+ 4 | | import hmac
+ 5 | | import os
+ 6 | | from typing import Any
+ 7 | |
+ 8 | | from fastapi import Request
+ 9 | | from fastapi.responses import JSONResponse
+10 | |
+11 | | from bridge_test_server import runtime as bridge_runtime
+12 | | from medusa_ai.api import create_app
+13 | | from medusa_ai.bridge_contracts import BridgeRequest
+14 | | from medusa_ai.ports import ModelRequest
+15 | | from medusa_ai.runtime import RunContext
+   | |________________________________________^
+16 |
+17 |   state: dict[str, Any] = {"mode": "normal", "deliveries": 0, "models": 0, "completed": 0, "waiting": False}
+   |
+help: Organize imports
+   |
+7  |
+8  + from bridge_test_server import runtime as bridge_runtime
+9  | from fastapi import Request
+10 | from fastapi.responses import JSONResponse
+11 |
+   - from bridge_test_server import runtime as bridge_runtime
+12 | from medusa_ai.api import create_app
+   |
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.

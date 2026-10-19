@@ -1,0 +1,19 @@
+{
+  "phase": "P04-T1-S1",
+  "baseCommit": "b08e6d9d3a8b75de2902e8a0cf4f9f179237b40c",
+  "dirty": true,
+  "files": {
+    "apps/backend/integration-tests/ai-pipeline-safety.cjs": "a1ae4292b06b8c41a308ab8af200a5c340aea1c9c28436916b0c9ef834fc258d",
+    "apps/backend/integration-tests/ai-pipeline-runner.cjs": "b070765a4a7fc4cef8ad1984ddf8386da3dcb9809fe4a7af1746b409092983c2",
+    "apps/backend/integration-tests/ai-pipeline/foundation.spec.ts": "8e0502614aa82aea48cef4f2fc7ca6ff3aede30f71c8169488340687a26f267c",
+    "apps/backend/src/lib/ai/__tests__/pipeline-runner.unit.spec.ts": "3533fd18c700ade9d561fdecf6a4eaf6fc66935e4ea8eaaff91babc0c4d85a74",
+    "apps/backend/jest.config.js": "b8165978ab201d2fe80ba9177f8f8ab0bccdfabec3754fee564f2f31f72dfd3d",
+    "apps/backend/package.json": "da99a167bf47a098523daa5000db800202390f2efd18c1fc2fc6aee34b64d45c",
+    "pnpm-lock.yaml": "f99f523a361c8e6a8bf93a9d6a30068aff82c945a5513f78b45cb6c28e746d95"
+  },
+  "pl01Comparison": {
+    "previous": "docs/evidence/logs/2026-10-06-pl01/source-hashes.json",
+    "checkedFiles": 51,
+    "changedFiles": []
+  }
+}

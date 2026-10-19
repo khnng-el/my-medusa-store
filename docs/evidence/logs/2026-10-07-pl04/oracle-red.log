@@ -1,0 +1,25 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- retrieval-acceptance
+
+FAIL src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts
+  ● retrieval benchmark acceptance › maps dev oracle documents to exact chunk IDs and rejects unknown or held-out labels
+
+    TypeError: benchmark(...).resolveDevCases is not a function
+
+      60 |     const snapshot = buildSnapshot([{ sourceId: "unit", documentId: "doc", version: "v1", text: "đổi trả", demo: true }], scope, e5Model)
+      61 |     const input = [{ id: "dev_1", split: "dev", family: "returns", query: "đổi trả", requiredDocumentIds: ["doc"] }]
+    > 62 |     expect(benchmark().resolveDevCases(input, snapshot)[0].required).toEqual([snapshot.chunks[0].passage.passageId])
+         |                        ^
+      63 |     expect(() => benchmark().resolveDevCases([{ ...input[0], split: "held-out" }], snapshot)).toThrow("configuration")
+      64 |     expect(() => benchmark().resolveDevCases([{ ...input[0], requiredDocumentIds: ["missing"] }], snapshot)).toThrow("configuration")
+      65 |     expect(() => benchmark().resolveDevCases([input[0], input[0]], snapshot)).toThrow("configuration")
+
+      at Object.resolveDevCases (src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts:62:24)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 5 passed, 6 total
+Snapshots:   0 total
+Time:        0.751 s, estimated 1 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

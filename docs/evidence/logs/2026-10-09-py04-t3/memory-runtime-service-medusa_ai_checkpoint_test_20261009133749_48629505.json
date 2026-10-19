@@ -1,0 +1,10 @@
+{
+  "level": "Medusa-PGtest-own-checkpoint-PG-Uvicorn-provider-HTTP-double",
+  "dbName": "medusa_ai_test_p04_20261009133746_92eaff2a",
+  "checkpointDb": "medusa_ai_checkpoint_test_20261009133749_48629505",
+  "checkpointCleaned": true,
+  "runtimeVersion": "py_rt_cc534caf4a4cc32f730c727fb8b3420c892a1771dac2a2feac33d992d80abfd6",
+  "ownedProcessIds": [],
+  "processStopped": true,
+  "cases": []
+}

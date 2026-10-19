@@ -1,0 +1,59 @@
+{
+  "level": "Medusa-PGtest-real-HTTP-customer-auth",
+  "dbName": "medusa_ai_test_p04_20261009134928_83b6f116",
+  "cases": [
+    {
+      "case": "default-off-get-no-renew"
+    },
+    {
+      "case": "auth-channel-client-identity-denied"
+    },
+    {
+      "case": "invalid-input-response-redacted"
+    },
+    {
+      "case": "durable-consent-provenance-no-pii"
+    },
+    {
+      "case": "other-customer-concurrent-initialize"
+    },
+    {
+      "case": "version-cas-one-writer-max-ttl"
+    },
+    {
+      "case": "withdraw-delete-no-version-reset"
+    },
+    {
+      "case": "expiry-clear-without-reconsent"
+    },
+    {
+      "case": "bounded-expiry-cleanup"
+    },
+    {
+      "case": "active-channel-required"
+    },
+    {
+      "case": "session-derived-customer-guest-boundary"
+    },
+    {
+      "case": "memory-control-auth-digest-sequence-zero"
+    },
+    {
+      "case": "stale-withdrawn-expired-atomic-commit-denied"
+    },
+    {
+      "case": "fresh-commit-replay-without-reusing-memory"
+    },
+    {
+      "case": "durable-consent-separate-module-reload",
+      "ownedRunnerPid": 91162
+    },
+    {
+      "case": "guest-commit-cannot-use-customer-memory"
+    },
+    {
+      "case": "PG-row-lock-withdrawal-race-atomic-commit-denied",
+      "observedWaitEvent": "Lock"
+    }
+  ]
+}

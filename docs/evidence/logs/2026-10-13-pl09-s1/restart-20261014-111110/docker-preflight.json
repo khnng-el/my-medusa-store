@@ -1,0 +1,35 @@
+{
+  "project": "medusa-pl09-s1-3462cd36",
+  "webPort": 13090,
+  "memoryBytes": 8217059328,
+  "beforeContainers": [
+    "yhct-local-check-mailhog-1",
+    "yhct-local-check-db-1",
+    "yhct-local-check-opensearch-1",
+    "so-hoa-tai-lieu-dong-y-web-1",
+    "so-hoa-tai-lieu-dong-y-backend-1",
+    "so-hoa-tai-lieu-dong-y-migrate-1",
+    "so-hoa-tai-lieu-dong-y-db-1",
+    "so-hoa-tai-lieu-dong-y-opensearch-1",
+    "qdrant"
+  ],
+  "beforeNetworks": [
+    "ai-voicecopy_default",
+    "ai-voicee_default",
+    "bridge",
+    "host",
+    "none",
+    "so-hoa-tai-lieu-dong-y_default",
+    "yhct-local-check_default"
+  ],
+  "beforeVolumes": [
+    "ai-voicecopy_qdrant_storage",
+    "ai-voicee_qdrant_storage",
+    "aiteacher-smartconversation-poc_qdrant_storage",
+    "so-hoa-tai-lieu-dong-y_opensearch_data",
+    "so-hoa-tai-lieu-dong-y_pgdata",
+    "so-hoa-tai-lieu-dong-y_uploads",
+    "yhct-local-check_opensearch_data",
+    "yhct-local-check_pgdata"
+  ]
+}

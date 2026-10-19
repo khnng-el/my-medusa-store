@@ -1,0 +1,33 @@
+{
+  "evidenceLevel": "real-Langfuse-3-REST-after-real-PG-Medusa-Python",
+  "traceId": "605100437dd9cb8d115309aeda794807",
+  "spanCount": 23,
+  "names": [
+    "medusa.commit",
+    "medusa.turn",
+    "medusa.validation",
+    "medusa.dispatch",
+    "agent.advisor",
+    "agent.product",
+    "validation.finalize",
+    "tool",
+    "agent.support",
+    "python.turn",
+    "validation",
+    "validation",
+    "handoff",
+    "handoff",
+    "tool",
+    "model",
+    "model",
+    "tool",
+    "handoff",
+    "model",
+    "handoff",
+    "agent.coordinator",
+    "model"
+  ],
+  "parentChildVerified": true,
+  "payloadPrivacyVerified": true,
+  "ownedPythonPid": 58747
+}

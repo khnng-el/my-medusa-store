@@ -1,0 +1,11 @@
+{
+  "label": "browser-metric-views",
+  "command": [
+    "rtk",
+    "proxy",
+    "node",
+    "docs/evidence/logs/2026-10-13-pl09-s1/langfuse-20261014-112301/browser_metric_views.cjs"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 10.603801625024062
+}

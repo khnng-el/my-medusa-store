@@ -1,0 +1,65 @@
+
+Running 9 tests using 1 worker
+
+  ✓  1 e2e/ai-chat.spec.ts:27:5 › assistant starts without a catalog seed in dev (596ms)
+  ✘  2 e2e/ai-chat.spec.ts:32:5 › search, follow-up, comparison, policy and current cards with escaped sources (6.8s)
+  ✓  3 e2e/ai-chat.spec.ts:52:5 › reload and delete keep a single durable history and clear pending storage (1.7s)
+  ✓  4 e2e/ai-chat.spec.ts:64:5 › lost action response recovers same request after reload without another model call (1.5s)
+  ✓  5 e2e/ai-chat.spec.ts:87:5 › slow, empty, failed retry and raw HTML remain controlled (4.6s)
+  ✓  6 e2e/ai-chat.spec.ts:108:5 › customer opt-in/edit/disable/delete, reload and CAS conflict (3.4s)
+  ✓  7 e2e/ai-chat.spec.ts:141:5 › customer identity change and server expiry require explicit new session (2.6s)
+  ✘  8 e2e/ai-chat.spec.ts:158:5 › DOM, action/RSC responses and storage contain no private credentials or memory subject (1.4s)
+  ✓  9 e2e/ai-chat.spec.ts:189:5 › foreign and absent Origin cannot create sessions through server actions (898ms)
+
+
+  1) e2e/ai-chat.spec.ts:32:5 › search, follow-up, comparison, policy and current cards with escaped sources 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByTestId('product-card')
+    Expected: [32m2[39m
+    Received: [31m1[39m
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toHaveCount" with timeout 5000ms[22m
+    [2m  - waiting for getByTestId('product-card')[22m
+    [2m    9 × locator resolved to 1 element[22m
+    [2m      - unexpected value "1"[22m
+
+
+      38 |   await expect(page.getByTestId("product-card")).toHaveCount(1)
+      39 |   await send(page, "so sánh các áo", 3)
+    > 40 |   await expect(page.getByTestId("product-card")).toHaveCount(2)
+         |                                                  ^
+      41 |   await expect(page.getByLabel("Dữ liệu đã đọc lại từ Medusa").getByText("Chưa xác định tình trạng hàng", { exact: false })).toBeVisible()
+      42 |   await send(page, "đổi trả thế nào", 4)
+      43 |   await expect(page.getByText("Nguồn returns · v1 · Minh họa", { exact: true })).toBeVisible()
+        at /private/tmp/medusa-pl08-s1-next-jz5oCb/e2e/ai-chat.spec.ts:40:50
+
+    Error Context: ../../../Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-13-pl08-s1/browser-artifacts/ai-chat-search-follow-up-c-ff8f6--cards-with-escaped-sources/error-context.md
+
+  2) e2e/ai-chat.spec.ts:158:5 › DOM, action/RSC responses and storage contain no private credentials or memory subject 
+
+    Error: private category 0
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mfalse[39m
+    Received: [31mtrue[39m
+
+      182 |   }))
+      183 |   appendFileSync(`${config.output}/browser-privacy.jsonl`, JSON.stringify({ checks }) + "\n")
+    > 184 |   for (const check of checks) expect(check.dom || check.rsc, `private category ${check.category}`).toBe(false)
+          |                                                                                                    ^
+      185 |   expect(cookie.httpOnly).toBe(true)
+      186 |   expect(cookie.sameSite).toBe("Strict")
+      187 |   expect(cookie.secure).toBe(false) // Owned HTTP test only; production requires HTTPS/Secure.
+        at /private/tmp/medusa-pl08-s1-next-jz5oCb/e2e/ai-chat.spec.ts:184:100
+
+    Error Context: ../../../Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-13-pl08-s1/browser-artifacts/ai-chat-DOM-action-RSC-res-e65f4-edentials-or-memory-subject/error-context.md
+
+  2 failed
+    e2e/ai-chat.spec.ts:32:5 › search, follow-up, comparison, policy and current cards with escaped sources 
+    e2e/ai-chat.spec.ts:158:5 › DOM, action/RSC responses and storage contain no private credentials or memory subject 
+  7 passed (25.8s)

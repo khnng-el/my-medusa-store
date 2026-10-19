@@ -1,0 +1,551 @@
+FFFFFFFFFFFFFFF                                                          [100%]
+=================================== FAILURES ===================================
+__________ test_vector_retrieval_validates_pin_and_authoritative_text __________
+
+    async def test_vector_retrieval_validates_pin_and_authoritative_text():
+        store = Store()
+>       index = adapter()(store, Embeddings(), snapshot(), store.manifest, lock_held=True)
+                ^^^^^^^^^
+
+tests/test_vector_retrieval.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_vector_retrieval.py:12: in adapter
+    return importlib.import_module("medusa_ai.knowledge.retrieval").VectorIndex
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge.retrieval'
+import_ = <function _gcd_import at 0x1056080e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge.retrieval'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+__________ test_vector_cannot_return_corrupt_or_unscoped_points[text] __________
+
+fault = 'text'
+
+    @pytest.mark.parametrize("fault", ["text", "version", "id", "scope", "generation", "score", "duplicate"])
+    async def test_vector_cannot_return_corrupt_or_unscoped_points(fault):
+        store = Store()
+        row = store.rows[0]
+        if fault in {"text", "version"}:
+            row["payload"]["passage"][fault] = "forged"
+        elif fault in {"scope", "generation"}:
+            row["payload"][fault] = "forged"
+        elif fault == "score":
+            row["score"] = float("nan")
+        elif fault == "duplicate":
+            store.rows *= 2
+        else:
+            row["id"] = "forged"
+        with pytest.raises(AiError, match="invalid_response"):
+>           await adapter()(store, Embeddings(), snapshot(), store.manifest, lock_held=True).retrieve("đổi trả", 1)
+                  ^^^^^^^^^
+
+tests/test_vector_retrieval.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_vector_retrieval.py:12: in adapter
+    return importlib.import_module("medusa_ai.knowledge.retrieval").VectorIndex
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge.retrieval'
+import_ = <function _gcd_import at 0x1056080e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge.retrieval'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+________ test_vector_cannot_return_corrupt_or_unscoped_points[version] _________
+
+fault = 'version'
+
+    @pytest.mark.parametrize("fault", ["text", "version", "id", "scope", "generation", "score", "duplicate"])
+    async def test_vector_cannot_return_corrupt_or_unscoped_points(fault):
+        store = Store()
+        row = store.rows[0]
+        if fault in {"text", "version"}:
+            row["payload"]["passage"][fault] = "forged"
+        elif fault in {"scope", "generation"}:
+            row["payload"][fault] = "forged"
+        elif fault == "score":
+            row["score"] = float("nan")
+        elif fault == "duplicate":
+            store.rows *= 2
+        else:
+            row["id"] = "forged"
+        with pytest.raises(AiError, match="invalid_response"):
+>           await adapter()(store, Embeddings(), snapshot(), store.manifest, lock_held=True).retrieve("đổi trả", 1)
+                  ^^^^^^^^^
+
+tests/test_vector_retrieval.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_vector_retrieval.py:12: in adapter
+    return importlib.import_module("medusa_ai.knowledge.retrieval").VectorIndex
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge.retrieval'
+import_ = <function _gcd_import at 0x1056080e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge.retrieval'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+___________ test_vector_cannot_return_corrupt_or_unscoped_points[id] ___________
+
+fault = 'id'
+
+    @pytest.mark.parametrize("fault", ["text", "version", "id", "scope", "generation", "score", "duplicate"])
+    async def test_vector_cannot_return_corrupt_or_unscoped_points(fault):
+        store = Store()
+        row = store.rows[0]
+        if fault in {"text", "version"}:
+            row["payload"]["passage"][fault] = "forged"
+        elif fault in {"scope", "generation"}:
+            row["payload"][fault] = "forged"
+        elif fault == "score":
+            row["score"] = float("nan")
+        elif fault == "duplicate":
+            store.rows *= 2
+        else:
+            row["id"] = "forged"
+        with pytest.raises(AiError, match="invalid_response"):
+>           await adapter()(store, Embeddings(), snapshot(), store.manifest, lock_held=True).retrieve("đổi trả", 1)
+                  ^^^^^^^^^
+
+tests/test_vector_retrieval.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_vector_retrieval.py:12: in adapter
+    return importlib.import_module("medusa_ai.knowledge.retrieval").VectorIndex
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge.retrieval'
+import_ = <function _gcd_import at 0x1056080e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge.retrieval'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+_________ test_vector_cannot_return_corrupt_or_unscoped_points[scope] __________
+
+fault = 'scope'
+
+    @pytest.mark.parametrize("fault", ["text", "version", "id", "scope", "generation", "score", "duplicate"])
+    async def test_vector_cannot_return_corrupt_or_unscoped_points(fault):
+        store = Store()
+        row = store.rows[0]
+        if fault in {"text", "version"}:
+            row["payload"]["passage"][fault] = "forged"
+        elif fault in {"scope", "generation"}:
+            row["payload"][fault] = "forged"
+        elif fault == "score":
+            row["score"] = float("nan")
+        elif fault == "duplicate":
+            store.rows *= 2
+        else:
+            row["id"] = "forged"
+        with pytest.raises(AiError, match="invalid_response"):
+>           await adapter()(store, Embeddings(), snapshot(), store.manifest, lock_held=True).retrieve("đổi trả", 1)
+                  ^^^^^^^^^
+
+tests/test_vector_retrieval.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_vector_retrieval.py:12: in adapter
+    return importlib.import_module("medusa_ai.knowledge.retrieval").VectorIndex
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge.retrieval'
+import_ = <function _gcd_import at 0x1056080e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge.retrieval'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+_______ test_vector_cannot_return_corrupt_or_unscoped_points[generation] _______
+
+fault = 'generation'
+
+    @pytest.mark.parametrize("fault", ["text", "version", "id", "scope", "generation", "score", "duplicate"])
+    async def test_vector_cannot_return_corrupt_or_unscoped_points(fault):
+        store = Store()
+        row = store.rows[0]
+        if fault in {"text", "version"}:
+            row["payload"]["passage"][fault] = "forged"
+        elif fault in {"scope", "generation"}:
+            row["payload"][fault] = "forged"
+        elif fault == "score":
+            row["score"] = float("nan")
+        elif fault == "duplicate":
+            store.rows *= 2
+        else:
+            row["id"] = "forged"
+        with pytest.raises(AiError, match="invalid_response"):
+>           await adapter()(store, Embeddings(), snapshot(), store.manifest, lock_held=True).retrieve("đổi trả", 1)
+                  ^^^^^^^^^
+
+tests/test_vector_retrieval.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_vector_retrieval.py:12: in adapter
+    return importlib.import_module("medusa_ai.knowledge.retrieval").VectorIndex
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge.retrieval'
+import_ = <function _gcd_import at 0x1056080e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge.retrieval'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+_________ test_vector_cannot_return_corrupt_or_unscoped_points[score] __________
+
+fault = 'score'
+
+    @pytest.mark.parametrize("fault", ["text", "version", "id", "scope", "generation", "score", "duplicate"])
+    async def test_vector_cannot_return_corrupt_or_unscoped_points(fault):
+        store = Store()
+        row = store.rows[0]
+        if fault in {"text", "version"}:
+            row["payload"]["passage"][fault] = "forged"
+        elif fault in {"scope", "generation"}:
+            row["payload"][fault] = "forged"
+        elif fault == "score":
+            row["score"] = float("nan")
+        elif fault == "duplicate":
+            store.rows *= 2
+        else:
+            row["id"] = "forged"
+        with pytest.raises(AiError, match="invalid_response"):
+>           await adapter()(store, Embeddings(), snapshot(), store.manifest, lock_held=True).retrieve("đổi trả", 1)
+                  ^^^^^^^^^
+
+tests/test_vector_retrieval.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_vector_retrieval.py:12: in adapter
+    return importlib.import_module("medusa_ai.knowledge.retrieval").VectorIndex
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge.retrieval'
+import_ = <function _gcd_import at 0x1056080e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge.retrieval'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+_______ test_vector_cannot_return_corrupt_or_unscoped_points[duplicate] ________
+
+fault = 'duplicate'
+
+    @pytest.mark.parametrize("fault", ["text", "version", "id", "scope", "generation", "score", "duplicate"])
+    async def test_vector_cannot_return_corrupt_or_unscoped_points(fault):
+        store = Store()
+        row = store.rows[0]
+        if fault in {"text", "version"}:
+            row["payload"]["passage"][fault] = "forged"
+        elif fault in {"scope", "generation"}:
+            row["payload"][fault] = "forged"
+        elif fault == "score":
+            row["score"] = float("nan")
+        elif fault == "duplicate":
+            store.rows *= 2
+        else:
+            row["id"] = "forged"
+        with pytest.raises(AiError, match="invalid_response"):
+>           await adapter()(store, Embeddings(), snapshot(), store.manifest, lock_held=True).retrieve("đổi trả", 1)
+                  ^^^^^^^^^
+
+tests/test_vector_retrieval.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_vector_retrieval.py:12: in adapter
+    return importlib.import_module("medusa_ai.knowledge.retrieval").VectorIndex
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge.retrieval'
+import_ = <function _gcd_import at 0x1056080e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge.retrieval'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+__________ test_fallback_requires_fresh_pin_before_and_after[network] __________
+
+code = 'network'
+
+    @pytest.mark.parametrize("code", ["network", "timeout", "upstream"])
+    async def test_fallback_requires_fresh_pin_before_and_after(code):
+        store = Store()
+        store.error = code
+>       index = adapter()(store, Embeddings(), snapshot(), store.manifest, fallback=True, lock_held=True)
+                ^^^^^^^^^
+
+tests/test_vector_retrieval.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_vector_retrieval.py:12: in adapter
+    return importlib.import_module("medusa_ai.knowledge.retrieval").VectorIndex
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge.retrieval'
+import_ = <function _gcd_import at 0x1056080e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge.retrieval'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+__________ test_fallback_requires_fresh_pin_before_and_after[timeout] __________
+
+code = 'timeout'
+
+    @pytest.mark.parametrize("code", ["network", "timeout", "upstream"])
+    async def test_fallback_requires_fresh_pin_before_and_after(code):
+        store = Store()
+        store.error = code
+>       index = adapter()(store, Embeddings(), snapshot(), store.manifest, fallback=True, lock_held=True)
+                ^^^^^^^^^
+
+tests/test_vector_retrieval.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_vector_retrieval.py:12: in adapter
+    return importlib.import_module("medusa_ai.knowledge.retrieval").VectorIndex
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge.retrieval'
+import_ = <function _gcd_import at 0x1056080e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge.retrieval'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+_________ test_fallback_requires_fresh_pin_before_and_after[upstream] __________
+
+code = 'upstream'
+
+    @pytest.mark.parametrize("code", ["network", "timeout", "upstream"])
+    async def test_fallback_requires_fresh_pin_before_and_after(code):
+        store = Store()
+        store.error = code
+>       index = adapter()(store, Embeddings(), snapshot(), store.manifest, fallback=True, lock_held=True)
+                ^^^^^^^^^
+
+tests/test_vector_retrieval.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_vector_retrieval.py:12: in adapter
+    return importlib.import_module("medusa_ai.knowledge.retrieval").VectorIndex
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge.retrieval'
+import_ = <function _gcd_import at 0x1056080e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge.retrieval'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+_______________ test_total_outage_and_corruption_cannot_fallback _______________
+
+    async def test_total_outage_and_corruption_cannot_fallback():
+        store = Store()
+        store.error = "invalid_response"
+>       index = adapter()(store, Embeddings(), snapshot(), store.manifest, fallback=True, lock_held=True)
+                ^^^^^^^^^
+
+tests/test_vector_retrieval.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_vector_retrieval.py:12: in adapter
+    return importlib.import_module("medusa_ai.knowledge.retrieval").VectorIndex
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge.retrieval'
+import_ = <function _gcd_import at 0x1056080e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge.retrieval'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+_________________ test_model_or_snapshot_mismatch_fail_closed __________________
+
+    async def test_model_or_snapshot_mismatch_fail_closed():
+        store = Store()
+        with pytest.raises(AiError, match="configuration"):
+>           adapter()(store, Embeddings(), snapshot("Đổi trả trong 30 ngày.", "v2"), store.manifest, lock_held=True)
+            ^^^^^^^^^
+
+tests/test_vector_retrieval.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_vector_retrieval.py:12: in adapter
+    return importlib.import_module("medusa_ai.knowledge.retrieval").VectorIndex
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.cache/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'medusa_ai.knowledge.retrieval'
+import_ = <function _gcd_import at 0x1056080e0>
+
+>   ???
+E   ModuleNotFoundError: No module named 'medusa_ai.knowledge.retrieval'
+
+<frozen importlib._bootstrap>:1324: ModuleNotFoundError
+_______________ test_vector_authority_is_outside_chat_and_strict _______________
+
+    def test_vector_authority_is_outside_chat_and_strict():
+        raw = envelope()
+        raw["vectorAuthority"] = {"mode": "vector", "indexGeneration": "pyidx_" + "a" * 64,
+                                  "policyGeneration": "pysnap_" + "b" * 64, "modelId": "model_v1"}
+>       assert parse(BridgeRequest, raw).vector_authority.mode == "vector"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_vector_bridge.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = <class 'medusa_ai.bridge_contracts.BridgeRequest'>
+value = {'version': 'python-medusa-v1', 'chat': {'version': 'python-chat-v1', 'message': 'Tìm áo size M', 'traceId': 'py01_tes... 'policyGeneration': 'pysnap_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'modelId': 'model_v1'}}
+code = 'invalid_output'
+
+    def parse[T: WireModel](model: type[T], value: Any, code: ErrorCode = "invalid_output") -> T:
+        try:
+            return model.model_validate(value.wire() if isinstance(value, model) else value)
+        except ValidationError:
+>           raise AiError(code) from None
+E           medusa_ai.errors.AiError: AI request failed: invalid_output
+
+src/medusa_ai/grounding.py:28: AiError
+__________ test_async_runtime_factory_is_awaited_with_lease_deadline ___________
+
+    def test_async_runtime_factory_is_awaited_with_lease_deadline():
+        calls = []
+    
+        async def factory(request):
+            calls.append(request.authority.lease_id)
+            return make_runtime()
+    
+        with TestClient(create_app(TOKEN, bridge_runtime_factory=factory)) as client:
+            response = client.post("/internal/v1/medusa-chat", json=envelope(),
+                                   headers={"Authorization": f"Bearer {TOKEN}"})
+>           assert response.status_code == 200
+E           assert 503 == 200
+E            +  where 503 = <Response [503 Service Unavailable]>.status_code
+
+tests/test_vector_bridge.py:33: AssertionError
+=============================== warnings summary ===============================
+tests/test_vector_bridge.py::test_async_runtime_factory_is_awaited_with_lease_deadline
+  /Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/src/medusa_ai/api.py:84: RuntimeWarning: coroutine 'test_async_runtime_factory_is_awaited_with_lease_deadline.<locals>.factory' was never awaited
+    return await handle(request, True)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_vector_retrieval.py::test_vector_retrieval_validates_pin_and_authoritative_text
+FAILED tests/test_vector_retrieval.py::test_vector_cannot_return_corrupt_or_unscoped_points[text]
+FAILED tests/test_vector_retrieval.py::test_vector_cannot_return_corrupt_or_unscoped_points[version]
+FAILED tests/test_vector_retrieval.py::test_vector_cannot_return_corrupt_or_unscoped_points[id]
+FAILED tests/test_vector_retrieval.py::test_vector_cannot_return_corrupt_or_unscoped_points[scope]
+FAILED tests/test_vector_retrieval.py::test_vector_cannot_return_corrupt_or_unscoped_points[generation]
+FAILED tests/test_vector_retrieval.py::test_vector_cannot_return_corrupt_or_unscoped_points[score]
+FAILED tests/test_vector_retrieval.py::test_vector_cannot_return_corrupt_or_unscoped_points[duplicate]
+FAILED tests/test_vector_retrieval.py::test_fallback_requires_fresh_pin_before_and_after[network]
+FAILED tests/test_vector_retrieval.py::test_fallback_requires_fresh_pin_before_and_after[timeout]
+FAILED tests/test_vector_retrieval.py::test_fallback_requires_fresh_pin_before_and_after[upstream]
+FAILED tests/test_vector_retrieval.py::test_total_outage_and_corruption_cannot_fallback
+FAILED tests/test_vector_retrieval.py::test_model_or_snapshot_mismatch_fail_closed
+FAILED tests/test_vector_bridge.py::test_vector_authority_is_outside_chat_and_strict
+FAILED tests/test_vector_bridge.py::test_async_runtime_factory_is_awaited_with_lease_deadline
+15 failed, 1 warning in 0.33s

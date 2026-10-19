@@ -1,0 +1,5 @@
+{
+  "previousAttempt": "restart-20261014-111110",
+  "repair": "same pinned ClickHouse image digest re-pulled after truncated binary; previous namespace cleaned",
+  "sourceChanged": false
+}

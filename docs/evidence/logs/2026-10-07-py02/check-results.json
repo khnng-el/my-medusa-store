@@ -1,0 +1,983 @@
+[
+  {
+    "label": "python-bridge-red",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "pytest",
+      "tests/test_bridge.py",
+      "-q"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 1.0347167500003707
+  },
+  {
+    "label": "ts-lease-red",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit",
+      "--",
+      "python-bridge.unit.spec.ts"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 1.389396750000742
+  },
+  {
+    "label": "ts-lease-green",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit",
+      "--",
+      "python-bridge.unit.spec.ts"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 1.665666125001735
+  },
+  {
+    "label": "python-bridge-green",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "pytest",
+      "tests/test_bridge.py",
+      "tests/test_api.py",
+      "-q"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 1.0723403750016587
+  },
+  {
+    "label": "python-handoff-red",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "pytest",
+      "tests/test_handoff.py",
+      "-q"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 0.7804052079991379
+  },
+  {
+    "label": "python-handoff-green",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "pytest",
+      "-q"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 1.154444917003275
+  },
+  {
+    "label": "ts-client-red",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit",
+      "--",
+      "python-client.unit.spec.ts"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 1.2558134159990004
+  },
+  {
+    "label": "ts-client-green",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit",
+      "--",
+      "python-client.unit.spec.ts"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 1.8819777499993506
+  },
+  {
+    "label": "integration-red-retry",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:pipeline",
+      "python-bridge"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 2.332828957998572
+  },
+  {
+    "label": "integration-first",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:pipeline",
+      "python-bridge"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 9.909811958001228
+  },
+  {
+    "label": "python-style-first",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "ruff",
+      "check",
+      "."
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 0.27999220899801003
+  },
+  {
+    "label": "python-types-first",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "mypy"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 1.0514827499973762
+  },
+  {
+    "label": "ts-types-first",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "exec",
+      "tsc",
+      "--noEmit"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 4.88203812500069
+  },
+  {
+    "label": "ts-expiry-red",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit",
+      "--",
+      "python-bridge.unit.spec.ts"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 1.8061724589970254
+  },
+  {
+    "label": "python-format",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "ruff",
+      "check",
+      ".",
+      "--fix"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.18313095799749135
+  },
+  {
+    "label": "integration-expiry-repair",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:pipeline",
+      "python-bridge"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 7.507469167001545
+  },
+  {
+    "label": "integration-registry-repair",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:pipeline",
+      "python-bridge"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 8.999524584000028
+  },
+  {
+    "label": "python-format-all",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "ruff",
+      "format",
+      "."
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.1499673750004149
+  },
+  {
+    "label": "ts-lint-first",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "lint"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 1.5839003329965635
+  },
+  {
+    "label": "integration-module-registry",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:pipeline",
+      "python-bridge"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 7.763913666000008
+  },
+  {
+    "label": "python-static-repaired",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "mypy"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.6999919169975328
+  },
+  {
+    "label": "ts-lease-client-repaired",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit",
+      "--",
+      "python-bridge.unit.spec.ts",
+      "python-client.unit.spec.ts"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 1.6714536669969675
+  },
+  {
+    "label": "ts-json-boundary-red",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit",
+      "--",
+      "python-bridge.unit.spec.ts"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 1.8271601669985102
+  },
+  {
+    "label": "integration-json-repair",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:pipeline",
+      "python-bridge"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 8.085813083001995
+  },
+  {
+    "label": "ts-id-quantity-red",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit",
+      "--",
+      "python-bridge.unit.spec.ts"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 1.8483962919999612
+  },
+  {
+    "label": "python-id-quantity-red",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "pytest",
+      "tests/test_bridge.py",
+      "-q"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 0.8101077920000535
+  },
+  {
+    "label": "integration-id-auth-red",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:pipeline",
+      "python-bridge"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 8.597533750002185
+  },
+  {
+    "label": "python-transport-expanded",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "pytest",
+      "-q"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 1.0956443329996546
+  },
+  {
+    "label": "ts-regression",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 11.912966166000842
+  },
+  {
+    "label": "integration-auth-repaired",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:pipeline",
+      "python-bridge"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 9.103125333000207
+  },
+  {
+    "label": "python-tests-repaired",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "pytest",
+      "-q"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 1.496216083996842
+  },
+  {
+    "label": "ts-lint-repaired",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "lint"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 1.8496187920027296
+  },
+  {
+    "label": "ts-types-repaired",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "exec",
+      "tsc",
+      "--noEmit"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 4.033169624999573
+  },
+  {
+    "label": "python-style-fix-final",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "ruff",
+      "check",
+      ".",
+      "--fix"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.20539287499923375
+  },
+  {
+    "label": "integration-final",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:pipeline",
+      "python-bridge"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 9.48738770899945
+  },
+  {
+    "label": "session-db-regression",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:modules"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 6.130198250000831
+  },
+  {
+    "label": "session-http-regression",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:http"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 11.763128540998878
+  },
+  {
+    "label": "python-token-red",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "pytest",
+      "tests/test_api.py",
+      "-q"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 1.1184233749991108
+  },
+  {
+    "label": "dev-and-cleanup-audit",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "docs/evidence/logs/2026-10-07-py02/db-audit.py"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 0.20802399999956833
+  },
+  {
+    "label": "python-format-release",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "ruff",
+      "format",
+      "."
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.12369983299868181
+  },
+  {
+    "label": "python-ruff-release",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "ruff",
+      "check",
+      "."
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.05098350000116625
+  },
+  {
+    "label": "python-build-release",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "build",
+      "--offline",
+      "--out-dir",
+      "/private/tmp/medusa-ai-py02-dist"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.5467837910000526
+  },
+  {
+    "label": "python-mypy-release",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "mypy"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.8049695830013661
+  },
+  {
+    "label": "python-tests-release",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "pytest",
+      "-q"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 1.2311198339994007
+  },
+  {
+    "label": "owned-module-db-cleanup",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "docs/evidence/logs/2026-10-07-py02/cleanup-owned-module-db.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.466963458002283
+  },
+  {
+    "label": "db-audit-final",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "docs/evidence/logs/2026-10-07-py02/db-audit.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.1789898329989228
+  },
+  {
+    "label": "python-plan-bounds-red",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "pytest",
+      "tests/test_handoff.py",
+      "-q"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 0.8055261250010517
+  },
+  {
+    "label": "python-final-format",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "ruff",
+      "format",
+      "."
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.06740695899861748
+  },
+  {
+    "label": "python-ruff-completion",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "ruff",
+      "check",
+      "."
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.05763608400229714
+  },
+  {
+    "label": "python-build-completion",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "build",
+      "--offline",
+      "--out-dir",
+      "/private/tmp/medusa-ai-py02-dist-completion"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.536551375000272
+  },
+  {
+    "label": "python-mypy-completion",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "mypy"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.7256433750008
+  },
+  {
+    "label": "python-tests-completion",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "UV_CACHE_DIR=/private/tmp/medusa-ai-uv-cache",
+      "UV_PYTHON_INSTALL_DIR=/private/tmp/medusa-ai-python",
+      "uv",
+      "run",
+      "--frozen",
+      "pytest",
+      "-q"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 1.056427834002534
+  },
+  {
+    "label": "integration-completion",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:pipeline",
+      "python-bridge"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 11.617776792001678
+  },
+  {
+    "label": "tracked-whitespace-completion",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store",
+    "command": [
+      "rtk",
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.13644866699905833
+  },
+  {
+    "label": "docs-qa-completion",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "docs/evidence/logs/2026-10-07-py02/docs-qa.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.16340354199928697
+  },
+  {
+    "label": "ts-lint-completion",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "lint"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 2.380148415999429
+  },
+  {
+    "label": "ts-types-completion",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "exec",
+      "tsc",
+      "--noEmit"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 5.415600666998216
+  },
+  {
+    "label": "final-source-package-process-audit",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store",
+    "command": [
+      "rtk",
+      "proxy",
+      "apps/ai-service/.venv/bin/python",
+      "docs/evidence/logs/2026-10-07-py02/final-audit.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.13947512499726145
+  },
+  {
+    "label": "db-cleanup-completion",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "docs/evidence/logs/2026-10-07-py02/db-audit.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.21234937500048545
+  },
+  {
+    "label": "docs-qa-completion",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "docs/evidence/logs/2026-10-07-py02/docs-qa.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.109051792001992
+  },
+  {
+    "label": "final-source-package-process-audit",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store",
+    "command": [
+      "rtk",
+      "proxy",
+      "apps/ai-service/.venv/bin/python",
+      "docs/evidence/logs/2026-10-07-py02/final-audit.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.09508054199977778
+  }
+]

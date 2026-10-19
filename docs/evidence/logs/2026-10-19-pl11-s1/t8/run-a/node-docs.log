@@ -1,0 +1,8 @@
+::group::docs-links
+docs links: 196 files, 0 broken
+::endgroup::
+STEP name=docs-links exit=0 secs=1
+::group::secret-scan
+secret scan: 2851 files, 0 findings
+::endgroup::
+STEP name=secret-scan exit=0 secs=0

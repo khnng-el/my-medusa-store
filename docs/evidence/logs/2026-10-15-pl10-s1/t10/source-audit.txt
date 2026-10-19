@@ -1,0 +1,44 @@
+## PL10-S1 source/config files (this task)
+ok .dockerignore
+ok apps/ai-service/Dockerfile
+ok apps/ai-service/.dockerignore
+ok apps/backend/Dockerfile
+ok apps/backend/package.json
+ok apps/ai-service/src/medusa_ai/production.py
+ok apps/ai-service/tests/test_production.py
+ok apps/backend/src/api/middlewares.ts
+ok apps/backend/src/api/store/ai/session-http.ts
+ok apps/backend/src/api/store/ai/turn-http.ts
+ok apps/backend/src/api/internal/ai/v1/ready/route.ts
+ok apps/backend/src/lib/ai/readiness.ts
+ok apps/backend/src/lib/ai/staging-guard.ts
+ok apps/backend/src/lib/ai/public-turn/shared-admission.ts
+ok apps/backend/src/lib/ai/public-turn/client-ip.ts
+ok apps/backend/src/lib/ai/public-turn/admission-gate.ts
+ok apps/backend/src/scripts/staging-fixture.ts
+infra/staging:
+admission-check.cjs
+apply-fixture.sh
+compose.scripted.yaml
+compose.yaml
+fault-drill.py
+gateway
+gateway-check.py
+http-check.py
+mark-db.sh
+ready.sh
+scripted_provider_app.py
+sidecar.sh
+staging.env.template
+turn-check.py
+
+infra/staging/gateway:
+Caddyfile
+## off-limits checks
+migrations touched: 0
+.env files changed/new (non-template): 0
+python pyproject/uv.lock: untracked files (whole app is untracked), mtime 09/10/2026, not modified by PL10-S1 (no Python dependency added)
+lockfile: pnpm-lock.yaml modified only via 'pnpm add ioredis@5.11.1' (already dirty before this task)
+files changed by 'git diff --stat' for this task's tracked edits:
+ apps/backend/package.json | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)

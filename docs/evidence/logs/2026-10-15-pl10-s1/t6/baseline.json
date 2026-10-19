@@ -1,0 +1,17 @@
+{
+  "oversized_body_64KB+": 413,
+  "oversized_header_20KB": 431,
+  "slow_header_closed_after_s": 5.0,
+  "slow_header_reply": "closed",
+  "slow_body_closed_after_s": 10.0,
+  "slow_body_reply": 401,
+  "plain_http": "400",
+  "tls1_1_rejected": true,
+  "route /health": "200",
+  "route /internal/ai/v1/ready": "404",
+  "route /app": "404",
+  "route /admin/users": "404",
+  "route /store/ai/sessions": "401",
+  "server_header_hidden": true,
+  "hsts": false
+}

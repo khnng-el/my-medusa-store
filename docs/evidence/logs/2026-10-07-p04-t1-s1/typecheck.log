@@ -1,0 +1,4 @@
+integration-tests/ai-pipeline/foundation.spec.ts(22,22): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string | URL'.
+  Type 'undefined' is not assignable to type 'string | URL'.
+integration-tests/ai-pipeline/foundation.spec.ts(34,19): error TS2554: Expected 1-3 arguments, but got 0.
+integration-tests/ai-pipeline/foundation.spec.ts(34,51): error TS2554: Expected 1-3 arguments, but got 0.

@@ -1,0 +1,9 @@
+{
+  "removedOwnedCopy": "/private/tmp/medusa-pl08-s1-next-2HkSVR",
+  "creationTimeUTC": "2026-10-13T04:07:17.160352+00:00",
+  "fixtureDatabase": "medusa_ai_test_p04_20261013040710_52f65098",
+  "packageAndDependencySymlinkOwnershipVerified": true,
+  "noEnvFiles": true,
+  "noProcessCwdReferences": true,
+  "reason": "early180s runner timeout interrupted finally"
+}

@@ -1,0 +1,24 @@
+{
+  "ledgerEntriesBeforeThisAudit": 32,
+  "retainedExpectedFailures": {
+    "advisor-red": 1,
+    "typecheck-first": 2,
+    "unit-regression-first": 1,
+    "runner-red": 1
+  },
+  "currentSourceFilesVerified": 117,
+  "markdownFilesHashed": 84,
+  "evidenceHelpersHashed": 4,
+  "unitTests": 375,
+  "integrationCounts": {
+    "advisor-integration-first": 15,
+    "product-regression": 23,
+    "adapters-regression": 21,
+    "foundation-regression": 4,
+    "combined-source-acceptance": 16,
+    "knowledge-regression": 19
+  },
+  "devCatalogEmpty": true,
+  "testResourcesEmpty": true,
+  "commitPushReset": false
+}

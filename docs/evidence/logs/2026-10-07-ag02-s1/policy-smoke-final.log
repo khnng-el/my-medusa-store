@@ -1,0 +1,5 @@
+
+> @dtc/backend@0.0.1 ai:policy-smoke /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> ts-node --project tsconfig.json --transpile-only src/scripts/ai-policy-smoke.ts
+
+{"runId":"p03-policy-offline-20261007070543660","scenarios":3,"hardConstraintPassCases":3,"errorCases":0,"overallTaskSuccess":null,"semanticAudit":"pending","costUsd":null,"providerKind":"scripted-offline","heldOutExecuted":false,"outputDir":"/Users/ngockhanh/Documents/my-medusa-store/ai-evals/runs/p03-policy-offline-20261007070543660"}

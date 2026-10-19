@@ -1,0 +1,9 @@
+{
+  "project": "medusa-pl09-s1-5f321476",
+  "residual": {
+    "containers": [],
+    "volumes": [],
+    "networks": []
+  },
+  "ownedStateRemoved": true
+}

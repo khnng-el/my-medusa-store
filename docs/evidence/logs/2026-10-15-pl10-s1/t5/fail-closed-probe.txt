@@ -1,0 +1,5 @@
+### redis stopped
+{"status":"unavailable","ms":503}
+{"status":"unavailable","ms":503}
+### redis started
+{"status":"ok","ms":10}

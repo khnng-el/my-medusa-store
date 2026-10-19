@@ -1,0 +1,18 @@
+ Container pl10s1t41017-postgres-1 Stopped 
+ Container pl10s1t41017-postgres-1 Removing 
+ Container pl10s1t41017-postgres-1 Removed 
+ Volume pl10s1t41017_caddy-data Removing 
+ Volume pl10s1t41017_redis Removing 
+ Volume pl10s1t41017_qdrant Removing 
+ Volume pl10s1t41017_pg Removing 
+ Network pl10s1t41017_internal Removing 
+ Network pl10s1t41017_edge Removing 
+ Volume pl10s1t41017_redis Removed 
+ Volume pl10s1t41017_pg Removed 
+ Volume pl10s1t41017_qdrant Removed 
+ Volume pl10s1t41017_caddy-data Removed 
+ Network pl10s1t41017_edge Removed 
+ Network pl10s1t41017_internal Removed 
+5
+Total:	0B
+ls: /private/tmp/claude-501/-Users-ngockhanh-Documents-my-medusa-store/86c7094d-2da6-4af7-9c76-8df4d141b800/scratchpad/pl10s1-state: No such file or directory

@@ -1,0 +1,237 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.29kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 2.8s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#3 resolve docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e 0.0s done
+#3 sha256:c3fba84503b044ce5cd182dd0150892f3b0eff1350c4c5d7f5ca2066da594550 0B / 13.13MB 0.2s
+#3 sha256:c3fba84503b044ce5cd182dd0150892f3b0eff1350c4c5d7f5ca2066da594550 9.44MB / 13.13MB 0.5s
+#3 sha256:c3fba84503b044ce5cd182dd0150892f3b0eff1350c4c5d7f5ca2066da594550 13.13MB / 13.13MB 0.5s done
+#3 extracting sha256:c3fba84503b044ce5cd182dd0150892f3b0eff1350c4c5d7f5ca2066da594550 0.1s done
+#3 DONE 0.6s
+
+#4 [internal] load metadata for docker.io/library/node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+#4 DONE 1.5s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 262B done
+#5 DONE 0.0s
+
+#6 [build  1/11] FROM docker.io/library/node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+#6 resolve docker.io/library/node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392 done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 1.86MB 0.1s done
+#7 DONE 0.1s
+
+#8 [runtime 2/4] RUN useradd --system --uid 10002 --create-home --shell /usr/sbin/nologin medusa
+#8 0.158 useradd warning: medusa's uid 10002 is greater than SYS_UID_MAX 999
+#8 DONE 0.2s
+
+#9 [build  2/11] RUN corepack enable && corepack prepare pnpm@10.11.1 --activate
+#9 ...
+
+#10 [runtime 3/4] WORKDIR /app
+#10 DONE 0.0s
+
+#9 [build  2/11] RUN corepack enable && corepack prepare pnpm@10.11.1 --activate
+#9 0.214 Preparing pnpm@10.11.1 for immediate activation...
+#9 DONE 1.3s
+
+#11 [build  3/11] WORKDIR /repo
+#11 DONE 0.0s
+
+#12 [build  4/11] COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+#12 DONE 0.0s
+
+#13 [build  5/11] COPY apps/backend/package.json apps/backend/package.json
+#13 DONE 0.0s
+
+#14 [build  6/11] RUN mkdir -p apps/storefront
+#14 DONE 0.1s
+
+#15 [build  7/11] COPY apps/storefront/package.json apps/storefront/package.json
+#15 DONE 0.0s
+
+#16 [build  8/11] RUN pnpm install --frozen-lockfile --filter @dtc/backend...
+#16 0.348 Lockfile is up to date, resolution step is skipped
+#16 0.383 Progress: resolved 1, reused 0, downloaded 0, added 0
+#16 0.477 .                                        |    +1268 ++++++++++++++++++++++++++++
+#16 1.385 Progress: resolved 1268, reused 0, downloaded 67, added 67
+#16 2.385 Progress: resolved 1268, reused 0, downloaded 120, added 120
+#16 3.386 Progress: resolved 1268, reused 0, downloaded 258, added 261
+#16 4.387 Progress: resolved 1268, reused 0, downloaded 386, added 389
+#16 5.388 Progress: resolved 1268, reused 0, downloaded 578, added 580
+#16 6.388 Progress: resolved 1268, reused 0, downloaded 658, added 661
+#16 7.390 Progress: resolved 1268, reused 0, downloaded 761, added 764
+#16 8.389 Progress: resolved 1268, reused 0, downloaded 882, added 884
+#16 9.390 Progress: resolved 1268, reused 0, downloaded 935, added 938
+#16 10.39 Progress: resolved 1268, reused 0, downloaded 1130, added 1133
+#16 11.39 Progress: resolved 1268, reused 0, downloaded 1259, added 1261
+#16 12.39 Progress: resolved 1268, reused 0, downloaded 1264, added 1267
+#16 12.64 Progress: resolved 1268, reused 0, downloaded 1265, added 1268, done
+#16 13.55 Done in 13.4s using pnpm v10.11.1
+#16 DONE 15.5s
+
+#17 [build  9/11] COPY apps/backend apps/backend
+#17 DONE 0.5s
+
+#18 [build 10/11] RUN cd apps/backend && pnpm run build
+#18 0.266 
+#18 0.266 > @dtc/backend@0.0.1 build /repo/apps/backend
+#18 0.266 > medusa build
+#18 0.266 
+#18 0.974 [32minfo[39m:    redisUrl not found. A fake redis instance will be used.
+#18 0.985 [32minfo[39m:    Generating types...
+#18 0.986 [32minfo[39m:    No link to load from /repo/node_modules/.pnpm/@medusajs+draft-order@2.19.0_@medusajs+admin-sdk@2.19.0_@medusajs+cli@2.19.0_@types+nod_ab547186112aa2cacb92323532778ff2/node_modules/@medusajs/draft-order/.medusa/server/src/links. skipped.
+#18 1.351 [32minfo[39m:    Types generated successfully
+#18 1.413 [32minfo[39m:    Linting project...
+#18 2.182 [32minfo[39m:    Starting build...
+#18 2.338 [32minfo[39m:    Compiling backend source...
+#18 2.338 [32minfo[39m:    Removing existing ".medusa/server" folder
+#18 6.810 [32minfo[39m:    Compiling frontend source...
+#18 7.037 [32minfo[39m:    Backend build completed successfully (4.70s)
+#18 15.39 [32minfo[39m:    Frontend build completed successfully (13.04s)
+#18 DONE 15.5s
+
+#19 [build 11/11] RUN cd apps/backend/.medusa/server && pnpm install --prod --ignore-workspace --no-frozen-lockfile
+#19 1.577 Progress: resolved 1, reused 0, downloaded 0, added 0
+#19 2.578 Progress: resolved 84, reused 73, downloaded 8, added 0
+#19 3.580 Progress: resolved 130, reused 115, downloaded 15, added 0
+#19 4.584 Progress: resolved 157, reused 141, downloaded 15, added 0
+#19 5.584 Progress: resolved 294, reused 240, downloaded 21, added 0
+#19 6.604 Progress: resolved 439, reused 372, downloaded 33, added 0
+#19 7.605 Progress: resolved 585, reused 498, downloaded 49, added 0
+#19 8.606 Progress: resolved 797, reused 649, downloaded 60, added 0
+#19 9.606 Progress: resolved 988, reused 812, downloaded 90, added 0
+#19 10.61 Progress: resolved 1267, reused 1060, downloaded 118, added 0
+#19 11.21  WARN  6 deprecated subdependencies found: boolean@3.2.0, cron-parser@4.9.0, glob@7.2.3, inflight@1.0.6, lodash.isequal@4.5.0, uuid@9.0.1
+#19 11.24 Packages: +1040
+#19 11.24 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#19 11.61 Progress: resolved 1281, reused 1071, downloaded 125, added 5
+#19 12.61 Progress: resolved 1281, reused 1071, downloaded 125, added 19
+#19 13.62 Progress: resolved 1281, reused 1071, downloaded 125, added 56
+#19 14.62 Progress: resolved 1281, reused 1071, downloaded 125, added 238
+#19 15.62 Progress: resolved 1281, reused 1071, downloaded 125, added 319
+#19 16.62 Progress: resolved 1281, reused 1071, downloaded 125, added 343
+#19 17.62 Progress: resolved 1281, reused 1071, downloaded 125, added 352
+#19 18.62 Progress: resolved 1281, reused 1071, downloaded 125, added 368
+#19 19.62 Progress: resolved 1281, reused 1071, downloaded 125, added 371
+#19 20.62 Progress: resolved 1281, reused 1071, downloaded 125, added 395
+#19 21.62 Progress: resolved 1281, reused 1071, downloaded 125, added 432
+#19 22.62 Progress: resolved 1281, reused 1071, downloaded 125, added 453
+#19 23.63 Progress: resolved 1281, reused 1071, downloaded 125, added 478
+#19 24.63 Progress: resolved 1281, reused 1071, downloaded 125, added 485
+#19 25.63 Progress: resolved 1281, reused 1071, downloaded 125, added 536
+#19 26.63 Progress: resolved 1281, reused 1071, downloaded 125, added 564
+#19 27.63 Progress: resolved 1281, reused 1071, downloaded 125, added 587
+#19 28.63 Progress: resolved 1281, reused 1071, downloaded 125, added 590
+#19 29.63 Progress: resolved 1281, reused 1071, downloaded 125, added 625
+#19 30.63 Progress: resolved 1281, reused 1071, downloaded 125, added 665
+#19 31.63 Progress: resolved 1281, reused 1071, downloaded 125, added 667
+#19 32.64 Progress: resolved 1281, reused 1071, downloaded 125, added 670
+#19 33.64 Progress: resolved 1281, reused 1071, downloaded 125, added 673
+#19 35.07 Progress: resolved 1281, reused 1071, downloaded 125, added 674
+#19 36.07 Progress: resolved 1281, reused 1071, downloaded 125, added 689
+#19 37.07 Progress: resolved 1281, reused 1071, downloaded 125, added 690
+#19 38.07 Progress: resolved 1281, reused 1071, downloaded 125, added 694
+#19 39.09 Progress: resolved 1281, reused 1071, downloaded 125, added 699
+#19 40.09 Progress: resolved 1281, reused 1071, downloaded 125, added 717
+#19 41.09 Progress: resolved 1281, reused 1071, downloaded 125, added 724
+#19 42.09 Progress: resolved 1281, reused 1071, downloaded 125, added 725
+#19 43.45 Progress: resolved 1281, reused 1071, downloaded 125, added 726
+#19 44.45 Progress: resolved 1281, reused 1071, downloaded 125, added 736
+#19 45.46 Progress: resolved 1281, reused 1071, downloaded 125, added 752
+#19 46.46 Progress: resolved 1281, reused 1071, downloaded 125, added 754
+#19 49.26 Progress: resolved 1281, reused 1071, downloaded 125, added 755
+#19 50.26 Progress: resolved 1281, reused 1071, downloaded 125, added 771
+#19 51.26 Progress: resolved 1281, reused 1071, downloaded 125, added 785
+#19 52.26 Progress: resolved 1281, reused 1071, downloaded 125, added 789
+#19 53.26 Progress: resolved 1281, reused 1071, downloaded 125, added 800
+#19 55.61 Progress: resolved 1281, reused 1071, downloaded 125, added 801
+#19 56.61 Progress: resolved 1281, reused 1071, downloaded 125, added 803
+#19 57.61 Progress: resolved 1281, reused 1071, downloaded 125, added 812
+#19 58.61 Progress: resolved 1281, reused 1071, downloaded 125, added 818
+#19 59.62 Progress: resolved 1281, reused 1071, downloaded 125, added 826
+#19 60.62 Progress: resolved 1281, reused 1071, downloaded 125, added 828
+#19 61.62 Progress: resolved 1281, reused 1071, downloaded 125, added 829
+#19 62.62 Progress: resolved 1281, reused 1071, downloaded 125, added 847
+#19 63.62 Progress: resolved 1281, reused 1071, downloaded 125, added 854
+#19 64.62 Progress: resolved 1281, reused 1071, downloaded 125, added 875
+#19 65.62 Progress: resolved 1281, reused 1071, downloaded 125, added 885
+#19 66.63 Progress: resolved 1281, reused 1071, downloaded 125, added 945
+#19 67.63 Progress: resolved 1281, reused 1071, downloaded 125, added 972
+#19 68.63 Progress: resolved 1281, reused 1071, downloaded 125, added 1003
+#19 69.63 Progress: resolved 1281, reused 1071, downloaded 125, added 1008
+#19 70.63 Progress: resolved 1281, reused 1071, downloaded 125, added 1012
+#19 71.63 Progress: resolved 1281, reused 1071, downloaded 125, added 1015
+#19 72.63 Progress: resolved 1281, reused 1071, downloaded 125, added 1018
+#19 73.63 Progress: resolved 1281, reused 1071, downloaded 125, added 1020
+#19 74.63 Progress: resolved 1281, reused 1071, downloaded 125, added 1021
+#19 75.64 Progress: resolved 1281, reused 1071, downloaded 125, added 1035
+#19 76.64 Progress: resolved 1281, reused 1071, downloaded 125, added 1037
+#19 77.64 Progress: resolved 1281, reused 1071, downloaded 125, added 1038
+#19 78.64 Progress: resolved 1281, reused 1071, downloaded 125, added 1039
+#19 85.58 Progress: resolved 1281, reused 1071, downloaded 125, added 1040
+#19 85.58 Progress: resolved 1281, reused 1071, downloaded 125, added 1040, done
+#19 86.26  WARN  Issues with peer dependencies found
+#19 86.26 .
+#19 86.26 └─┬ @medusajs/medusa 2.19.0
+#19 86.26   └─┬ @medusajs/admin-bundler 2.19.0
+#19 86.26     └─┬ @medusajs/admin-vite-plugin 2.19.0
+#19 86.26       └─┬ fdir 6.1.1
+#19 86.26         └── ✕ unmet peer picomatch@3.x: found 4.0.7
+#19 86.26 
+#19 86.26 dependencies:
+#19 86.26 + @huggingface/transformers 3.8.1 (4.3.1 is available)
+#19 86.26 + @medusajs/admin-sdk 2.19.0 (2.21.2 is available)
+#19 86.26 + @medusajs/admin-shared 2.19.0 (2.21.2 is available)
+#19 86.26 + @medusajs/caching 2.19.0 (2.21.2 is available)
+#19 86.26 + @medusajs/cli 2.19.0 (2.21.2 is available)
+#19 86.26 + @medusajs/dashboard 2.19.0 (2.21.2 is available)
+#19 86.26 + @medusajs/draft-order 2.19.0 (2.21.2 is available)
+#19 86.26 + @medusajs/framework 2.19.0 (2.21.2 is available)
+#19 86.26 + @medusajs/medusa 2.19.0 (2.21.2 is available)
+#19 86.26 + @medusajs/ui 4.2.1 (4.2.6 is available)
+#19 86.26 + @tanstack/react-query 5.64.2 (5.104.2 is available)
+#19 86.26 + ioredis 5.11.1 (6.0.0 is available)
+#19 86.26 + react-i18next 13.5.0 (17.0.16 is available)
+#19 86.26 + react-router-dom 7.18.2 (7.18.4 is available)
+#19 86.26 + zod 4.2.0 (4.6.7 is available)
+#19 86.26 
+#19 86.26 devDependencies: skipped
+#19 86.26 
+#19 86.26 ╭ Warning ─────────────────────────────────────────────────────────────────────╮
+#19 86.26 │                                                                              │
+#19 86.26 │   Ignored build scripts: @medusajs/telemetry, esbuild, msgpackr-extract,     │
+#19 86.26 │   onnxruntime-node, protobufjs, sharp.                                       │
+#19 86.26 │   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+#19 86.26 │   to run scripts.                                                            │
+#19 86.26 │                                                                              │
+#19 86.26 ╰──────────────────────────────────────────────────────────────────────────────╯
+#19 86.26 
+#19 86.29 Done in 1m 25.2s using pnpm v10.11.1
+#19 DONE 86.7s
+
+#20 [runtime 4/4] COPY --from=build --chown=10002:10002 /repo/apps/backend/.medusa/server /app
+#20 DONE 5.2s
+
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 15.3s done
+#21 exporting manifest sha256:c0be8287fec283651e2f58da943ecb5b16956d185373d382a11580709e4622b6 done
+#21 exporting config sha256:310752a859ea33869899bd8836cf3d0b9835fd9a76d9d4cc06458728a3590630 done
+#21 exporting attestation manifest sha256:4ad94dfbf8782eaa608ce58d714c0579209c54676bde3ededf372d4b13da7312 done
+#21 exporting manifest list sha256:a7eac34ac99b7d61dbf8ec103fcf37e39133092801b3fccafa5a14f0bdd74ff3 done
+#21 naming to docker.io/pl10s1/backend:staging done
+#21 unpacking to docker.io/pl10s1/backend:staging
+#21 unpacking to docker.io/pl10s1/backend:staging 6.1s done
+#21 DONE 21.5s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/3nwksae8y90ht5tvqcsvl3oy8

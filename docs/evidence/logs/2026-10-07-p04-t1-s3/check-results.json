@@ -1,0 +1,135 @@
+{
+  "date": "2026-10-07",
+  "phase": "P04-T1-S3 / AG-01 engineering",
+  "checks": [
+    {
+      "check": "baseline-unit",
+      "exitCode": 0,
+      "log": "baseline-unit.log",
+      "passedTests": 230,
+      "suites": 18
+    },
+    {
+      "check": "allowlist-red",
+      "exitCode": 1,
+      "log": "allowlist-red.log",
+      "suites": 1,
+      "failedTests": 1,
+      "passedTests": 28
+    },
+    {
+      "check": "types-red",
+      "exitCode": 0,
+      "log": "types-red.log"
+    },
+    {
+      "check": "product-red",
+      "exitCode": 1,
+      "log": "product-red.log",
+      "suites": 1,
+      "database": "medusa_ai_test_p04_20261007035846_370c94dd",
+      "failedTests": 23
+    },
+    {
+      "check": "product-first",
+      "exitCode": 0,
+      "log": "product-first.log",
+      "passedTests": 23,
+      "suites": 1,
+      "database": "medusa_ai_test_p04_20261007035921_fe97e3c8"
+    },
+    {
+      "check": "typecheck-first",
+      "exitCode": 0,
+      "log": "typecheck-first.log"
+    },
+    {
+      "check": "lint-first",
+      "exitCode": 0,
+      "log": "lint-first.log"
+    },
+    {
+      "check": "unit-final",
+      "exitCode": 0,
+      "log": "unit-final.log",
+      "passedTests": 231,
+      "suites": 18
+    },
+    {
+      "check": "adapters-regression",
+      "exitCode": 0,
+      "log": "adapters-regression.log",
+      "passedTests": 21,
+      "suites": 1,
+      "database": "medusa_ai_test_p04_20261007040003_02e64ba4"
+    },
+    {
+      "check": "foundation-regression",
+      "exitCode": 0,
+      "log": "foundation-regression.log",
+      "passedTests": 4,
+      "suites": 1,
+      "database": "medusa_ai_test_p04_20261007040003_90f9c3f7"
+    },
+    {
+      "check": "dev-counts",
+      "exitCode": 0,
+      "log": "dev-counts.log"
+    },
+    {
+      "check": "test-db-cleanup",
+      "exitCode": 0,
+      "log": "test-db-cleanup.log"
+    },
+    {
+      "check": "node-check-safety",
+      "exitCode": 0,
+      "evidence": "Tool output after product registration"
+    },
+    {
+      "check": "node-check-runner",
+      "exitCode": 0,
+      "evidence": "Tool output unchanged runner"
+    },
+    {
+      "check": "trace-extraction-and-sanitization",
+      "exitCode": 0,
+      "records": 24,
+      "successRecords": 15,
+      "expectedErrorRecords": 9,
+      "log": "acceptance-summary.json"
+    },
+    {
+      "check": "git-diff-check",
+      "exitCode": 0
+    },
+    {
+      "check": "docs-links-whitespace-hash-review",
+      "exitCode": 0,
+      "log": "docs-qa.json"
+    }
+  ],
+  "notRerun": [
+    "P03 module/process",
+    "HTTP",
+    "build",
+    "storefront",
+    "provider-live"
+  ],
+  "devAudit": {
+    "database": "medusa_ai_dev_20261005_clean",
+    "tables": 7,
+    "allCounts": 0
+  },
+  "cleanupAudit": {
+    "generatedDatabases": 4,
+    "templateSuffix": "-template",
+    "remaining": 0
+  },
+  "pending": [
+    "AG-01 live",
+    "P04 public demo fixture script",
+    "API/UI",
+    "Qdrant/LangGraph/Docker/Langfuse"
+  ]
+}

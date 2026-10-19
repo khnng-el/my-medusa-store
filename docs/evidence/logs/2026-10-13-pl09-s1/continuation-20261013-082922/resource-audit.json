@@ -1,0 +1,49 @@
+{
+  "checkedAtUnix": 1791880400.256502,
+  "database": "medusa_ai_dev_20261005_clean",
+  "mode": "SELECT-read-only",
+  "roleReadOnly": "ngockhanh:on",
+  "catalogCounts": {
+    "product": 0,
+    "product_variant": 0,
+    "region": 0,
+    "inventory_item": 0,
+    "stock_location": 0,
+    "product_category": 0,
+    "product_collection": 0
+  },
+  "residualSameDayTestDBs": [],
+  "auditedOwnedPythonPids": [
+    9129,
+    83554,
+    86710,
+    90254,
+    91447,
+    91605,
+    91737,
+    91823,
+    92238,
+    92711,
+    92969,
+    93019,
+    93041,
+    93048,
+    93883
+  ],
+  "residualOwnedPythonPids": [],
+  "residualTelemetrySignatures": [],
+  "residualExactPullPids": [],
+  "generatedCredentialStates": [],
+  "temporaryPackageCopies": [],
+  "failedCheckFixtureRemoved": true,
+  "docker": {
+    "daemonReady": false,
+    "memoryBytes": null,
+    "resourcesChecked": false,
+    "failureOperation": "info",
+    "timeoutSeconds": 10
+  },
+  "newOwnedResourcesCreated": false,
+  "imageCache": "may-remain-final-Docker-audit-pending-daemon",
+  "loopback13090Available": true
+}

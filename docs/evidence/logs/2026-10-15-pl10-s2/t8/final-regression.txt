@@ -1,0 +1,3 @@
+backend unit: 41 suites / 489 tests passed (487 at PL10-S1; +2 staging-guard cases for the pl10s1|pl10s2 namespaces)
+backend tsc --noEmit: ok; medusa lint: No lint issues found
+python: 418 passed; ruff: all checks passed; mypy strict: no issues in 47 source files (no Python production source changed in S2)

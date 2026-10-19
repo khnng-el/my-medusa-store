@@ -1,0 +1,23 @@
+## containers (project label)
+pl10s1t41017-gateway-1 Up 2 hours
+pl10s1t41017-ai-service-1 Up 2 hours (healthy)
+pl10s1t41017-backend-1 Up 2 hours (healthy)
+pl10s1t41017-postgres-1 Up 2 hours (healthy)
+pl10s1t41017-redis-1 Up 2 hours (healthy)
+pl10s1t41017-qdrant-1 Up 2 hours (healthy)
+## networks
+pl10s1t41017_edge
+pl10s1t41017_internal
+## volumes
+pl10s1t41017_caddy-data
+pl10s1t41017_pg
+pl10s1t41017_qdrant
+pl10s1t41017_redis
+## images owned
+pl10s1/backend:staging 1.56GB
+pl10s1/ai-service:staging 633MB
+node:22-bookworm-slim 349MB
+python:3.12.14-slim-bookworm 214MB
+caddy:2.10-alpine 80.1MB
+## other pl10 labels
+       6

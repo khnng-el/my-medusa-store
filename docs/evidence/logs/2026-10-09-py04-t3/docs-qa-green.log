@@ -1,0 +1,66 @@
+{
+  "markdownFiles": 122,
+  "localLinks": 1270,
+  "brokenLinks": [
+    [
+      "docs/evidence/2026-10-09-PY-04-T3.md",
+      27,
+      "logs/2026-10-09-py04-t3/docs-qa.json"
+    ],
+    [
+      "docs/implementation/sessions/2026-10-09-16-py04-t3.md",
+      27,
+      "../../evidence/logs/2026-10-09-py04-t3/docs-qa.json"
+    ]
+  ],
+  "codeFilesWhitespaceChecked": 221,
+  "trailingWhitespace": [],
+  "finalSuccessfulCommandsReviewed": [
+    "python-units-final",
+    "ts-unit-release",
+    "ruff-final",
+    "t33-mypy-green",
+    "ts-types-final-release",
+    "medusa-lint-final-release",
+    "memory-db-api-final-corrected",
+    "t33-service-green",
+    "regression-PY02",
+    "regression-PY03S1",
+    "regression-PY04T2",
+    "storage-source",
+    "storage-wheel",
+    "native-source",
+    "native-wheel",
+    "package-final",
+    "source-package-audit-final",
+    "source-audit-after-docs",
+    "db-resource-audit",
+    "dotenv-isolation-green",
+    "t32-migration-generation-green"
+  ],
+  "countsMatchRawLogs": true,
+  "defaultMemoryAndCheckpointOff": true,
+  "t3ScopedEngineeringVerified": true,
+  "nextBatchPL06S1Planned": true,
+  "currentStatusPagesReviewed": [
+    "docs/README.md",
+    "ROADMAP.md",
+    "docs/implementation/progress.md",
+    "docs/implementation/python-ai-runbook.md",
+    "docs/implementation/python-checkpoint-runbook.md",
+    "docs/implementation/python-provider-policy-runbook.md",
+    "docs/implementation/architecture.md",
+    "docs/implementation/complete-pipeline.md",
+    "apps/ai-service/README.md"
+  ],
+  "sourcePackageResourceReportsConsistent": true,
+  "dotenvFirstAttemptRecordedAndExcludedFromIsolatedAcceptance": true,
+  "possibleTemplateNamesAreNotCreationCount": true,
+  "fullCombinationLiveUIAndOperationalGatesRemainSeparate": true,
+  "review": "local scoped self-review; no independent reviewer"
+}
+Traceback (most recent call last):
+  File "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-09-py04-t3/docs-qa.py", line 152, in <module>
+    assert not broken and not whitespace
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

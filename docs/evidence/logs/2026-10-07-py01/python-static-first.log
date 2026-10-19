@@ -1,0 +1,11 @@
+src/medusa_ai/grounding.py:17: error: "T" has no attribute "wire"  [attr-defined]
+src/medusa_ai/grounding.py:81: error: "WireModel" has no attribute "version"  [attr-defined]
+src/medusa_ai/grounding.py:81: error: "WireModel" has no attribute "demo"  [attr-defined]
+src/medusa_ai/grounding.py:82: error: "WireModel" has no attribute "source_id"  [attr-defined]
+src/medusa_ai/grounding.py:84: error: "WireModel" has no attribute "source_id"  [attr-defined]
+src/medusa_ai/grounding.py:98: error: Item "None" of "str | None" has no attribute "strip"  [union-attr]
+src/medusa_ai/grounding.py:98: error: Argument 1 to "normalize_text" has incompatible type "str | None"; expected "str"  [arg-type]
+src/medusa_ai/grounding.py:121: error: Item "None" of "str | None" has no attribute "strip"  [union-attr]
+src/medusa_ai/grounding.py:122: error: Item "None" of "str | None" has no attribute "strip"  [union-attr]
+src/medusa_ai/agents/product.py:14: error: "ModelMetaclass" has no attribute "model_json_schema"  [attr-defined]
+Found 10 errors in 2 files (checked 16 source files)

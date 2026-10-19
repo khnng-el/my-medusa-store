@@ -1,0 +1,10 @@
+### backup b4 = knowledge v1 state (the 'old snapshot')
+{'ai_py_knowledge_demo_staging': 8, 'pl10s2_probe': 5} 29
+ai_py_knowledge_demo_staging 8 {'distance': 'Cosine', 'size': 384}
+pl10s2_probe 5 {'distance': 'Cosine', 'size': 4}
+### publish v2 on source (delete warranty, returns v2): preview, then swap authority file, then apply
+{"errorCode": "configuration"}
+-- readiness between swapping the authority file and re-indexing (expect not_ready: manifest mismatch)
+ai-service 503 {"status":"not_ready","checks":{"configuration":true,"policySnapshot":false,"medusaHealth":false,"vectorRuntime":false},"providerValidation":"not_probed"}
+{"errorCode": "configuration"}
+ai-service 503 {"status":"not_ready","checks":{"configuration":true,"policySnapshot":false,"medusaHealth":false,"vectorRuntime":false},"providerValidation":"not_probed"}

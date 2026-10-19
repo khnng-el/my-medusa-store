@@ -1,0 +1,114 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- retrieval-acceptance pipeline-runner
+
+FAIL src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts
+  ● retrieval benchmark acceptance › indexes all snapshot chunks rather than truncating to a lexical subset
+
+    AI request failed: invalid_input
+
+       9 | export class AiError extends MedusaError {
+      10 |   constructor(public readonly code: AiErrorCode) {
+    > 11 |     super(MedusaError.Types.INVALID_DATA, `AI request failed: ${code}`)
+         |     ^
+      12 |   }
+      13 | }
+      14 |
+
+      at new AiError (src/lib/ai/errors.ts:11:5)
+      at new Bm25Index (src/lib/ai/retrieval/bm25.ts:29:13)
+      at Object.<anonymous> (src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts:16:12)
+
+  ● retrieval benchmark acceptance › calculates multi-source recall and rank without rewarding irrelevant results
+
+    Cannot find module '../retrieval/benchmark' from 'src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts'
+
+      3 | import { e5Model } from "../knowledge/cli"
+      4 |
+    > 5 | const benchmark = () => require("../retrieval/benchmark")
+        |                         ^
+      6 | const scope = { salesChannelId: "sc_retrieval_dev", locale: "vi" as const }
+      7 |
+      8 | describe("retrieval benchmark acceptance", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts:5:25)
+      at Object.benchmark (src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts:20:12)
+
+  ● retrieval benchmark acceptance › keeps failures in positive and negative denominators and separates rejection from service failure
+
+    Cannot find module '../retrieval/benchmark' from 'src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts'
+
+      3 | import { e5Model } from "../knowledge/cli"
+      4 |
+    > 5 | const benchmark = () => require("../retrieval/benchmark")
+        |                         ^
+      6 | const scope = { salesChannelId: "sc_retrieval_dev", locale: "vi" as const }
+      7 |
+      8 | describe("retrieval benchmark acceptance", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts:5:25)
+      at Object.benchmark (src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts:35:12)
+
+  ● retrieval benchmark acceptance › refuses malformed scores/IDs and duplicate predictions that would inflate recall
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "invalid_input"
+    Received message:   "Cannot find module '../retrieval/benchmark' from 'src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts'"
+
+          3 | import { e5Model } from "../knowledge/cli"
+          4 |
+        > 5 | const benchmark = () => require("../retrieval/benchmark")
+            |                         ^
+          6 | const scope = { salesChannelId: "sc_retrieval_dev", locale: "vi" as const }
+          7 |
+          8 | describe("retrieval benchmark acceptance", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts:5:25)
+      at benchmark (src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts:41:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at Object.toThrow (src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts:41:66)
+      at Object.toThrow (src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts:41:66)
+
+  ● retrieval benchmark acceptance › selects only configurations meeting the predeclared dev gate
+
+    Cannot find module '../retrieval/benchmark' from 'src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts'
+
+      3 | import { e5Model } from "../knowledge/cli"
+      4 |
+    > 5 | const benchmark = () => require("../retrieval/benchmark")
+        |                         ^
+      6 | const scope = { salesChannelId: "sc_retrieval_dev", locale: "vi" as const }
+      7 |
+      8 | describe("retrieval benchmark acceptance", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts:5:25)
+      at Object.benchmark (src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts:54:12)
+
+FAIL src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+  ● pipeline integration runner safety › selects only a registered foundation suite with a bounded default
+
+    AI_TEST_MODE_INVALID
+
+       9 |   const args = rawArgs[0] === "--" ? rawArgs.slice(1) : rawArgs
+      10 |   const mode = args[0] ?? "foundation"
+    > 11 |   if (args.length > 1 || !Object.hasOwn(SUITES, mode)) { throw new Error("AI_TEST_MODE_INVALID") }
+         |                                                                ^
+      12 |   return SUITES[mode]
+      13 | }
+      14 |
+
+      at selectPipelineSuite (integration-tests/ai-pipeline-safety.cjs:11:64)
+      at Object.selectPipelineSuite (src/lib/ai/__tests__/pipeline-runner.unit.spec.ts:19:12)
+
+Test Suites: 2 failed, 2 total
+Tests:       6 failed, 28 passed, 34 total
+Snapshots:   0 total
+Time:        0.89 s, estimated 1 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

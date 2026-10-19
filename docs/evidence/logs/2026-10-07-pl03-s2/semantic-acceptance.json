@@ -1,0 +1,57 @@
+[
+  {
+    "phase": "ingest",
+    "evidenceLevel": "real-local-semantic-qdrant-pilot",
+    "generation": "gen_ef2ed482593ab658eb6951f8b48e74270ead554a4c3ce08a2e10714572808d98",
+    "passages": 10,
+    "embedding": {
+      "id": "e5small_761b726dd34fb83930e26aab4e9ac3899aa1fa78_q8_tjs381_mean_l2_prefix512_v1",
+      "dimension": 384,
+      "maxChars": 1200,
+      "kind": "semantic"
+    },
+    "paraphraseSource": {
+      "passageId": "passage_645058e225c2ab146d8d7c93311bfb41",
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "demo": true
+    },
+    "scopeIsolation": true,
+    "cliIdempotence": true,
+    "persistentRead": false,
+    "probeThreshold": -1,
+    "elapsedMs": 6722.801958,
+    "benchmark": false,
+    "llmCalls": 0
+  },
+  {
+    "phase": "unavailable",
+    "serviceFaultDetected": true,
+    "writes": 0
+  },
+  {
+    "phase": "verify",
+    "evidenceLevel": "real-local-semantic-qdrant-pilot",
+    "generation": "gen_ef2ed482593ab658eb6951f8b48e74270ead554a4c3ce08a2e10714572808d98",
+    "passages": 10,
+    "embedding": {
+      "id": "e5small_761b726dd34fb83930e26aab4e9ac3899aa1fa78_q8_tjs381_mean_l2_prefix512_v1",
+      "dimension": 384,
+      "maxChars": 1200,
+      "kind": "semantic"
+    },
+    "paraphraseSource": {
+      "passageId": "passage_645058e225c2ab146d8d7c93311bfb41",
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "demo": true
+    },
+    "scopeIsolation": true,
+    "cliIdempotence": false,
+    "persistentRead": true,
+    "probeThreshold": -1,
+    "elapsedMs": 701.0122499999999,
+    "benchmark": false,
+    "llmCalls": 0
+  }
+]

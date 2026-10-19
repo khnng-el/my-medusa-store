@@ -1,0 +1,5 @@
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5) {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+[32minfo[39m:    Linting project...
+[32minfo[39m:    No lint issues found.

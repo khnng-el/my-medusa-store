@@ -1,0 +1,237 @@
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+__________________ test_bridge_carries_closed_memory_envelope __________________
+
+    def test_bridge_carries_closed_memory_envelope():
+        raw = with_memory()
+>       assert BridgeRequest.model_validate(raw).memory.wire() == raw['memory']
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for BridgeRequest
+E       memory
+E         Extra inputs are not permitted [type=extra_forbidden, input_value={'version': 'shopping-mem...dedAt': 1791552521668}}}, input_type=dict]
+E           For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden
+
+tests/test_memory_bridge.py:32: ValidationError
+____________ test_api_rejects_factory_that_drops_or_invents_memory _____________
+
+    def test_api_rejects_factory_that_drops_or_invents_memory():
+        raw = with_memory()
+        client = TestClient(create_app(SERVICE, bridge_runtime_factory=lambda _: make_runtime()))
+        result = client.post('/internal/v1/medusa-chat', json=raw, headers={'Authorization': f'Bearer {SERVICE}'})
+>       assert result.status_code == 503 and result.json()['errorCode'] == 'configuration'
+E       assert (422 == 503)
+E        +  where 422 = <Response [422 Unprocessable Content]>.status_code
+
+tests/test_memory_bridge.py:41: AssertionError
+_ test_production_memory_mode_and_fresh_denial_prevent_dispatch[off-True-configuration] _
+
+tmp_path = PosixPath('/private/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/pytest-of-ngockhanh/pytest-73/test_production_memory_mode_an0')
+mode = 'off', attach = True, expected = 'configuration'
+
+    @pytest.mark.parametrize('mode,attach,expected', [('off', True, 'configuration'), ('medusa', False, 'configuration'), ('medusa', True, 'auth')])
+    def test_production_memory_mode_and_fresh_denial_prevent_dispatch(tmp_path, mode, attach, expected):
+        file = tmp_path / 'policy.json'
+        file.write_text(json.dumps(registry_data()))
+        calls = []
+        def handle(request):
+            calls.append(request.url.path)
+            return httpx.Response(401, json={'errorCode': 'auth'})
+        raw = with_memory() if attach else envelope()
+        raw['chat']['sales']['salesChannelId'] = 'sc_test'
+        client = TestClient(create_production_app({**env_data(file), 'AI_PYTHON_MEMORY_MODE': mode}, transport=httpx.MockTransport(handle)))
+        result = client.post('/internal/v1/medusa-chat', json=raw, headers={'Authorization': f'Bearer {SERVICE}'})
+>       assert result.json()['errorCode'] == expected
+E       AssertionError: assert 'invalid_input' == 'configuration'
+E         
+E         - configuration
+E         + invalid_input
+
+tests/test_memory_bridge.py:60: AssertionError
+_ test_production_memory_mode_and_fresh_denial_prevent_dispatch[medusa-False-configuration] _
+
+tmp_path = PosixPath('/private/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/pytest-of-ngockhanh/pytest-73/test_production_memory_mode_an1')
+mode = 'medusa', attach = False, expected = 'configuration'
+
+    @pytest.mark.parametrize('mode,attach,expected', [('off', True, 'configuration'), ('medusa', False, 'configuration'), ('medusa', True, 'auth')])
+    def test_production_memory_mode_and_fresh_denial_prevent_dispatch(tmp_path, mode, attach, expected):
+        file = tmp_path / 'policy.json'
+        file.write_text(json.dumps(registry_data()))
+        calls = []
+        def handle(request):
+            calls.append(request.url.path)
+            return httpx.Response(401, json={'errorCode': 'auth'})
+        raw = with_memory() if attach else envelope()
+        raw['chat']['sales']['salesChannelId'] = 'sc_test'
+        client = TestClient(create_production_app({**env_data(file), 'AI_PYTHON_MEMORY_MODE': mode}, transport=httpx.MockTransport(handle)))
+        result = client.post('/internal/v1/medusa-chat', json=raw, headers={'Authorization': f'Bearer {SERVICE}'})
+>       assert result.json()['errorCode'] == expected
+E       AssertionError: assert 'auth' == 'configuration'
+E         
+E         - configuration
+E         + auth
+
+tests/test_memory_bridge.py:60: AssertionError
+_ test_production_memory_mode_and_fresh_denial_prevent_dispatch[medusa-True-auth] _
+
+tmp_path = PosixPath('/private/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/pytest-of-ngockhanh/pytest-73/test_production_memory_mode_an2')
+mode = 'medusa', attach = True, expected = 'auth'
+
+    @pytest.mark.parametrize('mode,attach,expected', [('off', True, 'configuration'), ('medusa', False, 'configuration'), ('medusa', True, 'auth')])
+    def test_production_memory_mode_and_fresh_denial_prevent_dispatch(tmp_path, mode, attach, expected):
+        file = tmp_path / 'policy.json'
+        file.write_text(json.dumps(registry_data()))
+        calls = []
+        def handle(request):
+            calls.append(request.url.path)
+            return httpx.Response(401, json={'errorCode': 'auth'})
+        raw = with_memory() if attach else envelope()
+        raw['chat']['sales']['salesChannelId'] = 'sc_test'
+        client = TestClient(create_production_app({**env_data(file), 'AI_PYTHON_MEMORY_MODE': mode}, transport=httpx.MockTransport(handle)))
+        result = client.post('/internal/v1/medusa-chat', json=raw, headers={'Authorization': f'Bearer {SERVICE}'})
+>       assert result.json()['errorCode'] == expected
+E       AssertionError: assert 'invalid_input' == 'auth'
+E         
+E         - auth
+E         + invalid_input
+
+tests/test_memory_bridge.py:60: AssertionError
+_____ test_memory_callback_binds_digest_and_does_not_consume_tool_sequence _____
+
+    async def test_memory_callback_binds_digest_and_does_not_consume_tool_sequence():
+        raw = with_memory()
+>       request = BridgeRequest.model_validate(raw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for BridgeRequest
+E       memory
+E         Extra inputs are not permitted [type=extra_forbidden, input_value={'version': 'shopping-mem...dedAt': 1791552521744}}}, input_type=dict]
+E           For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden
+
+tests/test_memory_bridge.py:66: ValidationError
+_____________ test_memory_confirmation_cannot_change_scope[patch0] _____________
+
+patch = {'memoryDigest': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'}
+
+    @pytest.mark.parametrize('patch', [{'memoryDigest': 'f' * 64}, {'leaseId': 'other'}, {'traceId': 'other'}, {'customerId': 'forged'}])
+    async def test_memory_confirmation_cannot_change_scope(patch):
+        raw = with_memory()
+>       request = BridgeRequest.model_validate(raw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for BridgeRequest
+E       memory
+E         Extra inputs are not permitted [type=extra_forbidden, input_value={'version': 'shopping-mem...dedAt': 1791552521746}}}, input_type=dict]
+E           For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden
+
+tests/test_memory_bridge.py:91: ValidationError
+_____________ test_memory_confirmation_cannot_change_scope[patch1] _____________
+
+patch = {'leaseId': 'other'}
+
+    @pytest.mark.parametrize('patch', [{'memoryDigest': 'f' * 64}, {'leaseId': 'other'}, {'traceId': 'other'}, {'customerId': 'forged'}])
+    async def test_memory_confirmation_cannot_change_scope(patch):
+        raw = with_memory()
+>       request = BridgeRequest.model_validate(raw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for BridgeRequest
+E       memory
+E         Extra inputs are not permitted [type=extra_forbidden, input_value={'version': 'shopping-mem...dedAt': 1791552521748}}}, input_type=dict]
+E           For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden
+
+tests/test_memory_bridge.py:91: ValidationError
+_____________ test_memory_confirmation_cannot_change_scope[patch2] _____________
+
+patch = {'traceId': 'other'}
+
+    @pytest.mark.parametrize('patch', [{'memoryDigest': 'f' * 64}, {'leaseId': 'other'}, {'traceId': 'other'}, {'customerId': 'forged'}])
+    async def test_memory_confirmation_cannot_change_scope(patch):
+        raw = with_memory()
+>       request = BridgeRequest.model_validate(raw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for BridgeRequest
+E       memory
+E         Extra inputs are not permitted [type=extra_forbidden, input_value={'version': 'shopping-mem...dedAt': 1791552521750}}}, input_type=dict]
+E           For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden
+
+tests/test_memory_bridge.py:91: ValidationError
+_____________ test_memory_confirmation_cannot_change_scope[patch3] _____________
+
+patch = {'customerId': 'forged'}
+
+    @pytest.mark.parametrize('patch', [{'memoryDigest': 'f' * 64}, {'leaseId': 'other'}, {'traceId': 'other'}, {'customerId': 'forged'}])
+    async def test_memory_confirmation_cannot_change_scope(patch):
+        raw = with_memory()
+>       request = BridgeRequest.model_validate(raw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for BridgeRequest
+E       memory
+E         Extra inputs are not permitted [type=extra_forbidden, input_value={'version': 'shopping-mem...dedAt': 1791552521752}}}, input_type=dict]
+E           For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden
+
+tests/test_memory_bridge.py:91: ValidationError
+____ test_stateless_rechecks_consent_before_each_reservation_without_reset _____
+
+    async def test_stateless_rechecks_consent_before_each_reservation_without_reset():
+        memory = MemoryEnvelope.model_validate(with_memory()['memory'])
+        calls = []
+        async def authorize():
+            calls.append('fresh')
+            if len(calls) == 2:
+                raise AiError('auth')
+>       runtime = make_runtime(memory=memory, authorize_callback=authorize)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_memory_bridge.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+branch = 'product', steps = None, facts = None, quotes = None, passages = None
+kwargs = {'memory': MemoryEnvelope(version='shopping-memory-v1', snapshot=MemorySnapshot(subject='aipref_aaaaaaaaaaaaaaaaaaaaaa...k': <function test_stateless_rechecks_consent_before_each_reservation_without_reset.<locals>.authorize at 0x107e34180>}
+
+    def make_runtime(branch="product", steps=None, facts=None, quotes=None, passages=None, **kwargs):
+        from medusa_ai.runtime import RunContext
+        from medusa_ai.testing import DemoTools, ScriptedProvider, demo_steps
+    
+        ev, _, _, _ = base_case()
+        tools = DemoTools(
+            facts if facts is not None else ev["facts"],
+            quotes if quotes is not None else ev["quotes"],
+            passages
+            if passages is not None
+            else [
+                {
+                    "sourceId": "policy",
+                    "version": "v1",
+                    "passageId": "returns",
+                    "text": "Đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+                    "demo": True,
+                }
+            ],
+        )
+        provider = ScriptedProvider(steps if steps is not None else demo_steps(branch))
+>       return RunContext(provider=provider, catalog=tools, commerce=tools, knowledge=tools, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: RunContext.__init__() got an unexpected keyword argument 'authorize_callback'
+
+tests/test_graph.py:69: TypeError
+__________________ test_runtime_fingerprint_binds_memory_mode __________________
+
+    def test_runtime_fingerprint_binds_memory_mode():
+        assert runtime_fingerprint({}) == runtime_fingerprint({'AI_PYTHON_MEMORY_MODE': 'off'})
+>       assert runtime_fingerprint({}) != runtime_fingerprint({'AI_PYTHON_MEMORY_MODE': 'medusa'})
+E       AssertionError: assert 'py_rt_c89c37fd3b97723f98d16ca683b87dc60087e9bf65d988ba7bd81f1fee44431b' != 'py_rt_c89c37fd3b97723f98d16ca683b87dc60087e9bf65d988ba7bd81f1fee44431b'
+E        +  where 'py_rt_c89c37fd3b97723f98d16ca683b87dc60087e9bf65d988ba7bd81f1fee44431b' = runtime_fingerprint({})
+E        +  and   'py_rt_c89c37fd3b97723f98d16ca683b87dc60087e9bf65d988ba7bd81f1fee44431b' = runtime_fingerprint({'AI_PYTHON_MEMORY_MODE': 'medusa'})
+
+tests/test_memory_bridge.py:119: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_memory_bridge.py::test_bridge_carries_closed_memory_envelope
+FAILED tests/test_memory_bridge.py::test_api_rejects_factory_that_drops_or_invents_memory
+FAILED tests/test_memory_bridge.py::test_production_memory_mode_and_fresh_denial_prevent_dispatch[off-True-configuration]
+FAILED tests/test_memory_bridge.py::test_production_memory_mode_and_fresh_denial_prevent_dispatch[medusa-False-configuration]
+FAILED tests/test_memory_bridge.py::test_production_memory_mode_and_fresh_denial_prevent_dispatch[medusa-True-auth]
+FAILED tests/test_memory_bridge.py::test_memory_callback_binds_digest_and_does_not_consume_tool_sequence
+FAILED tests/test_memory_bridge.py::test_memory_confirmation_cannot_change_scope[patch0]
+FAILED tests/test_memory_bridge.py::test_memory_confirmation_cannot_change_scope[patch1]
+FAILED tests/test_memory_bridge.py::test_memory_confirmation_cannot_change_scope[patch2]
+FAILED tests/test_memory_bridge.py::test_memory_confirmation_cannot_change_scope[patch3]
+FAILED tests/test_memory_bridge.py::test_stateless_rechecks_consent_before_each_reservation_without_reset
+FAILED tests/test_memory_bridge.py::test_runtime_fingerprint_binds_memory_mode
+12 failed in 0.68s

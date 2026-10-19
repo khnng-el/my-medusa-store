@@ -1,0 +1,13 @@
+
+> @dtc/backend@0.0.1 lint /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> medusa lint
+
+[32minfo[39m:    Linting project...
+
+/Users/ngockhanh/Documents/my-medusa-store/apps/backend/src/modules/ai-conversation/service.ts
+  50:19  warning  Protected/private service methods that accept a `Context` parameter must be decorated with `@InjectTransactionManager()`  @medusajs/use-inject-manager-on-public-methods
+  50:73  warning  Service method parameters typed `Context` must be decorated with `@MedusaContext()`                                       @medusajs/medusa-context-on-context-param
+
+✖ 2 problems (0 errors, 2 warnings)
+  0 errors and 2 warnings potentially fixable with the `--fix` option.
+[33mwarn[39m:    Lint produced 2 warning(s).

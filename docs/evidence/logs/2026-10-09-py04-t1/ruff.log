@@ -1,0 +1,68 @@
+F401 [*] `time` imported but unused
+  --> scripts/checkpoint_integration.py:12:8
+   |
+10 | import secrets
+11 | import sys
+12 | import time
+   |        ^^^^
+13 | import uuid
+14 | from dataclasses import replace
+   |
+help: Remove unused import: `time`
+   |
+11 | import sys
+   - import time
+12 | import uuid
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> scripts/checkpoint_integration.py:59:5
+   |
+57 |           "Missing PostgreSQL checkpoint storage"
+58 |       )
+59 | /     from medusa_ai.checkpoints.authority import AuthorityIssuer, epoch_ms
+60 | |     from medusa_ai.checkpoints.contracts import (
+61 | |         CheckpointError, CheckpointProgress, ExecutionBinding, RunIntent, RunLimits,
+62 | |     )
+63 | |     from medusa_ai.checkpoints.postgres import CheckpointDatabase, PostgresCheckpointStore
+   | |__________________________________________________________________________________________^
+64 |
+65 |       evidence_dir.mkdir(parents=True, exist_ok=True)
+   |
+help: Organize imports
+   |
+60 |     from medusa_ai.checkpoints.contracts import (
+   -         CheckpointError, CheckpointProgress, ExecutionBinding, RunIntent, RunLimits,
+61 +         CheckpointError,
+62 +         CheckpointProgress,
+63 +         ExecutionBinding,
+64 +         RunIntent,
+65 +         RunLimits,
+66 |     )
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> src/medusa_ai/checkpoints/ports.py:1:1
+  |
+1 | / from typing import Literal, Protocol
+2 | |
+3 | | from .authority import AuthorityProof
+4 | | from .contracts import (
+5 | |     CallKind, CheckpointProgress, ResumeCheckpoint, RunIntent, RunLimits, RunView,
+6 | | )
+  | |_^
+help: Organize imports
+   |
+4  | from .contracts import (
+   -     CallKind, CheckpointProgress, ResumeCheckpoint, RunIntent, RunLimits, RunView,
+5  +     CallKind,
+6  +     CheckpointProgress,
+7  +     ResumeCheckpoint,
+8  +     RunIntent,
+9  +     RunLimits,
+10 +     RunView,
+11 | )
+   |
+
+Found 3 errors.
+[*] 3 fixable with the `--fix` option.

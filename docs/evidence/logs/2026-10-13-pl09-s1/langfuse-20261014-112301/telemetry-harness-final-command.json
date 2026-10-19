@@ -1,0 +1,23 @@
+{
+  "label": "telemetry-harness-final",
+  "command": [
+    "rtk",
+    "proxy",
+    "uv",
+    "run",
+    "--project",
+    "apps/ai-service",
+    "--frozen",
+    "--offline",
+    "python",
+    "docs/evidence/logs/2026-10-13-pl09-s1/langfuse-20261014-112301/owned_langfuse.py",
+    "run",
+    "--",
+    "rtk",
+    "proxy",
+    "python3",
+    "docs/evidence/logs/2026-10-13-pl09-s1/langfuse-20261014-112301/pipeline_run_final.py"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 15.01980387500953
+}

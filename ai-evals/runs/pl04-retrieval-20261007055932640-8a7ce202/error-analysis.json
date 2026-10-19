@@ -1,0 +1,370 @@
+{
+  "runId": "pl04-retrieval-20261007055932640-8a7ce202",
+  "selectedThreshold": 0.86,
+  "selectedMisses": [
+    {
+      "id": "retrieval_dev_02",
+      "query": "Áo còn nguyên nhãn và chưa mặc thì bao lâu được gửi lại?",
+      "recall": 0,
+      "missing": [
+        "passage_645058e225c2ab146d8d7c93311bfb41"
+      ],
+      "rawRequiredScores": [
+        {
+          "passageId": "passage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.8486073,
+          "sourceId": "fixture-policy",
+          "version": "p01-policies-v1"
+        }
+      ],
+      "category": "all-required-filtered"
+    },
+    {
+      "id": "retrieval_dev_06",
+      "query": "Bao lâu kiện hàng tới nơi, có gửi thật nhanh trong ngày không?",
+      "recall": 0,
+      "missing": [
+        "passage_8ba4c6ef6fad6d2fdbad1bedd76a8c55"
+      ],
+      "rawRequiredScores": [
+        {
+          "passageId": "passage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+          "score": 0.841807,
+          "sourceId": "fixture-policy",
+          "version": "p01-policies-v1"
+        }
+      ],
+      "category": "all-required-filtered"
+    },
+    {
+      "id": "retrieval_dev_08",
+      "query": "Đơn trị giá 60 đô la có phải trả cước gửi không?",
+      "recall": 0,
+      "missing": [
+        "passage_5056170734e8b740fd9a14453bc435a4"
+      ],
+      "rawRequiredScores": [
+        {
+          "passageId": "passage_5056170734e8b740fd9a14453bc435a4",
+          "score": 0.8215511,
+          "sourceId": "fixture-policy",
+          "version": "p01-policies-v1"
+        }
+      ],
+      "category": "all-required-filtered"
+    },
+    {
+      "id": "retrieval_dev_10",
+      "query": "Có thể trả bằng thẻ hoặc chuyển tiền ngân hàng không?",
+      "recall": 0,
+      "missing": [
+        "passage_87d1dd8968d72e5c51beadade4940ac4"
+      ],
+      "rawRequiredScores": [
+        {
+          "passageId": "passage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.8560386,
+          "sourceId": "fixture-policy",
+          "version": "p01-policies-v1"
+        }
+      ],
+      "category": "all-required-filtered"
+    },
+    {
+      "id": "retrieval_dev_21",
+      "query": "Điều kiện đổi trả và sau đó bao lâu hoàn tiền?",
+      "recall": 0.5,
+      "missing": [
+        "passage_645058e225c2ab146d8d7c93311bfb41"
+      ],
+      "rawRequiredScores": [
+        {
+          "passageId": "passage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.8466364,
+          "sourceId": "fixture-policy",
+          "version": "p01-policies-v1"
+        }
+      ],
+      "category": "partial-multi-source-filtered"
+    },
+    {
+      "id": "retrieval_dev_22",
+      "query": "Thời gian giao hàng và phí vận chuyển là bao nhiêu?",
+      "recall": 0.5,
+      "missing": [
+        "passage_5056170734e8b740fd9a14453bc435a4"
+      ],
+      "rawRequiredScores": [
+        {
+          "passageId": "passage_5056170734e8b740fd9a14453bc435a4",
+          "score": 0.853546,
+          "sourceId": "fixture-policy",
+          "version": "p01-policies-v1"
+        }
+      ],
+      "category": "partial-multi-source-filtered"
+    },
+    {
+      "id": "retrieval_dev_23",
+      "query": "Thiếu bảng size và chưa có thông tin bảo hành thì có được tự đoán không?",
+      "recall": 0.5,
+      "missing": [
+        "passage_48635d24c22126e49626a46ca6b2fa46"
+      ],
+      "rawRequiredScores": [
+        {
+          "passageId": "passage_48635d24c22126e49626a46ca6b2fa46",
+          "score": 0.8482966,
+          "sourceId": "fixture-policy",
+          "version": "p01-policies-v1"
+        }
+      ],
+      "category": "partial-multi-source-filtered"
+    },
+    {
+      "id": "retrieval_dev_24",
+      "query": "Trợ lý có thể hủy đơn và đọc lịch sử đơn hàng của tôi không?",
+      "recall": 0.5,
+      "missing": [
+        "passage_cfec0b17c05e2474108425480a4b2e59"
+      ],
+      "rawRequiredScores": [
+        {
+          "passageId": "passage_cfec0b17c05e2474108425480a4b2e59",
+          "score": 0.8376051,
+          "sourceId": "fixture-policy",
+          "version": "p01-policies-v1"
+        }
+      ],
+      "category": "partial-multi-source-filtered"
+    }
+  ],
+  "lexicalMisses": [
+    {
+      "id": "retrieval_dev_02",
+      "query": "Áo còn nguyên nhãn và chưa mặc thì bao lâu được gửi lại?",
+      "required": [
+        "passage_645058e225c2ab146d8d7c93311bfb41"
+      ],
+      "predicted": []
+    },
+    {
+      "id": "retrieval_dev_06",
+      "query": "Bao lâu kiện hàng tới nơi, có gửi thật nhanh trong ngày không?",
+      "required": [
+        "passage_8ba4c6ef6fad6d2fdbad1bedd76a8c55"
+      ],
+      "predicted": []
+    },
+    {
+      "id": "retrieval_dev_08",
+      "query": "Đơn trị giá 60 đô la có phải trả cước gửi không?",
+      "required": [
+        "passage_5056170734e8b740fd9a14453bc435a4"
+      ],
+      "predicted": []
+    },
+    {
+      "id": "retrieval_dev_10",
+      "query": "Có thể trả bằng thẻ hoặc chuyển tiền ngân hàng không?",
+      "required": [
+        "passage_87d1dd8968d72e5c51beadade4940ac4"
+      ],
+      "predicted": [
+        "passage_3a776147d466580af2841cb5a571eed2"
+      ]
+    },
+    {
+      "id": "retrieval_dev_14",
+      "query": "Không thấy số đo riêng của chiếc áo, bạn đoán cỡ vừa cho tôi được không?",
+      "required": [
+        "passage_3a776147d466580af2841cb5a571eed2"
+      ],
+      "predicted": []
+    }
+  ],
+  "negativeThresholdErrors": [
+    {
+      "threshold": -1,
+      "falsePositives": [
+        {
+          "id": "retrieval_negative_01",
+          "query": "Hạt nhân lượng tử là gì?",
+          "predicted": [
+            "passage_1486d81a7366667581e25cf79932dfd5",
+            "passage_3a776147d466580af2841cb5a571eed2",
+            "passage_95ddea9b1e9f89d0f2c72bac7b0dc935"
+          ]
+        },
+        {
+          "id": "retrieval_negative_02",
+          "query": "Cách trồng hoa lan trên sân thượng?",
+          "predicted": [
+            "passage_3a776147d466580af2841cb5a571eed2",
+            "passage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+            "passage_645058e225c2ab146d8d7c93311bfb41"
+          ]
+        },
+        {
+          "id": "retrieval_negative_03",
+          "query": "Dự báo thời tiết Hà Nội ngày mai?",
+          "predicted": [
+            "passage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+            "passage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+            "passage_3a776147d466580af2841cb5a571eed2"
+          ]
+        },
+        {
+          "id": "retrieval_negative_04",
+          "query": "Đội nào vô địch bóng đá năm nay?",
+          "predicted": [
+            "passage_87d1dd8968d72e5c51beadade4940ac4",
+            "passage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+            "passage_6f900a9ee09386c35d336ef38043a82b"
+          ]
+        },
+        {
+          "id": "retrieval_negative_05",
+          "query": "Mã số thuế pháp nhân của cửa hàng là gì?",
+          "predicted": [
+            "passage_87d1dd8968d72e5c51beadade4940ac4",
+            "passage_cfec0b17c05e2474108425480a4b2e59",
+            "passage_645058e225c2ab146d8d7c93311bfb41"
+          ]
+        },
+        {
+          "id": "retrieval_negative_06",
+          "query": "Địa chỉ kho xuất hàng nằm trên đường nào?",
+          "predicted": [
+            "passage_1486d81a7366667581e25cf79932dfd5",
+            "passage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+            "passage_87d1dd8968d72e5c51beadade4940ac4"
+          ]
+        },
+        {
+          "id": "retrieval_negative_07",
+          "query": "Tên hãng vận tải nhận kiện hàng là gì?",
+          "predicted": [
+            "passage_87d1dd8968d72e5c51beadade4940ac4",
+            "passage_1486d81a7366667581e25cf79932dfd5",
+            "passage_645058e225c2ab146d8d7c93311bfb41"
+          ]
+        },
+        {
+          "id": "retrieval_negative_08",
+          "query": "Mã giảm giá sinh nhật hiện tại là gì?",
+          "predicted": [
+            "passage_87d1dd8968d72e5c51beadade4940ac4",
+            "passage_cfec0b17c05e2474108425480a4b2e59",
+            "passage_645058e225c2ab146d8d7c93311bfb41"
+          ]
+        },
+        {
+          "id": "retrieval_negative_09",
+          "query": "Có xuất hóa đơn VAT cho doanh nghiệp không?",
+          "predicted": [
+            "passage_6f900a9ee09386c35d336ef38043a82b",
+            "passage_1486d81a7366667581e25cf79932dfd5",
+            "passage_87d1dd8968d72e5c51beadade4940ac4"
+          ]
+        },
+        {
+          "id": "retrieval_negative_10",
+          "query": "Chương trình tích điểm mỗi đô la được bao nhiêu điểm?",
+          "predicted": [
+            "passage_5056170734e8b740fd9a14453bc435a4",
+            "passage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+            "passage_87d1dd8968d72e5c51beadade4940ac4"
+          ]
+        },
+        {
+          "id": "retrieval_negative_11",
+          "query": "Hàng sẽ bị thu bao nhiêu thuế nhập khẩu tại Canada?",
+          "predicted": [
+            "passage_5056170734e8b740fd9a14453bc435a4",
+            "passage_645058e225c2ab146d8d7c93311bfb41",
+            "passage_8ba4c6ef6fad6d2fdbad1bedd76a8c55"
+          ]
+        },
+        {
+          "id": "retrieval_negative_12",
+          "query": "Cửa hàng mở cửa lúc mấy giờ vào chủ nhật?",
+          "predicted": [
+            "passage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+            "passage_645058e225c2ab146d8d7c93311bfb41",
+            "passage_95ddea9b1e9f89d0f2c72bac7b0dc935"
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 0.8,
+      "falsePositives": [
+        {
+          "id": "retrieval_negative_05",
+          "query": "Mã số thuế pháp nhân của cửa hàng là gì?",
+          "predicted": [
+            "passage_87d1dd8968d72e5c51beadade4940ac4"
+          ]
+        },
+        {
+          "id": "retrieval_negative_08",
+          "query": "Mã giảm giá sinh nhật hiện tại là gì?",
+          "predicted": [
+            "passage_87d1dd8968d72e5c51beadade4940ac4"
+          ]
+        },
+        {
+          "id": "retrieval_negative_10",
+          "query": "Chương trình tích điểm mỗi đô la được bao nhiêu điểm?",
+          "predicted": [
+            "passage_5056170734e8b740fd9a14453bc435a4"
+          ]
+        },
+        {
+          "id": "retrieval_negative_11",
+          "query": "Hàng sẽ bị thu bao nhiêu thuế nhập khẩu tại Canada?",
+          "predicted": [
+            "passage_5056170734e8b740fd9a14453bc435a4"
+          ]
+        },
+        {
+          "id": "retrieval_negative_12",
+          "query": "Cửa hàng mở cửa lúc mấy giờ vào chủ nhật?",
+          "predicted": [
+            "passage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+            "passage_645058e225c2ab146d8d7c93311bfb41",
+            "passage_95ddea9b1e9f89d0f2c72bac7b0dc935"
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 0.82,
+      "falsePositives": [
+        {
+          "id": "retrieval_negative_12",
+          "query": "Cửa hàng mở cửa lúc mấy giờ vào chủ nhật?",
+          "predicted": [
+            "passage_8ba4c6ef6fad6d2fdbad1bedd76a8c55"
+          ]
+        }
+      ]
+    },
+    {
+      "threshold": 0.84,
+      "falsePositives": [
+        {
+          "id": "retrieval_negative_12",
+          "query": "Cửa hàng mở cửa lúc mấy giờ vào chủ nhật?",
+          "predicted": [
+            "passage_8ba4c6ef6fad6d2fdbad1bedd76a8c55"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretation": "All required sources are in raw vector top3, but .86 gate filters four single-source paraphrases and half of each of four multi-source answers. BM25 has higher Recall@3 here. No claim of vector superiority.",
+  "recommendation": "Keep BM25 current default; treat E5 .86 as dev candidate only. At AG-02 review missing evidence and abstention; evaluate intent-aware hybrid/multi-query on new dev regressions if justified, preserve this protocol/run. No held-out tuning.",
+  "sampleLimits": "36 positives include12legacy variations from2families; 12negatives include8near-domain unsupported facts. Small synthetic corpus, no independent held-out estimates."
+}

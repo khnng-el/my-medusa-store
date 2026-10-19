@@ -1,0 +1,50 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+________ test_api_preserves_durable_budget_and_returns_internal_receipt ________
+
+    def test_api_preserves_durable_budget_and_returns_internal_receipt():
+        issuer, execution, raw = payload()
+        store = MemoryExecutionStore()
+        async def fresh():
+            pass
+        async def factory(request):
+            native = await NativeExecution.create(store, issuer, execution, fresh)
+            await native.budget.reserve("model")
+            await native.budget.reserve("model")
+            runtime = make_runtime("clarify")
+            runtime.execution, runtime.budget = native, native.budget
+            runtime.close_callback = native.aclose
+            return runtime
+        with TestClient(create_app(TOKEN, bridge_runtime_factory=factory)) as client:
+            response = client.post("/internal/v1/medusa-chat", json=raw, headers=HEADERS)
+>       assert response.status_code == 200, response.text
+E       AssertionError: {"errorCode":"invalid_input"}
+E       assert 422 == 200
+E        +  where 422 = <Response [422 Unprocessable Content]>.status_code
+
+tests/test_checkpoint_api.py:41: AssertionError
+__________ test_fresh_authority_callback_is_control_plane_not_a_tool ___________
+
+    async def test_fresh_authority_callback_is_control_plane_not_a_tool():
+>       assert hasattr(MedusaTools, "authorize_execution"), "Missing fresh execution authority callback"
+E       AssertionError: Missing fresh execution authority callback
+E       assert False
+E        +  where False = hasattr(MedusaTools, 'authorize_execution')
+
+tests/test_checkpoint_api.py:48: AssertionError
+________ test_authenticated_deletion_is_purpose_scoped_and_size_bounded ________
+
+    def test_authenticated_deletion_is_purpose_scoped_and_size_bounded():
+>       assert "checkpoint_delete_factory" in inspect.signature(create_app).parameters, "Missing checkpoint delete handler"
+E       AssertionError: Missing checkpoint delete handler
+E       assert 'checkpoint_delete_factory' in mappingproxy(OrderedDict({'service_token': <Parameter "service_token: str | None = None">, 'runtime_factory': <Paramet...llections.abc.Callable[[fastapi.applications.FastAPI], contextlib.AbstractAsyncContextManager[None]] | None = None">}))
+E        +  where mappingproxy(OrderedDict({'service_token': <Parameter "service_token: str | None = None">, 'runtime_factory': <Paramet...llections.abc.Callable[[fastapi.applications.FastAPI], contextlib.AbstractAsyncContextManager[None]] | None = None">})) = <Signature (service_token: str | None = None, runtime_factory: collections.abc.Callable[[], medusa_ai.runtime.RunConte...pi.applications.FastAPI], contextlib.AbstractAsyncContextManager[None]] | None = None) -> fastapi.applications.FastAPI>.parameters
+E        +    where <Signature (service_token: str | None = None, runtime_factory: collections.abc.Callable[[], medusa_ai.runtime.RunConte...pi.applications.FastAPI], contextlib.AbstractAsyncContextManager[None]] | None = None) -> fastapi.applications.FastAPI> = <function signature at 0x105a237e0>(create_app)
+E        +      where <function signature at 0x105a237e0> = inspect.signature
+
+tests/test_checkpoint_api.py:69: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_checkpoint_api.py::test_api_preserves_durable_budget_and_returns_internal_receipt
+FAILED tests/test_checkpoint_api.py::test_fresh_authority_callback_is_control_plane_not_a_tool
+FAILED tests/test_checkpoint_api.py::test_authenticated_deletion_is_purpose_scoped_and_size_bounded
+3 failed in 0.36s

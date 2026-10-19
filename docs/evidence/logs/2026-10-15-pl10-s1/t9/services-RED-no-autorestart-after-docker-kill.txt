@@ -1,0 +1,1 @@
+RED: docker kill is a manual stop; unless-stopped does not restart killed containers (all 5 stayed exited, restarts=0) - drill aborted

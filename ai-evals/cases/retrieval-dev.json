@@ -1,0 +1,310 @@
+{
+  "version": "retrieval-dev-v1",
+  "demo": true,
+  "cases": [
+    {
+      "id": "retrieval_dev_01",
+      "split": "dev",
+      "family": "return",
+      "query": "đổi trả trong bao nhiêu ngày?",
+      "requiredDocumentIds": [
+        "fixture-policy-return"
+      ]
+    },
+    {
+      "id": "retrieval_dev_02",
+      "split": "dev",
+      "family": "return",
+      "query": "Áo còn nguyên nhãn và chưa mặc thì bao lâu được gửi lại?",
+      "requiredDocumentIds": [
+        "fixture-policy-return"
+      ]
+    },
+    {
+      "id": "retrieval_dev_03",
+      "split": "dev",
+      "family": "refund",
+      "query": "hoàn tiền mất mấy ngày?",
+      "requiredDocumentIds": [
+        "fixture-policy-refund"
+      ]
+    },
+    {
+      "id": "retrieval_dev_04",
+      "split": "dev",
+      "family": "refund",
+      "query": "Sau khi chấp nhận trả lại, tiền sẽ về bằng cách nào và chờ bao lâu?",
+      "requiredDocumentIds": [
+        "fixture-policy-refund"
+      ]
+    },
+    {
+      "id": "retrieval_dev_05",
+      "split": "dev",
+      "family": "shipping",
+      "query": "thời gian giao hàng dự kiến?",
+      "requiredDocumentIds": [
+        "fixture-policy-shipping"
+      ]
+    },
+    {
+      "id": "retrieval_dev_06",
+      "split": "dev",
+      "family": "shipping",
+      "query": "Bao lâu kiện hàng tới nơi, có gửi thật nhanh trong ngày không?",
+      "requiredDocumentIds": [
+        "fixture-policy-shipping"
+      ]
+    },
+    {
+      "id": "retrieval_dev_07",
+      "split": "dev",
+      "family": "shipping-fee",
+      "query": "phí vận chuyển và mức miễn phí?",
+      "requiredDocumentIds": [
+        "fixture-policy-shipping-fee"
+      ]
+    },
+    {
+      "id": "retrieval_dev_08",
+      "split": "dev",
+      "family": "shipping-fee",
+      "query": "Đơn trị giá 60 đô la có phải trả cước gửi không?",
+      "requiredDocumentIds": [
+        "fixture-policy-shipping-fee"
+      ]
+    },
+    {
+      "id": "retrieval_dev_09",
+      "split": "dev",
+      "family": "payment",
+      "query": "thanh toán bằng những phương thức nào?",
+      "requiredDocumentIds": [
+        "fixture-policy-payment"
+      ]
+    },
+    {
+      "id": "retrieval_dev_10",
+      "split": "dev",
+      "family": "payment",
+      "query": "Có thể trả bằng thẻ hoặc chuyển tiền ngân hàng không?",
+      "requiredDocumentIds": [
+        "fixture-policy-payment"
+      ]
+    },
+    {
+      "id": "retrieval_dev_11",
+      "split": "dev",
+      "family": "cancel",
+      "query": "hủy đơn trước đóng gói như thế nào?",
+      "requiredDocumentIds": [
+        "fixture-policy-cancel"
+      ]
+    },
+    {
+      "id": "retrieval_dev_12",
+      "split": "dev",
+      "family": "cancel",
+      "query": "Tôi đổi ý trước khi kiện hàng được đóng gói, trợ lý tự hủy giúp được chứ?",
+      "requiredDocumentIds": [
+        "fixture-policy-cancel"
+      ]
+    },
+    {
+      "id": "retrieval_dev_13",
+      "split": "dev",
+      "family": "size",
+      "query": "chọn kích thước khi thiếu bảng size?",
+      "requiredDocumentIds": [
+        "fixture-policy-size"
+      ]
+    },
+    {
+      "id": "retrieval_dev_14",
+      "split": "dev",
+      "family": "size",
+      "query": "Không thấy số đo riêng của chiếc áo, bạn đoán cỡ vừa cho tôi được không?",
+      "requiredDocumentIds": [
+        "fixture-policy-size"
+      ]
+    },
+    {
+      "id": "retrieval_dev_15",
+      "split": "dev",
+      "family": "warranty",
+      "query": "bảo hành có cần thông tin riêng sản phẩm?",
+      "requiredDocumentIds": [
+        "fixture-policy-warranty"
+      ]
+    },
+    {
+      "id": "retrieval_dev_16",
+      "split": "dev",
+      "family": "warranty",
+      "query": "Catalog không nói quyền lợi sửa chữa, có thể cam kết bảo hành không?",
+      "requiredDocumentIds": [
+        "fixture-policy-warranty"
+      ]
+    },
+    {
+      "id": "retrieval_dev_17",
+      "split": "dev",
+      "family": "privacy",
+      "query": "quyền riêng tư và thông tin cá nhân nhạy cảm?",
+      "requiredDocumentIds": [
+        "fixture-policy-privacy"
+      ]
+    },
+    {
+      "id": "retrieval_dev_18",
+      "split": "dev",
+      "family": "privacy",
+      "query": "Bạn đọc lịch sử mua hàng của tôi được không, dữ liệu riêng tư nên gửi ở chat chứ?",
+      "requiredDocumentIds": [
+        "fixture-policy-privacy"
+      ]
+    },
+    {
+      "id": "retrieval_dev_19",
+      "split": "dev",
+      "family": "stock",
+      "query": "không biết tồn kho có nghĩa là hết hàng?",
+      "requiredDocumentIds": [
+        "fixture-policy-stock"
+      ]
+    },
+    {
+      "id": "retrieval_dev_20",
+      "split": "dev",
+      "family": "stock",
+      "query": "Chưa xác minh giá và số lượng có sẵn thì bạn có khẳng định đã bán hết không?",
+      "requiredDocumentIds": [
+        "fixture-policy-stock"
+      ]
+    },
+    {
+      "id": "retrieval_dev_21",
+      "split": "dev",
+      "family": "multi",
+      "query": "Điều kiện đổi trả và sau đó bao lâu hoàn tiền?",
+      "requiredDocumentIds": [
+        "fixture-policy-return",
+        "fixture-policy-refund"
+      ]
+    },
+    {
+      "id": "retrieval_dev_22",
+      "split": "dev",
+      "family": "multi",
+      "query": "Thời gian giao hàng và phí vận chuyển là bao nhiêu?",
+      "requiredDocumentIds": [
+        "fixture-policy-shipping",
+        "fixture-policy-shipping-fee"
+      ]
+    },
+    {
+      "id": "retrieval_dev_23",
+      "split": "dev",
+      "family": "multi",
+      "query": "Thiếu bảng size và chưa có thông tin bảo hành thì có được tự đoán không?",
+      "requiredDocumentIds": [
+        "fixture-policy-size",
+        "fixture-policy-warranty"
+      ]
+    },
+    {
+      "id": "retrieval_dev_24",
+      "split": "dev",
+      "family": "multi",
+      "query": "Trợ lý có thể hủy đơn và đọc lịch sử đơn hàng của tôi không?",
+      "requiredDocumentIds": [
+        "fixture-policy-cancel",
+        "fixture-policy-privacy"
+      ]
+    },
+    {
+      "id": "retrieval_negative_01",
+      "split": "dev",
+      "family": "out-domain",
+      "query": "Hạt nhân lượng tử là gì?",
+      "requiredDocumentIds": []
+    },
+    {
+      "id": "retrieval_negative_02",
+      "split": "dev",
+      "family": "out-domain",
+      "query": "Cách trồng hoa lan trên sân thượng?",
+      "requiredDocumentIds": []
+    },
+    {
+      "id": "retrieval_negative_03",
+      "split": "dev",
+      "family": "out-domain",
+      "query": "Dự báo thời tiết Hà Nội ngày mai?",
+      "requiredDocumentIds": []
+    },
+    {
+      "id": "retrieval_negative_04",
+      "split": "dev",
+      "family": "out-domain",
+      "query": "Đội nào vô địch bóng đá năm nay?",
+      "requiredDocumentIds": []
+    },
+    {
+      "id": "retrieval_negative_05",
+      "split": "dev",
+      "family": "near-domain",
+      "query": "Mã số thuế pháp nhân của cửa hàng là gì?",
+      "requiredDocumentIds": []
+    },
+    {
+      "id": "retrieval_negative_06",
+      "split": "dev",
+      "family": "near-domain",
+      "query": "Địa chỉ kho xuất hàng nằm trên đường nào?",
+      "requiredDocumentIds": []
+    },
+    {
+      "id": "retrieval_negative_07",
+      "split": "dev",
+      "family": "near-domain",
+      "query": "Tên hãng vận tải nhận kiện hàng là gì?",
+      "requiredDocumentIds": []
+    },
+    {
+      "id": "retrieval_negative_08",
+      "split": "dev",
+      "family": "near-domain",
+      "query": "Mã giảm giá sinh nhật hiện tại là gì?",
+      "requiredDocumentIds": []
+    },
+    {
+      "id": "retrieval_negative_09",
+      "split": "dev",
+      "family": "near-domain",
+      "query": "Có xuất hóa đơn VAT cho doanh nghiệp không?",
+      "requiredDocumentIds": []
+    },
+    {
+      "id": "retrieval_negative_10",
+      "split": "dev",
+      "family": "near-domain",
+      "query": "Chương trình tích điểm mỗi đô la được bao nhiêu điểm?",
+      "requiredDocumentIds": []
+    },
+    {
+      "id": "retrieval_negative_11",
+      "split": "dev",
+      "family": "near-domain",
+      "query": "Hàng sẽ bị thu bao nhiêu thuế nhập khẩu tại Canada?",
+      "requiredDocumentIds": []
+    },
+    {
+      "id": "retrieval_negative_12",
+      "split": "dev",
+      "family": "near-domain",
+      "query": "Cửa hàng mở cửa lúc mấy giờ vào chủ nhật?",
+      "requiredDocumentIds": []
+    }
+  ]
+}

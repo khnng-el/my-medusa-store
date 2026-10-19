@@ -1,0 +1,80 @@
+{
+  "level": "Medusa-PGtest-own-checkpoint-PG-Uvicorn-provider-HTTP-double",
+  "dbName": "medusa_ai_test_p04_20261009134154_d68dd227",
+  "checkpointDb": "medusa_ai_checkpoint_test_20261009134157_328c51eb",
+  "checkpointCleaned": true,
+  "runtimeVersion": "py_rt_af35eef358ad918918fa16a86210d475fd7cf6f3b9bfc80189ce01b470cad527",
+  "ownedProcessIds": [
+    82674,
+    82922,
+    82986,
+    83010,
+    83019
+  ],
+  "processStopped": true,
+  "cases": [
+    {
+      "case": "native-production-readiness",
+      "result": {
+        "status": "ready",
+        "checks": {
+          "configuration": true,
+          "policySnapshot": true,
+          "medusaHealth": true,
+          "checkpointStorage": true
+        },
+        "providerValidation": "not_probed"
+      }
+    },
+    {
+      "case": "native-advisor-only-current-input-priority-no-memory-checkpoint",
+      "usage": {
+        "inputTokens": 12,
+        "outputTokens": 20,
+        "modelCalls": 4,
+        "toolCalls": 2,
+        "retries": 0,
+        "totalMs": 373.96158299816307,
+        "costUsd": null
+      }
+    },
+    {
+      "case": "customer-disabled"
+    },
+    {
+      "case": "guest-with-authenticated-caller"
+    },
+    {
+      "case": "fresh-memory-changed-denied"
+    },
+    {
+      "case": "fresh-memory-withdrawn-denied"
+    },
+    {
+      "case": "fresh-memory-expired-denied"
+    },
+    {
+      "case": "fresh-memory-cross-customer-denied"
+    },
+    {
+      "case": "fresh-memory-cross-channel-denied"
+    },
+    {
+      "case": "tampered-memory-no-storage-no-model"
+    },
+    {
+      "case": "SIGKILL-memory-withdraw-false-no-budget-reset",
+      "before": "77065177-43f5-4233-9d8e-54fdf5463f93,8706d8da-3979-48a8-bf4a-3fca70b94233,1791553326398,1791553346398,{\"retries\": 0, \"toolCalls\": 0, \"modelCalls\": 2}"
+    },
+    {
+      "case": "SIGKILL-memory-withdraw-true-no-budget-reset",
+      "before": "fd27c565-9433-4847-9a14-5e8557cb45d0,3aa5a6e5-0387-4249-a5bf-4e3b9b87fe91,1791553329831,1791553349831,{\"retries\": 0, \"toolCalls\": 0, \"modelCalls\": 2}"
+    },
+    {
+      "case": "stateless-mid-turn-withdrawal-before-next-tool"
+    },
+    {
+      "case": "conversation-delete-pending-denies-preserves-account-memory"
+    }
+  ]
+}

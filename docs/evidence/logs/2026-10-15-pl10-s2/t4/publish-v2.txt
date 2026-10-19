@@ -1,0 +1,10 @@
+### v2: all docs of source 'policy' share version v2 (source version rule), warranty removed
+-- authority file swapped, index still v1 -> readiness must fail closed
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 503 {"status":"not_ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":false,"vectorRuntime":false},"providerValidation":"not_probed"}
+502 invalid_response 0 
+-- preview then apply v2
+{"mode": "dry-run", "generation": "pyidx_58bc9c77143db5b3cb2e9c0bf6974c3177a46f8a4a5b56f269e277bb34eaa944", "policyGeneration": "pysnap_f09f1d2e3d690fbbceb24b5938acad9da74fda5946a393a034e15d2149802f0f", "passageCount": 2}
+{"mode": "apply", "generation": "pyidx_58bc9c77143db5b3cb2e9c0bf6974c3177a46f8a4a5b56f269e277bb34eaa944", "policyGeneration": "pysnap_f09f1d2e3d690fbbceb24b5938acad9da74fda5946a393a034e15d2149802f0f", "passageCount": 2, "unchanged": false}
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true,"vectorRuntime":true},"providerValidation":"not_probed"}

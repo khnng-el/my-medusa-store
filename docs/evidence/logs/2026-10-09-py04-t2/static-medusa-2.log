@@ -1,0 +1,15 @@
+
+> @dtc/backend@0.0.1 lint /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> medusa lint
+
+╔════════════════════════════════════════════════════════════════════════╗
+║                                                                        ║
+║   Medusa collects anonymous usage analytics                            ║
+║   to help improve Medusa for all users.                                ║
+║                                                                        ║
+║   If you'd like to opt-out, you can use `medusa telemetry --disable`   ║
+║                                                                        ║
+║                                                                        ║
+╚════════════════════════════════════════════════════════════════════════╝
+[32minfo[39m:    Linting project...
+[32minfo[39m:    No lint issues found.

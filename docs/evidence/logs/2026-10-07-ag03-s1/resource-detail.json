@@ -1,0 +1,12 @@
+{
+  "writerLocks": [],
+  "modelCacheRetained": true,
+  "postgresAllocatedThisBatch": true,
+  "postgresMode": "isolated guarded Medusa test DBs only",
+  "persistentComposeStarted": false,
+  "resourceCountsSee": [
+    "resources-final.log",
+    "pg-test-audit.log",
+    "dev-audit.log"
+  ]
+}

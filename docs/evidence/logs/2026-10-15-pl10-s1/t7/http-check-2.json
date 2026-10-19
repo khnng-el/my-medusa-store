@@ -1,0 +1,26 @@
+{
+  "catalog_products_via_gateway": 3,
+  "first_session": 201,
+  "session_create_26_with_spoofed_xff": {
+    "201": 19,
+    "429": 6
+  },
+  "ip_keys_seen": [
+    "172.21.0.1"
+  ],
+  "spoofed_ip_in_keys": false,
+  "turn_posts_23": {
+    "503": 20,
+    "429": 3
+  },
+  "turn_429_retry_after": "60",
+  "session_create_redis_down": {
+    "status": 503,
+    "code": "configuration"
+  },
+  "turn_redis_down": {
+    "status": 503,
+    "code": "configuration"
+  },
+  "session_create_after_redis_restart": 201
+}

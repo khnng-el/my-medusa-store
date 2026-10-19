@@ -1,0 +1,257 @@
+FFFFFFFFFFFFFFFFF                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_bridge_endpoint_auth_before_body _____________________
+
+    def test_bridge_endpoint_auth_before_body():
+>       response = app_client().post("/internal/v1/medusa-chat", content="bad")
+                   ^^^^^^^^^^^^
+
+tests/test_bridge.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def app_client():
+>       return TestClient(create_app(service_token=TOKEN, bridge_runtime_factory=lambda _: make_runtime("clarify")))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: create_app() got an unexpected keyword argument 'bridge_runtime_factory'
+
+tests/test_bridge.py:22: TypeError
+__________ test_bridge_replay_is_denied_and_authority_does_not_escape __________
+
+    def test_bridge_replay_is_denied_and_authority_does_not_escape():
+>       client, data = app_client(), envelope()
+                       ^^^^^^^^^^^^
+
+tests/test_bridge.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def app_client():
+>       return TestClient(create_app(service_token=TOKEN, bridge_runtime_factory=lambda _: make_runtime("clarify")))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: create_app() got an unexpected keyword argument 'bridge_runtime_factory'
+
+tests/test_bridge.py:22: TypeError
+________________ test_bridge_denies_arbitrary_authority[extra0] ________________
+
+extra = {'owner': 'other'}
+
+    @pytest.mark.parametrize("extra", [{"owner": "other"}, {"callbackUrl": "http://evil.test"}, {"tools": []}])
+    def test_bridge_denies_arbitrary_authority(extra):
+        data = envelope()
+        data["authority"].update(extra)
+>       response = app_client().post("/internal/v1/medusa-chat", json=data, headers=HEADERS)
+                   ^^^^^^^^^^^^
+
+tests/test_bridge.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def app_client():
+>       return TestClient(create_app(service_token=TOKEN, bridge_runtime_factory=lambda _: make_runtime("clarify")))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: create_app() got an unexpected keyword argument 'bridge_runtime_factory'
+
+tests/test_bridge.py:22: TypeError
+________________ test_bridge_denies_arbitrary_authority[extra1] ________________
+
+extra = {'callbackUrl': 'http://evil.test'}
+
+    @pytest.mark.parametrize("extra", [{"owner": "other"}, {"callbackUrl": "http://evil.test"}, {"tools": []}])
+    def test_bridge_denies_arbitrary_authority(extra):
+        data = envelope()
+        data["authority"].update(extra)
+>       response = app_client().post("/internal/v1/medusa-chat", json=data, headers=HEADERS)
+                   ^^^^^^^^^^^^
+
+tests/test_bridge.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def app_client():
+>       return TestClient(create_app(service_token=TOKEN, bridge_runtime_factory=lambda _: make_runtime("clarify")))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: create_app() got an unexpected keyword argument 'bridge_runtime_factory'
+
+tests/test_bridge.py:22: TypeError
+________________ test_bridge_denies_arbitrary_authority[extra2] ________________
+
+extra = {'tools': []}
+
+    @pytest.mark.parametrize("extra", [{"owner": "other"}, {"callbackUrl": "http://evil.test"}, {"tools": []}])
+    def test_bridge_denies_arbitrary_authority(extra):
+        data = envelope()
+        data["authority"].update(extra)
+>       response = app_client().post("/internal/v1/medusa-chat", json=data, headers=HEADERS)
+                   ^^^^^^^^^^^^
+
+tests/test_bridge.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def app_client():
+>       return TestClient(create_app(service_token=TOKEN, bridge_runtime_factory=lambda _: make_runtime("clarify")))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: create_app() got an unexpected keyword argument 'bridge_runtime_factory'
+
+tests/test_bridge.py:22: TypeError
+________________ test_expired_or_overlong_authority_denied[-1] _________________
+
+delta = -1
+
+    @pytest.mark.parametrize("delta", [-1, 60000])
+    def test_expired_or_overlong_authority_denied(delta):
+        data = envelope()
+        data["authority"]["expiresAt"] = data["authority"]["issuedAt"] + delta
+>       assert app_client().post("/internal/v1/medusa-chat", json=data, headers=HEADERS).status_code in {401, 422}
+               ^^^^^^^^^^^^
+
+tests/test_bridge.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def app_client():
+>       return TestClient(create_app(service_token=TOKEN, bridge_runtime_factory=lambda _: make_runtime("clarify")))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: create_app() got an unexpected keyword argument 'bridge_runtime_factory'
+
+tests/test_bridge.py:22: TypeError
+_______________ test_expired_or_overlong_authority_denied[60000] _______________
+
+delta = 60000
+
+    @pytest.mark.parametrize("delta", [-1, 60000])
+    def test_expired_or_overlong_authority_denied(delta):
+        data = envelope()
+        data["authority"]["expiresAt"] = data["authority"]["issuedAt"] + delta
+>       assert app_client().post("/internal/v1/medusa-chat", json=data, headers=HEADERS).status_code in {401, 422}
+               ^^^^^^^^^^^^
+
+tests/test_bridge.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def app_client():
+>       return TestClient(create_app(service_token=TOKEN, bridge_runtime_factory=lambda _: make_runtime("clarify")))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: create_app() got an unexpected keyword argument 'bridge_runtime_factory'
+
+tests/test_bridge.py:22: TypeError
+______ test_fixed_tool_url_rejects_unsafe_configuration[http://evil.test] ______
+
+url = 'http://evil.test'
+
+    @pytest.mark.parametrize("url", ["http://evil.test", "http://localhost:9000/path", "https://user:pass@example.com", "https://example.com?x=y"])
+    def test_fixed_tool_url_rejects_unsafe_configuration(url):
+>       from medusa_ai.medusa_tools import MedusaTools
+E       ModuleNotFoundError: No module named 'medusa_ai.medusa_tools'
+
+tests/test_bridge.py:57: ModuleNotFoundError
+_ test_fixed_tool_url_rejects_unsafe_configuration[http://localhost:9000/path] _
+
+url = 'http://localhost:9000/path'
+
+    @pytest.mark.parametrize("url", ["http://evil.test", "http://localhost:9000/path", "https://user:pass@example.com", "https://example.com?x=y"])
+    def test_fixed_tool_url_rejects_unsafe_configuration(url):
+>       from medusa_ai.medusa_tools import MedusaTools
+E       ModuleNotFoundError: No module named 'medusa_ai.medusa_tools'
+
+tests/test_bridge.py:57: ModuleNotFoundError
+_ test_fixed_tool_url_rejects_unsafe_configuration[https://user:pass@example.com] _
+
+url = 'https://user:pass@example.com'
+
+    @pytest.mark.parametrize("url", ["http://evil.test", "http://localhost:9000/path", "https://user:pass@example.com", "https://example.com?x=y"])
+    def test_fixed_tool_url_rejects_unsafe_configuration(url):
+>       from medusa_ai.medusa_tools import MedusaTools
+E       ModuleNotFoundError: No module named 'medusa_ai.medusa_tools'
+
+tests/test_bridge.py:57: ModuleNotFoundError
+__ test_fixed_tool_url_rejects_unsafe_configuration[https://example.com?x=y] ___
+
+url = 'https://example.com?x=y'
+
+    @pytest.mark.parametrize("url", ["http://evil.test", "http://localhost:9000/path", "https://user:pass@example.com", "https://example.com?x=y"])
+    def test_fixed_tool_url_rejects_unsafe_configuration(url):
+>       from medusa_ai.medusa_tools import MedusaTools
+E       ModuleNotFoundError: No module named 'medusa_ai.medusa_tools'
+
+tests/test_bridge.py:57: ModuleNotFoundError
+________________ test_tools_refuse_changed_sales_before_network ________________
+
+    async def test_tools_refuse_changed_sales_before_network():
+>       from medusa_ai.medusa_tools import MedusaTools
+E       ModuleNotFoundError: No module named 'medusa_ai.medusa_tools'
+
+tests/test_bridge.py:64: ModuleNotFoundError
+_______ test_tools_validate_response_and_safe_errors[302-body0-upstream] _______
+
+status = 302, body = {}, code = 'upstream'
+
+    @pytest.mark.parametrize("status,body,code", [(302, {}, "upstream"), (401, {"errorCode": "auth"}, "auth"),
+        (200, {"version": "ai-tool-v1", "traceId": "wrong", "sequence": 1, "items": []}, "invalid_response"),
+        (200, {"version": "ai-tool-v1", "traceId": "trace_demo", "sequence": 1, "items": [{"bad": "data"}]}, "invalid_response")])
+    async def test_tools_validate_response_and_safe_errors(status, body, code):
+>       from medusa_ai.medusa_tools import MedusaTools
+E       ModuleNotFoundError: No module named 'medusa_ai.medusa_tools'
+
+tests/test_bridge.py:79: ModuleNotFoundError
+_________ test_tools_validate_response_and_safe_errors[401-body1-auth] _________
+
+status = 401, body = {'errorCode': 'auth'}, code = 'auth'
+
+    @pytest.mark.parametrize("status,body,code", [(302, {}, "upstream"), (401, {"errorCode": "auth"}, "auth"),
+        (200, {"version": "ai-tool-v1", "traceId": "wrong", "sequence": 1, "items": []}, "invalid_response"),
+        (200, {"version": "ai-tool-v1", "traceId": "trace_demo", "sequence": 1, "items": [{"bad": "data"}]}, "invalid_response")])
+    async def test_tools_validate_response_and_safe_errors(status, body, code):
+>       from medusa_ai.medusa_tools import MedusaTools
+E       ModuleNotFoundError: No module named 'medusa_ai.medusa_tools'
+
+tests/test_bridge.py:79: ModuleNotFoundError
+___ test_tools_validate_response_and_safe_errors[200-body2-invalid_response] ___
+
+status = 200
+body = {'version': 'ai-tool-v1', 'traceId': 'wrong', 'sequence': 1, 'items': []}
+code = 'invalid_response'
+
+    @pytest.mark.parametrize("status,body,code", [(302, {}, "upstream"), (401, {"errorCode": "auth"}, "auth"),
+        (200, {"version": "ai-tool-v1", "traceId": "wrong", "sequence": 1, "items": []}, "invalid_response"),
+        (200, {"version": "ai-tool-v1", "traceId": "trace_demo", "sequence": 1, "items": [{"bad": "data"}]}, "invalid_response")])
+    async def test_tools_validate_response_and_safe_errors(status, body, code):
+>       from medusa_ai.medusa_tools import MedusaTools
+E       ModuleNotFoundError: No module named 'medusa_ai.medusa_tools'
+
+tests/test_bridge.py:79: ModuleNotFoundError
+___ test_tools_validate_response_and_safe_errors[200-body3-invalid_response] ___
+
+status = 200
+body = {'version': 'ai-tool-v1', 'traceId': 'trace_demo', 'sequence': 1, 'items': [{'bad': 'data'}]}
+code = 'invalid_response'
+
+    @pytest.mark.parametrize("status,body,code", [(302, {}, "upstream"), (401, {"errorCode": "auth"}, "auth"),
+        (200, {"version": "ai-tool-v1", "traceId": "wrong", "sequence": 1, "items": []}, "invalid_response"),
+        (200, {"version": "ai-tool-v1", "traceId": "trace_demo", "sequence": 1, "items": [{"bad": "data"}]}, "invalid_response")])
+    async def test_tools_validate_response_and_safe_errors(status, body, code):
+>       from medusa_ai.medusa_tools import MedusaTools
+E       ModuleNotFoundError: No module named 'medusa_ai.medusa_tools'
+
+tests/test_bridge.py:79: ModuleNotFoundError
+______ test_tools_send_no_capability_sales_or_url_and_parse_empty_result _______
+
+    async def test_tools_send_no_capability_sales_or_url_and_parse_empty_result():
+>       from medusa_ai.medusa_tools import MedusaTools
+E       ModuleNotFoundError: No module named 'medusa_ai.medusa_tools'
+
+tests/test_bridge.py:92: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_bridge.py::test_bridge_endpoint_auth_before_body - TypeErro...
+FAILED tests/test_bridge.py::test_bridge_replay_is_denied_and_authority_does_not_escape
+FAILED tests/test_bridge.py::test_bridge_denies_arbitrary_authority[extra0]
+FAILED tests/test_bridge.py::test_bridge_denies_arbitrary_authority[extra1]
+FAILED tests/test_bridge.py::test_bridge_denies_arbitrary_authority[extra2]
+FAILED tests/test_bridge.py::test_expired_or_overlong_authority_denied[-1] - ...
+FAILED tests/test_bridge.py::test_expired_or_overlong_authority_denied[60000]
+FAILED tests/test_bridge.py::test_fixed_tool_url_rejects_unsafe_configuration[http://evil.test]
+FAILED tests/test_bridge.py::test_fixed_tool_url_rejects_unsafe_configuration[http://localhost:9000/path]
+FAILED tests/test_bridge.py::test_fixed_tool_url_rejects_unsafe_configuration[https://user:pass@example.com]
+FAILED tests/test_bridge.py::test_fixed_tool_url_rejects_unsafe_configuration[https://example.com?x=y]
+FAILED tests/test_bridge.py::test_tools_refuse_changed_sales_before_network
+FAILED tests/test_bridge.py::test_tools_validate_response_and_safe_errors[302-body0-upstream]
+FAILED tests/test_bridge.py::test_tools_validate_response_and_safe_errors[401-body1-auth]
+FAILED tests/test_bridge.py::test_tools_validate_response_and_safe_errors[200-body2-invalid_response]
+FAILED tests/test_bridge.py::test_tools_validate_response_and_safe_errors[200-body3-invalid_response]
+FAILED tests/test_bridge.py::test_tools_send_no_capability_sales_or_url_and_parse_empty_result
+17 failed in 0.35s

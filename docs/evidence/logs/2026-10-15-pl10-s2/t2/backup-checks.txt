@@ -1,0 +1,18 @@
+### backup under concurrent writes (turn-check loop), then compare dump contents to manifest in a scratch DB inside the owned source Postgres
+  },
+  "seconds": 1.0
+}
+ai_conversation 23 23 MATCH
+ai_message 44 44 MATCH
+ai_preference 0 0 MATCH
+ai_turn_execution 23 23 MATCH
+api_key 2 2 MATCH
+mikro_orm_migrations 180 180 MATCH
+product 3 3 MATCH
+product_variant 6 6 MATCH
+region 1 1 MATCH
+sales_channel 2 2 MATCH
+ALL MATCH
+live source rows now (writes continued):
+24
+manifest.json: OK postgres-medusa_staging.dump: OK qdrant-pl10s2_probe.snapshot: OK 

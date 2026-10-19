@@ -1,0 +1,43 @@
+{
+  "before": {
+    "products": "3",
+    "turns_committed": "26",
+    "conversations": "163"
+  },
+  "qdrant_create": "409 {\"status\":{\"error\":\"Wrong input: Collection `pl10s1_probe` already exists!\"},\"time\":0.000331292}",
+  "qdrant_upsert": "200 {\"result\":{\"operation_id\":2,\"status\":\"completed\"},\"status\":\"ok\",\"time\":0.003515459}",
+  "after_kill_states": {
+    "postgres": "exited restarts=0 health=unhealthy",
+    "qdrant": "exited restarts=0 health=unhealthy",
+    "redis": "exited restarts=0 health=unhealthy"
+  },
+  "after_kill9": {
+    "products": "3",
+    "turns_committed": "26",
+    "conversations": "163"
+  },
+  "qdrant_point_after_kill": "200 {\"result\":{\"id\":1,\"payload\":{\"marker\":\"pl10s1\"},\"vector\":[0.18257418,0.36514837,0.5477226,0.73029673]},\"status\":\"ok\",\"time\":0.002035542}",
+  "redis_key_after_kill": "alive",
+  "turn_after_data_kill": 0.3,
+  "volumes_after_down": [
+    "pl10s1t41017_caddy-data",
+    "pl10s1t41017_pg",
+    "pl10s1t41017_qdrant",
+    "pl10s1t41017_redis"
+  ],
+  "after_compose_down_up": {
+    "products": "3",
+    "turns_committed": "27",
+    "conversations": "164"
+  },
+  "qdrant_point_after_down_up": "200 {\"result\":{\"id\":1,\"payload\":{\"marker\":\"pl10s1\"},\"vector\":[0.18257418,0.36514837,0.5477226,0.73029673]},\"status\":\"ok\",\"time\":0.000664042}",
+  "redis_key_after_down_up": "alive",
+  "turn_after_down_up": 0.4,
+  "old_session_after_down_up": {
+    "status": 200,
+    "code": null,
+    "replayed": false,
+    "products": 1,
+    "requestId": "req_data_old_session"
+  }
+}

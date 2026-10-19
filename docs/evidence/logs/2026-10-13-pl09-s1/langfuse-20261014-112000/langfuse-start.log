@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-13-pl09-s1/langfuse-20261014-112000/owned_langfuse.py", line 11, in <module>
+    module.main()
+  File "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/scripts/langfuse_local.py", line 119, in main
+    compose(st, ["up", "-d", "--wait", "--wait-timeout", "240"])
+  File "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/scripts/langfuse_local.py", line 54, in compose
+    raise RuntimeError("Owned compose " + args[0] + " failed; sanitized log retained")
+RuntimeError: Owned compose up failed; sanitized log retained

@@ -1,0 +1,38 @@
+# CI runbook (PL11-S1)
+
+Trạng thái 19/10/2026: **local-CI reproduction đã chạy và đạt; actual CI run = pending** (xem giới hạn). Design: [spec](../superpowers/specs/2026-10-15-pl11-s1-ci-design.md). Evidence: [PL-11-S1](../evidence/2026-10-19-PL-11-S1.md).
+
+## Cấu trúc
+
+- Mỗi job là một script trong `scripts/ci/`; workflow `.github/workflows/ci.yaml` và harness local gọi cùng script nên không lệch nhau.
+- `scripts/ci/ledger.json`: danh sách lệnh, phân loại an toàn, số test tối thiểu (backend unit 489, storefront unit 8, pytest 418) và các job **không** nằm trong CI mặc định kèm lý do.
+- `scripts/ci/snapshot-tree.sh <dir>`: chép tracked + untracked-not-ignored, loại `.env*` (giữ `.env.template`), cache và state; ghi manifest sha256.
+- `scripts/ci/local-ci.sh <snapshot> <logdir> node|python|db`: chạy job trong container sạch (image Node/Python/Postgres pin digest), cài có mạng rồi **ngắt mạng** (`docker network disconnect`) trước khi chạy test; mọi container gắn label `ci.owner=pl11-s1`.
+- `scripts/ci/negative-checks.sh <snapshot> <workdir>`: kiểm tra các cổng thực sự chặn (chỉ dùng bản copy).
+
+## Job
+
+| Job | Script | Nội dung | An toàn |
+|---|---|---|---|
+| node | install/static/unit/docs | `pnpm install --frozen-lockfile`; backend tsc + `medusa lint`; storefront lint **phạm vi AI**; backend unit; storefront unit; docs links; quét dạng credential | offline sau cài, không DB |
+| python | install/python | `uv sync --frozen` (uv 0.12.5); pytest, ruff, mypy | offline sau cài, không DB |
+| db | db | Postgres service riêng; runner an toàn chạy `foundation adapters product advisor` | DB tạo mới theo run, runner tự dọn |
+
+Chạy local (từ repo root, Docker chạy, image đã pull theo digest trong `local-ci.sh`):
+
+```bash
+scripts/ci/snapshot-tree.sh /tmp/ci-snap
+CI_RUN_ID=x1 scripts/ci/local-ci.sh /tmp/ci-snap /tmp/ci-logs node python db
+docker ps -aq --filter label=ci.owner=pl11-s1 | xargs docker rm -f -v   # dọn đúng owned, kèm -v
+```
+
+## Quyết định và hạn chế cần giữ
+
+- **Storefront lint**: `next lint` toàn bộ đỏ do code starter upstream (`cart.ts`, `language-select`...). CI gate chỉ lint đường dẫn thuộc dự án (`src/lib/ai-ui`, `src/modules/chat`, route assistant, `ai-chat.ts`, nav); lint đầy đủ chạy dạng INFORMATIONAL, không làm fail job.
+- **Không có trong CI mặc định** (xem `ledger.json`): các suite cần process Python (`python-*`, `public-turn`, `storefront-ui`, `telemetry`, `turn-reservation*`), knowledge/vector/Qdrant/E5, Playwright e2e, provider-live. Provider-live là manual opt-in, credential và budget riêng, không dùng `secrets.*` trong workflow này.
+- **Runner DB** buộc `localhost:5432`, role Postgres = tên user OS, không mật khẩu. Local harness dùng user `root` trong container; hosted workflow dùng `POSTGRES_USER=runner` (user của runner Ubuntu) và dựa vào `psql` có sẵn trên image runner (chưa kiểm chứng trên hosted).
+- **Offline** chỉ chứng minh ở harness local; runner hosted không ép được egress.
+- **Actual CI run = pending**: `origin` là `medusajs/dtc-starter`; phần lớn source dự án chưa commit nên một run trên commit hiện tại sẽ không thấy chúng. Chỉ claim CI pass sau một run thật trên repo của bạn với source đã commit. File workflow và run local không thay cho bằng chứng đó.
+- Action pin theo SHA (checkout v4.2.2, setup-node v4.4.0, setup-python v5.6.0, tra bằng `git ls-remote` 19/10/2026). Chưa cấu hình cache pnpm/uv (chưa đo lợi ích, tránh lẫn state).
+- Test chạy Node 22.23.3 trong container, máy dev là Node 24.19.0; không phát hiện khác biệt kết quả.
+- Dọn container luôn dùng `rm -f -v`: volume anonymous của Postgres sẽ rò nếu thiếu `-v` (đã xảy ra một lần trong S1 và được dọn).

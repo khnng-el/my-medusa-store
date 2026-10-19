@@ -1,0 +1,20 @@
+
+> @dtc/backend@0.0.1 lint /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> medusa lint
+
+ts-node cannot be loaded and used, if you are running in production don't forget to set your NODE_ENV to production
+TypeError: The "path" argument must be of type string. Received undefined
+    at Object.isAbsolute (node:path:1323:5)
+    at configLoader (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/tsconfig-paths@3.15.0/node_modules/tsconfig-paths/src/config-loader.ts:52:34)
+    at Object.register (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/tsconfig-paths@3.15.0/node_modules/tsconfig-paths/src/register.ts:53:42)
+    at Object.<anonymous> (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+cli@2.19.0_@types+node@20.19.43/node_modules/@medusajs/cli/cli.js:5:29)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object.<anonymous> (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5) {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+{"level":"info","message":"Linting project...","timestamp":"2026-10-13 14:33:21"}
+{"level":"info","message":"No lint issues found.","timestamp":"2026-10-13 14:33:22"}

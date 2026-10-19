@@ -1,0 +1,15 @@
+
+Running 10 tests using 1 worker
+
+  ✓   1 e2e/ai-chat.spec.ts:42:5 › assistant starts without a catalog seed in dev (769ms)
+  ✓   2 e2e/ai-chat.spec.ts:47:5 › search, follow-up, comparison, policy and current cards with escaped sources (5.3s)
+  ✓   3 e2e/ai-chat.spec.ts:71:5 › reload and delete keep a single durable history and clear pending storage (3.5s)
+  ✓   4 e2e/ai-chat.spec.ts:83:5 › lost action response recovers same request after reload without another model call (3.5s)
+  ✓   5 e2e/ai-chat.spec.ts:106:5 › slow, empty, failed retry and raw HTML remain controlled (10.0s)
+  ✓   6 e2e/ai-chat.spec.ts:136:5 › lost initial action body offers reload and recovers the issued cookie without another session (1.5s)
+  ✓   7 e2e/ai-chat.spec.ts:155:5 › customer opt-in/edit/disable/delete, reload and CAS conflict (4.3s)
+  ✓   8 e2e/ai-chat.spec.ts:188:5 › customer identity change and server expiry require explicit new session (5.2s)
+  ✓   9 e2e/ai-chat.spec.ts:205:5 › DOM, action/RSC responses and storage contain no private credentials or memory subject (3.8s)
+  ✓  10 e2e/ai-chat.spec.ts:274:5 › foreign and absent Origin cannot create sessions through server actions (1.8s)
+
+  10 passed (46.4s)

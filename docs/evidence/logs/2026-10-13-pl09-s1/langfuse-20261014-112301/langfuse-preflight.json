@@ -1,0 +1,18 @@
+{
+  "freeGiB": 12.105,
+  "loopback13090Available": true,
+  "docker": {
+    "memoryBytes": 8217059328,
+    "serverVersion": "29.3.1",
+    "containers": 9
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "exitCode": 0
+    }
+  ],
+  "imagePullAttempted": false,
+  "composeUpAttempted": false,
+  "canStart": true
+}

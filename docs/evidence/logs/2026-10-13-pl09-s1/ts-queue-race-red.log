@@ -1,0 +1,31 @@
+FAIL src/lib/ai/__tests__/observability.unit.spec.ts
+  ✓ defaults off and rejects cloud or credential-bearing endpoints (1 ms)
+  ✓ exports one safe Medusa hierarchy with correlation and no arbitrary payload (2 ms)
+  ✓ bounds exporter rejection and overflow without surfacing errors (2 ms)
+  ✓ reports metric count/window and nullable zero-sample percentiles
+  ✓ drains an uncooperative fetch within the timeout and never retries (11 ms)
+  ✕ exports a final span enqueued while the idle worker promise is settling (1 ms)
+
+  ● exports a final span enqueued while the idle worker promise is settling
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+      78 |     await new Promise((done) => setImmediate(done))
+      79 |     await observer.drain()
+    > 80 |     expect(deliveries).toBe(2)
+         |                        ^
+      81 |   }
+      82 | })
+      83 |
+
+      at Object.toBe (src/lib/ai/__tests__/observability.unit.spec.ts:80:24)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 5 passed, 6 total
+Snapshots:   0 total
+Time:        0.222 s, estimated 1 s
+Ran all test suites matching /src\/lib\/ai\/__tests__\/observability.unit.spec.ts/i.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

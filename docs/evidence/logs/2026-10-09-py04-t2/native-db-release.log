@@ -1,0 +1,5 @@
+PASS upgrade-v1-to-v2-idempotent-readiness
+PASS one-owner-no-unfenced-charge
+PASS expired-owner-takeover-monotonic-fence-original-budget
+PASS native-cursor-latest-only-cumulative-cap
+PASS deadline-delete-cascade-tombstone

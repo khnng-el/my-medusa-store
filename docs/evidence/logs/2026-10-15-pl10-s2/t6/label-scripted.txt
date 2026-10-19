@@ -1,0 +1,13 @@
+### baseline (RED): scripted fallback running without labels
+200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true,"vectorRuntime":true},"providerValidation":"not_probed"} {}
+(no X-Provider-Mode header)
+### apply labels: recreate ai-service + gateway with the scripted overlay
+ Container pl10s2tgt154130-ai-service-1 Started 
+200 {"status": "ready", "checks": {"configuration": true, "policySnapshot": true, "medusaHealth": true, "vectorRuntime": true}, "providerValidation": "scripted", "mode": "scripted"} {'x-provider-mode': 'scripted'}
+x-provider-mode: scripted
+-- startup log line:
+{"mode": "scripted", "note": "model replies are scripted, not live"}
+-- a scripted turn through the gateway carries the label
+{'product': 200, 'policy': 200, 'combined': 200, 'clarify': 200}
+HTTP/2 400 
+x-provider-mode: scripted

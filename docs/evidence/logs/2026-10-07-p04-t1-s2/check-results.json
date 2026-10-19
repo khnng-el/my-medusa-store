@@ -1,0 +1,153 @@
+{
+  "date": "2026-10-07",
+  "phase": "P04-T1-S2",
+  "checks": [
+    {
+      "check": "baseline-unit",
+      "exitCode": 0,
+      "log": "baseline-unit.log",
+      "tests": 203,
+      "suites": 16
+    },
+    {
+      "check": "mapping-red",
+      "exitCode": 1,
+      "log": "mapping-red.log"
+    },
+    {
+      "check": "allowlist-red",
+      "exitCode": 1,
+      "log": "allowlist-red.log"
+    },
+    {
+      "check": "test-types",
+      "exitCode": 2,
+      "log": "test-types.log"
+    },
+    {
+      "check": "test-types-fixed",
+      "exitCode": 2,
+      "log": "test-types-fixed.log"
+    },
+    {
+      "check": "adapters-red",
+      "exitCode": 1,
+      "log": "adapters-red.log",
+      "database": "medusa_ai_test_p04_20261007034050_cf760aca"
+    },
+    {
+      "check": "mapping-green",
+      "exitCode": 1,
+      "log": "mapping-green.log"
+    },
+    {
+      "check": "typecheck-first",
+      "exitCode": 2,
+      "log": "typecheck-first.log"
+    },
+    {
+      "check": "adapters-first",
+      "exitCode": 1,
+      "log": "adapters-first.log",
+      "database": "medusa_ai_test_p04_20261007034237_54f3331c"
+    },
+    {
+      "check": "query-diagnostic",
+      "exitCode": 1,
+      "log": "query-diagnostic.log",
+      "database": "medusa_ai_test_p04_20261007034324_8ea8388e"
+    },
+    {
+      "check": "adapters-second",
+      "exitCode": 0,
+      "log": "adapters-second.log",
+      "tests": 21,
+      "suites": 1,
+      "database": "medusa_ai_test_p04_20261007034441_6120bff0"
+    },
+    {
+      "check": "mapping-green-final",
+      "exitCode": 0,
+      "log": "mapping-green-final.log",
+      "tests": 47,
+      "suites": 2
+    },
+    {
+      "check": "typecheck-second",
+      "exitCode": 0,
+      "log": "typecheck-second.log"
+    },
+    {
+      "check": "unit-final",
+      "exitCode": 0,
+      "log": "unit-final.log",
+      "tests": 230,
+      "suites": 18
+    },
+    {
+      "check": "typecheck-final",
+      "exitCode": 0,
+      "log": "typecheck-final.log"
+    },
+    {
+      "check": "lint-final",
+      "exitCode": 0,
+      "log": "lint-final.log"
+    },
+    {
+      "check": "foundation-final",
+      "exitCode": 0,
+      "log": "foundation-final.log",
+      "tests": 4,
+      "suites": 1,
+      "database": "medusa_ai_test_p04_20261007034604_7fe037d5"
+    },
+    {
+      "check": "dev-counts",
+      "exitCode": 0,
+      "log": "dev-counts.log"
+    },
+    {
+      "check": "test-db-cleanup",
+      "exitCode": 0,
+      "log": "test-db-cleanup.log"
+    },
+    {
+      "check": "node-check-safety",
+      "exitCode": 0,
+      "evidence": "Tool output07/10 after adapters allowlist"
+    },
+    {
+      "check": "node-check-runner",
+      "exitCode": 0,
+      "evidence": "Tool output07/10 unchanged runner"
+    },
+    {
+      "check": "git-diff-check",
+      "exitCode": 0
+    },
+    {
+      "check": "docs-links-and-whitespace",
+      "exitCode": 0,
+      "log": "docs-qa.json",
+      "note": "First check failed because linked QA artifact had not yet been written; created artifact and reran successfully"
+    }
+  ],
+  "notRerun": [
+    "P03 module/process",
+    "HTTP",
+    "build",
+    "provider-live",
+    "browser E2E"
+  ],
+  "devAudit": {
+    "database": "medusa_ai_dev_20261005_clean",
+    "tables": 7,
+    "allCounts": 0
+  },
+  "cleanupAudit": {
+    "generatedDatabases": 5,
+    "templateSuffix": "-template",
+    "remaining": 0
+  }
+}

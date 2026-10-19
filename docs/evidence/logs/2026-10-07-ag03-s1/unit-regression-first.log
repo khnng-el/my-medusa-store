@@ -1,0 +1,106 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit
+
+PASS src/lib/ai/__tests__/knowledge-cli.unit.spec.ts
+PASS src/lib/ai/__tests__/advisor-acceptance.unit.spec.ts
+PASS src/lib/ai/__tests__/orchestrator.unit.spec.ts
+PASS src/lib/ai/__tests__/provider.unit.spec.ts
+PASS src/lib/ai/__tests__/support-acceptance.unit.spec.ts
+PASS src/lib/ai/__tests__/support.unit.spec.ts
+PASS src/lib/ai/__tests__/product-agent.unit.spec.ts
+PASS src/lib/ai/__tests__/routing.unit.spec.ts
+PASS src/lib/ai/__tests__/medusa-reader.unit.spec.ts
+PASS src/lib/ai/__tests__/pipeline-contracts.unit.spec.ts
+PASS src/lib/ai/__tests__/evaluation-runner.unit.spec.ts
+FAIL src/lib/ai/__tests__/advisor.unit.spec.ts
+  ● Advisor grounded structured answers › rejects malformed output and an injection-induced arbitrary tool call
+
+    ReferenceError: answer is not defined
+
+      47 |     await expect(advise("Tìm áo", data, query, context([toolResponse([searchCall])])) )
+      48 |       .rejects.toMatchObject({ code: "invalid_tool" })
+    > 49 |     await expect(advise("Tìm áo", data, query, context([{ ...jsonResponse(answer), content: "```json bad```" }])))
+         |                                                                           ^
+      50 |       .rejects.toMatchObject({ code: "invalid_output" })
+      51 |   })
+      52 |
+
+      at Object.answer (src/lib/ai/__tests__/advisor.unit.spec.ts:49:75)
+
+FAIL src/lib/ai/__tests__/commerce-semantics.unit.spec.ts
+  ● commerce semantics across routing, tools and validation › uses the same total-budget semantics in B0 and B1 and persists quantity
+
+    AI request failed: invalid_output
+
+       9 | export class AiError extends MedusaError {
+      10 |   constructor(public readonly code: AiErrorCode) {
+    > 11 |     super(MedusaError.Types.INVALID_DATA, `AI request failed: ${code}`)
+         |     ^
+      12 |   }
+      13 | }
+      14 |
+
+      at new AiError (src/lib/ai/errors.ts:11:5)
+      at renderAdvisorEvidence (src/lib/ai/advisor-grounding.ts:60:32)
+      at advise (src/lib/ai/agents/advisor.ts:28:43)
+      at runMultiAgent (src/lib/ai/orchestrator.ts:73:16)
+      at Object.<anonymous> (src/lib/ai/__tests__/commerce-semantics.unit.spec.ts:159:22)
+
+PASS src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts
+PASS src/lib/ai/__tests__/retrieval-startup.unit.spec.ts
+PASS src/lib/ai/__tests__/evaluation.unit.spec.ts
+PASS src/lib/ai/__tests__/knowledge-lifecycle.unit.spec.ts
+PASS src/lib/ai/__tests__/e5-local.unit.spec.ts
+PASS src/lib/ai/__tests__/baseline.unit.spec.ts
+PASS src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts
+PASS src/lib/ai/__tests__/retrieval.unit.spec.ts
+PASS src/lib/ai/__tests__/fixture-adapters.unit.spec.ts
+PASS src/lib/ai/__tests__/medusa-mapping.unit.spec.ts
+PASS src/lib/ai/__tests__/budget.unit.spec.ts
+PASS src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+PASS src/lib/ai/__tests__/contracts.unit.spec.ts
+PASS src/lib/ai/__tests__/knowledge-runner.unit.spec.ts
+
+Summary of all failing tests
+FAIL src/lib/ai/__tests__/advisor.unit.spec.ts
+  ● Advisor grounded structured answers › rejects malformed output and an injection-induced arbitrary tool call
+
+    ReferenceError: answer is not defined
+
+      47 |     await expect(advise("Tìm áo", data, query, context([toolResponse([searchCall])])) )
+      48 |       .rejects.toMatchObject({ code: "invalid_tool" })
+    > 49 |     await expect(advise("Tìm áo", data, query, context([{ ...jsonResponse(answer), content: "```json bad```" }])))
+         |                                                                           ^
+      50 |       .rejects.toMatchObject({ code: "invalid_output" })
+      51 |   })
+      52 |
+
+      at Object.answer (src/lib/ai/__tests__/advisor.unit.spec.ts:49:75)
+
+FAIL src/lib/ai/__tests__/commerce-semantics.unit.spec.ts
+  ● commerce semantics across routing, tools and validation › uses the same total-budget semantics in B0 and B1 and persists quantity
+
+    AI request failed: invalid_output
+
+       9 | export class AiError extends MedusaError {
+      10 |   constructor(public readonly code: AiErrorCode) {
+    > 11 |     super(MedusaError.Types.INVALID_DATA, `AI request failed: ${code}`)
+         |     ^
+      12 |   }
+      13 | }
+      14 |
+
+      at new AiError (src/lib/ai/errors.ts:11:5)
+      at renderAdvisorEvidence (src/lib/ai/advisor-grounding.ts:60:32)
+      at advise (src/lib/ai/agents/advisor.ts:28:43)
+      at runMultiAgent (src/lib/ai/orchestrator.ts:73:16)
+      at Object.<anonymous> (src/lib/ai/__tests__/commerce-semantics.unit.spec.ts:159:22)
+
+
+Test Suites: 2 failed, 25 passed, 27 total
+Tests:       2 failed, 367 passed, 369 total
+Snapshots:   0 total
+Time:        10.756 s, estimated 11 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

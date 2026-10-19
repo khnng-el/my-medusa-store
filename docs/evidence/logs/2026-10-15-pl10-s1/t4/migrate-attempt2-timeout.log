@@ -1,0 +1,17 @@
+ Container pl10s1t41017-backend-run-a4cf80a3efaa Creating 
+ Container pl10s1t41017-backend-run-a4cf80a3efaa Created 
+╔════════════════════════════════════════════════════════════════════════╗
+║                                                                        ║
+║   Medusa collects anonymous usage analytics                            ║
+║   to help improve Medusa for all users.                                ║
+║                                                                        ║
+║   If you'd like to opt-out, you can use `medusa telemetry --disable`   ║
+║                                                                        ║
+║                                                                        ║
+╚════════════════════════════════════════════════════════════════════════╝
+{"level":"info","message":"redisUrl not found. A fake redis instance will be used.","timestamp":"2026-10-15 03:19:00"}
+{"level":"info","message":"No link to load from /app/node_modules/.pnpm/@medusajs+draft-order@2.19.0_@medusajs+admin-sdk@2.19.0_@medusajs+cli@2.19.0_@types+nod_e0ab0ab1f4ff9638f46d7b5664bbc1f8/node_modules/@medusajs/draft-order/.medusa/server/src/links. skipped.","timestamp":"2026-10-15 03:19:00"}
+{"level":"info","message":"No link to load from /app/src/links. skipped.","timestamp":"2026-10-15 03:19:00"}
+{"level":"info","message":"Running migrations...","timestamp":"2026-10-15 03:19:00"}
+{"level":"error","message":"Could not connect to the database while running migrations. The connection timed out after 10 seconds, which usually indicates an incorrect database URL or an SSL configuration issue.\n\nSee https://docs.medusajs.com/resources/troubleshooting/database-errors#error-while-running-migrations for troubleshooting steps.","stack":[{"columnNumber":20,"fileName":"/app/node_modules/.pnpm/@medusajs+modules-sdk@2.19.0_@types+node@20.19.43_express@4.22.3/node_modules/@medusajs/modules-sdk/dist/medusa-app.js","functionName":null,"lineNumber":34,"methodName":null,"native":false,"typeName":"Timeout"},{"columnNumber":17,"fileName":"node:internal/timers","functionName":"listOnTimeout","lineNumber":585,"methodName":null,"native":false,"typeName":null},{"columnNumber":7,"fileName":"node:internal/timers","functionName":"process.processTimers","lineNumber":521,"methodName":"processTimers","native":false,"typeName":"process"}],"timestamp":"2026-10-15 03:19:10"}
+

@@ -1,0 +1,5 @@
+{
+  "previousAttempt": "langfuse-20261014-112000",
+  "fix": "ClickHouse health localhost->127.0.0.1; pinned versions unchanged",
+  "priorOwnedCleanup": true
+}

@@ -1,0 +1,66 @@
+{
+  "baselineFiles": 262,
+  "changedBaseline": [
+    "apps/ai-service/README.md",
+    "apps/backend/integration-tests/ai-pipeline/python-checkpoint.spec.ts",
+    "apps/backend/integration-tests/ai-pipeline/python-memory-runtime.spec.ts",
+    "apps/backend/integration-tests/ai-pipeline/python-memory.spec.ts",
+    "apps/backend/integration-tests/ai-pipeline-safety.cjs",
+    "apps/backend/src/lib/ai/__tests__/pipeline-runner.unit.spec.ts",
+    "apps/backend/src/lib/ai/python-bridge/lease.ts",
+    "apps/backend/src/modules/ai-conversation/contracts.ts",
+    "apps/backend/src/modules/ai-conversation/migrations/.snapshot-ai-conversation.json",
+    "apps/backend/src/modules/ai-conversation/service.ts",
+    "apps/backend/src/workflows/ai-memory-authority.ts",
+    "apps/backend/src/workflows/ai-python-authority.ts",
+    "apps/backend/src/workflows/ai-python-tools.ts",
+    "apps/backend/src/workflows/ai-python-turn.ts"
+  ],
+  "missing": [],
+  "filesOutsideCapturedBaseline": [
+    "apps/ai-service/tests/reservation_test_server.py",
+    "apps/backend/integration-tests/ai-pipeline/turn-reservation-runtime.spec.ts",
+    "apps/backend/integration-tests/ai-pipeline/turn-reservation.spec.ts",
+    "apps/backend/integration-tests/ai-turn-reload.ts",
+    "apps/backend/src/lib/ai/__tests__/turn-reservation.unit.spec.ts",
+    "apps/backend/src/lib/ai/execution/contracts.ts",
+    "apps/backend/src/modules/ai-conversation/migrations/Migration20261011145309.ts",
+    "apps/backend/src/modules/ai-conversation/models/turn-execution.ts",
+    "apps/backend/src/modules/ai-conversation/turn-execution-service.ts"
+  ],
+  "onlyAuthorizedBaselineChanges": true,
+  "rootBackendPythonDependenciesAndLockfilesUnchanged": true,
+  "existingMedusaModelsMigrationsAndSql001002Unchanged": true,
+  "pytestNetworkGuardUnchanged": true,
+  "updatedGeneratedSchemaSnapshot": "apps/backend/src/modules/ai-conversation/migrations/.snapshot-ai-conversation.json",
+  "newMedusaMigration": "apps/backend/src/modules/ai-conversation/migrations/Migration20261011145309.ts",
+  "packagedSourcesMatched": 49,
+  "migrationSqlPackaged": [
+    "001_checkpoint.sql",
+    "002_native_execution.sql"
+  ],
+  "cachesEnvAndSymlinksExcluded": true,
+  "fingerprints": {
+    "off": {
+      "source": "py_rt_d497bce06e7f914d18fcbc849a22ec6265cd415834f34f7f61cc4e6ffaf8f13f",
+      "wheel": "py_rt_d497bce06e7f914d18fcbc849a22ec6265cd415834f34f7f61cc4e6ffaf8f13f"
+    },
+    "medusa": {
+      "source": "py_rt_af35eef358ad918918fa16a86210d475fd7cf6f3b9bfc80189ce01b470cad527",
+      "wheel": "py_rt_af35eef358ad918918fa16a86210d475fd7cf6f3b9bfc80189ce01b470cad527"
+    }
+  },
+  "matchingSuccessfulServiceReports": [
+    "regression-PY04T2/checkpoint-service-medusa_ai_checkpoint_test_20261011150223_faa22142.json",
+    "regression-PY04T2/checkpoint-service-medusa_ai_checkpoint_test_20261011150514_b663097c.json",
+    "regression-PY04T2/checkpoint-service-results.json",
+    "regression-PY04T3-runtime/memory-runtime-service-medusa_ai_checkpoint_test_20261011150222_8306e2da.json",
+    "regression-PY04T3-runtime/memory-runtime-service-medusa_ai_checkpoint_test_20261011150514_87b61718.json"
+  ],
+  "serviceRuntimeMatchesRelease": true,
+  "artifactHashes": {
+    "medusa_ai_service-0.1.0-py3-none-any.whl": "70ac7ac613be7df0c484054d560db5791221fa590cad9105206bf9378284cf4b",
+    "medusa_ai_service-0.1.0.tar.gz": "6921169f73bfb9debe35fa357518447dabbd68fbcdb6ba30b67b6a976e3bc7bf"
+  },
+  "elapsedWallSecondsSinceBaseline": 2200.1575241088867
+}

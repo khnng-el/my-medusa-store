@@ -1,0 +1,31 @@
+size=292327695 user=10002
+10002
+.
+..
+instrumentation.js
+medusa-config.js
+node_modules
+package.json
+pnpm-lock.yaml
+public
+src
+node_modules/.bin/medusa
+╔════════════════════════════════════════════════════════════════════════╗
+║                                                                        ║
+║   Medusa collects anonymous usage analytics                            ║
+║   to help improve Medusa for all users.                                ║
+║                                                                        ║
+║   If you'd like to opt-out, you can use `medusa telemetry --disable`   ║
+║                                                                        ║
+║                                                                        ║
+╚════════════════════════════════════════════════════════════════════════╝
+framework ok
+179:#19 73.23 │   Ignored build scripts: @medusajs/telemetry, esbuild, msgpackr-extract,     │
+180-#19 73.23 │   onnxruntime-node, protobufjs, sharp.                                       │
+181-#19 73.23 │   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+182-#19 73.23 │   to run scripts.                                                            │
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          20        6         18.54GB   10.83GB (58%)
+Containers      9         0         6.713MB   6.713MB (100%)
+Local Volumes   8         5         951.5MB   692.4MB (72%)
+Build Cache     68        0         7.566GB   3.597GB

@@ -1,0 +1,12 @@
+{
+  "comparedTo": "continuation-20261013-082922/source-docs-audit.json",
+  "changed": [],
+  "deleted": [],
+  "runtimeChanged": false,
+  "freeGiB": 12.909,
+  "loopback13090Available": false,
+  "docker": {
+    "ready": false,
+    "exitCode": 1
+  }
+}

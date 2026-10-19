@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-13-pl09-s1/langfuse-20261014-112301/replay_dashboard_gate.py", line 11, in <module>
+{
+  "traceId": "00bab88e73c8fd1d87c7e5827438b0ec",
+  "expectedOriginal": {
+    "traceId": "5025ab135c7366fb611e87d606ba2e1d",
+    "spanId": "1a882da8d5dde776"
+  },
+  "storedReplayOfTraceId": null,
+  "storedReplayOfSpanId": null,
+  "allBusinessCallsZero": true,
+  "pythonDispatchAbsent": true
+}
+    receipt={'traceId':root['traceId'],'expectedOriginal':root['links'][0],'storedReplayOfTraceId':meta.get('replayOfTraceId'),'storedReplayOfSpanId':meta.get('replayOfSpanId'),'allBusinessCallsZero':all(meta.get(k)==0 for k in ['modelCalls','toolCalls','retries']),'pythonDispatchAbsent':not any(s['name'] in ['python.turn','model','tool','medusa.dispatch'] for s in data['observations'])};(out/'replay-dashboard-red.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2));assert receipt['storedReplayOfTraceId']==root['links'][0]['traceId'] and receipt['storedReplayOfSpanId']==root['links'][0]['spanId'],'Langfuse does not persist OTLP native links; need safe generated-ID compatibility metadata'
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Langfuse does not persist OTLP native links; need safe generated-ID compatibility metadata

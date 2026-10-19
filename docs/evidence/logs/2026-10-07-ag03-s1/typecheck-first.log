@@ -1,0 +1,4 @@
+src/lib/ai/__tests__/advisor.unit.spec.ts(49,75): error TS2304: Cannot find name 'answer'.
+src/lib/ai/advisor-grounding.ts(53,28): error TS2550: Property 'hasOwn' does not exist on type 'ObjectConstructor'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.
+src/lib/ai/advisor-grounding.ts(82,59): error TS2550: Property 'hasOwn' does not exist on type 'ObjectConstructor'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.
+src/lib/ai/advisor-grounding.ts(84,82): error TS2550: Property 'hasOwn' does not exist on type 'ObjectConstructor'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.

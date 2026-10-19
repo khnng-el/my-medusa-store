@@ -1,0 +1,4 @@
+images=16 containers=9 volumes=9 networks=7 owned_left=0
+/dev/disk3s5   228Gi   175Gi    10Gi    95%    1.8M  108M    2%   /System/Volumes/Data
+images=16 containers=9 volumes=8 networks=7
+/dev/disk3s5   228Gi   171Gi    15Gi    93%    1.8M  154M    1%   /System/Volumes/Data

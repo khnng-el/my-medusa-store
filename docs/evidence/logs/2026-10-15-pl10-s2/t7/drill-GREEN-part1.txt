@@ -1,0 +1,4 @@
+truncated-nosum {"restore": {"exit": 1, "message": "restore refused: checksum mismatch for postgres-medusa_staging.dump"}, "target": {"tables": "0", "marker": "(none)", "qdrantCollections": "(none)"}}
+truncated {"restore": {"exit": 1, "message": "pg_restore failed (single transaction, target database left empty): pg_restore: error: could not read from input file: end of file"}, "target": {"tables": "0", "marker": "(none)", "qdrantCollections": "(none)"}}
+missing-snapshot {"restore": {"exit": 1, "message": "restore refused: manifest references qdrant-pl10s2_probe.snapshot, which is missing or not covered by SHA256SUMS"}, "target": {"tables": "0", "marker": "(none)", "qdrantCollections": "(none)"}}
+missing-snapshot-listed {"restore": {"exit": 1, "message": "restore refused: checksum mismatch for qdrant-pl10s2_probe.snapshot"}, "target": {"tables": "0", "marker": "(none)", "qdrantCollections": "(none)"}}

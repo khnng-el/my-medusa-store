@@ -1,0 +1,53 @@
+(node:40217) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ngockhanh/Documents/my-medusa-store/apps/storefront/src/lib/ai-ui/session.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ngockhanh/Documents/my-medusa-store/apps/storefront/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ encrypted cookie survives reload but binds identity and sales (1.804458ms)
+✔ cookie fails closed on tamper, key rotation, expiry and oversized input (0.235167ms)
+✔ exact Origin rejects absent, foreign and configured credentials (0.1335ms)
+✔ session projection never serializes capability or graph authority (0.943042ms)
+✔ preference projection only returns allowlisted values and lifecycle (0.252ms)
+✔ reload preserves the exact retry body and rejects other-session or extra fields (0.124958ms)
+✖ turn output validates public references and never returns internal fields (0.643917ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.665541
+
+✖ failing tests:
+
+test at tests/ai-ui.test.mjs:59:1
+✖ turn output validates public references and never returns internal fields (0.643917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + null
+  - {
+  -   citations: [],
+  -   productIds: [
+  -     'p1'
+  -   ],
+  -   replayed: true,
+  -   reply: '<img src=x onerror=alert(1)>',
+  -   revision: 1
+  - }
+  
+      at TestContext.<anonymous> (file:///Users/ngockhanh/Documents/my-medusa-store/apps/storefront/tests/ai-ui.test.mjs:62:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: { revision: 1, replayed: true, reply: '<img src=x onerror=alert(1)>', productIds: [ 'p1' ], citations: [] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

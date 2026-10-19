@@ -1,0 +1,495 @@
+FFFFFFFFFFFFFFFFFFFFFFFF                                                 [100%]
+=================================== FAILURES ===================================
+____________________ test_unconfigured_runtime_is_not_ready ____________________
+
+    def test_unconfigured_runtime_is_not_ready():
+>       c = client()
+            ^^^^^^^^
+
+tests/test_api.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = None, service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+__________________ test_auth_before_body_validation[headers0] __________________
+
+headers = {}
+
+    @pytest.mark.parametrize("headers", [{}, {"Authorization": "Bearer wrong"}, {"Authorization": f"Basic {TOKEN}"}, {"Authorization": "Bearer"}])
+    def test_auth_before_body_validation(headers):
+>       c = client(lambda: make_runtime("clarify"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_auth_before_body_validation.<locals>.<lambda> at 0x107dc7ba0>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+__________________ test_auth_before_body_validation[headers1] __________________
+
+headers = {'Authorization': 'Bearer wrong'}
+
+    @pytest.mark.parametrize("headers", [{}, {"Authorization": "Bearer wrong"}, {"Authorization": f"Basic {TOKEN}"}, {"Authorization": "Bearer"}])
+    def test_auth_before_body_validation(headers):
+>       c = client(lambda: make_runtime("clarify"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_auth_before_body_validation.<locals>.<lambda> at 0x107dc74c0>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+__________________ test_auth_before_body_validation[headers2] __________________
+
+headers = {'Authorization': 'Basic local-unit-test-service-token-32-chars'}
+
+    @pytest.mark.parametrize("headers", [{}, {"Authorization": "Bearer wrong"}, {"Authorization": f"Basic {TOKEN}"}, {"Authorization": "Bearer"}])
+    def test_auth_before_body_validation(headers):
+>       c = client(lambda: make_runtime("clarify"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_auth_before_body_validation.<locals>.<lambda> at 0x107dc6980>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+__________________ test_auth_before_body_validation[headers3] __________________
+
+headers = {'Authorization': 'Bearer'}
+
+    @pytest.mark.parametrize("headers", [{}, {"Authorization": "Bearer wrong"}, {"Authorization": f"Basic {TOKEN}"}, {"Authorization": "Bearer"}])
+    def test_auth_before_body_validation(headers):
+>       c = client(lambda: make_runtime("clarify"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_auth_before_body_validation.<locals>.<lambda> at 0x107de3420>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+________________ test_missing_service_token_fails_closed[None] _________________
+
+token = None
+
+    @pytest.mark.parametrize("token", [None, "", "short", " " * 40])
+    def test_missing_service_token_fails_closed(token):
+>       c = client(lambda: make_runtime("clarify"), service_token=token)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_missing_service_token_fails_closed.<locals>.<lambda> at 0x107dc74c0>
+service_token = None
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+__________________ test_missing_service_token_fails_closed[] ___________________
+
+token = ''
+
+    @pytest.mark.parametrize("token", [None, "", "short", " " * 40])
+    def test_missing_service_token_fails_closed(token):
+>       c = client(lambda: make_runtime("clarify"), service_token=token)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_missing_service_token_fails_closed.<locals>.<lambda> at 0x107dc6840>
+service_token = ''
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+________________ test_missing_service_token_fails_closed[short] ________________
+
+token = 'short'
+
+    @pytest.mark.parametrize("token", [None, "", "short", " " * 40])
+    def test_missing_service_token_fails_closed(token):
+>       c = client(lambda: make_runtime("clarify"), service_token=token)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_missing_service_token_fails_closed.<locals>.<lambda> at 0x107dc7ba0>
+service_token = 'short'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+_ test_missing_service_token_fails_closed[                                        ] _
+
+token = '                                        '
+
+    @pytest.mark.parametrize("token", [None, "", "short", " " * 40])
+    def test_missing_service_token_fails_closed(token):
+>       c = client(lambda: make_runtime("clarify"), service_token=token)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_missing_service_token_fails_closed.<locals>.<lambda> at 0x107de34c0>
+service_token = '                                        '
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+_____________ test_success_internal_api_response_compatible_shape ______________
+
+    def test_success_internal_api_response_compatible_shape():
+>       c = client(lambda: make_runtime("combined"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_success_internal_api_response_compatible_shape.<locals>.<lambda> at 0x107de3ce0>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+_________ test_client_cannot_supply_authority_fields[provider-remote] __________
+
+field = 'provider', value = 'remote'
+
+    @pytest.mark.parametrize("field,value", [("provider", "remote"), ("checkpointId", "foreign"), ("ownerId", "someone"), ("facts", []), ("callbackUrl", "https://example.com")])
+    def test_client_cannot_supply_authority_fields(field, value):
+>       c = client(lambda: make_runtime("clarify"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_client_cannot_supply_authority_fields.<locals>.<lambda> at 0x107de3ec0>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+_______ test_client_cannot_supply_authority_fields[checkpointId-foreign] _______
+
+field = 'checkpointId', value = 'foreign'
+
+    @pytest.mark.parametrize("field,value", [("provider", "remote"), ("checkpointId", "foreign"), ("ownerId", "someone"), ("facts", []), ("callbackUrl", "https://example.com")])
+    def test_client_cannot_supply_authority_fields(field, value):
+>       c = client(lambda: make_runtime("clarify"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_client_cannot_supply_authority_fields.<locals>.<lambda> at 0x107dfc180>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+_________ test_client_cannot_supply_authority_fields[ownerId-someone] __________
+
+field = 'ownerId', value = 'someone'
+
+    @pytest.mark.parametrize("field,value", [("provider", "remote"), ("checkpointId", "foreign"), ("ownerId", "someone"), ("facts", []), ("callbackUrl", "https://example.com")])
+    def test_client_cannot_supply_authority_fields(field, value):
+>       c = client(lambda: make_runtime("clarify"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_client_cannot_supply_authority_fields.<locals>.<lambda> at 0x107dfc220>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+___________ test_client_cannot_supply_authority_fields[facts-value3] ___________
+
+field = 'facts', value = []
+
+    @pytest.mark.parametrize("field,value", [("provider", "remote"), ("checkpointId", "foreign"), ("ownerId", "someone"), ("facts", []), ("callbackUrl", "https://example.com")])
+    def test_client_cannot_supply_authority_fields(field, value):
+>       c = client(lambda: make_runtime("clarify"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_client_cannot_supply_authority_fields.<locals>.<lambda> at 0x107dfc4a0>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+_ test_client_cannot_supply_authority_fields[callbackUrl-https://example.com] __
+
+field = 'callbackUrl', value = 'https://example.com'
+
+    @pytest.mark.parametrize("field,value", [("provider", "remote"), ("checkpointId", "foreign"), ("ownerId", "someone"), ("facts", []), ("callbackUrl", "https://example.com")])
+    def test_client_cannot_supply_authority_fields(field, value):
+>       c = client(lambda: make_runtime("clarify"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_client_cannot_supply_authority_fields.<locals>.<lambda> at 0x107dfcae0>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+____________ test_validation_error_does_not_echo_message_or_secret _____________
+
+    def test_validation_error_does_not_echo_message_or_secret():
+        body = request_data()
+        body["message"] = "private-customer-message-" * 200
+        body["apiKey"] = "private-provider-key"
+>       result = client(lambda: make_runtime("clarify")).post("/internal/v1/chat", json=body, headers=HEADERS)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_validation_error_does_not_echo_message_or_secret.<locals>.<lambda> at 0x107dfcf40>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+_____________________ test_invalid_json_is_safe[not-json] ______________________
+
+content = 'not-json'
+
+    @pytest.mark.parametrize("content", ["not-json", "[]", '{"version":NaN}', '{"version":"python-chat-v1","version":"other"}'])
+    def test_invalid_json_is_safe(content):
+>       result = client(lambda: make_runtime("clarify")).post("/internal/v1/chat", content=content, headers=HEADERS)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_invalid_json_is_safe.<locals>.<lambda> at 0x107dfd260>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+________________________ test_invalid_json_is_safe[[]] _________________________
+
+content = '[]'
+
+    @pytest.mark.parametrize("content", ["not-json", "[]", '{"version":NaN}', '{"version":"python-chat-v1","version":"other"}'])
+    def test_invalid_json_is_safe(content):
+>       result = client(lambda: make_runtime("clarify")).post("/internal/v1/chat", content=content, headers=HEADERS)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_invalid_json_is_safe.<locals>.<lambda> at 0x107de3b00>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+__________________ test_invalid_json_is_safe[{"version":NaN}] __________________
+
+content = '{"version":NaN}'
+
+    @pytest.mark.parametrize("content", ["not-json", "[]", '{"version":NaN}', '{"version":"python-chat-v1","version":"other"}'])
+    def test_invalid_json_is_safe(content):
+>       result = client(lambda: make_runtime("clarify")).post("/internal/v1/chat", content=content, headers=HEADERS)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_invalid_json_is_safe.<locals>.<lambda> at 0x107dc7ce0>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+__ test_invalid_json_is_safe[{"version":"python-chat-v1","version":"other"}] ___
+
+content = '{"version":"python-chat-v1","version":"other"}'
+
+    @pytest.mark.parametrize("content", ["not-json", "[]", '{"version":NaN}', '{"version":"python-chat-v1","version":"other"}'])
+    def test_invalid_json_is_safe(content):
+>       result = client(lambda: make_runtime("clarify")).post("/internal/v1/chat", content=content, headers=HEADERS)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_invalid_json_is_safe.<locals>.<lambda> at 0x107dc6840>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+___________________ test_large_body_rejected_before_runtime ____________________
+
+    def test_large_body_rejected_before_runtime():
+        def unexpected():
+            raise AssertionError("must not create runtime")
+>       result = client(unexpected).post("/internal/v1/chat", content="x" * 131073, headers=HEADERS)
+                 ^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_large_body_rejected_before_runtime.<locals>.unexpected at 0x107dfd440>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+____________ test_provider_error_is_safe_and_request_does_not_leak _____________
+
+    def test_provider_error_is_safe_and_request_does_not_leak():
+        from medusa_ai.errors import AiError
+    
+>       c = client(lambda: make_runtime(steps=[AiError("auth")]))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_provider_error_is_safe_and_request_does_not_leak.<locals>.<lambda> at 0x107dfc860>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+_____________ test_runtime_factory_failure_does_not_echo_exception _____________
+
+    def test_runtime_factory_failure_does_not_echo_exception():
+        def failure():
+            raise ValueError("private-provider-key")
+>       result = client(failure).post("/internal/v1/chat", json=request_data(), headers=HEADERS)
+                 ^^^^^^^^^^^^^^^
+
+tests/test_api.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_runtime_factory_failure_does_not_echo_exception.<locals>.failure at 0x107dfc7c0>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+____________ test_service_has_no_public_chat_route_or_browser_cors _____________
+
+    def test_service_has_no_public_chat_route_or_browser_cors():
+>       c = client(lambda: make_runtime("clarify"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_api.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime_factory = <function test_service_has_no_public_chat_route_or_browser_cors.<locals>.<lambda> at 0x107dfc180>
+service_token = 'local-unit-test-service-token-32-chars'
+
+    def client(runtime_factory=None, service_token=TOKEN):
+>       from medusa_ai.api import create_app
+E       ModuleNotFoundError: No module named 'medusa_ai.api'
+
+tests/test_api.py:13: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_api.py::test_unconfigured_runtime_is_not_ready - ModuleNotF...
+FAILED tests/test_api.py::test_auth_before_body_validation[headers0] - Module...
+FAILED tests/test_api.py::test_auth_before_body_validation[headers1] - Module...
+FAILED tests/test_api.py::test_auth_before_body_validation[headers2] - Module...
+FAILED tests/test_api.py::test_auth_before_body_validation[headers3] - Module...
+FAILED tests/test_api.py::test_missing_service_token_fails_closed[None] - Mod...
+FAILED tests/test_api.py::test_missing_service_token_fails_closed[] - ModuleN...
+FAILED tests/test_api.py::test_missing_service_token_fails_closed[short] - Mo...
+FAILED tests/test_api.py::test_missing_service_token_fails_closed[                                        ]
+FAILED tests/test_api.py::test_success_internal_api_response_compatible_shape
+FAILED tests/test_api.py::test_client_cannot_supply_authority_fields[provider-remote]
+FAILED tests/test_api.py::test_client_cannot_supply_authority_fields[checkpointId-foreign]
+FAILED tests/test_api.py::test_client_cannot_supply_authority_fields[ownerId-someone]
+FAILED tests/test_api.py::test_client_cannot_supply_authority_fields[facts-value3]
+FAILED tests/test_api.py::test_client_cannot_supply_authority_fields[callbackUrl-https://example.com]
+FAILED tests/test_api.py::test_validation_error_does_not_echo_message_or_secret
+FAILED tests/test_api.py::test_invalid_json_is_safe[not-json] - ModuleNotFoun...
+FAILED tests/test_api.py::test_invalid_json_is_safe[[]] - ModuleNotFoundError...
+FAILED tests/test_api.py::test_invalid_json_is_safe[{"version":NaN}] - Module...
+FAILED tests/test_api.py::test_invalid_json_is_safe[{"version":"python-chat-v1","version":"other"}]
+FAILED tests/test_api.py::test_large_body_rejected_before_runtime - ModuleNot...
+FAILED tests/test_api.py::test_provider_error_is_safe_and_request_does_not_leak
+FAILED tests/test_api.py::test_runtime_factory_failure_does_not_echo_exception
+FAILED tests/test_api.py::test_service_has_no_public_chat_route_or_browser_cors
+24 failed in 0.23s

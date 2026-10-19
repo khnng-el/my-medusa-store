@@ -1,0 +1,205 @@
+F401 [*] `collections.abc.AsyncIterator` imported but unused
+ --> src/medusa_ai/api.py:5:29
+  |
+3 | import inspect
+4 | import os
+5 | from collections.abc import AsyncIterator, Awaitable, Callable
+  |                             ^^^^^^^^^^^^^
+6 | from contextlib import AbstractAsyncContextManager
+7 | from typing import Any
+  |
+help: Remove unused import: `collections.abc.AsyncIterator`
+  |
+4 | import os
+  - from collections.abc import AsyncIterator, Awaitable, Callable
+5 + from collections.abc import Awaitable, Callable
+6 | from contextlib import AbstractAsyncContextManager
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/medusa_ai/production.py:3:1
+   |
+ 1 |   """Explicit production factory; env is process-injected, never loaded from a file."""
+ 2 |
+ 3 | / import os
+ 4 | | import asyncio
+ 5 | | from contextlib import asynccontextmanager
+ 6 | | from collections.abc import AsyncIterator
+ 7 | | from collections.abc import Mapping
+ 8 | | from dataclasses import dataclass, field
+ 9 | | from pathlib import Path
+10 | | from typing import Any
+11 | |
+12 | | import httpx
+13 | | from fastapi import FastAPI
+14 | |
+15 | | from .api import create_app
+16 | | from .bridge_contracts import BridgeRequest
+17 | | from .embeddings import E5Local, MODEL_ID
+18 | | from .knowledge.manifest import build_manifest
+19 | | from .knowledge.retrieval import VectorIndex
+20 | | from .knowledge.store import QdrantStore
+21 | | from .contracts import SalesContext
+22 | | from .errors import AiError
+23 | | from .medusa_tools import MedusaTools, fixed_base_url
+24 | | from .policy_snapshot import PolicyRegistry, PolicySnapshot
+25 | | from .provider import MODELS, DeepSeekProvider
+26 | | from .retrieval import Bm25Index
+27 | | from .runtime import RunContext
+   | |_______________________________^
+help: Organize imports
+   |
+2  |
+3  + import asyncio
+4  | import os
+   - import asyncio
+5  + from collections.abc import AsyncIterator, Mapping
+6  | from contextlib import asynccontextmanager
+   - from collections.abc import AsyncIterator
+   - from collections.abc import Mapping
+7  | from dataclasses import dataclass, field
+--------------------------------------------------------------------------------
+15 | from .bridge_contracts import BridgeRequest
+   - from .embeddings import E5Local, MODEL_ID
+16 + from .contracts import SalesContext
+17 + from .embeddings import MODEL_ID, E5Local
+18 + from .errors import AiError
+19 | from .knowledge.manifest import build_manifest
+20 | from .knowledge.retrieval import VectorIndex
+21 | from .knowledge.store import QdrantStore
+   - from .contracts import SalesContext
+   - from .errors import AiError
+22 | from .medusa_tools import MedusaTools, fixed_base_url
+   |
+
+B023 Function definition does not bind loop variable `calls`
+  --> tests/test_knowledge_store.py:69:13
+   |
+68 |         def respond(request):
+69 |             calls.append(request)
+   |             ^^^^^
+70 |             return response
+   |
+
+B023 Function definition does not bind loop variable `response`
+  --> tests/test_knowledge_store.py:70:20
+   |
+68 |         def respond(request):
+69 |             calls.append(request)
+70 |             return response
+   |                    ^^^^^^^^
+71 |
+72 |         store = store_module().QdrantStore("http://127.0.0.1:6333", "ai_py_knowledge_demo_main", tmp_path,
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_knowledge_store.py:81:5
+   |
+80 |   async def test_gc_cannot_target_active_or_history_and_requires_grace(tmp_path):
+81 | /     from test_knowledge_index import snapshot
+82 | |     from medusa_ai.knowledge.manifest import build_manifest
+   | |___________________________________________________________^
+83 |       manifest = build_manifest(snapshot(), "test_model_v1")
+84 |       deletions = []
+   |
+help: Organize imports
+   |
+81 |     from test_knowledge_index import snapshot
+82 +
+83 |     from medusa_ai.knowledge.manifest import build_manifest
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_vector_bridge.py:1:1
+   |
+ 1 | / import pytest
+ 2 | | from fastapi.testclient import TestClient
+ 3 | | from test_bridge import envelope
+ 4 | | from test_api import TOKEN
+ 5 | |
+ 6 | | from medusa_ai.api import create_app
+ 7 | | from medusa_ai.bridge_contracts import BridgeRequest
+ 8 | | from medusa_ai.grounding import parse
+ 9 | | from medusa_ai.errors import AiError
+10 | | from test_graph import make_runtime
+   | |___________________________________^
+help: Organize imports
+   |
+2  | from fastapi.testclient import TestClient
+3  + from test_api import TOKEN
+4  | from test_bridge import envelope
+   - from test_api import TOKEN
+5  + from test_graph import make_runtime
+6  |
+7  | from medusa_ai.api import create_app
+8  | from medusa_ai.bridge_contracts import BridgeRequest
+   - from medusa_ai.grounding import parse
+9  | from medusa_ai.errors import AiError
+   - from test_graph import make_runtime
+10 + from medusa_ai.grounding import parse
+11 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_vector_production.py:1:1
+   |
+ 1 | / import json
+ 2 | |
+ 3 | | import httpx
+ 4 | | import pytest
+ 5 | | from fastapi.testclient import TestClient
+ 6 | | from test_bridge import envelope
+ 7 | | from test_knowledge_index import Embeddings, snapshot
+ 8 | | from test_production import SERVICE, env_data
+ 9 | |
+10 | | from medusa_ai.embeddings import MODEL_ID
+11 | | from medusa_ai.knowledge.manifest import build_manifest, manifest_id, point_id, PROTOCOL
+12 | | from medusa_ai.production import create_production_app
+   | |______________________________________________________^
+help: Organize imports
+   |
+10 | from medusa_ai.embeddings import MODEL_ID
+   - from medusa_ai.knowledge.manifest import build_manifest, manifest_id, point_id, PROTOCOL
+11 + from medusa_ai.knowledge.manifest import PROTOCOL, build_manifest, manifest_id, point_id
+12 | from medusa_ai.production import create_production_app
+   |
+
+F401 [*] `medusa_ai.knowledge.manifest.manifest_id` imported but unused
+  --> tests/test_vector_production.py:11:58
+   |
+10 | from medusa_ai.embeddings import MODEL_ID
+11 | from medusa_ai.knowledge.manifest import build_manifest, manifest_id, point_id, PROTOCOL
+   |                                                          ^^^^^^^^^^^
+12 | from medusa_ai.production import create_production_app
+   |
+help: Remove unused import: `medusa_ai.knowledge.manifest.manifest_id`
+   |
+10 | from medusa_ai.embeddings import MODEL_ID
+   - from medusa_ai.knowledge.manifest import build_manifest, manifest_id, point_id, PROTOCOL
+11 + from medusa_ai.knowledge.manifest import build_manifest, point_id, PROTOCOL
+12 | from medusa_ai.production import create_production_app
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> tests/test_vector_retrieval.py:1:1
+  |
+1 | / import copy
+2 | | import importlib
+3 | |
+4 | | import pytest
+5 | |
+6 | | from test_knowledge_index import Embeddings, snapshot
+7 | | from medusa_ai.errors import AiError
+8 | | from medusa_ai.knowledge.manifest import build_manifest, point_id
+  | |_________________________________________________________________^
+help: Organize imports
+  |
+4 | import pytest
+5 + from test_knowledge_index import Embeddings, snapshot
+6 |
+  - from test_knowledge_index import Embeddings, snapshot
+7 | from medusa_ai.errors import AiError
+  |
+
+Found 9 errors.
+[*] 7 fixable with the `--fix` option.

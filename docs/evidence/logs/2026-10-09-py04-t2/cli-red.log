@@ -1,0 +1,29 @@
+...............F                                                         [100%]
+=================================== FAILURES ===================================
+______ test_explicit_checkpoint_cli_and_fingerprint_do_not_load_env_files ______
+
+capsys = <_pytest.capture.CaptureFixture object at 0x1089ad1f0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1089adb50>
+
+    def test_explicit_checkpoint_cli_and_fingerprint_do_not_load_env_files(capsys, monkeypatch):
+>       cli = module("cli")
+              ^^^^^^^^^^^^^
+
+tests/test_checkpoint_wire.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'cli'
+
+    def module(name):
+        path = f"medusa_ai.checkpoints.{name}"
+>       assert importlib.util.find_spec(path) is not None, f"Missing T2 {name} implementation"
+E       AssertionError: Missing T2 cli implementation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x105a9f9c0>('medusa_ai.checkpoints.cli')
+E        +    where <function find_spec at 0x105a9f9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_wire.py:19: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_checkpoint_wire.py::test_explicit_checkpoint_cli_and_fingerprint_do_not_load_env_files
+1 failed, 15 passed in 0.18s

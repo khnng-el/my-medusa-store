@@ -1,0 +1,79 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- --runTestsByPath src/lib/ai/__tests__/presentation.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/presentation.unit.spec.ts
+  ● current presentation boundary › projects current scoped facts without inventing null prices or stock
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 17
+    + Received  +  1
+
+    - Array [
+    -   Object {
+    -     "demo": true,
+    -     "productId": "p1",
+    -     "quotes": Array [
+    -       Object {
+    -         "amount": null,
+    -         "availability": "unknown",
+    -         "currency": "VND",
+    -         "observedAt": "2026-10-13T00:00:00Z",
+    -         "quantity": 2,
+    -         "variantId": "v1",
+    -       },
+    -     ],
+    -     "title": "<script>bad()</script>",
+    -   },
+    - ]
+    + Array []
+
+       9 |   it("projects current scoped facts without inventing null prices or stock", () => {
+      10 |     const result = projectPresentation(answer, [fact], [quote], [passage])
+    > 11 |     expect(result.cards).toEqual([{ productId: "p1", title: fact.title, demo: true, quotes: [{ variantId: "v1", amount: null,
+         |                          ^
+      12 |       currency: "VND", quantity: 2, availability: "unknown", observedAt: evidence.observedAt }] }])
+      13 |     expect(result.missingProducts).toBe(1)
+      14 |     expect(result.sources).toEqual([passage])
+
+      at Object.toEqual (src/lib/ai/__tests__/presentation.unit.spec.ts:11:26)
+
+  ● current presentation boundary › does not display another parent quote or a citation with stale version
+
+    TypeError: Cannot read properties of undefined (reading 'quotes')
+
+      17 |   it("does not display another parent quote or a citation with stale version", () => {
+      18 |     const result = projectPresentation(answer, [fact], [{ ...quote, productId: "other" }], [{ ...passage, version: "v2" }])
+    > 19 |     expect(result.cards[0].quotes).toEqual([])
+         |                            ^
+      20 |     expect(result.sources).toEqual([])
+      21 |     expect(result.missingSources).toBe(1)
+      22 |   })
+
+      at Object.quotes (src/lib/ai/__tests__/presentation.unit.spec.ts:19:28)
+
+  ● current presentation boundary › caps variant cards at20 and marks omitted offers
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 20
+    Received length: 0
+    Received array:  []
+
+      25 |     const quotes = facts.flatMap(f => f.variantIds.map(variantId => ({ ...quote, productId: f.productId, variantId })))
+      26 |     const result = projectPresentation({ ...answer, productIds: ["p0", "p1"] }, facts, quotes, [])
+    > 27 |     expect(result.cards.flatMap(c => c.quotes)).toHaveLength(20)
+         |                                                 ^
+      28 |     expect(result.truncated).toBe(true)
+      29 |   })
+      30 | })
+
+      at Object.toHaveLength (src/lib/ai/__tests__/presentation.unit.spec.ts:27:49)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 3 total
+Snapshots:   0 total
+Time:        0.267 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

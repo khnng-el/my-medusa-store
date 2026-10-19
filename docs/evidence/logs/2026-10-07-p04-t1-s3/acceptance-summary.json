@@ -1,0 +1,105 @@
+{
+  "records": 24,
+  "successfulRecords": 15,
+  "errorRecords": 9,
+  "cases": [
+    {
+      "id": "search_total",
+      "status": "ok"
+    },
+    {
+      "id": "compare",
+      "status": "ok"
+    },
+    {
+      "id": "budget_unit_lt",
+      "status": "ok"
+    },
+    {
+      "id": "budget_unit_lte",
+      "status": "ok"
+    },
+    {
+      "id": "budget_total_lt",
+      "status": "ok"
+    },
+    {
+      "id": "budget_total_lte",
+      "status": "ok"
+    },
+    {
+      "id": "usd_tier",
+      "status": "ok"
+    },
+    {
+      "id": "kwd_total",
+      "status": "ok"
+    },
+    {
+      "id": "unknown_price_stock",
+      "status": "ok"
+    },
+    {
+      "id": "zero_price",
+      "status": "ok"
+    },
+    {
+      "id": "same_variant_empty",
+      "status": "ok"
+    },
+    {
+      "id": "scope_empty",
+      "status": "ok"
+    },
+    {
+      "id": "multi_turn_first",
+      "status": "ok"
+    },
+    {
+      "id": "multi_turn_next",
+      "status": "ok"
+    },
+    {
+      "id": "relaxed_filter",
+      "status": "invalid_input"
+    },
+    {
+      "id": "unobserved_variant",
+      "status": "invalid_input"
+    },
+    {
+      "id": "changed_quantity",
+      "status": "invalid_input"
+    },
+    {
+      "id": "duplicate_call",
+      "status": "invalid_response"
+    },
+    {
+      "id": "tool_budget",
+      "status": "budget_exceeded"
+    },
+    {
+      "id": "upstream_fault",
+      "status": "upstream"
+    },
+    {
+      "id": "disabled_channel",
+      "status": "invalid_input"
+    },
+    {
+      "id": "provider_auth",
+      "status": "auth"
+    },
+    {
+      "id": "forged_advisor_id",
+      "status": "invalid_output"
+    },
+    {
+      "id": "currency_clarify",
+      "status": "ok"
+    }
+  ],
+  "traceCorrelation": "Envelope traceId for all events; handoff events also carry traceId/taskId/parentTaskId",
+  "modelQualityEvidence": false
+}

@@ -1,0 +1,270 @@
+{
+  "evidenceLevel": "real-Chrome-authenticated-Langfuse-traces",
+  "receipts": [
+    {
+      "kind": "success",
+      "traceId": "605100437dd9cb8d115309aeda794807",
+      "url": "http://127.0.0.1:13090/project/pl09-test-project/traces/605100437dd9cb8d115309aeda794807",
+      "screenshot": "dashboard-success-trace.png",
+      "text": "Langfuse\nv3.137.0 OSS\nGo to...\n⌘\nK\nHome\nDashboards\nObservability\nTracing\nSessions\nUsers\nPrompt Management\nPrompts\nPlayground\nEvaluation\nScores\nLLM-as-a-Judge\nHuman Annotation\nDatasets\nStar Langfuse\nSee the latest releases and help grow the community on GitHub\nSettings\nSupport\nPR\nPL09 Reviewer\npl09-local@example.test\nToggle Sidebar\nPL09 Local Test\nPL09 Metadata\nTraces\nTrace\nmedusa.turn: 605100437dd9cb8d115309aeda794807\nTimeline\nmedusa.turn\n0.15s\nmedusa.turn\n0.15s\nmedusa.dispatch\n0.12s\npython.turn\n0.12s\nagent.coordinator\n0.01s\nmodel\n0.01s\nagent.product\n0.08s\nmodel\n0.01s\nhandoff\ntool\n0.04s\nmodel\n0.01s\ntool\n0.03s\nhandoff\nagent.support\n0.01s\ntool\n0.01s\nhandoff\nhandoff\nagent.advisor\n0.01s\nmodel\n0.00s\nvalidation\nvalidation.finalize\nvalidation\nmedusa.validation\n0.01s\nmedusa.commit\n0.01s\nmedusa.turn\nID\nAdd to datasets\nAnnotate\n2026-10-14 11:29:08.483\nEnv: default\nLatency: 0.15s\nVersion: 2.19-pl09\nPreview\nLog View\nScores\nFormatted\nJSON\nInput\nnull\nOutput\nundefined\nTags\nMetadata\nPath\tValue\n\nstage\n\t\n\"turn\"\n\n\nrole\n\t\n\"coordinator\"\n\n\nconfigurationId\n\t\n\"B1\"\n\n\nruntimeVersion\n\t\n\"medusa-2.19-pl09\"\n\n\ncostState\n\t\n\"unknown\"\n\n\nstatus\n\t\n\"ok\"\n\n\ndurationMs\n\t\n153.0032080000001\n\n\nmodelCalls\n\t\n4\n\n\ntoolCalls\n\t\n3\n\n\nretries\n\t\n0\n\n\ninputTokens\n\t\n12\n\n\noutputTokens\n\t\n20\n\n\nusageState\n\t\n\"known\"\n\n\nattributes\n\t\n14 items\n\n\nresourceAttributes\n\t\n2 items\n\n\nscope\n\t\n3 items\n\n/project/pl09-test-project/traces/605100437dd9cb8d115309aeda794807",
+      "buttons": [
+        "v3.137.0 OSS",
+        "Go to...⌘K",
+        "",
+        "Support",
+        "PRPL09 Reviewerpl09-local@example.test",
+        "",
+        "Toggle Sidebar",
+        "PL09 Local Test",
+        "PL09 Metadata",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Timeline",
+        "",
+        "medusa.turn0.15s",
+        "",
+        "medusa.turn0.15s",
+        "",
+        "medusa.dispatch0.12s",
+        "",
+        "python.turn0.12s",
+        "",
+        "agent.coordinator0.01s",
+        "",
+        "model0.01s",
+        "agent.product0.08s",
+        "",
+        "model0.01s",
+        "handoff",
+        "tool0.04s",
+        "model0.01s",
+        "tool0.03s",
+        "handoff",
+        "agent.support0.01s",
+        "",
+        "tool0.01s",
+        "handoff",
+        "handoff",
+        "agent.advisor0.01s",
+        "",
+        "model0.00s",
+        "validation",
+        "validation.finalize",
+        "",
+        "validation",
+        "medusa.validation0.01s",
+        "medusa.commit0.01s",
+        "ID",
+        "Add to datasets",
+        "Annotate",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "links": [
+        {
+          "text": "Home",
+          "href": "/project/pl09-test-project"
+        },
+        {
+          "text": "Dashboards",
+          "href": "/project/pl09-test-project/dashboards"
+        },
+        {
+          "text": "Tracing",
+          "href": "/project/pl09-test-project/traces"
+        },
+        {
+          "text": "Sessions",
+          "href": "/project/pl09-test-project/sessions"
+        },
+        {
+          "text": "Users",
+          "href": "/project/pl09-test-project/users"
+        },
+        {
+          "text": "Prompts",
+          "href": "/project/pl09-test-project/prompts"
+        },
+        {
+          "text": "Playground",
+          "href": "/project/pl09-test-project/playground"
+        },
+        {
+          "text": "Scores",
+          "href": "/project/pl09-test-project/scores"
+        },
+        {
+          "text": "LLM-as-a-Judge",
+          "href": "/project/pl09-test-project/evals"
+        },
+        {
+          "text": "Human Annotation",
+          "href": "/project/pl09-test-project/annotation-queues"
+        },
+        {
+          "text": "Datasets",
+          "href": "/project/pl09-test-project/datasets"
+        },
+        {
+          "text": "Settings",
+          "href": "/project/pl09-test-project/settings"
+        },
+        {
+          "text": "Traces",
+          "href": "/project/pl09-test-project/traces"
+        }
+      ]
+    },
+    {
+      "kind": "failure",
+      "traceId": "c4f3b08bcc58adb7f6ac6fd4e29716d5",
+      "url": "http://127.0.0.1:13090/project/pl09-test-project/traces/c4f3b08bcc58adb7f6ac6fd4e29716d5",
+      "screenshot": "dashboard-failure-trace.png",
+      "text": "Langfuse\nv3.137.0 OSS\nGo to...\n⌘\nK\nHome\nDashboards\nObservability\nTracing\nSessions\nUsers\nPrompt Management\nPrompts\nPlayground\nEvaluation\nScores\nLLM-as-a-Judge\nHuman Annotation\nDatasets\nStar Langfuse\nSee the latest releases and help grow the community on GitHub\nSettings\nSupport\nPR\nPL09 Reviewer\npl09-local@example.test\nToggle Sidebar\nPL09 Local Test\nPL09 Metadata\nTraces\nTrace\nmedusa.turn: c4f3b08bcc58adb7f6ac6fd4e29716d5\nTimeline\nmedusa.turn\n0.03s\nmedusa.turn\nERROR\n0.03s\nmedusa.dispatch\nERROR\n0.02s\npython.turn\nERROR\n0.01s\nagent.coordinator\nERROR\n0.01s\nmodel\nERROR\n0.01s\nrequest\nERROR\nvalidation\nERROR\nmedusa.validation\nERROR\nmedusa.turn\nID\nAdd to datasets\nAnnotate\n2026-10-14 11:29:12.195\nEnv: default\nLatency: 0.03s\nVersion: 2.19-pl09\nPreview\nLog View\nScores\nFormatted\nJSON\nInput\nnull\nOutput\nundefined\nTags\nMetadata\nPath\tValue\n\nstage\n\t\n\"turn\"\n\n\nrole\n\t\n\"coordinator\"\n\n\nconfigurationId\n\t\n\"B1\"\n\n\nruntimeVersion\n\t\n\"medusa-2.19-pl09\"\n\n\ncostState\n\t\n\"unknown\"\n\n\nstatus\n\t\n\"error\"\n\n\ncode\n\t\n\"auth\"\n\n\nerrorGroup\n\t\n\"auth\"\n\n\ndurationMs\n\t\n34.31829099999959\n\n\nusageState\n\t\n\"unknown\"\n\n\nattributes\n\t\n11 items\n\n\nresourceAttributes\n\t\n2 items\n\n\nscope\n\t\n3 items\n\n/project/pl09-test-project/traces/c4f3b08bcc58adb7f6ac6fd4e29716d5",
+      "buttons": [
+        "v3.137.0 OSS",
+        "Go to...⌘K",
+        "",
+        "Support",
+        "PRPL09 Reviewerpl09-local@example.test",
+        "",
+        "Toggle Sidebar",
+        "PL09 Local Test",
+        "PL09 Metadata",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Timeline",
+        "",
+        "medusa.turn0.03s",
+        "",
+        "medusa.turnERROR0.03s",
+        "",
+        "medusa.dispatchERROR0.02s",
+        "",
+        "python.turnERROR0.01s",
+        "",
+        "agent.coordinatorERROR0.01s",
+        "",
+        "modelERROR0.01s",
+        "requestERROR",
+        "validationERROR",
+        "medusa.validationERROR",
+        "ID",
+        "Add to datasets",
+        "Annotate",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "links": [
+        {
+          "text": "Home",
+          "href": "/project/pl09-test-project"
+        },
+        {
+          "text": "Dashboards",
+          "href": "/project/pl09-test-project/dashboards"
+        },
+        {
+          "text": "Tracing",
+          "href": "/project/pl09-test-project/traces"
+        },
+        {
+          "text": "Sessions",
+          "href": "/project/pl09-test-project/sessions"
+        },
+        {
+          "text": "Users",
+          "href": "/project/pl09-test-project/users"
+        },
+        {
+          "text": "Prompts",
+          "href": "/project/pl09-test-project/prompts"
+        },
+        {
+          "text": "Playground",
+          "href": "/project/pl09-test-project/playground"
+        },
+        {
+          "text": "Scores",
+          "href": "/project/pl09-test-project/scores"
+        },
+        {
+          "text": "LLM-as-a-Judge",
+          "href": "/project/pl09-test-project/evals"
+        },
+        {
+          "text": "Human Annotation",
+          "href": "/project/pl09-test-project/annotation-queues"
+        },
+        {
+          "text": "Datasets",
+          "href": "/project/pl09-test-project/datasets"
+        },
+        {
+          "text": "Settings",
+          "href": "/project/pl09-test-project/settings"
+        },
+        {
+          "text": "Traces",
+          "href": "/project/pl09-test-project/traces"
+        }
+      ]
+    }
+  ],
+  "browserClosed": true
+}

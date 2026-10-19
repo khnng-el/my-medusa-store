@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-09-py04-t3/docs-qa.py", line 116, in <module>
+    assert "PY04-T3" in top and "PL06-S1" in top and "off" in top, name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: docs/implementation/architecture.md

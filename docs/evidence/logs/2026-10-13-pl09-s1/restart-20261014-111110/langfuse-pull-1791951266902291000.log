@@ -1,0 +1,870 @@
+ Image postgres:17.6-alpine Pulling 
+ Image langfuse/langfuse-worker:3.137.0 Pulling 
+ Image clickhouse/clickhouse-server:25.3.6.56-alpine Pulling 
+ Image langfuse/langfuse:3.137.0 Pulling 
+ Image redis:7.2.10-alpine Pulling 
+ Image cgr.dev/chainguard/minio@sha256:dc455cdd4db6e390b1b26514f15ff37681a777bf8dab41aac445a0259f751e56 Pulling 
+ Image cgr.dev/chainguard/minio@sha256:dc455cdd4db6e390b1b26514f15ff37681a777bf8dab41aac445a0259f751e56 Pulled 
+ Image clickhouse/clickhouse-server:25.3.6.56-alpine Pulled 
+ Image redis:7.2.10-alpine Pulled 
+ Image postgres:17.6-alpine Pulled 
+ 3f6b9a1a997b Pulling fs layer 0B
+ cb717906fe7f Pulling fs layer 0B
+ 72d1d0bb1bef Pulling fs layer 0B
+ 864391b1cd6e Pulling fs layer 0B
+ 85e2e0f03339 Pulling fs layer 0B
+ 65370ded7118 Pulling fs layer 0B
+ 8c96db20beaa Pulling fs layer 0B
+ eb8cc1698f83 Pulling fs layer 0B
+ a70febd1bdc4 Pulling fs layer 0B
+ 41f974669a73 Pulling fs layer 0B
+ d22933b7b2ef Pulling fs layer 0B
+ a7b45269ae07 Pulling fs layer 0B
+ 1e844ab5177c Pulling fs layer 0B
+ c2cf979b2722 Pulling fs layer 0B
+ 864391b1cd6e Pulling fs layer 0B
+ dff5a8d9cf42 Pulling fs layer 0B
+ c2cf979b2722 Pulling fs layer 0B
+ 392246d6f124 Pulling fs layer 0B
+ 3f6b9a1a997b Pulling fs layer 0B
+ b1fd9c7a79f2 Pulling fs layer 0B
+ 2053da5f21a9 Pulling fs layer 0B
+ 65370ded7118 Pulling fs layer 0B
+ 7e6f94d8318d Pulling fs layer 0B
+ 56df8593b7ab Pulling fs layer 0B
+ f36216c4a51e Pulling fs layer 0B
+ f5477cbaf67e Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ 6f3e179ae4cf Pulling fs layer 0B
+ 8c96db20beaa Pulling fs layer 0B
+ 50d70d43bfc2 Pulling fs layer 0B
+ 85e2e0f03339 Pulling fs layer 0B
+ 210571696079 Pulling fs layer 0B
+ f6ff27f336d9 Pulling fs layer 0B
+ 83c75318dee4 Pulling fs layer 0B
+ 0b4965c90d1b Pulling fs layer 0B
+ 17ace10fdc75 Pulling fs layer 0B
+ 72d1d0bb1bef Pulling fs layer 0B
+ ad95fb9e6a91 Pulling fs layer 0B
+ 4f4fb700ef54 Already exists 0B
+ 864391b1cd6e Download complete 0B
+ cb717906fe7f Download complete 0B
+ 864391b1cd6e Download complete 0B
+ 7e6f94d8318d Download complete 0B
+ 65370ded7118 Download complete 0B
+ 392246d6f124 Download complete 0B
+ 85e2e0f03339 Downloading 4.194MB
+ 65370ded7118 Download complete 0B
+ a70febd1bdc4 Download complete 0B
+ 41f974669a73 Download complete 0B
+ 72d1d0bb1bef Downloading 443B
+ 85e2e0f03339 Downloading 4.194MB
+ 1e844ab5177c Download complete 0B
+ 85e2e0f03339 Downloading 9.437MB
+ c2cf979b2722 Downloading 2.097MB
+ 72d1d0bb1bef Download complete 0B
+ 3f6b9a1a997b Download complete 0B
+ 72d1d0bb1bef Download complete 0B
+ 85e2e0f03339 Downloading 9.437MB
+ eb8cc1698f83 Download complete 0B
+ c2cf979b2722 Downloading 2.097MB
+ 3f6b9a1a997b Download complete 0B
+ c2cf979b2722 Downloading 3.146MB
+ 85e2e0f03339 Downloading 10.49MB
+ 210571696079 Download complete 0B
+ 85e2e0f03339 Downloading 10.49MB
+ c2cf979b2722 Downloading 3.146MB
+ d22933b7b2ef Download complete 0B
+ c2cf979b2722 Downloading 4.194MB
+ 85e2e0f03339 Downloading 15.73MB
+ 85e2e0f03339 Downloading 15.73MB
+ c2cf979b2722 Downloading 4.194MB
+ c2cf979b2722 Downloading 5.243MB
+ 85e2e0f03339 Downloading 17.83MB
+ 83c75318dee4 Download complete 0B
+ 85e2e0f03339 Downloading 17.83MB
+ c2cf979b2722 Downloading 5.243MB
+ 2053da5f21a9 Download complete 0B
+ 6f3e179ae4cf Download complete 0B
+ 85e2e0f03339 Downloading 18.87MB
+ f6ff27f336d9 Download complete 0B
+ b1fd9c7a79f2 Download complete 0B
+ c2cf979b2722 Downloading 5.243MB
+ c2cf979b2722 Downloading 5.243MB
+ 31a45b478a17 Download complete 0B
+ a7b45269ae07 Downloading 1.049MB
+ 85e2e0f03339 Downloading 18.87MB
+ 85e2e0f03339 Downloading 19.92MB
+ c2cf979b2722 Downloading 6.291MB
+ 85e2e0f03339 Downloading 19.92MB
+ c2cf979b2722 Downloading 6.291MB
+ a7b45269ae07 Downloading 1.049MB
+ 50d70d43bfc2 Downloading 1.049MB
+ 85e2e0f03339 Downloading 22.02MB
+ c2cf979b2722 Downloading 6.291MB
+ c2cf979b2722 Downloading 6.291MB
+ a7b45269ae07 Downloading 1.049MB
+ 85e2e0f03339 Downloading 22.02MB
+ c2cf979b2722 Downloading 7.34MB
+ 17ace10fdc75 Download complete 0B
+ b2b6855afa47 Download complete 0B
+ 50d70d43bfc2 Downloading 2.097MB
+ 85e2e0f03339 Downloading 23.07MB
+ 85e2e0f03339 Downloading 23.07MB
+ c2cf979b2722 Downloading 7.34MB
+ a7b45269ae07 Downloading 1.049MB
+ 50d70d43bfc2 Downloading 2.097MB
+ 85e2e0f03339 Downloading 24.12MB
+ c2cf979b2722 Downloading 7.34MB
+ 85e2e0f03339 Downloading 24.12MB
+ c2cf979b2722 Downloading 7.34MB
+ a7b45269ae07 Downloading 1.049MB
+ 50d70d43bfc2 Downloading 3.146MB
+ 85e2e0f03339 Downloading 25.17MB
+ c2cf979b2722 Downloading 8.389MB
+ a7b45269ae07 Downloading 2.097MB
+ 85e2e0f03339 Downloading 25.17MB
+ c2cf979b2722 Downloading 8.389MB
+ 50d70d43bfc2 Downloading 3.146MB
+ 85e2e0f03339 Downloading 26.21MB
+ c2cf979b2722 Downloading 8.389MB
+ 8c96db20beaa Downloading 1.049MB
+ a7b45269ae07 Downloading 2.097MB
+ 85e2e0f03339 Downloading 26.21MB
+ c2cf979b2722 Downloading 8.389MB
+ 8c96db20beaa Downloading 1.049MB
+ 8c96db20beaa Downloading 1.049MB
+ 50d70d43bfc2 Downloading 4.194MB
+ 85e2e0f03339 Downloading 27.26MB
+ c2cf979b2722 Downloading 9.437MB
+ c2cf979b2722 Downloading 9.437MB
+ 8c96db20beaa Downloading 2.097MB
+ a7b45269ae07 Downloading 2.097MB
+ 85e2e0f03339 Downloading 27.26MB
+ c2cf979b2722 Downloading 9.437MB
+ 8c96db20beaa Downloading 2.097MB
+ f5477cbaf67e Download complete 0B
+ 50d70d43bfc2 Downloading 4.194MB
+ 85e2e0f03339 Downloading 28.31MB
+ 0b4965c90d1b Download complete 0B
+ a7b45269ae07 Downloading 2.097MB
+ 85e2e0f03339 Downloading 28.31MB
+ c2cf979b2722 Downloading 9.437MB
+ 8c96db20beaa Downloading 2.097MB
+ 50d70d43bfc2 Downloading 5.243MB
+ 85e2e0f03339 Downloading 30.41MB
+ c2cf979b2722 Downloading 10.49MB
+ 8c96db20beaa Downloading 3.146MB
+ a7b45269ae07 Downloading 3.146MB
+ 85e2e0f03339 Downloading 30.41MB
+ c2cf979b2722 Downloading 10.49MB
+ 8c96db20beaa Downloading 3.146MB
+ ad95fb9e6a91 Downloading 1.049MB
+ c2cf979b2722 Downloading 10.49MB
+ 8c96db20beaa Downloading 3.146MB
+ 50d70d43bfc2 Downloading 5.243MB
+ 85e2e0f03339 Downloading 31.46MB
+ 8c96db20beaa Downloading 3.146MB
+ a7b45269ae07 Downloading 3.146MB
+ 85e2e0f03339 Downloading 31.46MB
+ c2cf979b2722 Downloading 10.49MB
+ c2cf979b2722 Downloading 11.53MB
+ 8c96db20beaa Download complete 0B
+ 50d70d43bfc2 Downloading 6.291MB
+ 85e2e0f03339 Download complete 0B
+ ad95fb9e6a91 Downloading 1.049MB
+ 8c96db20beaa Download complete 0B
+ a7b45269ae07 Downloading 3.146MB
+ 85e2e0f03339 Download complete 0B
+ c2cf979b2722 Downloading 11.53MB
+ ad95fb9e6a91 Downloading 1.049MB
+ c2cf979b2722 Downloading 11.53MB
+ 56df8593b7ab Downloading 1.049MB
+ 50d70d43bfc2 Downloading 6.291MB
+ a7b45269ae07 Downloading 3.146MB
+ c2cf979b2722 Downloading 11.53MB
+ c2cf979b2722 Downloading 12.58MB
+ 56df8593b7ab Downloading 1.049MB
+ 50d70d43bfc2 Downloading 7.34MB
+ ad95fb9e6a91 Downloading 1.049MB
+ a7b45269ae07 Downloading 4.194MB
+ c2cf979b2722 Downloading 12.58MB
+ c2cf979b2722 Downloading 12.58MB
+ 56df8593b7ab Downloading 1.049MB
+ 50d70d43bfc2 Downloading 8.389MB
+ ad95fb9e6a91 Downloading 1.049MB
+ a7b45269ae07 Downloading 4.194MB
+ c2cf979b2722 Downloading 12.58MB
+ 56df8593b7ab Downloading 1.049MB
+ 50d70d43bfc2 Downloading 8.389MB
+ ad95fb9e6a91 Downloading 1.049MB
+ c2cf979b2722 Downloading 13.63MB
+ c2cf979b2722 Downloading 13.63MB
+ a7b45269ae07 Downloading 5.243MB
+ 56df8593b7ab Downloading 1.049MB
+ 50d70d43bfc2 Downloading 9.437MB
+ ad95fb9e6a91 Downloading 1.049MB
+ dff5a8d9cf42 Download complete 0B
+ c2cf979b2722 Downloading 14.68MB
+ a7b45269ae07 Downloading 5.243MB
+ c2cf979b2722 Downloading 14.68MB
+ c2cf979b2722 Downloading 14.68MB
+ 56df8593b7ab Downloading 1.049MB
+ 50d70d43bfc2 Downloading 10.49MB
+ ad95fb9e6a91 Downloading 1.049MB
+ a7b45269ae07 Downloading 6.291MB
+ c2cf979b2722 Downloading 14.68MB
+ 56df8593b7ab Downloading 2.097MB
+ 50d70d43bfc2 Downloading 11.53MB
+ ad95fb9e6a91 Downloading 1.049MB
+ c2cf979b2722 Downloading 15.73MB
+ a7b45269ae07 Downloading 6.291MB
+ c2cf979b2722 Downloading 15.73MB
+ f36216c4a51e Downloading 1.049MB
+ ad95fb9e6a91 Downloading 2.097MB
+ c2cf979b2722 Downloading 17.83MB
+ 56df8593b7ab Download complete 0B
+ 50d70d43bfc2 Downloading 13.63MB
+ c2cf979b2722 Downloading 17.83MB
+ a7b45269ae07 Downloading 7.34MB
+ f36216c4a51e Downloading 1.049MB
+ ad95fb9e6a91 Downloading 2.097MB
+ c2cf979b2722 Downloading 18.87MB
+ 50d70d43bfc2 Downloading 14.68MB
+ a7b45269ae07 Downloading 8.389MB
+ c2cf979b2722 Downloading 18.87MB
+ 50d70d43bfc2 Download complete 0B
+ f36216c4a51e Downloading 3.146MB
+ ad95fb9e6a91 Downloading 2.097MB
+ c2cf979b2722 Downloading 19.92MB
+ a7b45269ae07 Downloading 9.437MB
+ c2cf979b2722 Downloading 19.92MB
+ f36216c4a51e Downloading 3.146MB
+ ad95fb9e6a91 Downloading 2.097MB
+ c2cf979b2722 Downloading 22.02MB
+ a7b45269ae07 Downloading 11.53MB
+ c2cf979b2722 Downloading 22.02MB
+ f36216c4a51e Downloading 3.146MB
+ ad95fb9e6a91 Downloading 3.146MB
+ c2cf979b2722 Downloading 24.12MB
+ c2cf979b2722 Downloading 24.12MB
+ a7b45269ae07 Downloading 12.58MB
+ f36216c4a51e Downloading 4.194MB
+ ad95fb9e6a91 Downloading 3.146MB
+ c2cf979b2722 Downloading 26.21MB
+ a7b45269ae07 Downloading 13.63MB
+ c2cf979b2722 Downloading 26.21MB
+ c2cf979b2722 Downloading 28.31MB
+ f36216c4a51e Downloading 4.194MB
+ ad95fb9e6a91 Downloading 3.146MB
+ c2cf979b2722 Downloading 28.31MB
+ a7b45269ae07 Downloading 14.68MB
+ c2cf979b2722 Downloading 29.36MB
+ f36216c4a51e Downloading 5.243MB
+ ad95fb9e6a91 Downloading 4.194MB
+ c2cf979b2722 Downloading 29.36MB
+ a7b45269ae07 Downloading 15.73MB
+ f36216c4a51e Downloading 6.291MB
+ ad95fb9e6a91 Downloading 4.194MB
+ c2cf979b2722 Downloading 30.41MB
+ c2cf979b2722 Downloading 30.41MB
+ a7b45269ae07 Downloading 16.78MB
+ f36216c4a51e Downloading 7.34MB
+ ad95fb9e6a91 Downloading 4.194MB
+ c2cf979b2722 Downloading 31.46MB
+ c2cf979b2722 Downloading 31.46MB
+ a7b45269ae07 Downloading 17.83MB
+ f36216c4a51e Downloading 8.389MB
+ ad95fb9e6a91 Downloading 4.194MB
+ c2cf979b2722 Downloading 33.55MB
+ a7b45269ae07 Downloading 17.83MB
+ c2cf979b2722 Downloading 33.55MB
+ f36216c4a51e Downloading 9.437MB
+ ad95fb9e6a91 Downloading 4.194MB
+ c2cf979b2722 Downloading 33.55MB
+ a7b45269ae07 Downloading 18.87MB
+ c2cf979b2722 Downloading 33.55MB
+ c2cf979b2722 Downloading 35.65MB
+ f36216c4a51e Downloading 10.49MB
+ ad95fb9e6a91 Downloading 4.194MB
+ a7b45269ae07 Downloading 19.92MB
+ c2cf979b2722 Downloading 35.65MB
+ f36216c4a51e Downloading 11.53MB
+ ad95fb9e6a91 Downloading 5.243MB
+ c2cf979b2722 Downloading 36.7MB
+ c2cf979b2722 Downloading 36.7MB
+ a7b45269ae07 Downloading 19.92MB
+ f36216c4a51e Downloading 12.58MB
+ ad95fb9e6a91 Downloading 5.243MB
+ c2cf979b2722 Downloading 37.75MB
+ c2cf979b2722 Downloading 37.75MB
+ a7b45269ae07 Downloading 20.97MB
+ f36216c4a51e Downloading 12.58MB
+ ad95fb9e6a91 Downloading 5.243MB
+ c2cf979b2722 Downloading 38.8MB
+ a7b45269ae07 Downloading 22.02MB
+ c2cf979b2722 Downloading 38.8MB
+ f36216c4a51e Downloading 13.63MB
+ ad95fb9e6a91 Downloading 5.243MB
+ c2cf979b2722 Downloading 39.85MB
+ a7b45269ae07 Downloading 22.02MB
+ c2cf979b2722 Downloading 39.85MB
+ f36216c4a51e Downloading 15.73MB
+ ad95fb9e6a91 Downloading 6.291MB
+ c2cf979b2722 Downloading 40.89MB
+ c2cf979b2722 Downloading 40.89MB
+ a7b45269ae07 Downloading 23.07MB
+ f36216c4a51e Downloading 16.78MB
+ ad95fb9e6a91 Downloading 6.291MB
+ c2cf979b2722 Downloading 41.94MB
+ a7b45269ae07 Downloading 24.12MB
+ c2cf979b2722 Downloading 41.94MB
+ f36216c4a51e Downloading 17.83MB
+ ad95fb9e6a91 Downloading 6.291MB
+ c2cf979b2722 Downloading 42.99MB
+ c2cf979b2722 Downloading 42.99MB
+ a7b45269ae07 Downloading 24.12MB
+ f36216c4a51e Downloading 18.87MB
+ ad95fb9e6a91 Downloading 7.34MB
+ c2cf979b2722 Downloading 44.04MB
+ a7b45269ae07 Downloading 25.17MB
+ c2cf979b2722 Downloading 44.04MB
+ f36216c4a51e Downloading 19.92MB
+ ad95fb9e6a91 Downloading 7.34MB
+ c2cf979b2722 Downloading 45.09MB
+ a7b45269ae07 Downloading 26.21MB
+ c2cf979b2722 Downloading 45.09MB
+ f36216c4a51e Downloading 20.97MB
+ ad95fb9e6a91 Downloading 8.389MB
+ c2cf979b2722 Downloading 46.14MB
+ a7b45269ae07 Downloading 26.21MB
+ c2cf979b2722 Downloading 46.14MB
+ c2cf979b2722 Downloading 48.23MB
+ f36216c4a51e Downloading 22.02MB
+ ad95fb9e6a91 Downloading 8.389MB
+ c2cf979b2722 Downloading 48.23MB
+ a7b45269ae07 Downloading 27.26MB
+ c2cf979b2722 Downloading 49.28MB
+ f36216c4a51e Downloading 23.07MB
+ ad95fb9e6a91 Downloading 8.389MB
+ c2cf979b2722 Downloading 49.28MB
+ a7b45269ae07 Downloading 27.26MB
+ c2cf979b2722 Downloading 50.8MB
+ f36216c4a51e Downloading 23.07MB
+ ad95fb9e6a91 Downloading 9.437MB
+ c2cf979b2722 Downloading 50.8MB
+ a7b45269ae07 Downloading 28.31MB
+ ad95fb9e6a91 Downloading 9.437MB
+ c2cf979b2722 Download complete 0B
+ f36216c4a51e Downloading 25.17MB
+ a7b45269ae07 Downloading 29.36MB
+ c2cf979b2722 Download complete 0B
+ c2cf979b2722 Extracting 1B
+ c2cf979b2722 Extracting 1B
+ f36216c4a51e Downloading 26.21MB
+ ad95fb9e6a91 Downloading 9.437MB
+ a7b45269ae07 Downloading 29.36MB
+ c2cf979b2722 Extracting 1B
+ c2cf979b2722 Extracting 1B
+ f36216c4a51e Downloading 28.31MB
+ ad95fb9e6a91 Downloading 10.49MB
+ a7b45269ae07 Downloading 30.41MB
+ c2cf979b2722 Extracting 1B
+ c2cf979b2722 Extracting 1B
+ f36216c4a51e Downloading 30.41MB
+ ad95fb9e6a91 Downloading 10.49MB
+ a7b45269ae07 Downloading 31.46MB
+ c2cf979b2722 Extracting 1B
+ c2cf979b2722 Extracting 1B
+ f36216c4a51e Downloading 31.46MB
+ ad95fb9e6a91 Downloading 11.53MB
+ a7b45269ae07 Downloading 33.55MB
+ c2cf979b2722 Extracting 1B
+ c2cf979b2722 Extracting 1B
+ f36216c4a51e Downloading 33.55MB
+ ad95fb9e6a91 Downloading 12.58MB
+ a7b45269ae07 Downloading 34.6MB
+ 864391b1cd6e Pull complete 0B
+ 72d1d0bb1bef Pull complete 0B
+ 3f6b9a1a997b Pull complete 0B
+ 85e2e0f03339 Extracting 1B
+ c2cf979b2722 Pull complete 0B
+ c2cf979b2722 Extracting 1B
+ f36216c4a51e Downloading 35.65MB
+ ad95fb9e6a91 Downloading 12.58MB
+ a7b45269ae07 Downloading 35.65MB
+ 85e2e0f03339 Extracting 1B
+ c2cf979b2722 Extracting 1B
+ ad95fb9e6a91 Downloading 13.63MB
+ f36216c4a51e Downloading 36.7MB
+ a7b45269ae07 Downloading 36.7MB
+ 65370ded7118 Pull complete 0B
+ eb8cc1698f83 Extracting 1B
+ 8c96db20beaa Pull complete 0B
+ 85e2e0f03339 Pull complete 0B
+ c2cf979b2722 Extracting 1B
+ f36216c4a51e Downloading 38.8MB
+ ad95fb9e6a91 Downloading 13.63MB
+ a7b45269ae07 Downloading 36.7MB
+ a70febd1bdc4 Pull complete 0B
+ 41f974669a73 Pull complete 0B
+ eb8cc1698f83 Pull complete 0B
+ d22933b7b2ef Pull complete 0B
+ c2cf979b2722 Extracting 1B
+ f36216c4a51e Downloading 39.85MB
+ ad95fb9e6a91 Downloading 14.68MB
+ a7b45269ae07 Downloading 37.75MB
+ c2cf979b2722 Extracting 1B
+ f36216c4a51e Downloading 41.94MB
+ ad95fb9e6a91 Downloading 14.68MB
+ a7b45269ae07 Downloading 38.8MB
+ c2cf979b2722 Extracting 1B
+ f36216c4a51e Downloading 44.04MB
+ ad95fb9e6a91 Downloading 15.73MB
+ a7b45269ae07 Downloading 39.85MB
+ c2cf979b2722 Extracting 2B
+ f36216c4a51e Downloading 46.14MB
+ ad95fb9e6a91 Downloading 15.73MB
+ a7b45269ae07 Downloading 40.89MB
+ c2cf979b2722 Extracting 2B
+ f36216c4a51e Downloading 48.23MB
+ ad95fb9e6a91 Downloading 16.78MB
+ a7b45269ae07 Downloading 41.94MB
+ f36216c4a51e Downloading 50.33MB
+ ad95fb9e6a91 Downloading 16.78MB
+ 7e6f94d8318d Pull complete 0B
+ 392246d6f124 Pull complete 0B
+ a7b45269ae07 Downloading 41.94MB
+ b1fd9c7a79f2 Pull complete 0B
+ dff5a8d9cf42 Pull complete 0B
+ f36216c4a51e Downloading 52.43MB
+ ad95fb9e6a91 Downloading 17.83MB
+ a7b45269ae07 Downloading 42.99MB
+ f36216c4a51e Downloading 53.48MB
+ ad95fb9e6a91 Downloading 17.83MB
+ a7b45269ae07 Downloading 44.04MB
+ f36216c4a51e Downloading 55.57MB
+ ad95fb9e6a91 Downloading 17.83MB
+ a7b45269ae07 Downloading 45.09MB
+ f36216c4a51e Downloading 56.62MB
+ ad95fb9e6a91 Downloading 18.87MB
+ a7b45269ae07 Downloading 47.19MB
+ f36216c4a51e Downloading 58.72MB
+ ad95fb9e6a91 Downloading 18.87MB
+ a7b45269ae07 Downloading 48.23MB
+ f36216c4a51e Downloading 59.77MB
+ ad95fb9e6a91 Downloading 19.92MB
+ a7b45269ae07 Downloading 49.28MB
+ f36216c4a51e Downloading 61.87MB
+ ad95fb9e6a91 Downloading 19.92MB
+ a7b45269ae07 Downloading 50.33MB
+ f36216c4a51e Downloading 62.91MB
+ ad95fb9e6a91 Downloading 20.97MB
+ a7b45269ae07 Downloading 51.38MB
+ f36216c4a51e Downloading 65.01MB
+ ad95fb9e6a91 Downloading 20.97MB
+ a7b45269ae07 Downloading 52.43MB
+ f36216c4a51e Downloading 67.11MB
+ ad95fb9e6a91 Downloading 22.02MB
+ a7b45269ae07 Downloading 53.48MB
+ f36216c4a51e Downloading 68.16MB
+ ad95fb9e6a91 Downloading 22.02MB
+ a7b45269ae07 Downloading 54.53MB
+ f36216c4a51e Downloading 70.25MB
+ ad95fb9e6a91 Downloading 23.07MB
+ a7b45269ae07 Downloading 55.57MB
+ f36216c4a51e Downloading 71.3MB
+ ad95fb9e6a91 Downloading 23.07MB
+ a7b45269ae07 Downloading 57.67MB
+ f36216c4a51e Downloading 72.35MB
+ ad95fb9e6a91 Downloading 24.12MB
+ a7b45269ae07 Downloading 58.72MB
+ f36216c4a51e Downloading 73.4MB
+ ad95fb9e6a91 Downloading 24.12MB
+ a7b45269ae07 Downloading 59.77MB
+ f36216c4a51e Downloading 74.45MB
+ ad95fb9e6a91 Downloading 25.17MB
+ a7b45269ae07 Downloading 61.87MB
+ ad95fb9e6a91 Downloading 25.17MB
+ f36216c4a51e Downloading 76.55MB
+ a7b45269ae07 Downloading 62.91MB
+ f36216c4a51e Downloading 77.59MB
+ ad95fb9e6a91 Downloading 26.21MB
+ a7b45269ae07 Downloading 65.01MB
+ f36216c4a51e Downloading 78.64MB
+ ad95fb9e6a91 Downloading 26.21MB
+ a7b45269ae07 Downloading 67.11MB
+ f36216c4a51e Downloading 78.64MB
+ ad95fb9e6a91 Downloading 27.26MB
+ a7b45269ae07 Downloading 68.16MB
+ f36216c4a51e Downloading 79.69MB
+ ad95fb9e6a91 Downloading 27.26MB
+ a7b45269ae07 Downloading 70.25MB
+ f36216c4a51e Downloading 80.74MB
+ ad95fb9e6a91 Downloading 28.31MB
+ a7b45269ae07 Downloading 71.3MB
+ f36216c4a51e Downloading 81.79MB
+ ad95fb9e6a91 Downloading 29.36MB
+ a7b45269ae07 Downloading 73.4MB
+ f36216c4a51e Downloading 82.84MB
+ ad95fb9e6a91 Downloading 29.36MB
+ a7b45269ae07 Downloading 74.45MB
+ f36216c4a51e Downloading 83.89MB
+ ad95fb9e6a91 Downloading 30.41MB
+ a7b45269ae07 Downloading 77.43MB
+ f36216c4a51e Downloading 83.89MB
+ ad95fb9e6a91 Downloading 31.46MB
+ a7b45269ae07 Downloading 78.64MB
+ f36216c4a51e Downloading 84.93MB
+ ad95fb9e6a91 Downloading 31.46MB
+ a7b45269ae07 Downloading 80.74MB
+ f36216c4a51e Downloading 85.98MB
+ ad95fb9e6a91 Downloading 32.51MB
+ a7b45269ae07 Downloading 82.84MB
+ f36216c4a51e Downloading 85.98MB
+ ad95fb9e6a91 Downloading 33.55MB
+ a7b45269ae07 Downloading 83.89MB
+ f36216c4a51e Downloading 87.03MB
+ ad95fb9e6a91 Downloading 34.6MB
+ a7b45269ae07 Downloading 84.93MB
+ f36216c4a51e Downloading 88.08MB
+ ad95fb9e6a91 Downloading 35.65MB
+ a7b45269ae07 Downloading 87.03MB
+ f36216c4a51e Downloading 88.08MB
+ ad95fb9e6a91 Downloading 36.7MB
+ a7b45269ae07 Downloading 88.08MB
+ f36216c4a51e Downloading 89.13MB
+ ad95fb9e6a91 Downloading 37.75MB
+ a7b45269ae07 Downloading 89.13MB
+ f36216c4a51e Downloading 90.18MB
+ ad95fb9e6a91 Downloading 38.8MB
+ a7b45269ae07 Downloading 91.23MB
+ f36216c4a51e Downloading 91.23MB
+ ad95fb9e6a91 Downloading 39.85MB
+ a7b45269ae07 Downloading 92.27MB
+ f36216c4a51e Downloading 92.27MB
+ ad95fb9e6a91 Downloading 40.89MB
+ a7b45269ae07 Downloading 93.32MB
+ f36216c4a51e Downloading 93.32MB
+ ad95fb9e6a91 Downloading 40.89MB
+ a7b45269ae07 Downloading 94.37MB
+ f36216c4a51e Downloading 94.37MB
+ ad95fb9e6a91 Downloading 41.94MB
+ a7b45269ae07 Downloading 96.47MB
+ f36216c4a51e Downloading 95.42MB
+ ad95fb9e6a91 Downloading 42.99MB
+ a7b45269ae07 Downloading 97.52MB
+ f36216c4a51e Downloading 96.47MB
+ ad95fb9e6a91 Downloading 44.04MB
+ a7b45269ae07 Downloading 99.61MB
+ f36216c4a51e Downloading 97.52MB
+ ad95fb9e6a91 Downloading 45.09MB
+ a7b45269ae07 Downloading 100.7MB
+ f36216c4a51e Downloading 98.57MB
+ ad95fb9e6a91 Downloading 46.14MB
+ a7b45269ae07 Downloading 101.7MB
+ ad95fb9e6a91 Downloading 46.14MB
+ f36216c4a51e Downloading 99.61MB
+ a7b45269ae07 Downloading 102.8MB
+ f36216c4a51e Downloading 100.7MB
+ ad95fb9e6a91 Downloading 47.19MB
+ a7b45269ae07 Downloading 103.8MB
+ f36216c4a51e Downloading 101.7MB
+ ad95fb9e6a91 Downloading 48.23MB
+ a7b45269ae07 Downloading 104.9MB
+ f36216c4a51e Downloading 102.8MB
+ ad95fb9e6a91 Downloading 49.28MB
+ a7b45269ae07 Downloading 107MB
+ f36216c4a51e Downloading 103.8MB
+ ad95fb9e6a91 Downloading 50.33MB
+ a7b45269ae07 Downloading 108MB
+ a7b45269ae07 Downloading 109.1MB
+ f36216c4a51e Downloading 103.8MB
+ ad95fb9e6a91 Downloading 51.38MB
+ f36216c4a51e Downloading 105.9MB
+ ad95fb9e6a91 Downloading 52.43MB
+ a7b45269ae07 Downloading 111.1MB
+ f36216c4a51e Downloading 105.9MB
+ ad95fb9e6a91 Downloading 53.48MB
+ a7b45269ae07 Downloading 113.2MB
+ f36216c4a51e Downloading 107MB
+ ad95fb9e6a91 Downloading 53.48MB
+ a7b45269ae07 Downloading 114.3MB
+ f36216c4a51e Downloading 108.4MB
+ ad95fb9e6a91 Downloading 54.53MB
+ a7b45269ae07 Downloading 116.4MB
+ f36216c4a51e Download complete 0B
+ ad95fb9e6a91 Downloading 55.57MB
+ a7b45269ae07 Downloading 117.4MB
+ f36216c4a51e Extracting 1B
+ ad95fb9e6a91 Downloading 56.62MB
+ a7b45269ae07 Downloading 119.5MB
+ f36216c4a51e Extracting 1B
+ ad95fb9e6a91 Downloading 58.72MB
+ a7b45269ae07 Downloading 120.6MB
+ f36216c4a51e Extracting 1B
+ ad95fb9e6a91 Downloading 60.82MB
+ a7b45269ae07 Downloading 121.6MB
+ f36216c4a51e Extracting 1B
+ ad95fb9e6a91 Downloading 62.91MB
+ a7b45269ae07 Downloading 122.7MB
+ f36216c4a51e Extracting 1B
+ ad95fb9e6a91 Downloading 65.01MB
+ a7b45269ae07 Downloading 124.8MB
+ f36216c4a51e Extracting 1B
+ ad95fb9e6a91 Downloading 67.11MB
+ a7b45269ae07 Downloading 125.8MB
+ f36216c4a51e Extracting 1B
+ ad95fb9e6a91 Downloading 68.16MB
+ a7b45269ae07 Downloading 126.9MB
+ f36216c4a51e Extracting 1B
+ ad95fb9e6a91 Downloading 70.25MB
+ a7b45269ae07 Downloading 127.9MB
+ f36216c4a51e Extracting 1B
+ ad95fb9e6a91 Downloading 72.35MB
+ a7b45269ae07 Downloading 129MB
+ f36216c4a51e Extracting 1B
+ ad95fb9e6a91 Downloading 74.45MB
+ a7b45269ae07 Downloading 130MB
+ f36216c4a51e Extracting 1B
+ ad95fb9e6a91 Downloading 77.59MB
+ a7b45269ae07 Downloading 131.1MB
+ f36216c4a51e Extracting 2B
+ ad95fb9e6a91 Downloading 79.69MB
+ 4f4fb700ef54 Pull complete 0B
+ a7b45269ae07 Downloading 132.1MB
+ 50d70d43bfc2 Extracting 1B
+ f36216c4a51e Pull complete 0B
+ ad95fb9e6a91 Download complete 0B
+ a7b45269ae07 Downloading 133.2MB
+ f6ff27f336d9 Pull complete 0B
+ 0b4965c90d1b Extracting 1B
+ 50d70d43bfc2 Pull complete 0B
+ ad95fb9e6a91 Extracting 1B
+ a7b45269ae07 Downloading 134.2MB
+ 0b4965c90d1b Pull complete 0B
+ ad95fb9e6a91 Extracting 1B
+ a7b45269ae07 Downloading 135.3MB
+ ad95fb9e6a91 Extracting 1B
+ a7b45269ae07 Downloading 136.3MB
+ ad95fb9e6a91 Extracting 1B
+ a7b45269ae07 Downloading 136.3MB
+ ad95fb9e6a91 Extracting 1B
+ a7b45269ae07 Downloading 136.3MB
+ ad95fb9e6a91 Extracting 1B
+ a7b45269ae07 Downloading 137.4MB
+ ad95fb9e6a91 Extracting 1B
+ a7b45269ae07 Downloading 138.4MB
+ ad95fb9e6a91 Extracting 1B
+ a7b45269ae07 Downloading 139.5MB
+ ad95fb9e6a91 Extracting 1B
+ a7b45269ae07 Downloading 140.5MB
+ ad95fb9e6a91 Extracting 1B
+ a7b45269ae07 Downloading 140.5MB
+ ad95fb9e6a91 Extracting 2B
+ a7b45269ae07 Downloading 141.6MB
+ ad95fb9e6a91 Extracting 2B
+ a7b45269ae07 Downloading 143.7MB
+ ad95fb9e6a91 Extracting 2B
+ a7b45269ae07 Downloading 145.8MB
+ 210571696079 Extracting 1B
+ 6f3e179ae4cf Pull complete 0B
+ 17ace10fdc75 Pull complete 0B
+ f5477cbaf67e Pull complete 0B
+ 56df8593b7ab Pull complete 0B
+ ad95fb9e6a91 Pull complete 0B
+ 210571696079 Pull complete 0B
+ 83c75318dee4 Pull complete 0B
+ 2053da5f21a9 Pull complete 0B
+ a7b45269ae07 Downloading 151MB
+ Image langfuse/langfuse:3.137.0 Pulled 
+ a7b45269ae07 Downloading 156.2MB
+ a7b45269ae07 Downloading 162.5MB
+ a7b45269ae07 Downloading 166.7MB
+ a7b45269ae07 Downloading 169.9MB
+ a7b45269ae07 Downloading 172MB
+ a7b45269ae07 Downloading 177.2MB
+ a7b45269ae07 Downloading 181.4MB
+ a7b45269ae07 Downloading 183.5MB
+ a7b45269ae07 Downloading 187.7MB
+ a7b45269ae07 Downloading 190.8MB
+ a7b45269ae07 Downloading 194MB
+ a7b45269ae07 Downloading 197.1MB
+ a7b45269ae07 Downloading 201.3MB
+ a7b45269ae07 Downloading 203.4MB
+ a7b45269ae07 Downloading 207.6MB
+ a7b45269ae07 Downloading 210.8MB
+ a7b45269ae07 Downloading 213.9MB
+ a7b45269ae07 Downloading 217.1MB
+ a7b45269ae07 Downloading 219.8MB
+ a7b45269ae07 Downloading 223.3MB
+ a7b45269ae07 Downloading 226.5MB
+ a7b45269ae07 Downloading 229.6MB
+ a7b45269ae07 Downloading 232.8MB
+ a7b45269ae07 Downloading 234.9MB
+ a7b45269ae07 Downloading 238MB
+ a7b45269ae07 Downloading 241.2MB
+ a7b45269ae07 Downloading 245.4MB
+ a7b45269ae07 Downloading 248.5MB
+ a7b45269ae07 Downloading 252.7MB
+ a7b45269ae07 Downloading 255.9MB
+ a7b45269ae07 Downloading 259MB
+ a7b45269ae07 Downloading 262.1MB
+ a7b45269ae07 Downloading 265.3MB
+ a7b45269ae07 Downloading 268.1MB
+ a7b45269ae07 Downloading 270.5MB
+ a7b45269ae07 Downloading 274.7MB
+ a7b45269ae07 Downloading 277.9MB
+ a7b45269ae07 Downloading 281MB
+ a7b45269ae07 Downloading 284.2MB
+ a7b45269ae07 Downloading 286.3MB
+ a7b45269ae07 Downloading 289.4MB
+ a7b45269ae07 Downloading 292.6MB
+ a7b45269ae07 Downloading 296.7MB
+ a7b45269ae07 Downloading 299.9MB
+ a7b45269ae07 Downloading 304.1MB
+ a7b45269ae07 Downloading 307.2MB
+ a7b45269ae07 Downloading 309.3MB
+ a7b45269ae07 Downloading 312.5MB
+ a7b45269ae07 Downloading 315.6MB
+ a7b45269ae07 Downloading 317.7MB
+ a7b45269ae07 Downloading 320.9MB
+ a7b45269ae07 Downloading 325.1MB
+ a7b45269ae07 Downloading 328.2MB
+ a7b45269ae07 Downloading 331.4MB
+ a7b45269ae07 Downloading 334.5MB
+ a7b45269ae07 Downloading 337.6MB
+ a7b45269ae07 Downloading 340.8MB
+ a7b45269ae07 Downloading 342.9MB
+ a7b45269ae07 Downloading 347.1MB
+ a7b45269ae07 Downloading 350.2MB
+ a7b45269ae07 Downloading 352.3MB
+ a7b45269ae07 Downloading 355.5MB
+ a7b45269ae07 Downloading 357.6MB
+ a7b45269ae07 Downloading 360.7MB
+ a7b45269ae07 Downloading 363.9MB
+ a7b45269ae07 Downloading 368.1MB
+ a7b45269ae07 Downloading 371.2MB
+ a7b45269ae07 Downloading 375.4MB
+ a7b45269ae07 Downloading 378.5MB
+ a7b45269ae07 Downloading 380.6MB
+ a7b45269ae07 Downloading 384.8MB
+ a7b45269ae07 Downloading 388MB
+ a7b45269ae07 Downloading 390.1MB
+ a7b45269ae07 Downloading 393MB
+ a7b45269ae07 Downloading 395.3MB
+ a7b45269ae07 Downloading 398.1MB
+ a7b45269ae07 Downloading 401.6MB
+ a7b45269ae07 Downloading 406.8MB
+ a7b45269ae07 Downloading 408.9MB
+ a7b45269ae07 Downloading 412.1MB
+ a7b45269ae07 Downloading 417.3MB
+ a7b45269ae07 Downloading 420.5MB
+ a7b45269ae07 Downloading 423.6MB
+ a7b45269ae07 Downloading 425.7MB
+ a7b45269ae07 Downloading 428.9MB
+ a7b45269ae07 Downloading 432MB
+ a7b45269ae07 Downloading 435.2MB
+ a7b45269ae07 Downloading 439.4MB
+ a7b45269ae07 Downloading 441.5MB
+ a7b45269ae07 Downloading 445.6MB
+ a7b45269ae07 Downloading 447.7MB
+ a7b45269ae07 Downloading 451.9MB
+ a7b45269ae07 Downloading 455.1MB
+ a7b45269ae07 Downloading 459.3MB
+ a7b45269ae07 Downloading 462.1MB
+ a7b45269ae07 Downloading 462.1MB
+ a7b45269ae07 Download complete 0B
+ a7b45269ae07 Extracting 1B
+ a7b45269ae07 Extracting 1B
+ a7b45269ae07 Extracting 1B
+ a7b45269ae07 Extracting 1B
+ a7b45269ae07 Extracting 1B
+ a7b45269ae07 Extracting 1B
+ a7b45269ae07 Extracting 1B
+ a7b45269ae07 Extracting 1B
+ a7b45269ae07 Extracting 1B
+ a7b45269ae07 Extracting 1B
+ a7b45269ae07 Extracting 2B
+ a7b45269ae07 Extracting 2B
+ a7b45269ae07 Extracting 2B
+ a7b45269ae07 Extracting 2B
+ a7b45269ae07 Extracting 2B
+ a7b45269ae07 Extracting 2B
+ a7b45269ae07 Extracting 2B
+ a7b45269ae07 Extracting 2B
+ a7b45269ae07 Extracting 2B
+ a7b45269ae07 Extracting 2B
+ a7b45269ae07 Extracting 2B
+ a7b45269ae07 Extracting 3B
+ a7b45269ae07 Extracting 3B
+ a7b45269ae07 Extracting 3B
+ a7b45269ae07 Extracting 3B
+ a7b45269ae07 Extracting 3B
+ a7b45269ae07 Extracting 3B
+ a7b45269ae07 Extracting 3B
+ a7b45269ae07 Extracting 3B
+ a7b45269ae07 Extracting 3B
+ a7b45269ae07 Extracting 3B
+ a7b45269ae07 Extracting 4B
+ a7b45269ae07 Extracting 4B
+ a7b45269ae07 Extracting 4B
+ a7b45269ae07 Extracting 4B
+ a7b45269ae07 Extracting 4B
+ a7b45269ae07 Extracting 4B
+ a7b45269ae07 Extracting 4B
+ a7b45269ae07 Extracting 4B
+ a7b45269ae07 Extracting 4B
+ a7b45269ae07 Extracting 4B
+ a7b45269ae07 Extracting 5B
+ a7b45269ae07 Extracting 5B
+ a7b45269ae07 Extracting 5B
+ a7b45269ae07 Extracting 5B
+ a7b45269ae07 Extracting 5B
+ a7b45269ae07 Extracting 5B
+ a7b45269ae07 Extracting 5B
+ a7b45269ae07 Extracting 5B
+ a7b45269ae07 Extracting 5B
+ a7b45269ae07 Extracting 6B
+ a7b45269ae07 Extracting 6B
+ a7b45269ae07 Extracting 6B
+ a7b45269ae07 Extracting 6B
+ a7b45269ae07 Extracting 6B
+ a7b45269ae07 Extracting 6B
+ a7b45269ae07 Extracting 6B
+ a7b45269ae07 Extracting 6B
+ a7b45269ae07 Extracting 6B
+ a7b45269ae07 Extracting 6B
+ a7b45269ae07 Extracting 6B
+ a7b45269ae07 Extracting 7B
+ a7b45269ae07 Extracting 7B
+ a7b45269ae07 Extracting 7B
+ a7b45269ae07 Extracting 7B
+ a7b45269ae07 Extracting 7B
+ a7b45269ae07 Extracting 7B
+ a7b45269ae07 Extracting 7B
+ a7b45269ae07 Extracting 7B
+ a7b45269ae07 Extracting 7B
+ a7b45269ae07 Extracting 7B
+ a7b45269ae07 Extracting 8B
+ a7b45269ae07 Extracting 8B
+ a7b45269ae07 Extracting 8B
+ a7b45269ae07 Extracting 8B
+ a7b45269ae07 Extracting 8B
+ a7b45269ae07 Extracting 8B
+ a7b45269ae07 Extracting 8B
+ a7b45269ae07 Extracting 8B
+ a7b45269ae07 Extracting 8B
+ a7b45269ae07 Extracting 8B
+ a7b45269ae07 Extracting 9B
+ a7b45269ae07 Extracting 9B
+ a7b45269ae07 Extracting 9B
+ a7b45269ae07 Extracting 9B
+ a7b45269ae07 Extracting 9B
+ a7b45269ae07 Extracting 9B
+ a7b45269ae07 Extracting 9B
+ a7b45269ae07 Extracting 9B
+ cb717906fe7f Pull complete 0B
+ 1e844ab5177c Pull complete 0B
+ a7b45269ae07 Pull complete 0B
+ Image langfuse/langfuse-worker:3.137.0 Pulled 

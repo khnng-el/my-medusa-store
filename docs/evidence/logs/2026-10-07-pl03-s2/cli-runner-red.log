@@ -1,0 +1,290 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/knowledge-cli.unit.spec.ts src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/knowledge-cli.unit.spec.ts
+  ● knowledge CLI explicit local demo scope › defaults to an offline semantic preview without writes or model calls
+
+    Cannot find module '../knowledge/cli' from 'src/lib/ai/__tests__/knowledge-cli.unit.spec.ts'
+
+      4 | import { QdrantStore } from "../knowledge/qdrant-store"
+      5 |
+    > 6 | const cli = () => require("../knowledge/cli")
+        |                   ^
+      7 | describe("knowledge CLI explicit local demo scope", () => {
+      8 |   it("defaults to an offline semantic preview without writes or model calls", () => {
+      9 |     expect(cli().parseKnowledgeArgs([])).toEqual({ mode: "preview", url: "http://127.0.0.1:6333", collection: "ai_knowledge_demo_policies", salesChannelId: "sc_demo" })
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:6:19)
+      at Object.cli (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:9:12)
+
+  ● knowledge CLI explicit local demo scope › parses explicit apply and GC preview separately
+
+    Cannot find module '../knowledge/cli' from 'src/lib/ai/__tests__/knowledge-cli.unit.spec.ts'
+
+      4 | import { QdrantStore } from "../knowledge/qdrant-store"
+      5 |
+    > 6 | const cli = () => require("../knowledge/cli")
+        |                   ^
+      7 | describe("knowledge CLI explicit local demo scope", () => {
+      8 |   it("defaults to an offline semantic preview without writes or model calls", () => {
+      9 |     expect(cli().parseKnowledgeArgs([])).toEqual({ mode: "preview", url: "http://127.0.0.1:6333", collection: "ai_knowledge_demo_policies", salesChannelId: "sc_demo" })
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:6:19)
+      at Object.cli (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:14:12)
+
+  ● knowledge CLI explicit local demo scope › rejects unsupported flags and unsafe targets before execution
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/cli' from 'src/lib/ai/__tests__/knowledge-cli.unit.spec.ts'"
+
+          4 | import { QdrantStore } from "../knowledge/qdrant-store"
+          5 |
+        > 6 | const cli = () => require("../knowledge/cli")
+            |                   ^
+          7 | describe("knowledge CLI explicit local demo scope", () => {
+          8 |   it("defaults to an offline semantic preview without writes or model calls", () => {
+          9 |     expect(cli().parseKnowledgeArgs([])).toEqual({ mode: "preview", url: "http://127.0.0.1:6333", collection: "ai_knowledge_demo_policies", salesChannelId: "sc_demo" })
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:6:19)
+      at cli (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:50)
+      at toThrow (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:50)
+
+  ● knowledge CLI explicit local demo scope › rejects unsupported flags and unsafe targets before execution
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/cli' from 'src/lib/ai/__tests__/knowledge-cli.unit.spec.ts'"
+
+          4 | import { QdrantStore } from "../knowledge/qdrant-store"
+          5 |
+        > 6 | const cli = () => require("../knowledge/cli")
+            |                   ^
+          7 | describe("knowledge CLI explicit local demo scope", () => {
+          8 |   it("defaults to an offline semantic preview without writes or model calls", () => {
+          9 |     expect(cli().parseKnowledgeArgs([])).toEqual({ mode: "preview", url: "http://127.0.0.1:6333", collection: "ai_knowledge_demo_policies", salesChannelId: "sc_demo" })
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:6:19)
+      at cli (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:50)
+      at toThrow (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:50)
+
+  ● knowledge CLI explicit local demo scope › rejects unsupported flags and unsafe targets before execution
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/cli' from 'src/lib/ai/__tests__/knowledge-cli.unit.spec.ts'"
+
+          4 | import { QdrantStore } from "../knowledge/qdrant-store"
+          5 |
+        > 6 | const cli = () => require("../knowledge/cli")
+            |                   ^
+          7 | describe("knowledge CLI explicit local demo scope", () => {
+          8 |   it("defaults to an offline semantic preview without writes or model calls", () => {
+          9 |     expect(cli().parseKnowledgeArgs([])).toEqual({ mode: "preview", url: "http://127.0.0.1:6333", collection: "ai_knowledge_demo_policies", salesChannelId: "sc_demo" })
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:6:19)
+      at cli (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:50)
+      at toThrow (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:50)
+
+  ● knowledge CLI explicit local demo scope › rejects unsupported flags and unsafe targets before execution
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/cli' from 'src/lib/ai/__tests__/knowledge-cli.unit.spec.ts'"
+
+          4 | import { QdrantStore } from "../knowledge/qdrant-store"
+          5 |
+        > 6 | const cli = () => require("../knowledge/cli")
+            |                   ^
+          7 | describe("knowledge CLI explicit local demo scope", () => {
+          8 |   it("defaults to an offline semantic preview without writes or model calls", () => {
+          9 |     expect(cli().parseKnowledgeArgs([])).toEqual({ mode: "preview", url: "http://127.0.0.1:6333", collection: "ai_knowledge_demo_policies", salesChannelId: "sc_demo" })
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:6:19)
+      at cli (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:50)
+      at toThrow (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:50)
+
+  ● knowledge CLI explicit local demo scope › rejects unsupported flags and unsafe targets before execution
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/cli' from 'src/lib/ai/__tests__/knowledge-cli.unit.spec.ts'"
+
+          4 | import { QdrantStore } from "../knowledge/qdrant-store"
+          5 |
+        > 6 | const cli = () => require("../knowledge/cli")
+            |                   ^
+          7 | describe("knowledge CLI explicit local demo scope", () => {
+          8 |   it("defaults to an offline semantic preview without writes or model calls", () => {
+          9 |     expect(cli().parseKnowledgeArgs([])).toEqual({ mode: "preview", url: "http://127.0.0.1:6333", collection: "ai_knowledge_demo_policies", salesChannelId: "sc_demo" })
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:6:19)
+      at cli (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:50)
+      at toThrow (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:50)
+
+  ● knowledge CLI explicit local demo scope › rejects unsupported flags and unsafe targets before execution
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/cli' from 'src/lib/ai/__tests__/knowledge-cli.unit.spec.ts'"
+
+          4 | import { QdrantStore } from "../knowledge/qdrant-store"
+          5 |
+        > 6 | const cli = () => require("../knowledge/cli")
+            |                   ^
+          7 | describe("knowledge CLI explicit local demo scope", () => {
+          8 |   it("defaults to an offline semantic preview without writes or model calls", () => {
+          9 |     expect(cli().parseKnowledgeArgs([])).toEqual({ mode: "preview", url: "http://127.0.0.1:6333", collection: "ai_knowledge_demo_policies", salesChannelId: "sc_demo" })
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:6:19)
+      at cli (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:50)
+      at toThrow (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:50)
+
+  ● knowledge CLI explicit local demo scope › rejects unsupported flags and unsafe targets before execution
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/cli' from 'src/lib/ai/__tests__/knowledge-cli.unit.spec.ts'"
+
+          4 | import { QdrantStore } from "../knowledge/qdrant-store"
+          5 |
+        > 6 | const cli = () => require("../knowledge/cli")
+            |                   ^
+          7 | describe("knowledge CLI explicit local demo scope", () => {
+          8 |   it("defaults to an offline semantic preview without writes or model calls", () => {
+          9 |     expect(cli().parseKnowledgeArgs([])).toEqual({ mode: "preview", url: "http://127.0.0.1:6333", collection: "ai_knowledge_demo_policies", salesChannelId: "sc_demo" })
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:6:19)
+      at cli (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:50)
+      at toThrow (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:50)
+
+  ● knowledge CLI explicit local demo scope › rejects unsupported flags and unsafe targets before execution
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/cli' from 'src/lib/ai/__tests__/knowledge-cli.unit.spec.ts'"
+
+          4 | import { QdrantStore } from "../knowledge/qdrant-store"
+          5 |
+        > 6 | const cli = () => require("../knowledge/cli")
+            |                   ^
+          7 | describe("knowledge CLI explicit local demo scope", () => {
+          8 |   it("defaults to an offline semantic preview without writes or model calls", () => {
+          9 |     expect(cli().parseKnowledgeArgs([])).toEqual({ mode: "preview", url: "http://127.0.0.1:6333", collection: "ai_knowledge_demo_policies", salesChannelId: "sc_demo" })
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:6:19)
+      at cli (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:50)
+      at toThrow (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:24:50)
+
+  ● knowledge CLI explicit local demo scope › refuses an existing unowned demo collection without adopting or writing it
+
+    TypeError: (intermediate value).ensureOwnedDemo is not a function
+
+      33 |     }
+      34 |     await expect((new QdrantStore({ url: "http://127.0.0.1:16333", collection: "ai_knowledge_demo_unowned", dimension: 384 }, fetcher as any) as any)
+    > 35 |       .ensureOwnedDemo()).rejects.toMatchObject({ code: "configuration" })
+         |        ^
+      36 |     expect(methods.every((m) => m === "GET" || m === "POST")).toBe(true)
+      37 |     expect(methods).not.toContain("PUT")
+      38 |   })
+
+      at Object.ensureOwnedDemo (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:35:8)
+
+  ● knowledge CLI explicit local demo scope › runs the actual script in default mode with a failing network URL unused
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      40 |     const result = spawnSync(process.execPath, [require.resolve("ts-node/dist/bin.js"), "--project", "tsconfig.json", "--transpile-only",
+      41 |       "src/scripts/ai-index-knowledge.ts", "--url", "http://127.0.0.1:65534"], { cwd: resolve(__dirname, "../../../.."), encoding: "utf8", timeout: 15000 })
+    > 42 |     expect(result.status).toBe(0)
+         |                           ^
+      43 |     expect(JSON.parse(result.stdout)).toMatchObject({ mode: "dry-run", modelCalls: 0, writes: 0, embedding: { kind: "semantic" } })
+      44 |   })
+      45 | })
+
+      at Object.toBe (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:42:27)
+
+FAIL src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+  ● pipeline integration runner safety › selects only a registered foundation suite with a bounded default
+
+    AI_TEST_MODE_INVALID
+
+       8 |   const args = rawArgs[0] === "--" ? rawArgs.slice(1) : rawArgs
+       9 |   const mode = args[0] ?? "foundation"
+    > 10 |   if (args.length > 1 || !Object.hasOwn(SUITES, mode)) { throw new Error("AI_TEST_MODE_INVALID") }
+         |                                                                ^
+      11 |   return SUITES[mode]
+      12 | }
+      13 |
+
+      at selectPipelineSuite (integration-tests/ai-pipeline-safety.cjs:10:64)
+      at Object.selectPipelineSuite (src/lib/ai/__tests__/pipeline-runner.unit.spec.ts:19:12)
+
+Test Suites: 2 failed, 2 total
+Tests:       13 failed, 28 passed, 41 total
+Snapshots:   0 total
+Time:        1.458 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

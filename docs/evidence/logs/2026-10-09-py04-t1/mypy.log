@@ -1,0 +1,2 @@
+src/medusa_ai/checkpoints/contracts.py:79: error: Unsupported right operand type for in ("object")  [operator]
+Found 1 error in 1 file (checked 37 source files)

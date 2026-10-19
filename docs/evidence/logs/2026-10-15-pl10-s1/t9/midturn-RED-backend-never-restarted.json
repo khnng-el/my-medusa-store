@@ -1,0 +1,71 @@
+{
+  "client_view_of_killed_turn": {
+    "status": 502,
+    "code": null
+  },
+  "rows_for_request_after_kill": "(none)",
+  "backend_working_again_after_s": null,
+  "retries_of_same_request": [
+    {
+      "status": 502,
+      "code": null,
+      "replayed": null
+    },
+    {
+      "status": 502,
+      "code": null,
+      "replayed": null
+    },
+    {
+      "status": 502,
+      "code": null,
+      "replayed": null
+    },
+    {
+      "status": 502,
+      "code": null,
+      "replayed": null
+    },
+    {
+      "status": 502,
+      "code": null,
+      "replayed": null
+    },
+    {
+      "status": 502,
+      "code": null,
+      "replayed": null
+    },
+    {
+      "status": 502,
+      "code": null,
+      "replayed": null
+    },
+    {
+      "status": 502,
+      "code": null,
+      "replayed": null
+    },
+    {
+      "status": 502,
+      "code": null,
+      "replayed": null
+    },
+    {
+      "status": 502,
+      "code": null,
+      "replayed": null
+    },
+    {
+      "status": 502,
+      "code": null,
+      "replayed": null
+    },
+    {
+      "status": 502,
+      "code": null,
+      "replayed": null
+    }
+  ],
+  "rows_for_request_final": "dispatching|1"
+}

@@ -1,0 +1,6 @@
+{
+  "apps/backend/src/lib/ai/prompts/coordinator.ts": "189b6f41cbc68109d9b98ae9f439da22d2ee9c7a314e95eed16ff50b38244c12",
+  "apps/backend/src/lib/ai/prompts/product.ts": "4664a08d42a463b889866fce6f4abf65baa3c25e1534127f516bf343c6cd7090",
+  "apps/backend/src/lib/ai/prompts/support.ts": "b1fb455ed827e894e0ed2098f9109184135a5563643d14c82f11f5caabcb27c5",
+  "apps/backend/src/lib/ai/prompts/advisor.ts": "83f56f438a61e52e89c8c450bcc42a96bfa75010d772cdbd5f2a47c18b414195"
+}

@@ -1,0 +1,29 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- python-vector
+
+FAIL src/lib/ai/__tests__/python-vector.unit.spec.ts
+  ● Python vector authority › independently rejects corrupt dimension
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: {"dimension": 384, "documents": [{"contentHash": "2d13d055cf0ef1c0b3641532ac1ce3fa0ba0b1042343f43818c535bfd6db8cb3", "demo": true, "documentId": "returns", "sourceId": "policy", "version": "v1"}], "generation": "pyidx_d0819a16b583bc64a4dbb16509c56e2ed257048020ed2f538036f11815fc0d6e", "modelId": "e5small_761b726dd34fb83930e26aab4e9ac3899aa1fa78_q8_ort1232_tok0221_np234_mean_l2_p512_v1", "passageCount": 1, "passages": [{"demo": true, "passageId": "pypassage_cf7a0b0c1394d2c5446349438711ca1e", "sourceId": "policy", "text": "Đổi trả trong 14 ngày.", "version": "v1"}], "policyGeneration": "pysnap_b94b6f58c8e756a11b79236b8ad14c7bf0fa894b5ec509f9ac0363c1ad6b600f", "protocol": "python-knowledge-v1", "scope": {"locale": "vi", "salesChannelId": "channel"}}
+
+      47 |     })
+      48 |     const vector = new PythonVectorAuthority({ url: "http://127.0.0.1:6333", collection: "ai_py_knowledge_demo_main", lockRoot: "/private/tmp/locks" }, fetcher)
+    > 49 |     await expect(vector.assertFresh(snapshot)).rejects.toThrow()
+         |           ^
+      50 |   })
+      51 | })
+      52 |
+
+      at expect (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:113:15)
+      at expect (src/lib/ai/__tests__/python-vector.unit.spec.ts:49:11)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 7 passed, 8 total
+Snapshots:   0 total
+Time:        0.714 s, estimated 1 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

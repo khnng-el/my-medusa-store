@@ -1,0 +1,33 @@
+apps/backend/integration-tests/ai-pipeline-runner.cjs 24ms
+apps/backend/integration-tests/ai-pipeline-safety.cjs 5ms
+apps/backend/integration-tests/ai-pipeline/python-checkpoint.spec.ts 58ms
+apps/backend/integration-tests/ai-pipeline/python-memory-runtime.spec.ts 29ms
+apps/backend/integration-tests/ai-pipeline/python-memory.spec.ts 27ms
+apps/backend/integration-tests/ai-pipeline/storefront-ui.spec.ts 16ms
+apps/backend/src/api/middlewares.ts 2ms
+apps/backend/src/api/store/ai/presentation-http.ts 2ms
+apps/backend/src/api/store/ai/sessions/[id]/presentation/route.ts 1ms
+apps/backend/src/api/store/ai/turn-http.ts 5ms (unchanged)
+apps/backend/src/lib/ai/__tests__/presentation.unit.spec.ts 3ms
+apps/backend/src/lib/ai/presentation.ts 3ms
+apps/backend/src/modules/ai-conversation/preference-service.ts 6ms
+apps/backend/src/modules/ai-conversation/service.ts 16ms
+apps/backend/src/workflows/ai-presentation.ts 3ms
+apps/storefront/e2e/ai-chat.spec.ts 18ms
+apps/storefront/next.config.js 2ms (unchanged)
+apps/storefront/playwright.config.ts 1ms
+apps/storefront/scripts/ai-browser-command.cjs 1ms
+apps/storefront/scripts/ai-browser-runner.cjs 5ms
+apps/storefront/scripts/ai-check-runner.cjs 1ms
+apps/storefront/src/app/[countryCode]/(assistant)/assistant/page.tsx 4ms
+apps/storefront/src/lib/ai-ui/client-state.ts 1ms
+apps/storefront/src/lib/ai-ui/contracts.ts 13ms
+apps/storefront/src/lib/ai-ui/credential-guard.ts 2ms
+apps/storefront/src/lib/ai-ui/request-context.ts 1ms (unchanged)
+apps/storefront/src/lib/ai-ui/session.ts 3ms
+apps/storefront/src/lib/data/ai-chat.ts 12ms
+apps/storefront/src/modules/chat/components/ai-chat/index.tsx 11ms
+apps/storefront/src/modules/chat/components/ai-preferences/index.tsx 9ms
+apps/storefront/src/modules/chat/components/ui-error.ts 1ms
+apps/storefront/src/modules/layout/templates/nav/index.tsx 1ms
+apps/storefront/tests/ai-ui.test.mjs 11ms

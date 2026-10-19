@@ -1,0 +1,15 @@
+size=138360474 user=10001
+import ok 10001
+.
+..
+.venv
+--- start without config:
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:9100 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57784 - "GET /healthz HTTP/1.1" 200 OK
+state=running exit=0 health=healthy
+readyz:
+503 b'{"status":"not_ready"}'
+pl10s1-t1-probe

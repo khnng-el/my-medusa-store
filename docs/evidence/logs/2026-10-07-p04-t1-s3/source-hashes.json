@@ -1,0 +1,42 @@
+{
+  "phase": "P04-T1-S3",
+  "baseCommit": "b08e6d9d3a8b75de2902e8a0cf4f9f179237b40c",
+  "dirty": true,
+  "files": {
+    "apps/backend/src/lib/ai/adapters/medusa-common.ts": "f61edddb25499a1a29e771df1b3149b971acc08eb5434ec266a719b51065faad",
+    "apps/backend/src/lib/ai/adapters/medusa-catalog.ts": "5652e7138f845ef0502cc63282e8fca75866d00256d44190cdfef930db41c017",
+    "apps/backend/src/lib/ai/adapters/medusa-commerce.ts": "e45ea90403dd43e07ab4c4e209291c9c6534cc592571a06375540bda663d95b7",
+    "apps/backend/src/lib/ai/__tests__/medusa-mapping.unit.spec.ts": "a1a2648d5b126ee0d9b8e797a97eeeaf504f64d2e7b05e86b589fe93e9da52d7",
+    "apps/backend/src/lib/ai/__tests__/medusa-reader.unit.spec.ts": "6310b6a56324f69bf638bd51d3616d9d1bd51421037b4bae40e81ae2e5d9bff7",
+    "apps/backend/src/lib/ai/__tests__/pipeline-runner.unit.spec.ts": "386f71b71ed012dbf0199a492dc10cc8f4063d986e871e1d234ab85d6262cdc4",
+    "apps/backend/integration-tests/ai-pipeline/adapter-fixtures.ts": "8cbd843640dcf35f620bd2a0203233244adcce67458bff0a27ce788cfe18b38d",
+    "apps/backend/integration-tests/ai-pipeline/adapters.spec.ts": "e55e128e0236949a6cb612148044bc95feb96295a53d7688ea6dc3d11b6c3531",
+    "apps/backend/integration-tests/ai-pipeline-safety.cjs": "d257cef1fb1d234fb13d270b70a3f1751adf007317107a1afa5ec962ee138b60",
+    "apps/backend/integration-tests/ai-pipeline-runner.cjs": "b070765a4a7fc4cef8ad1984ddf8386da3dcb9809fe4a7af1746b409092983c2",
+    "apps/backend/integration-tests/ai-pipeline/foundation.spec.ts": "8e0502614aa82aea48cef4f2fc7ca6ff3aede30f71c8169488340687a26f267c",
+    "apps/backend/package.json": "da99a167bf47a098523daa5000db800202390f2efd18c1fc2fc6aee34b64d45c",
+    "apps/backend/jest.config.js": "b8165978ab201d2fe80ba9177f8f8ab0bccdfabec3754fee564f2f31f72dfd3d",
+    "pnpm-lock.yaml": "f99f523a361c8e6a8bf93a9d6a30068aff82c945a5513f78b45cb6c28e746d95",
+    "apps/backend/src/lib/ai/adapters/medusa-context.ts": "29d7e21c331ea542413e4a4e540b0213d92ff88a58617a18b695a9e726b2af70",
+    "apps/backend/integration-tests/ai-pipeline/product-flow-helpers.ts": "ded655fb8ae2b8e1e19a394c52037a62474e7904265ab21e2066b9b4ae5fe7b2",
+    "apps/backend/integration-tests/ai-pipeline/product.spec.ts": "21f5341f578cc3bf0d4d0470d48e197e45c15fec240cdf86a2edc849b0600da6",
+    "apps/backend/src/lib/ai/orchestrator.ts": "ec81d70f231b53fd4eefd36db3763a183a0ad5a831d8e5dbc7a47b3155d1d8b9",
+    "apps/backend/src/lib/ai/agents/product.ts": "02f1b957cf6486fcbb538aeb695babdc74ffba750b03a99cf06c2c987185c895",
+    "apps/backend/src/lib/ai/handoff.ts": "e9de5e25ac9a769253448739855753cf07bd56c52d381d295b7d285bbd68135e",
+    "apps/backend/src/lib/ai/validation.ts": "b95248a4d08ca4050b345517eb5a10ddde84062baf278bd0f287a77e08c07538",
+    "apps/backend/src/lib/ai/telemetry.ts": "7c4ea2edfe35e55e7432486318d98b4a1ed7b65fcee6f7e51de873fc8a510ed5"
+  },
+  "s2Comparison": {
+    "previous": "docs/evidence/logs/2026-10-07-p04-t1-s2/source-hashes.json",
+    "checkedFiles": 14,
+    "changedFiles": [
+      "apps/backend/src/lib/ai/__tests__/pipeline-runner.unit.spec.ts",
+      "apps/backend/integration-tests/ai-pipeline-safety.cjs"
+    ]
+  },
+  "pl01Comparison": {
+    "previous": "docs/evidence/logs/2026-10-06-pl01/source-hashes.json",
+    "checkedFiles": 51,
+    "changedFiles": []
+  }
+}

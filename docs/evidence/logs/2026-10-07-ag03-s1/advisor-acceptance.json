@@ -1,0 +1,3621 @@
+{
+  "tests": 15,
+  "recordCount": 16,
+  "successRecords": 13,
+  "expectedErrorRecords": 3,
+  "level": "scripted-medusa-db-bm25",
+  "semanticAudit": "pending",
+  "records": [
+    {
+      "id": "quantity_total",
+      "level": "scripted-medusa-db-bm25",
+      "result": {
+        "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+        "productIds": [
+          "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1"
+        ],
+        "citations": [],
+        "nextState": {
+          "conditions": {
+            "terms": [
+              "ao"
+            ],
+            "attributes": {
+              "size": [
+                "M"
+              ],
+              "color": [
+                "do"
+              ]
+            },
+            "maxBudget": {
+              "amount": "500000",
+              "currency": "VND",
+              "operator": "lte",
+              "scope": "total"
+            },
+            "quantity": 2,
+            "productIds": [],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "Tư vấn theo dữ liệu demo"
+            },
+            {
+              "role": "assistant",
+              "content": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."
+            }
+          ]
+        },
+        "traceId": "ag03_quantity_total",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "retries": 0,
+          "totalMs": 53,
+          "costUsd": null
+        }
+      },
+      "evidence": {
+        "facts": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantIds": [
+              "variant_01M4AMC4GA89HZEJ3AZ57PRBEN"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "color": "Đỏ",
+              "material": "Cotton",
+              "size": "M"
+            },
+            "evidence": {
+              "sourceId": "medusa_product_prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+              "version": "sha256_6517ee788f93fc321aed0f79ae6350819d025c368149f016077cc89dfb3cb95c",
+              "observedAt": "2026-10-07T07:31:16.542Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantId": "variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "available",
+            "evidence": {
+              "sourceId": "medusa_variant_variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+              "version": "sha256_c1aba70e04c38b66495c7dad6608edb1b5800d0660f42ac5cd8e12bf1ef90d61",
+              "observedAt": "2026-10-07T07:31:16.562Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "product"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "coordinator",
+          "traceId": "ag03_quantity_total",
+          "taskId": "1bd622a4-5417-484e-87dd-f53a24eb701c",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 27,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 19,
+          "tool": "commerce_quote",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "product",
+          "traceId": "ag03_quantity_total",
+          "taskId": "85b830ed-79a0-4222-94cb-822ec538bbee",
+          "parentTaskId": "1bd622a4-5417-484e-87dd-f53a24eb701c",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 1,
+          "quoteCount": 1,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 1,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "adviceStatus": "selected",
+          "selectionCount": 1
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 1,
+          "configurationId": "B1",
+          "branch": "product"
+        }
+      ],
+      "sales": {
+        "regionId": "reg_01M4AMC4CXCHP0295XH4T9NY19",
+        "salesChannelId": "sc_01M4AMC4D1TGKAF5EWNW9HP4Z9",
+        "currency": "VND"
+      },
+      "llmApiCalls": 0,
+      "semanticAudit": "pending"
+    },
+    {
+      "id": "compare",
+      "level": "scripted-medusa-db-bm25",
+      "result": {
+        "reply": "So sánh từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; material: Cotton; size: chưa có dữ liệu\nBáo giá: 250000 VND (tổng cho 1 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\n2. Bộ phụ kiện (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nBáo giá: 100000 VND (tổng cho 1 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+        "productIds": [
+          "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+          "prod_01M4AMC4DWFZWN4G34RE8C1TQM"
+        ],
+        "citations": [],
+        "nextState": {
+          "conditions": {
+            "terms": [],
+            "attributes": {},
+            "maxBudget": null,
+            "productIds": [
+              "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+              "prod_01M4AMC4DWFZWN4G34RE8C1TQM"
+            ],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "Tư vấn theo dữ liệu demo"
+            },
+            {
+              "role": "assistant",
+              "content": "So sánh từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; material: Cotton; size: chưa có dữ liệu\nBáo giá: 250000 VND (tổng cho 1 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\n2. Bộ phụ kiện (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nBáo giá: 100000 VND (tổng cho 1 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."
+            }
+          ]
+        },
+        "traceId": "ag03_compare",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "retries": 0,
+          "totalMs": 42,
+          "costUsd": null
+        }
+      },
+      "evidence": {
+        "facts": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantIds": [
+              "variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+              "variant_01M4AMC4GARFMF768F51FY73SN"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "color": null,
+              "material": "Cotton",
+              "size": null
+            },
+            "evidence": {
+              "sourceId": "medusa_product_prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+              "version": "sha256_74f24c7fb40a245dade68cb897c146187546a30346868d480641861f867c4e97",
+              "observedAt": "2026-10-07T07:31:17.017Z",
+              "demo": true
+            }
+          },
+          {
+            "productId": "prod_01M4AMC4DWFZWN4G34RE8C1TQM",
+            "variantIds": [
+              "variant_01M4AMC4GATSZFDFHEABEFZEFP"
+            ],
+            "title": "Bộ phụ kiện",
+            "attributes": {
+              "material": "Cotton",
+              "size": "One"
+            },
+            "evidence": {
+              "sourceId": "medusa_product_prod_01M4AMC4DWFZWN4G34RE8C1TQM",
+              "version": "sha256_eeec6d63a16b698cb747d195a3be22e2c22709f6b984922a024fc18a61c925c3",
+              "observedAt": "2026-10-07T07:31:17.017Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantId": "variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+            "amount": "250000",
+            "currency": "VND",
+            "quantity": 1,
+            "availability": "available",
+            "evidence": {
+              "sourceId": "medusa_variant_variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+              "version": "sha256_841292cf746ee404a2776dfb929faf7b66bdb7c1f9c0fdfa26daa75fae0b1697",
+              "observedAt": "2026-10-07T07:31:17.036Z",
+              "demo": true
+            }
+          },
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantId": "variant_01M4AMC4GARFMF768F51FY73SN",
+            "amount": "300000",
+            "currency": "VND",
+            "quantity": 1,
+            "availability": "unavailable",
+            "evidence": {
+              "sourceId": "medusa_variant_variant_01M4AMC4GARFMF768F51FY73SN",
+              "version": "sha256_d087b9488d3de3ba5d8804ab60b4ca3d2e6d02abe1987469e8e91d4c97adb7e6",
+              "observedAt": "2026-10-07T07:31:17.036Z",
+              "demo": true
+            }
+          },
+          {
+            "productId": "prod_01M4AMC4DWFZWN4G34RE8C1TQM",
+            "variantId": "variant_01M4AMC4GATSZFDFHEABEFZEFP",
+            "amount": "100000",
+            "currency": "VND",
+            "quantity": 1,
+            "availability": "available",
+            "evidence": {
+              "sourceId": "medusa_variant_variant_01M4AMC4GATSZFDFHEABEFZEFP",
+              "version": "sha256_dc2f47be778cb79c54d22af3a7487272396170e42a6f70e13971de1f1fa7df46",
+              "observedAt": "2026-10-07T07:31:17.036Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 1,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "product"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "coordinator",
+          "traceId": "ag03_compare",
+          "taskId": "d18cda4b-adde-4589-a98c-a740ec715861",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 21,
+          "tool": "catalog_get",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 19,
+          "tool": "commerce_quote",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "product",
+          "traceId": "ag03_compare",
+          "taskId": "d1828aba-8faf-4f43-ae6d-54880c85e281",
+          "parentTaskId": "d18cda4b-adde-4589-a98c-a740ec715861",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 2,
+          "quoteCount": 3,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "adviceStatus": "selected",
+          "selectionCount": 2
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "configurationId": "B1",
+          "branch": "product"
+        }
+      ],
+      "sales": {
+        "regionId": "reg_01M4AMC4CXCHP0295XH4T9NY19",
+        "salesChannelId": "sc_01M4AMC4D1TGKAF5EWNW9HP4Z9",
+        "currency": "VND"
+      },
+      "llmApiCalls": 0,
+      "semanticAudit": "pending"
+    },
+    {
+      "id": "unknown",
+      "level": "scripted-medusa-db-bm25",
+      "result": {
+        "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo chưa có giá VND (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nGiá: chưa có dữ liệu\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+        "productIds": [
+          "prod_01M4AMC4DW4W78X110MQK8SBNQ"
+        ],
+        "citations": [],
+        "nextState": {
+          "conditions": {
+            "terms": [],
+            "attributes": {},
+            "maxBudget": null,
+            "productIds": [
+              "prod_01M4AMC4DW4W78X110MQK8SBNQ"
+            ],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "Tư vấn theo dữ liệu demo"
+            },
+            {
+              "role": "assistant",
+              "content": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo chưa có giá VND (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nGiá: chưa có dữ liệu\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."
+            }
+          ]
+        },
+        "traceId": "ag03_unknown",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "retries": 0,
+          "totalMs": 47,
+          "costUsd": null
+        }
+      },
+      "evidence": {
+        "facts": [
+          {
+            "productId": "prod_01M4AMC4DW4W78X110MQK8SBNQ",
+            "variantIds": [
+              "variant_01M4AMC4GAXJT7T42QQYQSMM59"
+            ],
+            "title": "Áo chưa có giá VND",
+            "attributes": {
+              "material": "Cotton",
+              "size": "One"
+            },
+            "evidence": {
+              "sourceId": "medusa_product_prod_01M4AMC4DW4W78X110MQK8SBNQ",
+              "version": "sha256_809aa4d4171fcdb099122011aa98ba39f02a0c5c399943644d51974a3a692d43",
+              "observedAt": "2026-10-07T07:31:17.534Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "prod_01M4AMC4DW4W78X110MQK8SBNQ",
+            "variantId": "variant_01M4AMC4GAXJT7T42QQYQSMM59",
+            "amount": null,
+            "currency": "VND",
+            "quantity": 1,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "medusa_variant_variant_01M4AMC4GAXJT7T42QQYQSMM59",
+              "version": "sha256_9ce2a63b66683f3ab6ecac8b5d5557cb74a3a9882c0d89a41d4c530c9acd461b",
+              "observedAt": "2026-10-07T07:31:17.546Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "product"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "coordinator",
+          "traceId": "ag03_unknown",
+          "taskId": "3be4753b-9db2-40c3-b65d-93dde4697e02",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 33,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 12,
+          "tool": "commerce_quote",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "product",
+          "traceId": "ag03_unknown",
+          "taskId": "615343fb-ccd9-4b7c-ab85-e1db04cc0855",
+          "parentTaskId": "3be4753b-9db2-40c3-b65d-93dde4697e02",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 1,
+          "quoteCount": 1,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "adviceStatus": "selected",
+          "selectionCount": 1
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "configurationId": "B1",
+          "branch": "product"
+        }
+      ],
+      "sales": {
+        "regionId": "reg_01M4AMC4CXCHP0295XH4T9NY19",
+        "salesChannelId": "sc_01M4AMC4D1TGKAF5EWNW9HP4Z9",
+        "currency": "VND"
+      },
+      "llmApiCalls": 0,
+      "semanticAudit": "pending"
+    },
+    {
+      "id": "zero",
+      "level": "scripted-medusa-db-bm25",
+      "result": {
+        "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo chưa có giá VND (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nBáo giá: 0 USD (tổng cho 1 sản phẩm)\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+        "productIds": [
+          "prod_01M4AMC4DW4W78X110MQK8SBNQ"
+        ],
+        "citations": [],
+        "nextState": {
+          "conditions": {
+            "terms": [],
+            "attributes": {},
+            "maxBudget": null,
+            "productIds": [
+              "prod_01M4AMC4DW4W78X110MQK8SBNQ"
+            ],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "Tư vấn theo dữ liệu demo"
+            },
+            {
+              "role": "assistant",
+              "content": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo chưa có giá VND (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nBáo giá: 0 USD (tổng cho 1 sản phẩm)\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."
+            }
+          ]
+        },
+        "traceId": "ag03_zero",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "retries": 0,
+          "totalMs": 27,
+          "costUsd": null
+        }
+      },
+      "evidence": {
+        "facts": [
+          {
+            "productId": "prod_01M4AMC4DW4W78X110MQK8SBNQ",
+            "variantIds": [
+              "variant_01M4AMC4GAXJT7T42QQYQSMM59"
+            ],
+            "title": "Áo chưa có giá VND",
+            "attributes": {
+              "material": "Cotton",
+              "size": "One"
+            },
+            "evidence": {
+              "sourceId": "medusa_product_prod_01M4AMC4DW4W78X110MQK8SBNQ",
+              "version": "sha256_07c9330d9b6d5111896111819442cf03572d8eaeb48ac822bc2dab224fcbb756",
+              "observedAt": "2026-10-07T07:31:17.805Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "prod_01M4AMC4DW4W78X110MQK8SBNQ",
+            "variantId": "variant_01M4AMC4GAXJT7T42QQYQSMM59",
+            "amount": "0",
+            "currency": "USD",
+            "quantity": 1,
+            "availability": "unknown",
+            "evidence": {
+              "sourceId": "medusa_variant_variant_01M4AMC4GAXJT7T42QQYQSMM59",
+              "version": "sha256_811092dd53bb505cf88542cd2b5937cf1e65214190b826c8a581451d4b72d987",
+              "observedAt": "2026-10-07T07:31:17.814Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "product"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "coordinator",
+          "traceId": "ag03_zero",
+          "taskId": "04ab67a4-78cc-44d5-8db8-0ecfea1ce1c5",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 16,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 9,
+          "tool": "commerce_quote",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "product",
+          "traceId": "ag03_zero",
+          "taskId": "a43665fb-5975-4e95-86c2-92dd0567c2f4",
+          "parentTaskId": "04ab67a4-78cc-44d5-8db8-0ecfea1ce1c5",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 1,
+          "quoteCount": 1,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "adviceStatus": "selected",
+          "selectionCount": 1
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "configurationId": "B1",
+          "branch": "product"
+        }
+      ],
+      "sales": {
+        "regionId": "reg_01M4AMC4CXNTK13RXF0KYGBDKC",
+        "salesChannelId": "sc_01M4AMC4D1TGKAF5EWNW9HP4Z9",
+        "currency": "USD"
+      },
+      "llmApiCalls": 0,
+      "semanticAudit": "pending"
+    },
+    {
+      "id": "kwd",
+      "level": "scripted-medusa-db-bm25",
+      "result": {
+        "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 3.702 KWD (tổng cho 3 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+        "productIds": [
+          "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1"
+        ],
+        "citations": [],
+        "nextState": {
+          "conditions": {
+            "terms": [
+              "ao"
+            ],
+            "attributes": {
+              "size": [
+                "M"
+              ],
+              "color": [
+                "do"
+              ]
+            },
+            "maxBudget": null,
+            "quantity": 3,
+            "productIds": [],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "Tư vấn theo dữ liệu demo"
+            },
+            {
+              "role": "assistant",
+              "content": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 3.702 KWD (tổng cho 3 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."
+            }
+          ]
+        },
+        "traceId": "ag03_kwd",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "retries": 0,
+          "totalMs": 40,
+          "costUsd": null
+        }
+      },
+      "evidence": {
+        "facts": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantIds": [
+              "variant_01M4AMC4GA89HZEJ3AZ57PRBEN"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "color": "Đỏ",
+              "material": "Cotton",
+              "size": "M"
+            },
+            "evidence": {
+              "sourceId": "medusa_product_prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+              "version": "sha256_398f4d741b002c9300e77779124f86d0911f088ccb1d089daf3df2f681216653",
+              "observedAt": "2026-10-07T07:31:18.191Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantId": "variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+            "amount": "3.702",
+            "currency": "KWD",
+            "quantity": 3,
+            "availability": "available",
+            "evidence": {
+              "sourceId": "medusa_variant_variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+              "version": "sha256_4f7f52bf8a12754c5eb708851cdbccf417643fa13e8ce485a61921640aee2733",
+              "observedAt": "2026-10-07T07:31:18.208Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "product"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "coordinator",
+          "traceId": "ag03_kwd",
+          "taskId": "bf36b77f-9820-452e-a1d1-5a0eb0c064c7",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 21,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 17,
+          "tool": "commerce_quote",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "product",
+          "traceId": "ag03_kwd",
+          "taskId": "2f80139a-af11-4298-9f5f-96aa595296cd",
+          "parentTaskId": "bf36b77f-9820-452e-a1d1-5a0eb0c064c7",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 1,
+          "quoteCount": 1,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "adviceStatus": "selected",
+          "selectionCount": 1
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "configurationId": "B1",
+          "branch": "product"
+        }
+      ],
+      "sales": {
+        "regionId": "reg_01M4AMC4CXEQ2TWT2G4PMKR1DG",
+        "salesChannelId": "sc_01M4AMC4D1TGKAF5EWNW9HP4Z9",
+        "currency": "KWD"
+      },
+      "llmApiCalls": 0,
+      "semanticAudit": "pending"
+    },
+    {
+      "id": "tier_unavailable",
+      "level": "scripted-medusa-db-bm25",
+      "result": {
+        "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Bộ phụ kiện (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nBáo giá: 30 USD (tổng cho 3 sản phẩm)\nTồn kho: không đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+        "productIds": [
+          "prod_01M4AMC4DWFZWN4G34RE8C1TQM"
+        ],
+        "citations": [],
+        "nextState": {
+          "conditions": {
+            "terms": [],
+            "attributes": {},
+            "maxBudget": {
+              "amount": "30",
+              "currency": "USD",
+              "operator": "lte",
+              "scope": "total"
+            },
+            "quantity": 3,
+            "productIds": [
+              "prod_01M4AMC4DWFZWN4G34RE8C1TQM"
+            ],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "Tư vấn theo dữ liệu demo"
+            },
+            {
+              "role": "assistant",
+              "content": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Bộ phụ kiện (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nBáo giá: 30 USD (tổng cho 3 sản phẩm)\nTồn kho: không đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."
+            }
+          ]
+        },
+        "traceId": "ag03_tier_unavailable",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "retries": 0,
+          "totalMs": 58,
+          "costUsd": null
+        }
+      },
+      "evidence": {
+        "facts": [
+          {
+            "productId": "prod_01M4AMC4DWFZWN4G34RE8C1TQM",
+            "variantIds": [
+              "variant_01M4AMC4GATSZFDFHEABEFZEFP"
+            ],
+            "title": "Bộ phụ kiện",
+            "attributes": {
+              "material": "Cotton",
+              "size": "One"
+            },
+            "evidence": {
+              "sourceId": "medusa_product_prod_01M4AMC4DWFZWN4G34RE8C1TQM",
+              "version": "sha256_9c8ac7dd1ba26aa785460535812921de4c6df70b0e4fb8e85d63bd60d6cceb3f",
+              "observedAt": "2026-10-07T07:31:18.487Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "prod_01M4AMC4DWFZWN4G34RE8C1TQM",
+            "variantId": "variant_01M4AMC4GATSZFDFHEABEFZEFP",
+            "amount": "30",
+            "currency": "USD",
+            "quantity": 3,
+            "availability": "unavailable",
+            "evidence": {
+              "sourceId": "medusa_variant_variant_01M4AMC4GATSZFDFHEABEFZEFP",
+              "version": "sha256_a1e328545f6d345503766c7020883aa1e529bb4248a97a5870f7b60205c3d3ee",
+              "observedAt": "2026-10-07T07:31:18.507Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "product"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "coordinator",
+          "traceId": "ag03_tier_unavailable",
+          "taskId": "c0052d49-e5e6-459d-9370-0433cc938b1e",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 1,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 32,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 1,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 19,
+          "tool": "commerce_quote",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "product",
+          "traceId": "ag03_tier_unavailable",
+          "taskId": "6b2dad90-8aa4-4d62-94d8-483a2e469b79",
+          "parentTaskId": "c0052d49-e5e6-459d-9370-0433cc938b1e",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 1,
+          "quoteCount": 1,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 1,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "adviceStatus": "selected",
+          "selectionCount": 1
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "configurationId": "B1",
+          "branch": "product"
+        }
+      ],
+      "sales": {
+        "regionId": "reg_01M4AMC4CXNTK13RXF0KYGBDKC",
+        "salesChannelId": "sc_01M4AMC4D1TGKAF5EWNW9HP4Z9",
+        "currency": "USD"
+      },
+      "llmApiCalls": 0,
+      "semanticAudit": "pending"
+    },
+    {
+      "id": "combined",
+      "level": "scripted-medusa-db-bm25",
+      "result": {
+        "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nNguồn 1 (chính sách demo):\nChính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.\n\nNguồn 2 (chính sách demo):\nChính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu.",
+        "productIds": [
+          "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1"
+        ],
+        "citations": [
+          {
+            "passageId": "fixture-policy-return",
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1"
+          },
+          {
+            "passageId": "fixture-policy-refund",
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1"
+          }
+        ],
+        "nextState": {
+          "conditions": {
+            "terms": [
+              "ao"
+            ],
+            "attributes": {
+              "size": [
+                "M"
+              ],
+              "color": [
+                "do"
+              ]
+            },
+            "maxBudget": {
+              "amount": "500000",
+              "currency": "VND",
+              "operator": "lte",
+              "scope": "total"
+            },
+            "quantity": 2,
+            "productIds": [],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "Tư vấn theo dữ liệu demo"
+            },
+            {
+              "role": "assistant",
+              "content": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nNguồn 1 (chính sách demo):\nChính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.\n\nNguồn 2 (chính sách demo):\nChính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu."
+            }
+          ]
+        },
+        "traceId": "ag03_combined",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "retries": 0,
+          "totalMs": 51,
+          "costUsd": null
+        }
+      },
+      "evidence": {
+        "facts": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantIds": [
+              "variant_01M4AMC4GA89HZEJ3AZ57PRBEN"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "color": "Đỏ",
+              "material": "Cotton",
+              "size": "M"
+            },
+            "evidence": {
+              "sourceId": "medusa_product_prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+              "version": "sha256_6517ee788f93fc321aed0f79ae6350819d025c368149f016077cc89dfb3cb95c",
+              "observedAt": "2026-10-07T07:31:18.801Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantId": "variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "available",
+            "evidence": {
+              "sourceId": "medusa_variant_variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+              "version": "sha256_c1aba70e04c38b66495c7dad6608edb1b5800d0660f42ac5cd8e12bf1ef90d61",
+              "observedAt": "2026-10-07T07:31:18.816Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "combined"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "coordinator",
+          "traceId": "ag03_combined",
+          "taskId": "bfc61264-5e75-4952-ace3-cc64fb9cd29c",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 26,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 15,
+          "tool": "commerce_quote",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "product",
+          "traceId": "ag03_combined",
+          "taskId": "6d5efc91-0153-4b71-a51c-0eb3b67cdfa2",
+          "parentTaskId": "bfc61264-5e75-4952-ace3-cc64fb9cd29c",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 1,
+          "quoteCount": 1,
+          "passageCount": 0
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "coordinator",
+          "traceId": "ag03_combined",
+          "taskId": "e8257310-aa87-4518-886c-2612dbf90ae0",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 0,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "support",
+          "traceId": "ag03_combined",
+          "taskId": "23d604d5-cb2a-438f-9f64-ff366366a4ed",
+          "parentTaskId": "e8257310-aa87-4518-886c-2612dbf90ae0",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 2
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 1,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "supportStatus": "supported",
+          "claimCount": 2,
+          "adviceStatus": "selected",
+          "selectionCount": 1
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 1,
+          "configurationId": "B1",
+          "branch": "combined"
+        }
+      ],
+      "sales": {
+        "regionId": "reg_01M4AMC4CXCHP0295XH4T9NY19",
+        "salesChannelId": "sc_01M4AMC4D1TGKAF5EWNW9HP4Z9",
+        "currency": "VND"
+      },
+      "llmApiCalls": 0,
+      "semanticAudit": "pending"
+    },
+    {
+      "id": "partial",
+      "level": "scripted-medusa-db-bm25",
+      "result": {
+        "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nThông tin từ nguồn chính sách demo:\nChính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.\n\nNguồn hiện có chỉ hỗ trợ một phần câu hỏi; phần còn lại chưa có đủ dữ liệu để xác minh.",
+        "productIds": [
+          "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1"
+        ],
+        "citations": [
+          {
+            "passageId": "fixture-policy-return",
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1"
+          }
+        ],
+        "nextState": {
+          "conditions": {
+            "terms": [
+              "ao"
+            ],
+            "attributes": {
+              "size": [
+                "M"
+              ],
+              "color": [
+                "do"
+              ]
+            },
+            "maxBudget": {
+              "amount": "500000",
+              "currency": "VND",
+              "operator": "lte",
+              "scope": "total"
+            },
+            "quantity": 2,
+            "productIds": [],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "Tư vấn theo dữ liệu demo"
+            },
+            {
+              "role": "assistant",
+              "content": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nThông tin từ nguồn chính sách demo:\nChính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.\n\nNguồn hiện có chỉ hỗ trợ một phần câu hỏi; phần còn lại chưa có đủ dữ liệu để xác minh."
+            }
+          ]
+        },
+        "traceId": "ag03_partial",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "retries": 0,
+          "totalMs": 60,
+          "costUsd": null
+        }
+      },
+      "evidence": {
+        "facts": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantIds": [
+              "variant_01M4AMC4GA89HZEJ3AZ57PRBEN"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "color": "Đỏ",
+              "material": "Cotton",
+              "size": "M"
+            },
+            "evidence": {
+              "sourceId": "medusa_product_prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+              "version": "sha256_6517ee788f93fc321aed0f79ae6350819d025c368149f016077cc89dfb3cb95c",
+              "observedAt": "2026-10-07T07:31:19.324Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantId": "variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "available",
+            "evidence": {
+              "sourceId": "medusa_variant_variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+              "version": "sha256_c1aba70e04c38b66495c7dad6608edb1b5800d0660f42ac5cd8e12bf1ef90d61",
+              "observedAt": "2026-10-07T07:31:19.342Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "combined"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "coordinator",
+          "traceId": "ag03_partial",
+          "taskId": "c7fe13a5-1e78-4f49-83ed-4e19096399f7",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 36,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 17,
+          "tool": "commerce_quote",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "product",
+          "traceId": "ag03_partial",
+          "taskId": "e35776ba-eff9-4d72-9b46-e20b4a1f6f79",
+          "parentTaskId": "c7fe13a5-1e78-4f49-83ed-4e19096399f7",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 1,
+          "quoteCount": 1,
+          "passageCount": 0
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "coordinator",
+          "traceId": "ag03_partial",
+          "taskId": "321a8a23-95f6-49f1-80c0-16b16e1a4b9c",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 0,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "support",
+          "traceId": "ag03_partial",
+          "taskId": "17ce79f0-7dbb-4806-a071-2255e562922d",
+          "parentTaskId": "321a8a23-95f6-49f1-80c0-16b16e1a4b9c",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 2
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 1,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "supportStatus": "partial",
+          "claimCount": 1,
+          "adviceStatus": "selected",
+          "selectionCount": 1
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "configurationId": "B1",
+          "branch": "combined"
+        }
+      ],
+      "sales": {
+        "regionId": "reg_01M4AMC4CXCHP0295XH4T9NY19",
+        "salesChannelId": "sc_01M4AMC4D1TGKAF5EWNW9HP4Z9",
+        "currency": "VND"
+      },
+      "llmApiCalls": 0,
+      "semanticAudit": "pending"
+    },
+    {
+      "id": "combined_abstention",
+      "level": "scripted-medusa-db-bm25",
+      "result": {
+        "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nChưa có đủ nguồn chính sách phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau.",
+        "productIds": [
+          "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1"
+        ],
+        "citations": [],
+        "nextState": {
+          "conditions": {
+            "terms": [
+              "ao"
+            ],
+            "attributes": {
+              "size": [
+                "M"
+              ],
+              "color": [
+                "do"
+              ]
+            },
+            "maxBudget": {
+              "amount": "500000",
+              "currency": "VND",
+              "operator": "lte",
+              "scope": "total"
+            },
+            "quantity": 2,
+            "productIds": [],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "Tư vấn theo dữ liệu demo"
+            },
+            {
+              "role": "assistant",
+              "content": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nChưa có đủ nguồn chính sách phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau."
+            }
+          ]
+        },
+        "traceId": "ag03_combined_abstention",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "retries": 0,
+          "totalMs": 54,
+          "costUsd": null
+        }
+      },
+      "evidence": {
+        "facts": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantIds": [
+              "variant_01M4AMC4GA89HZEJ3AZ57PRBEN"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "color": "Đỏ",
+              "material": "Cotton",
+              "size": "M"
+            },
+            "evidence": {
+              "sourceId": "medusa_product_prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+              "version": "sha256_6517ee788f93fc321aed0f79ae6350819d025c368149f016077cc89dfb3cb95c",
+              "observedAt": "2026-10-07T07:31:19.634Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantId": "variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "available",
+            "evidence": {
+              "sourceId": "medusa_variant_variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+              "version": "sha256_c1aba70e04c38b66495c7dad6608edb1b5800d0660f42ac5cd8e12bf1ef90d61",
+              "observedAt": "2026-10-07T07:31:19.648Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "combined"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "coordinator",
+          "traceId": "ag03_combined_abstention",
+          "taskId": "39c3acc3-ad74-406d-9a50-6b3ce8350168",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 34,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 14,
+          "tool": "commerce_quote",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "product",
+          "traceId": "ag03_combined_abstention",
+          "taskId": "349547c6-606f-474f-8e98-6710e0ed8b71",
+          "parentTaskId": "39c3acc3-ad74-406d-9a50-6b3ce8350168",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 1,
+          "quoteCount": 1,
+          "passageCount": 0
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "coordinator",
+          "traceId": "ag03_combined_abstention",
+          "taskId": "d6bf8262-872d-4e04-9221-92766dd486f5",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 0,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "support",
+          "traceId": "ag03_combined_abstention",
+          "taskId": "8a7798cb-2a02-46b3-bbcf-52bb5a1d389e",
+          "parentTaskId": "d6bf8262-872d-4e04-9221-92766dd486f5",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 2
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "supportStatus": "insufficient",
+          "claimCount": 0,
+          "adviceStatus": "selected",
+          "selectionCount": 1
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 1,
+          "configurationId": "B1",
+          "branch": "combined"
+        }
+      ],
+      "sales": {
+        "regionId": "reg_01M4AMC4CXCHP0295XH4T9NY19",
+        "salesChannelId": "sc_01M4AMC4D1TGKAF5EWNW9HP4Z9",
+        "currency": "VND"
+      },
+      "llmApiCalls": 0,
+      "semanticAudit": "pending"
+    },
+    {
+      "id": "no_policy_source",
+      "level": "scripted-medusa-db-bm25",
+      "result": {
+        "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nChưa có đủ nguồn chính sách phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau.",
+        "productIds": [
+          "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1"
+        ],
+        "citations": [],
+        "nextState": {
+          "conditions": {
+            "terms": [
+              "ao"
+            ],
+            "attributes": {
+              "size": [
+                "M"
+              ],
+              "color": [
+                "do"
+              ]
+            },
+            "maxBudget": {
+              "amount": "500000",
+              "currency": "VND",
+              "operator": "lte",
+              "scope": "total"
+            },
+            "quantity": 2,
+            "productIds": [],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "Tư vấn theo dữ liệu demo"
+            },
+            {
+              "role": "assistant",
+              "content": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nChưa có đủ nguồn chính sách phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau."
+            }
+          ]
+        },
+        "traceId": "ag03_no_policy_source",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "retries": 0,
+          "totalMs": 71,
+          "costUsd": null
+        }
+      },
+      "evidence": {
+        "facts": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantIds": [
+              "variant_01M4AMC4GA89HZEJ3AZ57PRBEN"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "color": "Đỏ",
+              "material": "Cotton",
+              "size": "M"
+            },
+            "evidence": {
+              "sourceId": "medusa_product_prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+              "version": "sha256_6517ee788f93fc321aed0f79ae6350819d025c368149f016077cc89dfb3cb95c",
+              "observedAt": "2026-10-07T07:31:19.915Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantId": "variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "available",
+            "evidence": {
+              "sourceId": "medusa_variant_variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+              "version": "sha256_c1aba70e04c38b66495c7dad6608edb1b5800d0660f42ac5cd8e12bf1ef90d61",
+              "observedAt": "2026-10-07T07:31:19.952Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "combined"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "coordinator",
+          "traceId": "ag03_no_policy_source",
+          "taskId": "64528513-eabb-4ca6-a917-6b7a44c3838a",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 32,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 37,
+          "tool": "commerce_quote",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "product",
+          "traceId": "ag03_no_policy_source",
+          "taskId": "b0b813d6-9485-4571-8d12-360118228030",
+          "parentTaskId": "64528513-eabb-4ca6-a917-6b7a44c3838a",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 1,
+          "quoteCount": 1,
+          "passageCount": 0
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "coordinator",
+          "traceId": "ag03_no_policy_source",
+          "taskId": "9aaefe42-93db-430e-8f6c-db4ebdcb2046",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 1,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "support",
+          "traceId": "ag03_no_policy_source",
+          "taskId": "6fc22424-1095-42d3-9006-45382c7d3290",
+          "parentTaskId": "9aaefe42-93db-430e-8f6c-db4ebdcb2046",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "empty",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "supportStatus": "insufficient",
+          "claimCount": 0,
+          "adviceStatus": "selected",
+          "selectionCount": 1
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 1,
+          "configurationId": "B1",
+          "branch": "combined"
+        }
+      ],
+      "sales": {
+        "regionId": "reg_01M4AMC4CXCHP0295XH4T9NY19",
+        "salesChannelId": "sc_01M4AMC4D1TGKAF5EWNW9HP4Z9",
+        "currency": "VND"
+      },
+      "llmApiCalls": 0,
+      "semanticAudit": "pending"
+    },
+    {
+      "id": "no_product_policy_present",
+      "level": "scripted-medusa-db-bm25",
+      "result": {
+        "reply": "Chưa tìm thấy lựa chọn có báo giá đáp ứng điều kiện hiện tại. Bạn có thể nới điều kiện màu, kích thước hoặc ngân sách.\n\nNguồn 1 (chính sách demo):\nChính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.\n\nNguồn 2 (chính sách demo):\nChính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu.",
+        "productIds": [],
+        "citations": [
+          {
+            "passageId": "fixture-policy-return",
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1"
+          },
+          {
+            "passageId": "fixture-policy-refund",
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1"
+          }
+        ],
+        "nextState": {
+          "conditions": {
+            "terms": [
+              "ao"
+            ],
+            "attributes": {
+              "size": [
+                "M"
+              ],
+              "color": [
+                "Xanh"
+              ]
+            },
+            "maxBudget": {
+              "amount": "500000",
+              "currency": "VND",
+              "operator": "lte",
+              "scope": "total"
+            },
+            "quantity": 2,
+            "productIds": [],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "Tư vấn theo dữ liệu demo"
+            },
+            {
+              "role": "assistant",
+              "content": "Chưa tìm thấy lựa chọn có báo giá đáp ứng điều kiện hiện tại. Bạn có thể nới điều kiện màu, kích thước hoặc ngân sách.\n\nNguồn 1 (chính sách demo):\nChính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.\n\nNguồn 2 (chính sách demo):\nChính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu."
+            }
+          ]
+        },
+        "traceId": "ag03_no_product_policy_present",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "retries": 0,
+          "totalMs": 39,
+          "costUsd": null
+        }
+      },
+      "evidence": {
+        "facts": [],
+        "quotes": []
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 1,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "combined"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "coordinator",
+          "traceId": "ag03_no_product_policy_present",
+          "taskId": "7679625f-666e-4de7-a64a-0fdbee0c2c1e",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 34,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "product",
+          "traceId": "ag03_no_product_policy_present",
+          "taskId": "a2d9f670-6b88-4429-8f71-9b89e00b3868",
+          "parentTaskId": "7679625f-666e-4de7-a64a-0fdbee0c2c1e",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "empty",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "coordinator",
+          "traceId": "ag03_no_product_policy_present",
+          "taskId": "8b9951ff-2500-49ea-a486-606500eed9f4",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 1,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "support",
+          "traceId": "ag03_no_product_policy_present",
+          "taskId": "f5f1e2ef-e994-4009-9d0b-bd6fdb8f3025",
+          "parentTaskId": "8b9951ff-2500-49ea-a486-606500eed9f4",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 2
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "supportStatus": "supported",
+          "claimCount": 2,
+          "adviceStatus": "no-match",
+          "selectionCount": 0
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "configurationId": "B1",
+          "branch": "combined"
+        }
+      ],
+      "sales": {
+        "regionId": "reg_01M4AMC4CXCHP0295XH4T9NY19",
+        "salesChannelId": "sc_01M4AMC4D1TGKAF5EWNW9HP4Z9",
+        "currency": "VND"
+      },
+      "llmApiCalls": 0,
+      "semanticAudit": "pending"
+    },
+    {
+      "id": "stale_quote",
+      "level": "scripted-medusa-db-bm25",
+      "errorCode": "invalid_output",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantIds": [
+              "variant_01M4AMC4GA89HZEJ3AZ57PRBEN"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "color": "Đỏ",
+              "material": "Cotton",
+              "size": "M"
+            },
+            "evidence": {
+              "sourceId": "medusa_product_prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+              "version": "sha256_6517ee788f93fc321aed0f79ae6350819d025c368149f016077cc89dfb3cb95c",
+              "observedAt": "2026-10-07T07:31:20.691Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantId": "variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "available",
+            "evidence": {
+              "sourceId": "medusa_variant_variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+              "version": "sha256_c1aba70e04c38b66495c7dad6608edb1b5800d0660f42ac5cd8e12bf1ef90d61",
+              "observedAt": "2026-10-07T07:31:20.703Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "product"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "coordinator",
+          "traceId": "ag03_stale_quote",
+          "taskId": "d3fdf39e-3164-4a12-9b8b-bb4d33dee58b",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 20,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 12,
+          "tool": "commerce_quote",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "product",
+          "traceId": "ag03_stale_quote",
+          "taskId": "42208dd6-4822-4e66-b8f2-aab0ad21e956",
+          "parentTaskId": "d3fdf39e-3164-4a12-9b8b-bb4d33dee58b",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 1,
+          "quoteCount": 1,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "error",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "code": "invalid_output"
+        },
+        {
+          "stage": "validation",
+          "status": "error",
+          "durationMs": 0,
+          "agent": "advisor",
+          "configurationId": "B1",
+          "code": "invalid_output"
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 4,
+        "toolCalls": 2,
+        "retries": 0,
+        "totalMs": 35,
+        "costUsd": null
+      },
+      "llmApiCalls": 0
+    },
+    {
+      "id": "forged_prose",
+      "level": "scripted-medusa-db-bm25",
+      "errorCode": "invalid_output",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantIds": [
+              "variant_01M4AMC4GA89HZEJ3AZ57PRBEN"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "color": "Đỏ",
+              "material": "Cotton",
+              "size": "M"
+            },
+            "evidence": {
+              "sourceId": "medusa_product_prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+              "version": "sha256_6517ee788f93fc321aed0f79ae6350819d025c368149f016077cc89dfb3cb95c",
+              "observedAt": "2026-10-07T07:31:21.216Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantId": "variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "available",
+            "evidence": {
+              "sourceId": "medusa_variant_variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+              "version": "sha256_c1aba70e04c38b66495c7dad6608edb1b5800d0660f42ac5cd8e12bf1ef90d61",
+              "observedAt": "2026-10-07T07:31:21.230Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "combined"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "coordinator",
+          "traceId": "ag03_forged_prose",
+          "taskId": "cd483e9d-cf1f-485e-96f0-75a2c41ccd8f",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 33,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 14,
+          "tool": "commerce_quote",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "product",
+          "traceId": "ag03_forged_prose",
+          "taskId": "b6290462-1b63-46d2-8dd7-609c68bedd21",
+          "parentTaskId": "cd483e9d-cf1f-485e-96f0-75a2c41ccd8f",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 1,
+          "quoteCount": 1,
+          "passageCount": 0
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "coordinator",
+          "traceId": "ag03_forged_prose",
+          "taskId": "2ef569f0-0c10-4740-b0e2-269d00300b43",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 0,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "support",
+          "traceId": "ag03_forged_prose",
+          "taskId": "4b575727-a199-4d40-a19b-6527c21dafe0",
+          "parentTaskId": "2ef569f0-0c10-4740-b0e2-269d00300b43",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 2
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "error",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "code": "invalid_output"
+        },
+        {
+          "stage": "validation",
+          "status": "error",
+          "durationMs": 0,
+          "agent": "advisor",
+          "configurationId": "B1",
+          "code": "invalid_output"
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 4,
+        "toolCalls": 3,
+        "retries": 0,
+        "totalMs": 51,
+        "costUsd": null
+      },
+      "llmApiCalls": 0
+    },
+    {
+      "id": "false_no_match",
+      "level": "scripted-medusa-db-bm25",
+      "errorCode": "invalid_output",
+      "evidence": {
+        "facts": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantIds": [
+              "variant_01M4AMC4GA89HZEJ3AZ57PRBEN"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "color": "Đỏ",
+              "material": "Cotton",
+              "size": "M"
+            },
+            "evidence": {
+              "sourceId": "medusa_product_prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+              "version": "sha256_6517ee788f93fc321aed0f79ae6350819d025c368149f016077cc89dfb3cb95c",
+              "observedAt": "2026-10-07T07:31:21.514Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantId": "variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "available",
+            "evidence": {
+              "sourceId": "medusa_variant_variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+              "version": "sha256_c1aba70e04c38b66495c7dad6608edb1b5800d0660f42ac5cd8e12bf1ef90d61",
+              "observedAt": "2026-10-07T07:31:21.532Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "product"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "coordinator",
+          "traceId": "ag03_false_no_match",
+          "taskId": "3ea179c8-20fd-4f4a-9cf7-62d59111e0f9",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 35,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 18,
+          "tool": "commerce_quote",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "product",
+          "traceId": "ag03_false_no_match",
+          "taskId": "2b1f6553-e4a6-4517-8aee-675c19f2d753",
+          "parentTaskId": "3ea179c8-20fd-4f4a-9cf7-62d59111e0f9",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 1,
+          "quoteCount": 1,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "error",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "code": "invalid_output"
+        },
+        {
+          "stage": "validation",
+          "status": "error",
+          "durationMs": 0,
+          "agent": "advisor",
+          "configurationId": "B1",
+          "code": "invalid_output"
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 4,
+        "toolCalls": 2,
+        "retries": 0,
+        "totalMs": 56,
+        "costUsd": null
+      },
+      "llmApiCalls": 0
+    },
+    {
+      "id": "multi_first",
+      "level": "scripted-medusa-db-bm25",
+      "result": {
+        "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+        "productIds": [
+          "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1"
+        ],
+        "citations": [],
+        "nextState": {
+          "conditions": {
+            "terms": [
+              "ao"
+            ],
+            "attributes": {
+              "size": [
+                "M"
+              ],
+              "color": [
+                "do"
+              ]
+            },
+            "maxBudget": {
+              "amount": "500000",
+              "currency": "VND",
+              "operator": "lte",
+              "scope": "total"
+            },
+            "quantity": 2,
+            "productIds": [],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "Tư vấn theo dữ liệu demo"
+            },
+            {
+              "role": "assistant",
+              "content": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."
+            }
+          ]
+        },
+        "traceId": "ag03_multi_first",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "retries": 0,
+          "totalMs": 72,
+          "costUsd": null
+        }
+      },
+      "evidence": {
+        "facts": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantIds": [
+              "variant_01M4AMC4GA89HZEJ3AZ57PRBEN"
+            ],
+            "title": "Áo cotton",
+            "attributes": {
+              "color": "Đỏ",
+              "material": "Cotton",
+              "size": "M"
+            },
+            "evidence": {
+              "sourceId": "medusa_product_prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+              "version": "sha256_6517ee788f93fc321aed0f79ae6350819d025c368149f016077cc89dfb3cb95c",
+              "observedAt": "2026-10-07T07:31:21.841Z",
+              "demo": true
+            }
+          }
+        ],
+        "quotes": [
+          {
+            "productId": "prod_01M4AMC4DWF0GNAQJYJRPN8TQ1",
+            "variantId": "variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+            "amount": "500000",
+            "currency": "VND",
+            "quantity": 2,
+            "availability": "available",
+            "evidence": {
+              "sourceId": "medusa_variant_variant_01M4AMC4GA89HZEJ3AZ57PRBEN",
+              "version": "sha256_c1aba70e04c38b66495c7dad6608edb1b5800d0660f42ac5cd8e12bf1ef90d61",
+              "observedAt": "2026-10-07T07:31:21.861Z",
+              "demo": true
+            }
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "product"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "coordinator",
+          "traceId": "ag03_multi_first",
+          "taskId": "f6890a74-aa2d-4709-940f-9414ff7b73ce",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 48,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 20,
+          "tool": "commerce_quote",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "product",
+          "traceId": "ag03_multi_first",
+          "taskId": "492e2329-9d3e-40cb-82fc-0b387c01fcb0",
+          "parentTaskId": "f6890a74-aa2d-4709-940f-9414ff7b73ce",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 1,
+          "quoteCount": 1,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "adviceStatus": "selected",
+          "selectionCount": 1
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "configurationId": "B1",
+          "branch": "product"
+        }
+      ],
+      "sales": {
+        "regionId": "reg_01M4AMC4CXCHP0295XH4T9NY19",
+        "salesChannelId": "sc_01M4AMC4D1TGKAF5EWNW9HP4Z9",
+        "currency": "VND"
+      },
+      "llmApiCalls": 0,
+      "semanticAudit": "pending"
+    },
+    {
+      "id": "multi_changed_color",
+      "level": "scripted-medusa-db-bm25",
+      "result": {
+        "reply": "Chưa tìm thấy lựa chọn có báo giá đáp ứng điều kiện hiện tại. Bạn có thể nới điều kiện màu, kích thước hoặc ngân sách.",
+        "productIds": [],
+        "citations": [],
+        "nextState": {
+          "conditions": {
+            "terms": [
+              "ao"
+            ],
+            "attributes": {
+              "size": [
+                "M"
+              ],
+              "color": [
+                "Xanh"
+              ]
+            },
+            "maxBudget": {
+              "amount": "500000",
+              "currency": "VND",
+              "operator": "lte",
+              "scope": "total"
+            },
+            "quantity": 2,
+            "productIds": [],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "Tư vấn theo dữ liệu demo"
+            },
+            {
+              "role": "assistant",
+              "content": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."
+            },
+            {
+              "role": "user",
+              "content": "Giữ size M, đổi sang xanh"
+            },
+            {
+              "role": "assistant",
+              "content": "Chưa tìm thấy lựa chọn có báo giá đáp ứng điều kiện hiện tại. Bạn có thể nới điều kiện màu, kích thước hoặc ngân sách."
+            }
+          ]
+        },
+        "traceId": "ag03_multi_changed_color",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 1,
+          "retries": 0,
+          "totalMs": 15,
+          "costUsd": null
+        }
+      },
+      "evidence": {
+        "facts": [],
+        "quotes": []
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "product"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "coordinator",
+          "traceId": "ag03_multi_changed_color",
+          "taskId": "fb39db94-03ce-47ef-a3ee-9bb1d5e754fc",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 13,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "product",
+          "sender": "product",
+          "traceId": "ag03_multi_changed_color",
+          "taskId": "b88148be-981b-4679-ba68-7f17fa863bee",
+          "parentTaskId": "fb39db94-03ce-47ef-a3ee-9bb1d5e754fc",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "empty",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "adviceStatus": "no-match",
+          "selectionCount": 0
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "configurationId": "B1",
+          "branch": "product"
+        }
+      ],
+      "sales": {
+        "regionId": "reg_01M4AMC4CXCHP0295XH4T9NY19",
+        "salesChannelId": "sc_01M4AMC4D1TGKAF5EWNW9HP4Z9",
+        "currency": "VND"
+      },
+      "llmApiCalls": 0,
+      "semanticAudit": "pending"
+    }
+  ]
+}

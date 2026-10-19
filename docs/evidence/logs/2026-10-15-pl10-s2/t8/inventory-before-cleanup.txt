@@ -1,0 +1,46 @@
+## inventory before cleanup (owned = label ai.owner / names pl10s2*, pl10s1*)
+pl10s2tgt154130-ai-service-1 Up 19 minutes
+pl10s2tgt154130-gateway-1 Up 19 minutes
+pl10s2tgt154130-backend-1 Up 31 minutes
+pl10s2tgt154130-locks-init-1 Exited
+pl10s2tgt154130-postgres-1 Up 31 minutes
+pl10s2tgt154130-redis-1 Up 31 minutes
+pl10s2tgt154130-qdrant-1 Up 31 minutes
+pl10s2src1459-ai-service-1 Up 32 minutes
+pl10s2src1459-gateway-1 Up 32 minutes
+pl10s2src1459-backend-1 Up 32 minutes
+pl10s2src1459-locks-init-1 Exited
+pl10s2src1459-postgres-1 Up About an hour
+pl10s2src1459-redis-1 Up About an hour
+pl10s2src1459-qdrant-1 Up About an hour
+networks:
+pl10s2src1459_default
+pl10s2src1459_edge
+pl10s2src1459_internal
+pl10s2tgt154130_default
+pl10s2tgt154130_edge
+pl10s2tgt154130_internal
+volumes:
+pl10s2src1459_caddy-data
+pl10s2src1459_locks
+pl10s2src1459_pg
+pl10s2src1459_qdrant
+pl10s2src1459_redis
+pl10s2tgt154130_caddy-data
+pl10s2tgt154130_locks
+pl10s2tgt154130_pg
+pl10s2tgt154130_qdrant
+pl10s2tgt154130_redis
+images:
+pl10s2/backend:cand-breaking 1.56GB
+pl10s2/backend:cand-additive 1.56GB
+pl10s2/backend:staging 1.56GB
+pl10s2/ai-service:staging 633MB
+state dirs in scratchpad:
+/private/tmp/claude-501/-Users-ngockhanh-Documents-my-medusa-store/86c7094d-2da6-4af7-9c76-8df4d141b800/scratchpad/drill-work
+/private/tmp/claude-501/-Users-ngockhanh-Documents-my-medusa-store/86c7094d-2da6-4af7-9c76-8df4d141b800/scratchpad/pl10s2-state
+/private/tmp/claude-501/-Users-ngockhanh-Documents-my-medusa-store/86c7094d-2da6-4af7-9c76-8df4d141b800/scratchpad/pl10s2-target3-state
+ports: 8443=2 8444=2
+Images          23        12        14.09GB   6.286GB (44%)
+Local Volumes   42        15        3.817GB   2.022GB (52%)
+Build Cache     0         0         0B        0B

@@ -1,0 +1,17 @@
+{
+  "ROADMAP.md": "e596cee5e4c4f5b5a795e3d0863f4ca4ed0ebbe8c0ac6e9d1c6fdd7402ebdb95",
+  "docs/README.md": "35a7a06a24ed7d4a9e25e2aab4ebc73b0b22aa8d1d09473fd29ddcfadeb2958f",
+  "ai-evals/README.md": "ed9b4c150d3712191a917fe41aed14c08e229d5a3c9ae0bbdd65fd7df751cd6f",
+  "docs/superpowers/plans/2026-10-07-ag02-s1-support.md": "9f156161b0be1e4c8388a0e3ae0e258c31ee44112c51ad5761d3080da94292c7",
+  "docs/superpowers/plans/2026-10-06-complete-pipeline.md": "4aaf1e05477465a26cb6590082c04ca275dd6ad90ac2def266f4be80ec60425d",
+  "docs/evidence/2026-10-07-AG-02-S1.md": "b3a5f23e858b071f8b38d316a60c8c95171517cc38c5bbaa87b748322bb05028",
+  "docs/implementation/progress.md": "9408d1dc343a9bbda9b78d0350dc6ccd3147e8a93120ab4859c5744baba96269",
+  "docs/implementation/testing-strategy.md": "584f151cac48a4e180ce8bfe0a07778e05c87c2d8b2072f024a746e70aed56f7",
+  "docs/implementation/support-runbook.md": "c35a0e89cb5123e56e9345a63cf0f6061c28e1fc38fa533cc7db8750d218e89d",
+  "docs/implementation/retrieval-runbook.md": "dc62050bdcc94407c50af7dab94dd475b8ff45592c99dbb3e8e8a6ee61d0fb3c",
+  "docs/implementation/knowledge-index-runbook.md": "1dd50eaf8ed8d6d60128968a278df710159857485a8b3be05717880ac211df06",
+  "docs/implementation/sessions/2026-10-07-08-ag02-s1.md": "5ccd598a2b6d8e53672c621aca59c723b05806f2df1215d33858b6bb63524844",
+  "docs/evidence/logs/2026-10-07-ag02-s1/ag02-check.py": "77590df237ec34b81b39efea185f72b21201ffcfa708431cb32a7fe0650641b2",
+  "docs/evidence/logs/2026-10-07-ag02-s1/ag02-audit.py": "07d1d2882066412a3e8a1ff915c0036afb4db76783141076c6a939dc403fd056",
+  "docs/evidence/logs/2026-10-07-ag02-s1/ag02-docs-qa.py": "a6dd5604986e3c1ea5e4ff38b30b6a0235a58cfadaf2bfae02bdbab33287e515"
+}

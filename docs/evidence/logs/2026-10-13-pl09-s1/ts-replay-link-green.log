@@ -1,0 +1,15 @@
+PASS src/lib/ai/__tests__/observability.unit.spec.ts
+  ✓ defaults off and rejects cloud or credential-bearing endpoints (1 ms)
+  ✓ exports one safe Medusa hierarchy with correlation and no arbitrary payload (2 ms)
+  ✓ bounds exporter rejection and overflow without surfacing errors (1 ms)
+  ✓ reports metric count/window and nullable zero-sample percentiles
+  ✓ drains an uncooperative fetch within the timeout and never retries (11 ms)
+  ✓ exports a final span enqueued while the idle worker promise is settling (1 ms)
+  ✓ links committed replay to its previous server trace without duplicating dispatch
+
+Test Suites: 1 passed, 1 total
+Tests:       7 passed, 7 total
+Snapshots:   0 total
+Time:        0.2 s, estimated 1 s
+Ran all test suites matching /src\/lib\/ai\/__tests__\/observability.unit.spec.ts/i.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

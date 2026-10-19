@@ -1,0 +1,195 @@
+
+> @dtc/backend@0.0.1 ai:test:pipeline /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> node integration-tests/ai-pipeline-runner.cjs -- retrieval
+
+Owned Qdrant test resource: {"namespace":"ai_knowledge_test_20261007055346_68645206","id":"1566b9a7156c96eac9d6660db838d4ec47b2604458fc8de913e557a1c4c49772","url":"http://127.0.0.1:57058","image":"qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46","version":"1.16.3"}
+FAIL integration-tests/ai-pipeline/retrieval.spec.ts
+  real Qdrant retrieval fallback integrity (test-double vectors)
+    ✕ returns ranked validated vector scores with exact source provenance (70 ms)
+    ✕ uses BM25 only after fresh equivalent manifests around query transport failure (24 ms)
+    ✕ reports vector success without activating fallback for empty results (20 ms)
+    ✕ does not use old local documents after update/delete; refreshed fallback preserves v2 citation (41 ms)
+    ✕ returns no source for an absent scope and rejects different non-empty corpus (1 ms)
+    ✕ does not mask corrupt query payload with fallback (17 ms)
+    ✕ fails closed on total outage despite a previous successful fallback (20 ms)
+    ✕ requires a fresh reread even when the first manifest was equivalent (20 ms)
+    ✕ fails closed during a concurrent ingest lock then releases the reader lock (22 ms)
+    ✕ rejects invalid input/config before fallback and isolates caller mutation (23 ms)
+
+  ● real Qdrant retrieval fallback integrity (test-double vectors) › returns ranked validated vector scores with exact source provenance
+
+    TypeError: (intermediate value).retrieveRanked is not a function
+
+      29 |     const { scope, store } = context()
+      30 |     await new KnowledgeIndex(store, embedding, scope).ingest(docs, true)
+    > 31 |     const result = await (new QdrantKnowledge(store, embedding, scope, -1) as any).retrieveRanked(docs[0].text, 3)
+         |                                                                                    ^
+      32 |     expect(result[0].score).toBeCloseTo(1, 5)
+      33 |     expect(result[0].passage).toMatchObject({ sourceId: "policy", version: "v1", demo: true, text: docs[0].text })
+      34 |   })
+
+      at Object.retrieveRanked (integration-tests/ai-pipeline/retrieval.spec.ts:31:84)
+
+  ● real Qdrant retrieval fallback integrity (test-double vectors) › uses BM25 only after fresh equivalent manifests around query transport failure
+
+    Cannot find module '../../src/lib/ai/adapters/fallback-knowledge' from 'integration-tests/ai-pipeline/retrieval.spec.ts'
+
+       6 | import { withWriterLock } from "../../src/lib/ai/knowledge/writer-lock"
+       7 | import { embeddingDouble } from "./embedding-double"
+    >  8 | const fallbackClass = () => require("../../src/lib/ai/adapters/fallback-knowledge").FallbackKnowledge
+         |                             ^
+       9 | const { assertKnowledgeEnvironment } = require("../ai-knowledge-safety.cjs")
+      10 | const target = assertKnowledgeEnvironment(process.env)
+      11 | const embedding = embeddingDouble
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (integration-tests/ai-pipeline/retrieval.spec.ts:8:29)
+      at fallbackClass (integration-tests/ai-pipeline/retrieval.spec.ts:24:15)
+      at Object.knowledge (integration-tests/ai-pipeline/retrieval.spec.ts:38:26)
+
+  ● real Qdrant retrieval fallback integrity (test-double vectors) › reports vector success without activating fallback for empty results
+
+    Cannot find module '../../src/lib/ai/adapters/fallback-knowledge' from 'integration-tests/ai-pipeline/retrieval.spec.ts'
+
+       6 | import { withWriterLock } from "../../src/lib/ai/knowledge/writer-lock"
+       7 | import { embeddingDouble } from "./embedding-double"
+    >  8 | const fallbackClass = () => require("../../src/lib/ai/adapters/fallback-knowledge").FallbackKnowledge
+         |                             ^
+       9 | const { assertKnowledgeEnvironment } = require("../ai-knowledge-safety.cjs")
+      10 | const target = assertKnowledgeEnvironment(process.env)
+      11 | const embedding = embeddingDouble
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (integration-tests/ai-pipeline/retrieval.spec.ts:8:29)
+      at fallbackClass (integration-tests/ai-pipeline/retrieval.spec.ts:24:15)
+      at Object.knowledge (integration-tests/ai-pipeline/retrieval.spec.ts:45:18)
+
+  ● real Qdrant retrieval fallback integrity (test-double vectors) › does not use old local documents after update/delete; refreshed fallback preserves v2 citation
+
+    Cannot find module '../../src/lib/ai/adapters/fallback-knowledge' from 'integration-tests/ai-pipeline/retrieval.spec.ts'
+
+       6 | import { withWriterLock } from "../../src/lib/ai/knowledge/writer-lock"
+       7 | import { embeddingDouble } from "./embedding-double"
+    >  8 | const fallbackClass = () => require("../../src/lib/ai/adapters/fallback-knowledge").FallbackKnowledge
+         |                             ^
+       9 | const { assertKnowledgeEnvironment } = require("../ai-knowledge-safety.cjs")
+      10 | const target = assertKnowledgeEnvironment(process.env)
+      11 | const embedding = embeddingDouble
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (integration-tests/ai-pipeline/retrieval.spec.ts:8:29)
+      at fallbackClass (integration-tests/ai-pipeline/retrieval.spec.ts:24:15)
+      at Object.knowledge (integration-tests/ai-pipeline/retrieval.spec.ts:55:18)
+
+  ● real Qdrant retrieval fallback integrity (test-double vectors) › returns no source for an absent scope and rejects different non-empty corpus
+
+    Cannot find module '../../src/lib/ai/adapters/fallback-knowledge' from 'integration-tests/ai-pipeline/retrieval.spec.ts'
+
+       6 | import { withWriterLock } from "../../src/lib/ai/knowledge/writer-lock"
+       7 | import { embeddingDouble } from "./embedding-double"
+    >  8 | const fallbackClass = () => require("../../src/lib/ai/adapters/fallback-knowledge").FallbackKnowledge
+         |                             ^
+       9 | const { assertKnowledgeEnvironment } = require("../ai-knowledge-safety.cjs")
+      10 | const target = assertKnowledgeEnvironment(process.env)
+      11 | const embedding = embeddingDouble
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (integration-tests/ai-pipeline/retrieval.spec.ts:8:29)
+      at fallbackClass (integration-tests/ai-pipeline/retrieval.spec.ts:24:15)
+      at Object.knowledge (integration-tests/ai-pipeline/retrieval.spec.ts:62:18)
+
+  ● real Qdrant retrieval fallback integrity (test-double vectors) › does not mask corrupt query payload with fallback
+
+    Cannot find module '../../src/lib/ai/adapters/fallback-knowledge' from 'integration-tests/ai-pipeline/retrieval.spec.ts'
+
+       6 | import { withWriterLock } from "../../src/lib/ai/knowledge/writer-lock"
+       7 | import { embeddingDouble } from "./embedding-double"
+    >  8 | const fallbackClass = () => require("../../src/lib/ai/adapters/fallback-knowledge").FallbackKnowledge
+         |                             ^
+       9 | const { assertKnowledgeEnvironment } = require("../ai-knowledge-safety.cjs")
+      10 | const target = assertKnowledgeEnvironment(process.env)
+      11 | const embedding = embeddingDouble
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (integration-tests/ai-pipeline/retrieval.spec.ts:8:29)
+      at fallbackClass (integration-tests/ai-pipeline/retrieval.spec.ts:24:15)
+      at Object.knowledge (integration-tests/ai-pipeline/retrieval.spec.ts:77:18)
+
+  ● real Qdrant retrieval fallback integrity (test-double vectors) › fails closed on total outage despite a previous successful fallback
+
+    Cannot find module '../../src/lib/ai/adapters/fallback-knowledge' from 'integration-tests/ai-pipeline/retrieval.spec.ts'
+
+       6 | import { withWriterLock } from "../../src/lib/ai/knowledge/writer-lock"
+       7 | import { embeddingDouble } from "./embedding-double"
+    >  8 | const fallbackClass = () => require("../../src/lib/ai/adapters/fallback-knowledge").FallbackKnowledge
+         |                             ^
+       9 | const { assertKnowledgeEnvironment } = require("../ai-knowledge-safety.cjs")
+      10 | const target = assertKnowledgeEnvironment(process.env)
+      11 | const embedding = embeddingDouble
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (integration-tests/ai-pipeline/retrieval.spec.ts:8:29)
+      at fallbackClass (integration-tests/ai-pipeline/retrieval.spec.ts:24:15)
+      at Object.knowledge (integration-tests/ai-pipeline/retrieval.spec.ts:83:19)
+
+  ● real Qdrant retrieval fallback integrity (test-double vectors) › requires a fresh reread even when the first manifest was equivalent
+
+    Cannot find module '../../src/lib/ai/adapters/fallback-knowledge' from 'integration-tests/ai-pipeline/retrieval.spec.ts'
+
+       6 | import { withWriterLock } from "../../src/lib/ai/knowledge/writer-lock"
+       7 | import { embeddingDouble } from "./embedding-double"
+    >  8 | const fallbackClass = () => require("../../src/lib/ai/adapters/fallback-knowledge").FallbackKnowledge
+         |                             ^
+       9 | const { assertKnowledgeEnvironment } = require("../ai-knowledge-safety.cjs")
+      10 | const target = assertKnowledgeEnvironment(process.env)
+      11 | const embedding = embeddingDouble
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (integration-tests/ai-pipeline/retrieval.spec.ts:8:29)
+      at fallbackClass (integration-tests/ai-pipeline/retrieval.spec.ts:24:15)
+      at Object.knowledge (integration-tests/ai-pipeline/retrieval.spec.ts:95:18)
+
+  ● real Qdrant retrieval fallback integrity (test-double vectors) › fails closed during a concurrent ingest lock then releases the reader lock
+
+    Cannot find module '../../src/lib/ai/adapters/fallback-knowledge' from 'integration-tests/ai-pipeline/retrieval.spec.ts'
+
+       6 | import { withWriterLock } from "../../src/lib/ai/knowledge/writer-lock"
+       7 | import { embeddingDouble } from "./embedding-double"
+    >  8 | const fallbackClass = () => require("../../src/lib/ai/adapters/fallback-knowledge").FallbackKnowledge
+         |                             ^
+       9 | const { assertKnowledgeEnvironment } = require("../ai-knowledge-safety.cjs")
+      10 | const target = assertKnowledgeEnvironment(process.env)
+      11 | const embedding = embeddingDouble
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (integration-tests/ai-pipeline/retrieval.spec.ts:8:29)
+      at fallbackClass (integration-tests/ai-pipeline/retrieval.spec.ts:24:15)
+      at knowledge (integration-tests/ai-pipeline/retrieval.spec.ts:101:20)
+      at action (src/lib/ai/knowledge/writer-lock.ts:21:18)
+      at Object.<anonymous> (integration-tests/ai-pipeline/retrieval.spec.ts:100:5)
+
+  ● real Qdrant retrieval fallback integrity (test-double vectors) › rejects invalid input/config before fallback and isolates caller mutation
+
+    Cannot find module '../../src/lib/ai/adapters/fallback-knowledge' from 'integration-tests/ai-pipeline/retrieval.spec.ts'
+
+       6 | import { withWriterLock } from "../../src/lib/ai/knowledge/writer-lock"
+       7 | import { embeddingDouble } from "./embedding-double"
+    >  8 | const fallbackClass = () => require("../../src/lib/ai/adapters/fallback-knowledge").FallbackKnowledge
+         |                             ^
+       9 | const { assertKnowledgeEnvironment } = require("../ai-knowledge-safety.cjs")
+      10 | const target = assertKnowledgeEnvironment(process.env)
+      11 | const embedding = embeddingDouble
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (integration-tests/ai-pipeline/retrieval.spec.ts:8:29)
+      at fallbackClass (integration-tests/ai-pipeline/retrieval.spec.ts:24:15)
+      at Object.knowledge (integration-tests/ai-pipeline/retrieval.spec.ts:108:55)
+
+Test Suites: 1 failed, 1 total
+Tests:       10 failed, 10 total
+Snapshots:   0 total
+Time:        0.847 s
+Ran all test suites within paths "integration-tests/ai-pipeline/retrieval.spec.ts".
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+Owned Qdrant test resource cleaned: ai_knowledge_test_20261007055346_68645206
+ ELIFECYCLE  Command failed with exit code 1.

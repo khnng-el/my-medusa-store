@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-13-pl09-s1/langfuse-20261014-112301/dashboard_acceptance.py", line 27, in <module>
+    assert m['attributes']==attrs(original), 'raw OTLP attribute allowlist'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: raw OTLP attribute allowlist

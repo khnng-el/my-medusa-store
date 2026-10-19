@@ -1,0 +1,72 @@
+{
+  "evidenceLevel": "real-Chrome-authenticated-Langfuse",
+  "steps": [
+    {
+      "step": "failure-model",
+      "traceId": "c4f3b08bcc58adb7f6ac6fd4e29716d5",
+      "url": "http://127.0.0.1:13090/project/pl09-test-project/traces/c4f3b08bcc58adb7f6ac6fd4e29716d5?observation=bddd3d5490fe2807",
+      "screenshot": "dashboard-failure-model.png",
+      "expectedMetadataVerified": [
+        "auth",
+        "coordinator",
+        "model"
+      ],
+      "primaryCause": "model auth failure; session not committed",
+      "runbook": "observability.md: check provider auth/config, keep key private",
+      "text": "Langfuse\nv3.137.0 OSS\nGo to...\n⌘\nK\nHome\nDashboards\nObservability\nTracing\nSessions\nUsers\nPrompt Management\nPrompts\nPlayground\nEvaluation\nScores\nLLM-as-a-Judge\nHuman Annotation\nDatasets\nStar Langfuse\nSee the latest releases and help grow the community on GitHub\nSettings\nSupport\nPR\nPL09 Reviewer\npl09-local@example.test\nToggle Sidebar\nPL09 Local Test\nPL09 Metadata\nTraces\nTrace\nmedusa.turn: c4f3b08bcc58adb7f6ac6fd4e29716d5\nTimeline\nmedusa.turn\n0.03s\nmedusa.turn\nERROR\n0.03s\nmedusa.dispatch\nERROR\n0.02s\npython.turn\nERROR\n0.01s\nagent.coordinator\nERROR\n0.01s\nmodel\nERROR\n0.01s\nrequest\nERROR\nvalidation\nERROR\nmedusa.validation\nERROR\nmodel\nID\nAdd to datasets\nAnnotate\n2026-10-14 11:29:12.218\nLatency: 0.01s\nEnv: default\nVersion: python-multi-agent-v1-pl09\nPreview\nScores\nFormatted\nJSON\nInput\nnull\nOutput\nundefined\nMetadata\nPath\tValue\n\nstage\n\t\n\"model\"\n\n\nrole\n\t\n\"coordinator\"\n\n\nconfigurationId\n\t\n\"B1\"\n\n\nruntimeVersion\n\t\n\"python-multi-agent-v1-pl09\"\n\n\ncostState\n\t\n\"unknown\"\n\n\npromptVersion\n\t\n\"coordinator-v2\"\n\n\nstatus\n\t\n\"error\"\n\n\ncode\n\t\n\"auth\"\n\n\ndurationMs\n\t\n6.336958991596475\n\n\nattempt\n\t\n1\n\n\nerrorGroup\n\t\n\"auth\"\n\n\nusageState\n\t\n\"unknown\"\n\n\nattributes\n\t\n13 items\n\n\nresourceAttributes\n\t\n2 items\n\n\nscope\n\t\n3 items\n\nTracing | Langfuse"
+    },
+    {
+      "step": "failure-validation",
+      "traceId": "f58559bfa26f1bcb9942c4c03bd2675e",
+      "url": "http://127.0.0.1:13090/project/pl09-test-project/traces/f58559bfa26f1bcb9942c4c03bd2675e?observation=34f8147c7a438d17",
+      "screenshot": "dashboard-failure-validation.png",
+      "expectedMetadataVerified": [
+        "invalid_response",
+        "validation"
+      ],
+      "primaryCause": "policy became stale before commit",
+      "runbook": "observability.md: refresh authorized policy snapshot, do not force commit",
+      "text": "Langfuse\nv3.137.0 OSS\nGo to...\n⌘\nK\nHome\nDashboards\nObservability\nTracing\nSessions\nUsers\nPrompt Management\nPrompts\nPlayground\nEvaluation\nScores\nLLM-as-a-Judge\nHuman Annotation\nDatasets\nStar Langfuse\nSee the latest releases and help grow the community on GitHub\nSettings\nSupport\nPR\nPL09 Reviewer\npl09-local@example.test\nToggle Sidebar\nPL09 Local Test\nPL09 Metadata\nTraces\nTrace\nmedusa.turn: f58559bfa26f1bcb9942c4c03bd2675e\nTimeline\nmedusa.turn\n0.06s\nmedusa.turn\nERROR\n0.06s\nmedusa.dispatch\n0.04s\npython.turn\n0.04s\nagent.coordinator\n0.01s\nmodel\n0.01s\nagent.support\n0.03s\nhandoff\nmodel\n0.01s\ntool\n0.01s\nmodel\n0.01s\nhandoff\nvalidation\nvalidation.finalize\nvalidation\nmedusa.validation\nERROR\nmedusa.validation\nID\nAdd to datasets\nAnnotate\n2026-10-14 11:29:13.466\nLatency: 0.00s\nEnv: default\nVersion: 2.19-pl09\nPreview\nScores\nFormatted\nJSON\nInput\nnull\nOutput\nundefined\nMetadata\nPath\tValue\n\nstage\n\t\n\"validation\"\n\n\nrole\n\t\n\"coordinator\"\n\n\nconfigurationId\n\t\n\"B1\"\n\n\nruntimeVersion\n\t\n\"medusa-2.19-pl09\"\n\n\ncostState\n\t\n\"unknown\"\n\n\nstatus\n\t\n\"error\"\n\n\ncode\n\t\n\"invalid_response\"\n\n\nerrorGroup\n\t\n\"data\"\n\n\ndurationMs\n\t\n0.03758399999969697\n\n\nusageState\n\t\n\"unknown\"\n\n\nattributes\n\t\n11 items\n\n\nresourceAttributes\n\t\n2 items\n\n\nscope\n\t\n3 items\n\nTracing | Langfuse"
+    },
+    {
+      "step": "retry",
+      "traceId": "24fd11b390add8d165a14d909c3a197b",
+      "url": "http://127.0.0.1:13090/project/pl09-test-project/traces/24fd11b390add8d165a14d909c3a197b?observation=60365584fcda7da4",
+      "screenshot": "dashboard-retry.png",
+      "expectedMetadataVerified": [
+        "rate_limit",
+        "attempt",
+        "unknown"
+      ],
+      "primaryCause": "scripted HTTP429; shared budget preserved",
+      "runbook": "observability.md: inspect provider status and shared retry budget",
+      "text": "Langfuse\nv3.137.0 OSS\nGo to...\n⌘\nK\nHome\nDashboards\nObservability\nTracing\nSessions\nUsers\nPrompt Management\nPrompts\nPlayground\nEvaluation\nScores\nLLM-as-a-Judge\nHuman Annotation\nDatasets\nStar Langfuse\nSee the latest releases and help grow the community on GitHub\nSettings\nSupport\nPR\nPL09 Reviewer\npl09-local@example.test\nToggle Sidebar\nPL09 Local Test\nPL09 Metadata\nTraces\nTrace\nmedusa.turn: 24fd11b390add8d165a14d909c3a197b\nTimeline\nmedusa.turn\n0.08s\nmedusa.turn\n0.08s\nmedusa.dispatch\n0.06s\npython.turn\n0.06s\nagent.coordinator\n0.03s\nmodel\nERROR\n0.01s\nmodel\n0.01s\nagent.support\n0.03s\nhandoff\nmodel\n0.01s\ntool\n0.01s\nmodel\n0.01s\nvalidation\nhandoff\nvalidation.finalize\nvalidation\nmedusa.validation\n0.01s\nmedusa.commit\n0.01s\nmodel\nID\nAdd to datasets\nAnnotate\n2026-10-14 11:29:12.802\nLatency: 0.01s\nEnv: default\nVersion: python-multi-agent-v1-pl09\nPreview\nScores\nFormatted\nJSON\nInput\nnull\nOutput\nundefined\nMetadata\nPath\tValue\n\nstage\n\t\n\"model\"\n\n\nrole\n\t\n\"coordinator\"\n\n\nconfigurationId\n\t\n\"B1\"\n\n\nruntimeVersion\n\t\n\"python-multi-agent-v1-pl09\"\n\n\ncostState\n\t\n\"unknown\"\n\n\npromptVersion\n\t\n\"coordinator-v2\"\n\n\nstatus\n\t\n\"error\"\n\n\ncode\n\t\n\"rate_limit\"\n\n\ndurationMs\n\t\n5.8080000162590295\n\n\nattempt\n\t\n1\n\n\nerrorGroup\n\t\n\"model\"\n\n\nusageState\n\t\n\"unknown\"\n\n\nattributes\n\t\n13 items\n\n\nresourceAttributes\n\t\n2 items\n\n\nscope\n\t\n3 items\n\nTracing | Langfuse"
+    },
+    {
+      "step": "replay",
+      "traceId": "dd2e5bf88112fa302053a6f66f2e9576",
+      "url": "http://127.0.0.1:13090/project/pl09-test-project/traces/dd2e5bf88112fa302053a6f66f2e9576",
+      "screenshot": "dashboard-replay.png",
+      "expectedMetadataVerified": [
+        "replayOfTraceId",
+        "replayOfSpanId",
+        "242618d9033993020b1bae523c6b8853"
+      ],
+      "primaryCause": "committed result replay; zero redispatch",
+      "runbook": "observability.md: follow stored original trace ID",
+      "text": "Langfuse\nv3.137.0 OSS\nGo to...\n⌘\nK\nHome\nDashboards\nObservability\nTracing\nSessions\nUsers\nPrompt Management\nPrompts\nPlayground\nEvaluation\nScores\nLLM-as-a-Judge\nHuman Annotation\nDatasets\nStar Langfuse\nSee the latest releases and help grow the community on GitHub\nSettings\nSupport\nPR\nPL09 Reviewer\npl09-local@example.test\nToggle Sidebar\nPL09 Local Test\nPL09 Metadata\nTraces\nTrace\nmedusa.turn: dd2e5bf88112fa302053a6f66f2e9576\nTimeline\nmedusa.turn\nmedusa.turn\nmedusa.replay\nmedusa.turn\nID\nAdd to datasets\nAnnotate\n2026-10-14 11:29:10.323\nEnv: default\nVersion: 2.19-pl09\nPreview\nLog View\nScores\nFormatted\nJSON\nInput\nnull\nOutput\nundefined\nTags\nMetadata\nPath\tValue\n\nstage\n\t\n\"turn\"\n\n\nrole\n\t\n\"coordinator\"\n\n\nconfigurationId\n\t\n\"B1\"\n\n\nruntimeVersion\n\t\n\"medusa-2.19-pl09\"\n\n\ncostState\n\t\n\"unknown\"\n\n\nstatus\n\t\n\"ok\"\n\n\ndurationMs\n\t\n0.0967080000009446\n\n\nmodelCalls\n\t\n0\n\n\ntoolCalls\n\t\n0\n\n\nretries\n\t\n0\n\n\nusageState\n\t\n\"unknown\"\n\n\nreplayed\n\t\ntrue\n\n\nreplayOfTraceId\n\t\n\"242618d9033993020b1bae523c6b8853\"\n\n\nreplayOfSpanId\n\t\n\"0f6120b4007433bb\"\n\n\nattributes\n\t\n15 items\n\n\nresourceAttributes\n\t\n2 items\n\n\nscope\n\t\n3 items\n\n/project/pl09-test-project/traces/dd2e5bf88112fa302053a6f66f2e9576"
+    },
+    {
+      "step": "original-after-replay",
+      "traceId": "242618d9033993020b1bae523c6b8853",
+      "url": "http://127.0.0.1:13090/project/pl09-test-project/traces/242618d9033993020b1bae523c6b8853",
+      "screenshot": "dashboard-original-after-replay.png",
+      "expectedMetadataVerified": [
+        "medusa.commit"
+      ],
+      "text": "Langfuse\nv3.137.0 OSS\nGo to...\n⌘\nK\nHome\nDashboards\nObservability\nTracing\nSessions\nUsers\nPrompt Management\nPrompts\nPlayground\nEvaluation\nScores\nLLM-as-a-Judge\nHuman Annotation\nDatasets\nStar Langfuse\nSee the latest releases and help grow the community on GitHub\nSettings\nSupport\nPR\nPL09 Reviewer\npl09-local@example.test\nToggle Sidebar\nPL09 Local Test\nPL09 Metadata\nTraces\nTrace\nmedusa.turn: 242618d9033993020b1bae523c6b8853\nTimeline\nmedusa.turn\n0.06s\nmedusa.turn\n0.06s\nmedusa.dispatch\n0.04s\npython.turn\n0.03s\nagent.coordinator\n0.01s\nmodel\n0.01s\nagent.support\n0.02s\nhandoff\nmodel\n0.01s\ntool\n0.01s\nmodel\n0.01s\nhandoff\nvalidation\nvalidation.finalize\nvalidation\nmedusa.validation\n0.01s\nmedusa.commit\n0.01s\nmedusa.turn\nID\nAdd to datasets\nAnnotate\n2026-10-14 11:29:10.259\nEnv: default\nLatency: 0.06s\nVersion: 2.19-pl09\nPreview\nLog View\nScores\nFormatted\nJSON\nInput\nnull\nOutput\nundefined\nTags\nMetadata\nPath\tValue\n\nstage\n\t\n\"turn\"\n\n\nrole\n\t\n\"coordinator\"\n\n\nconfigurationId\n\t\n\"B1\"\n\n\nruntimeVersion\n\t\n\"medusa-2.19-pl09\"\n\n\ncostState\n\t\n\"unknown\"\n\n\nstatus\n\t\n\"ok\"\n\n\ndurationMs\n\t\n58.433250000000044\n\n\nmodelCalls\n\t\n3\n\n\ntoolCalls\n\t\n1\n\n\nretries\n\t\n0\n\n\ninputTokens\n\t\n9\n\n\noutputTokens\n\t\n15\n\n\nusageState\n\t\n\"known\"\n\n\nattributes\n\t\n14 items\n\n\nresourceAttributes\n\t\n2 items\n\n\nscope\n\t\n3 items\n\n/project/pl09-test-project/traces/242618d9033993020b1bae523c6b8853"
+    }
+  ],
+  "generatedCredentialsAbsentFromVisibleDOM": true,
+  "browserClosed": true
+}

@@ -1,0 +1,28 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- support-acceptance
+
+FAIL src/lib/ai/__tests__/support-acceptance.unit.spec.ts
+  ● Support extractive claim acceptance › keeps Support abstention through Coordinator validation even with retrieved sources
+
+    AI request failed: invalid_output
+
+       9 | export class AiError extends MedusaError {
+      10 |   constructor(public readonly code: AiErrorCode) {
+    > 11 |     super(MedusaError.Types.INVALID_DATA, `AI request failed: ${code}`)
+         |     ^
+      12 |   }
+      13 | }
+      14 |
+
+      at new AiError (src/lib/ai/errors.ts:11:5)
+      at validateChatResult (src/lib/ai/validation.ts:18:80)
+      at runMultiAgent (src/lib/ai/orchestrator.ts:77:41)
+      at Object.<anonymous> (src/lib/ai/__tests__/support-acceptance.unit.spec.ts:101:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 19 passed, 20 total
+Snapshots:   0 total
+Time:        0.779 s, estimated 1 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

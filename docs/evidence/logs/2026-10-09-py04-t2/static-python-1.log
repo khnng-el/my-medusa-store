@@ -1,0 +1,6 @@
+src/medusa_ai/checkpoints/postgres.py:441: error: Returning Any from function declared to return "int"  [no-any-return]
+src/medusa_ai/checkpoints/saver.py:44: error: Argument 4 of "aput" is incompatible with supertype "langgraph.checkpoint.base.BaseCheckpointSaver"; supertype defines the argument type as "dict[str, str | int | float]"  [override]
+src/medusa_ai/checkpoints/saver.py:44: note: This violates the Liskov substitution principle
+src/medusa_ai/checkpoints/saver.py:44: note: See https://mypy.readthedocs.io/en/stable/common_issues.html#incompatible-overrides
+src/medusa_ai/checkpoints/saver.py:48: error: TypedDict key must be a string literal; expected one of ("counters_since_delta_snapshot", "parents", "run_id", "source", "step")  [literal-required]
+Found 3 errors in 2 files (checked 44 source files)

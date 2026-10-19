@@ -1,0 +1,10 @@
+{
+  "aiSourceSnapshotMatches": true,
+  "scriptHashMatches": true,
+  "b0b1RetrievalConfigAndHashEqual": true,
+  "b0b1CeilingsEqual": true,
+  "b0b1SourceSnapshotsMatchCurrent": true,
+  "policyRunId": "p03-policy-offline-20261006040633840",
+  "unitLog": "unit.log",
+  "lockSha256": "f99f523a361c8e6a8bf93a9d6a30068aff82c945a5513f78b45cb6c28e746d95"
+}

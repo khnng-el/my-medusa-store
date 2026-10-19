@@ -1,0 +1,25 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- python-bridge.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/python-bridge.unit.spec.ts
+  ● Python bridge authority › compares JSON authority values across loader realms without prototype identity
+
+    TypeError: (0 , _contracts.sameWireValue) is not a function
+
+      15 |   it("compares JSON authority values across loader realms without prototype identity", () => {
+      16 |     const foreign = runInNewContext('({ regionId: "reg_test", salesChannelId: "sc_test", currency: "VND" })')
+    > 17 |     expect(sameWireValue(foreign, sales)).toBe(true)
+         |                         ^
+      18 |     expect(sameWireValue({ ...sales, currency: "USD" }, sales)).toBe(false)
+      19 |   })
+      20 |   it("authenticates server token with safe fail-closed configuration", () => {
+
+      at Object.<anonymous> (src/lib/ai/__tests__/python-bridge.unit.spec.ts:17:25)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 7 passed, 8 total
+Snapshots:   0 total
+Time:        0.769 s, estimated 1 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

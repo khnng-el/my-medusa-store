@@ -1,0 +1,7 @@
+## secret scan of manifest (values of every PL10_* secret and the publishable key)
+secrets found in manifest: 0
+## manifest keys
+['createdAtUtc', 'dbMarker', 'durationSeconds', 'limits', 'manifestVersion', 'postgres', 'qdrant', 'redis', 'sourceProject', 'versions']
+migrations 180 schemaHash 209a70bdc8d1 tocEntries 1019 qdrant 1.16.3 dirtyFiles 53
+## git HEAD in manifest vs repo
+b08e6d9

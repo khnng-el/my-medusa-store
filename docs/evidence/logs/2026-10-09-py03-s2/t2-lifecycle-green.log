@@ -1,0 +1,211 @@
+FFFFFF..                                                                 [100%]
+=================================== FAILURES ===================================
+__________ test_dry_run_is_pure_and_apply_verifies_before_activation ___________
+
+tmp_path = PosixPath('/private/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/pytest-of-ngockhanh/pytest-9/test_dry_run_is_pure_and_apply0')
+
+    async def test_dry_run_is_pure_and_apply_verifies_before_activation(tmp_path):
+        index_module, manifest_module, _ = modules()
+        store = MemoryStore(tmp_path)
+        index = index_module.KnowledgeIndex(store, Embeddings())
+>       preview = await index.ingest(snapshot())
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_knowledge_index.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/medusa_ai/knowledge/index.py:34: in ingest
+    manifest = build_manifest(snapshot, self.embeddings.model_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/medusa_ai/knowledge/manifest.py:52: in build_manifest
+    return parse_manifest({"protocol": PROTOCOL, "generation": "pyidx_" + wire_hash(identity),
+src/medusa_ai/knowledge/manifest.py:60: in parse_manifest
+    return parse(Manifest, value, "invalid_response")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = <class 'medusa_ai.knowledge.manifest.Manifest'>
+value = {'protocol': 'python-knowledge-v1', 'generation': 'pyidx_84a18a12ba87ba85e2d7ea83fbcc80a2bb0476be355afe686bd34918b96dc...c8e756a11b79236b8ad14c7bf0fa894b5ec509f9ac0363c1ad6b600f', 'scope': {'salesChannelId': 'channel', 'locale': 'vi'}, ...}
+code = 'invalid_response'
+
+    def parse[T: WireModel](model: type[T], value: Any, code: ErrorCode = "invalid_output") -> T:
+        try:
+            return model.model_validate(value.wire() if isinstance(value, model) else value)
+        except ValidationError:
+>           raise AiError(code) from None
+E           medusa_ai.errors.AiError: AI request failed: invalid_response
+
+src/medusa_ai/grounding.py:28: AiError
+________________ test_staging_failure_preserves_active_manifest ________________
+
+tmp_path = PosixPath('/private/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/pytest-of-ngockhanh/pytest-9/test_staging_failure_preserves0')
+
+    async def test_staging_failure_preserves_active_manifest(tmp_path):
+        index_module, _, _ = modules()
+        store = MemoryStore(tmp_path)
+        index = index_module.KnowledgeIndex(store, Embeddings())
+>       await index.ingest(snapshot(), apply=True)
+
+tests/test_knowledge_index.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/medusa_ai/knowledge/index.py:34: in ingest
+    manifest = build_manifest(snapshot, self.embeddings.model_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/medusa_ai/knowledge/manifest.py:52: in build_manifest
+    return parse_manifest({"protocol": PROTOCOL, "generation": "pyidx_" + wire_hash(identity),
+src/medusa_ai/knowledge/manifest.py:60: in parse_manifest
+    return parse(Manifest, value, "invalid_response")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = <class 'medusa_ai.knowledge.manifest.Manifest'>
+value = {'protocol': 'python-knowledge-v1', 'generation': 'pyidx_84a18a12ba87ba85e2d7ea83fbcc80a2bb0476be355afe686bd34918b96dc...c8e756a11b79236b8ad14c7bf0fa894b5ec509f9ac0363c1ad6b600f', 'scope': {'salesChannelId': 'channel', 'locale': 'vi'}, ...}
+code = 'invalid_response'
+
+    def parse[T: WireModel](model: type[T], value: Any, code: ErrorCode = "invalid_output") -> T:
+        try:
+            return model.model_validate(value.wire() if isinstance(value, model) else value)
+        except ValidationError:
+>           raise AiError(code) from None
+E           medusa_ai.errors.AiError: AI request failed: invalid_response
+
+src/medusa_ai/grounding.py:28: AiError
+___________ test_ambiguous_activation_is_reconciled_and_old_retired ____________
+
+tmp_path = PosixPath('/private/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/pytest-of-ngockhanh/pytest-9/test_ambiguous_activation_is_r0')
+
+    async def test_ambiguous_activation_is_reconciled_and_old_retired(tmp_path):
+        index_module, _, _ = modules()
+        store = MemoryStore(tmp_path)
+        index = index_module.KnowledgeIndex(store, Embeddings())
+>       await index.ingest(snapshot(), apply=True)
+
+tests/test_knowledge_index.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/medusa_ai/knowledge/index.py:34: in ingest
+    manifest = build_manifest(snapshot, self.embeddings.model_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/medusa_ai/knowledge/manifest.py:52: in build_manifest
+    return parse_manifest({"protocol": PROTOCOL, "generation": "pyidx_" + wire_hash(identity),
+src/medusa_ai/knowledge/manifest.py:60: in parse_manifest
+    return parse(Manifest, value, "invalid_response")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = <class 'medusa_ai.knowledge.manifest.Manifest'>
+value = {'protocol': 'python-knowledge-v1', 'generation': 'pyidx_84a18a12ba87ba85e2d7ea83fbcc80a2bb0476be355afe686bd34918b96dc...c8e756a11b79236b8ad14c7bf0fa894b5ec509f9ac0363c1ad6b600f', 'scope': {'salesChannelId': 'channel', 'locale': 'vi'}, ...}
+code = 'invalid_response'
+
+    def parse[T: WireModel](model: type[T], value: Any, code: ErrorCode = "invalid_output") -> T:
+        try:
+            return model.model_validate(value.wire() if isinstance(value, model) else value)
+        except ValidationError:
+>           raise AiError(code) from None
+E           medusa_ai.errors.AiError: AI request failed: invalid_response
+
+src/medusa_ai/grounding.py:28: AiError
+___________ test_version_history_survives_delete_and_new_index[text] ___________
+
+tmp_path = PosixPath('/private/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/pytest-of-ngockhanh/pytest-9/test_version_history_survives_0')
+change = 'text'
+
+    @pytest.mark.parametrize("change", ["text", "demo"])
+    async def test_version_history_survives_delete_and_new_index(tmp_path, change):
+        index_module, _, _ = modules()
+        store = MemoryStore(tmp_path)
+>       await index_module.KnowledgeIndex(store, Embeddings()).ingest(snapshot(), apply=True)
+
+tests/test_knowledge_index.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/medusa_ai/knowledge/index.py:34: in ingest
+    manifest = build_manifest(snapshot, self.embeddings.model_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/medusa_ai/knowledge/manifest.py:52: in build_manifest
+    return parse_manifest({"protocol": PROTOCOL, "generation": "pyidx_" + wire_hash(identity),
+src/medusa_ai/knowledge/manifest.py:60: in parse_manifest
+    return parse(Manifest, value, "invalid_response")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = <class 'medusa_ai.knowledge.manifest.Manifest'>
+value = {'protocol': 'python-knowledge-v1', 'generation': 'pyidx_84a18a12ba87ba85e2d7ea83fbcc80a2bb0476be355afe686bd34918b96dc...c8e756a11b79236b8ad14c7bf0fa894b5ec509f9ac0363c1ad6b600f', 'scope': {'salesChannelId': 'channel', 'locale': 'vi'}, ...}
+code = 'invalid_response'
+
+    def parse[T: WireModel](model: type[T], value: Any, code: ErrorCode = "invalid_output") -> T:
+        try:
+            return model.model_validate(value.wire() if isinstance(value, model) else value)
+        except ValidationError:
+>           raise AiError(code) from None
+E           medusa_ai.errors.AiError: AI request failed: invalid_response
+
+src/medusa_ai/grounding.py:28: AiError
+___________ test_version_history_survives_delete_and_new_index[demo] ___________
+
+tmp_path = PosixPath('/private/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/pytest-of-ngockhanh/pytest-9/test_version_history_survives_1')
+change = 'demo'
+
+    @pytest.mark.parametrize("change", ["text", "demo"])
+    async def test_version_history_survives_delete_and_new_index(tmp_path, change):
+        index_module, _, _ = modules()
+        store = MemoryStore(tmp_path)
+>       await index_module.KnowledgeIndex(store, Embeddings()).ingest(snapshot(), apply=True)
+
+tests/test_knowledge_index.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/medusa_ai/knowledge/index.py:34: in ingest
+    manifest = build_manifest(snapshot, self.embeddings.model_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/medusa_ai/knowledge/manifest.py:52: in build_manifest
+    return parse_manifest({"protocol": PROTOCOL, "generation": "pyidx_" + wire_hash(identity),
+src/medusa_ai/knowledge/manifest.py:60: in parse_manifest
+    return parse(Manifest, value, "invalid_response")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = <class 'medusa_ai.knowledge.manifest.Manifest'>
+value = {'protocol': 'python-knowledge-v1', 'generation': 'pyidx_84a18a12ba87ba85e2d7ea83fbcc80a2bb0476be355afe686bd34918b96dc...c8e756a11b79236b8ad14c7bf0fa894b5ec509f9ac0363c1ad6b600f', 'scope': {'salesChannelId': 'channel', 'locale': 'vi'}, ...}
+code = 'invalid_response'
+
+    def parse[T: WireModel](model: type[T], value: Any, code: ErrorCode = "invalid_output") -> T:
+        try:
+            return model.model_validate(value.wire() if isinstance(value, model) else value)
+        except ValidationError:
+>           raise AiError(code) from None
+E           medusa_ai.errors.AiError: AI request failed: invalid_response
+
+src/medusa_ai/grounding.py:28: AiError
+___________________ test_manifest_detects_passage_corruption ___________________
+
+    def test_manifest_detects_passage_corruption():
+        _, m, _ = modules()
+>       manifest = m.build_manifest(snapshot(), "test_model_v1")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_knowledge_index.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/medusa_ai/knowledge/manifest.py:52: in build_manifest
+    return parse_manifest({"protocol": PROTOCOL, "generation": "pyidx_" + wire_hash(identity),
+src/medusa_ai/knowledge/manifest.py:60: in parse_manifest
+    return parse(Manifest, value, "invalid_response")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = <class 'medusa_ai.knowledge.manifest.Manifest'>
+value = {'protocol': 'python-knowledge-v1', 'generation': 'pyidx_84a18a12ba87ba85e2d7ea83fbcc80a2bb0476be355afe686bd34918b96dc...c8e756a11b79236b8ad14c7bf0fa894b5ec509f9ac0363c1ad6b600f', 'scope': {'salesChannelId': 'channel', 'locale': 'vi'}, ...}
+code = 'invalid_response'
+
+    def parse[T: WireModel](model: type[T], value: Any, code: ErrorCode = "invalid_output") -> T:
+        try:
+            return model.model_validate(value.wire() if isinstance(value, model) else value)
+        except ValidationError:
+>           raise AiError(code) from None
+E           medusa_ai.errors.AiError: AI request failed: invalid_response
+
+src/medusa_ai/grounding.py:28: AiError
+=========================== short test summary info ============================
+FAILED tests/test_knowledge_index.py::test_dry_run_is_pure_and_apply_verifies_before_activation
+FAILED tests/test_knowledge_index.py::test_staging_failure_preserves_active_manifest
+FAILED tests/test_knowledge_index.py::test_ambiguous_activation_is_reconciled_and_old_retired
+FAILED tests/test_knowledge_index.py::test_version_history_survives_delete_and_new_index[text]
+FAILED tests/test_knowledge_index.py::test_version_history_survives_delete_and_new_index[demo]
+FAILED tests/test_knowledge_index.py::test_manifest_detects_passage_corruption
+6 failed, 2 passed in 0.27s

@@ -1,0 +1,166 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.06kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 2.7s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#3 resolve docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e 0.0s done
+#3 sha256:c3fba84503b044ce5cd182dd0150892f3b0eff1350c4c5d7f5ca2066da594550 0B / 13.13MB 0.2s
+#3 sha256:c3fba84503b044ce5cd182dd0150892f3b0eff1350c4c5d7f5ca2066da594550 4.19MB / 13.13MB 0.5s
+#3 sha256:c3fba84503b044ce5cd182dd0150892f3b0eff1350c4c5d7f5ca2066da594550 11.53MB / 13.13MB 0.6s
+#3 sha256:c3fba84503b044ce5cd182dd0150892f3b0eff1350c4c5d7f5ca2066da594550 13.13MB / 13.13MB 0.6s done
+#3 extracting sha256:c3fba84503b044ce5cd182dd0150892f3b0eff1350c4c5d7f5ca2066da594550 0.1s done
+#3 DONE 0.7s
+
+#4 [internal] load metadata for docker.io/library/python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e
+#4 DONE 1.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 147B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 402.32kB done
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e
+#7 resolve docker.io/library/python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e done
+#7 DONE 0.0s
+
+#8 [build 2/6] RUN pip install --no-cache-dir uv==0.12.5
+#8 ...
+
+#9 [runtime 2/3] RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin aisvc
+#9 0.160 useradd warning: aisvc's uid 10001 is greater than SYS_UID_MAX 999
+#9 DONE 0.2s
+
+#8 [build 2/6] RUN pip install --no-cache-dir uv==0.12.5
+#8 1.860 Collecting uv==0.12.5
+#8 2.234   Downloading uv-0.12.5-py3-none-manylinux_2_28_aarch64.whl.metadata (11 kB)
+#8 2.351 Downloading uv-0.12.5-py3-none-manylinux_2_28_aarch64.whl (22.4 MB)
+#8 3.560    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 22.4/22.4 MB 23.8 MB/s eta 0:00:00
+#8 3.591 Installing collected packages: uv
+#8 3.750 Successfully installed uv-0.12.5
+#8 3.750 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 4.182 
+#8 4.182 [notice] A new release of pip is available: 25.0.1 -> 26.2.1
+#8 4.182 [notice] To update, run: pip install --upgrade pip
+#8 DONE 4.3s
+
+#10 [build 3/6] WORKDIR /app
+#10 DONE 0.0s
+
+#11 [build 4/6] COPY pyproject.toml uv.lock README.md ./
+#11 DONE 0.0s
+
+#12 [build 5/6] COPY src ./src
+#12 DONE 0.0s
+
+#13 [build 6/6] RUN uv sync --frozen --no-dev --no-editable
+#13 0.144 Using CPython 3.12.14 interpreter at: /usr/local/bin/python3
+#13 0.144 Creating virtual environment at: .venv
+#13 0.149    Building medusa-ai-service @ file:///app
+#13 0.632 Downloading sympy (6.0MiB)
+#13 0.635 Downloading psycopg-binary (4.4MiB)
+#13 0.635 Downloading zstandard (4.8MiB)
+#13 0.637 Downloading onnxruntime (14.5MiB)
+#13 0.637 Downloading hf-xet (3.8MiB)
+#13 0.641 Downloading numpy (13.6MiB)
+#13 0.641 Downloading tokenizers (3.1MiB)
+#13 0.643 Downloading pydantic-core (1.9MiB)
+#13 2.042  Downloaded pydantic-core
+#13 2.452  Downloaded tokenizers
+#13 2.648  Downloaded hf-xet
+#13 2.717       Built medusa-ai-service @ file:///app
+#13 2.853  Downloaded psycopg-binary
+#13 2.970  Downloaded zstandard
+#13 3.087  Downloaded sympy
+#13 5.361  Downloaded numpy
+#13 5.394  Downloaded onnxruntime
+#13 5.395 Prepared 61 packages in 5.24s
+#13 5.601 Installed 61 packages in 206ms
+#13 6.786 Bytecode compiled 4217 files in 1.18s
+#13 6.786  + annotated-doc==0.0.5
+#13 6.786  + annotated-types==0.8.0
+#13 6.786  + anyio==4.15.1
+#13 6.786  + certifi==2026.7.22
+#13 6.786  + charset-normalizer==3.5.2
+#13 6.786  + click==8.5.0
+#13 6.786  + coloredlogs==15.0.1
+#13 6.786  + distro==1.9.0
+#13 6.786  + fastapi==0.142.2
+#13 6.786  + filelock==4.0.12
+#13 6.786  + flatbuffers==25.12.19
+#13 6.786  + fsspec==2026.9.0
+#13 6.786  + h11==0.16.0
+#13 6.786  + hf-xet==1.7.0
+#13 6.786  + httpcore==1.0.9
+#13 6.786  + httpcore2==2.13.1
+#13 6.786  + httpx==0.28.1
+#13 6.786  + httpx2==2.13.1
+#13 6.786  + huggingface-hub==1.33.0
+#13 6.786  + humanfriendly==10.0
+#13 6.786  + idna==3.20
+#13 6.786  + jsonpatch==1.33
+#13 6.786  + jsonpointer==3.1.1
+#13 6.786  + langchain-core==1.6.7
+#13 6.787  + langchain-protocol==0.0.19
+#13 6.787  + langgraph==1.2.14
+#13 6.787  + langgraph-checkpoint==4.2.0
+#13 6.787  + langgraph-prebuilt==1.1.0
+#13 6.787  + langgraph-sdk==0.4.6
+#13 6.787  + langsmith==0.14.4
+#13 6.787  + medusa-ai-service==0.1.0 (from file:///app)
+#13 6.787  + mpmath==1.3.0
+#13 6.787  + numpy==2.3.4
+#13 6.787  + onnxruntime==1.23.2
+#13 6.787  + opentelemetry-api==1.45.1
+#13 6.787  + orjson==3.12.0
+#13 6.787  + ormsgpack==1.12.2
+#13 6.787  + packaging==26.3
+#13 6.787  + protobuf==7.36.2
+#13 6.787  + psycopg==3.2.10
+#13 6.787  + psycopg-binary==3.2.10
+#13 6.787  + pydantic==2.13.5
+#13 6.787  + pydantic-core==2.46.5
+#13 6.787  + pyyaml==6.0.3
+#13 6.787  + requests==2.34.2
+#13 6.787  + requests-toolbelt==1.0.0
+#13 6.787  + sniffio==1.3.1
+#13 6.787  + starlette==1.7.0
+#13 6.787  + sympy==1.14.0
+#13 6.787  + tenacity==9.1.4
+#13 6.787  + tokenizers==0.22.1
+#13 6.787  + tqdm==4.70.1
+#13 6.787  + truststore==0.10.4
+#13 6.787  + typing-extensions==4.16.0
+#13 6.787  + typing-inspection==0.4.4
+#13 6.787  + urllib3==2.8.0
+#13 6.787  + uuid-utils==0.17.1
+#13 6.787  + uvicorn==0.54.0
+#13 6.787  + websockets==16.1.1
+#13 6.787  + xxhash==4.0.1
+#13 6.787  + zstandard==0.25.0
+#13 DONE 7.6s
+
+#14 [runtime 3/3] COPY --from=build /app/.venv /app/.venv
+#14 DONE 1.1s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 5.4s done
+#15 exporting manifest sha256:48bd5e175b0bcd585f780745737d9088e2ae858a5053e24c6bc8d777cbfb564f done
+#15 exporting config sha256:b7c6b8081c5077709addac46220d1f71bbff038b5831b27aabd02a215054fa18 done
+#15 exporting attestation manifest sha256:bbe786126a440dab3d95fc8b39b4989d8b612f8041b326c122785cb31efe7cf8 done
+#15 exporting manifest list sha256:553f14e688a4ffba8a2da2c877bdc4c97e717f465d0c4da3cbd8ff8f1d03a6ce done
+#15 naming to docker.io/pl10s1/ai-service:staging done
+#15 unpacking to docker.io/pl10s1/ai-service:staging
+#15 unpacking to docker.io/pl10s1/ai-service:staging 1.1s done
+#15 DONE 6.6s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/w8uauacuielvlcw4fcingm9yt
+exit=0

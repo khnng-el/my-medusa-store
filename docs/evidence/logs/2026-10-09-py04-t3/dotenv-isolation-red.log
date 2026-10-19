@@ -1,0 +1,28 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+  ● pipeline integration runner safety › disables SDK dotenv reads before isolated integration startup
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "1"
+    Received: undefined
+
+      12 |     const { createPipelineEnvironment } = safety()
+      13 |     const env = createPipelineEnvironment(db, username, {})
+    > 14 |     expect(env.AI_TEST_NO_DOTENV).toBe("1")
+         |                                   ^
+      15 |     expect(env.NODE_OPTIONS).toContain("ai-test-no-dotenv.cjs")
+      16 |     const script = `const fs=require("node:fs"), utils=require("@medusajs/framework/utils"); let reads=0; const original=fs.readFileSync; fs.readFileSync=(p,...rest)=>{ if(/(^|\\/)\\.env(\\.|$)/.test(String(p))) { reads++; throw Error("ENV_READ"); } return original(p,...rest) }; utils.loadEnv("test","/private/tmp/ai-test-empty-env-directory"); if(reads!==0) process.exit(2); console.log("NO_DOTENV_READS")`
+      17 |     const result = spawnSync(process.execPath, ["-e", script], { env: { PATH: process.env.PATH, ...env }, encoding: "utf8", timeout: 10000 })
+
+      at Object.toBe (src/lib/ai/__tests__/pipeline-runner.unit.spec.ts:14:35)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 29 passed, 30 total
+Snapshots:   0 total
+Time:        0.354 s, estimated 1 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

@@ -1,0 +1,63 @@
+
+> @dtc/backend@0.0.1 ai:test:pipeline /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> node integration-tests/ai-pipeline-runner.cjs -- knowledge
+
+Owned Qdrant test resource: {"namespace":"ai_knowledge_test_20261007050330_907cc463","id":"deb1e22d584d2893d8f584d447f7a18d22cb5fee6494855339c164a26d0e8289","url":"http://127.0.0.1:56470","image":"qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46","version":"1.16.3"}
+  console.log
+    AI_KNOWLEDGE_ACCEPTANCE {"caseId":"policy_corpus","level":"real-qdrant-test-double-embedding","documents":10,"passageCount":10}
+
+      at Object.log (integration-tests/ai-pipeline/knowledge.spec.ts:29:13)
+
+  console.log
+    AI_KNOWLEDGE_ACCEPTANCE {"caseId":"ingest_read","level":"real-qdrant-test-double-embedding","manifest":{"generation":"gen_8e4f00ae2fc62080280f21e77af261fcd983b6f8f3be3f44312fbc25eb649ac8","chunker":"chars600-v1","scope":{"salesChannelId":"sc_ingest","locale":"vi"},"embedding":{"id":"fixture-sha256-v1","dimension":384,"maxChars":1200,"kind":"test-double"},"passageCount":1,"documents":[{"sourceId":"fixture-policy","documentId":"returns","version":"v1","demo":true,"contentHash":"39f19986b0e8c7a095d64d550adfaae6376d16d7ca9af983e031076c8d232b8f"}],"passages":[{"sourceId":"fixture-policy","version":"v1","passageId":"passage_2af0eb2992b318738cddb3517c2a79a3","demo":true,"documentId":"returns","chunkIndex":0,"contentHash":"39f19986b0e8c7a095d64d550adfaae6376d16d7ca9af983e031076c8d232b8f"}]}}
+
+      at Object.log (integration-tests/ai-pipeline/knowledge.spec.ts:39:13)
+
+FAIL integration-tests/ai-pipeline/knowledge.spec.ts
+  real Qdrant ingestion with nonsemantic embedding double
+    ✓ indexes all ten existing marked policy fixtures and returns their source version (242 ms)
+    ✓ ingests, verifies count and reads active manifest/passages from a new adapter (33 ms)
+    ✓ applies the same snapshot idempotently (44 ms)
+    ✓ replaces versions and hides old generation documents after activation (76 ms)
+    ✓ isolates channel scopes even when content and source IDs coincide (82 ms)
+    ✓ logically deletes removed documents and supports empty active snapshots (247 ms)
+    ✓ leaves active snapshot intact when embeddings have the wrong dimension (64 ms)
+    ✓ does not activate after an injected stage transport failure (54 ms)
+    ✓ rejects payload text changed without matching active manifest content (57 ms)
+    ✓ rejects source versions changed outside the active manifest (52 ms)
+    ✓ rejects mismatched model metadata on retrieval (42 ms)
+    ✓ rejects collection vector dimension mismatch before staging (34 ms)
+    ✓ bounds query and limit before network access (2 ms)
+    ✓ reconciles a lost response after a real activation commit (89 ms)
+    ✓ physically collects expired retired passages but preserves active, recent and foreign scope (249 ms)
+    ✓ retains unretired staging orphans and the last active snapshot after partial write failure (89 ms)
+    ✓ rejects concurrent same-scope writers before a second index can stage (51 ms)
+    ✓ collects an expired removed document after activating an empty snapshot (56 ms)
+    ✕ rejects a passage reassigned to another existing source with the same text and document ID (116 ms)
+
+  ● real Qdrant ingestion with nonsemantic embedding double › rejects a passage reassigned to another existing source with the same text and document ID
+
+    expect(received).rejects.toMatchObject()
+
+    Received promise resolved instead of rejected
+    Resolved to value: [{"demo": true, "passageId": "passage_ae542352fb4f92ea8d9c4a0e26e3dba6", "sourceId": "another-policy", "text": "Chính sách demo đổi trả trong 14 ngày.", "version": "other_v1"}, {"demo": true, "passageId": "passage_2af0eb2992b318738cddb3517c2a79a3", "sourceId": "another-policy", "text": "Chính sách demo đổi trả trong 14 ngày.", "version": "other_v1"}]
+
+      225 |     await test.store.upsert([{ id: chunk.pointId, vector: (await embeddingDouble.embed([baseDoc.text], "document"))[0],
+      226 |       payload: { ...chunk.payload, passage: { ...chunk.passage, sourceId: other.sourceId, version: other.version } } }])
+    > 227 |     await expect(test.knowledge.retrieve(baseDoc.text, 8)).rejects.toMatchObject({ code: "invalid_output" })
+          |           ^
+      228 |   })
+      229 | })
+      230 |
+
+      at expect (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:113:15)
+      at Object.expect (integration-tests/ai-pipeline/knowledge.spec.ts:227:11)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 18 passed, 19 total
+Snapshots:   0 total
+Time:        2.258 s
+Ran all test suites within paths "integration-tests/ai-pipeline/knowledge.spec.ts".
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+Owned Qdrant test resource cleaned: ai_knowledge_test_20261007050330_907cc463
+ ELIFECYCLE  Command failed with exit code 1.

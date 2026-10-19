@@ -1,0 +1,1 @@
+{"metrics": {"sampleCount": 10, "windowSeconds": 300, "windowStart": 1791951576.656297, "windowEnd": 1791951876.656297, "maxSamples": 256, "p50Ms": 29.55570799531415, "p95Ms": 169.83258302207105, "errorRate": 0.4, "costState": "unknown"}, "exporter": {"exported": 10}, "mode": "metadata"}

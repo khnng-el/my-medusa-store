@@ -1,0 +1,42 @@
+{
+  "evidenceLevel": "real-PG-Medusa-Python-HTTP-scripted-provider-exporter-connection-refused",
+  "pythonSpanCount": 82,
+  "medusaSpanCount": 27,
+  "parentageVerified": true,
+  "privacyVerified": true,
+  "replayLinkVerified": true,
+  "pythonExporter": {
+    "metrics": {
+      "sampleCount": 7,
+      "windowSeconds": 300,
+      "windowStart": 1791877095.19677,
+      "windowEnd": 1791877395.19677,
+      "maxSamples": 256,
+      "p50Ms": 42.78266700566746,
+      "p95Ms": 140.91837499290705,
+      "errorRate": 0.2857142857142857,
+      "costState": "unknown"
+    },
+    "exporter": {
+      "exporter_unavailable": 7
+    },
+    "mode": "metadata"
+  },
+  "medusaExporter": {
+    "exporter": {
+      "exporter_unavailable": 8
+    },
+    "metrics": {
+      "sampleCount": 8,
+      "windowSeconds": 300,
+      "windowStart": 1791877095208,
+      "windowEnd": 1791877395208,
+      "maxSamples": 256,
+      "p50Ms": 42.72137500000008,
+      "p95Ms": 165.17362500000036,
+      "errorRate": 0.375,
+      "costState": "unknown"
+    }
+  },
+  "dashboardProof": false
+}

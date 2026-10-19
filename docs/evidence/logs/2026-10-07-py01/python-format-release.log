@@ -1,0 +1,12 @@
+unformatted: File would be reformatted
+   --> tests/test_graph.py:382:26
+    |
+381 |
+    - @pytest.mark.parametrize("done", [{"done": 1}, {"done": False}, {"done": True, "extra": "field"}, {}])
+382 + @pytest.mark.parametrize(
+383 +     "done", [{"done": 1}, {"done": False}, {"done": True, "extra": "field"}, {}]
+384 + )
+385 | async def test_product_done_requires_literal_boolean_and_exact_schema(done):
+    |
+
+1 file would be reformatted, 22 files already formatted

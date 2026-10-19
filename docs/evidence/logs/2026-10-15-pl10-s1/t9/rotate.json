@@ -1,0 +1,23 @@
+{
+  "before_rotation": {
+    "python_with_current": "422",
+    "tools_with_current": "422"
+  },
+  "drift_backend_new_tool_token_python_old": {
+    "turn": {
+      "status": 502,
+      "code": "network",
+      "replayed": null,
+      "products": 0,
+      "requestId": "req_d1792039419"
+    }
+  },
+  "after_full_rotation": {
+    "python_old_token": "401",
+    "python_new_token": "422",
+    "tools_old_token": "401",
+    "tools_new_token": "422"
+  },
+  "turn_after_rotation": 0.3,
+  "old_session_after_rotation": null
+}

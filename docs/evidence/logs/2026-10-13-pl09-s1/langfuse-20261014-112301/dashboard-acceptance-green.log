@@ -1,0 +1,92 @@
+{
+  "evidenceLevel": "real-Langfuse-authenticated-REST-after-real-PG-Medusa-Python-scripted-HTTP-provider",
+  "traceCount": 11,
+  "storedSpanCount": 136,
+  "parentChildVerified": true,
+  "allowlistVerifiedAgainstCompleteStoredMetadata": true,
+  "noTranscriptIdentityPreferenceCredentialRawException": true,
+  "roles": [
+    "coordinator",
+    "product",
+    "support",
+    "advisor"
+  ],
+  "replay": {
+    "traceId": "dd2e5bf88112fa302053a6f66f2e9576",
+    "originalTraceId": "242618d9033993020b1bae523c6b8853",
+    "originalSpanId": "0f6120b4007433bb",
+    "storedMetadataLinkVerified": true,
+    "nativeOTLPLinksPersisted": false,
+    "pythonModelToolNotRedispatched": true
+  },
+  "successTraceId": "605100437dd9cb8d115309aeda794807",
+  "faults": [
+    {
+      "traceId": "c4f3b08bcc58adb7f6ac6fd4e29716d5",
+      "primaryStage": "model",
+      "role": "coordinator",
+      "code": "auth",
+      "committed": false,
+      "runbook": "check provider config/auth locally; do not log key or force commit"
+    },
+    {
+      "traceId": "f58559bfa26f1bcb9942c4c03bd2675e",
+      "primaryStage": "medusa.validation",
+      "role": "coordinator",
+      "code": "invalid_response",
+      "committed": false,
+      "runbook": "refresh authorized policy snapshot; never force stale commit"
+    }
+  ],
+  "retry": {
+    "traceId": "24fd11b390add8d165a14d909c3a197b",
+    "modelCalls": 4,
+    "toolCalls": 1,
+    "retries": 1,
+    "usageState": "unknown",
+    "committed": true
+  },
+  "metrics": {
+    "python.turn": {
+      "scope": "final scripted pilot python.turn",
+      "sampleCount": 10,
+      "windowStart": "2026-10-14T04:29:07.558Z",
+      "windowEnd": "2026-10-14T04:29:13.460Z",
+      "p50Ms": 33.24324998538941,
+      "p95Ms": 118.25008297455497,
+      "errorRate": 0.4,
+      "modelCalls": 20,
+      "toolCalls": 10,
+      "retries": 1,
+      "usageUnknownCount": 5,
+      "costState": "unknown"
+    },
+    "medusa.turn": {
+      "scope": "final scripted pilot medusa.turn",
+      "sampleCount": 9,
+      "windowStart": "2026-10-14T04:29:08.483Z",
+      "windowEnd": "2026-10-14T04:29:13.466Z",
+      "p50Ms": 57.65204099999937,
+      "p95Ms": 153.0032080000001,
+      "errorRate": 0.3333333333333333,
+      "modelCalls": 17,
+      "toolCalls": 9,
+      "retries": 1,
+      "usageUnknownCount": 5,
+      "costState": "unknown"
+    }
+  },
+  "tokens": {
+    "scope": "final model attempt spans only; not added to root aggregates",
+    "sampleCount": 24,
+    "knownAttempts": 22,
+    "unknownAttempts": 2,
+    "knownInputTokens": 66,
+    "knownOutputTokens": 110,
+    "cumulativeTokens": "unknown when any attempt usage absent",
+    "costState": "unknown",
+    "provider": "scripted HTTP double; no production benchmark"
+  },
+  "platformCostDefault": "Langfuse may display zero calculated cost for generic spans; this is not an authoritative cost estimate",
+  "costState": "unknown"
+}

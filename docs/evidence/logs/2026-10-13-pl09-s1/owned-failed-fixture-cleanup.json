@@ -1,0 +1,9 @@
+{
+  "ownedPath": "/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/medusa-py03-policy-70sMg7",
+  "creationWithinFailedCheckWindow": true,
+  "uidVerified": true,
+  "exactScriptedFixtureVerified": true,
+  "fixtureHash": "572b13b869861db1ec0ae15711f769f20628d4bb3451e0a68685b88c57ecf3de",
+  "cause": "test afterAll snapshot read failed before temp-dir cleanup on missing evidence directory",
+  "removed": true
+}

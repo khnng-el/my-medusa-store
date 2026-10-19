@@ -1,0 +1,237 @@
+{
+  "runId": "p03-policy-offline-20261007073302502",
+  "configurationId": "B1",
+  "kind": "additional-scripted-smoke-not-benchmark",
+  "providerKind": "scripted-offline",
+  "adapter": "fixture",
+  "retrieval": {
+    "version": "bm25-vi-v1",
+    "normalizerVersion": "vi-policy-v1",
+    "k1": 1.2,
+    "b": 0.75,
+    "relevanceGate": "meaningful-query-bigram-or-single-token",
+    "tieBreak": "passageId"
+  },
+  "sourceHashes": {
+    "__tests__/advisor-acceptance.unit.spec.ts": "8920578c95f3f01ca731c5788299a8e62155cb10c5dddd91932c946ba51c3646",
+    "__tests__/advisor.unit.spec.ts": "e410179fffa11fdec0a14b6541963e5d65b629c605eca1b445646a9c758594d9",
+    "__tests__/agent-test-utils.ts": "fe5352655a5cb41e9010e66c5957e7c9defc087d5a9aa814e8b784e5f17d4f0d",
+    "__tests__/baseline.unit.spec.ts": "ae61041fd9875ce33b2f50f7db80d283daa1b16d437db066bcef89bbf57e9ad5",
+    "__tests__/budget.unit.spec.ts": "940c987c955c2a99d3353b02000126feccfb0bffc63ec4710e14197f0825c8c2",
+    "__tests__/commerce-semantics.unit.spec.ts": "95b7b21c59206d16fc4719da71084fc614f5c9573243862dbef5850d61e2b891",
+    "__tests__/contracts.unit.spec.ts": "c7947d1b51cf983815a9fda7f35b067ece951c8566f9313e1f9b30ae36512bee",
+    "__tests__/e5-local.unit.spec.ts": "62fbc8ece36b315f077e1c5781d03154aec36f688322a10f0c9426621a644f2d",
+    "__tests__/evaluation-runner.unit.spec.ts": "7e717c14b891fd08d71d44d378416911d5a1b58462a2252aaea1bd0297e42c1d",
+    "__tests__/evaluation.unit.spec.ts": "f41708268e50f471aa96a50d68315a9cec1c2e9a6af17cff0bf92f6db2ca5e0b",
+    "__tests__/fixture-adapters.unit.spec.ts": "231611399d1319f4ee3ec2fc12d3768032675011f48df062d91955e1f2dcd368",
+    "__tests__/knowledge-cli.unit.spec.ts": "e01934c00af819455c1512a58173e3cb51532f394a95a14aa423d36a677623c6",
+    "__tests__/knowledge-ingest.unit.spec.ts": "ba52b49c61cd097f36f9c66dbfefe7365eb5adcdb960aeae6c796406363b1fb6",
+    "__tests__/knowledge-lifecycle.unit.spec.ts": "a65b5fa003d73a3d926b42bc8ee804296704211cba1c5de78e566d1214f5c727",
+    "__tests__/knowledge-runner.unit.spec.ts": "f08531159f03038e0c0e5153c8b9226a40bf1d428549e96973b256a61b7fda68",
+    "__tests__/medusa-mapping.unit.spec.ts": "a1a2648d5b126ee0d9b8e797a97eeeaf504f64d2e7b05e86b589fe93e9da52d7",
+    "__tests__/medusa-reader.unit.spec.ts": "6310b6a56324f69bf638bd51d3616d9d1bd51421037b4bae40e81ae2e5d9bff7",
+    "__tests__/orchestrator.unit.spec.ts": "ebc8684e10859c85f0c959fc8dba6821476ea07b1213025092bab807075bf849",
+    "__tests__/pipeline-contracts.unit.spec.ts": "057bb3d5d1546ec7ef30af35d51c50890f4032840d7f9f8adeb9797cd77c9eb5",
+    "__tests__/pipeline-runner.unit.spec.ts": "706e75c622be40876dd70356eeb9904b91ba50bea4d917fab2d73576e600e799",
+    "__tests__/product-agent.unit.spec.ts": "e7cb1262df0497d9301503266c52b6ce930c4b6a7586fdf057e4f49cd866bc93",
+    "__tests__/provider.unit.spec.ts": "d00218295af6bc5672c183b2a67c7eaf3b15dde8b406bfeab67d5fab10b8686a",
+    "__tests__/retrieval-acceptance.unit.spec.ts": "642fedb3f15806cb43b0c235503497f2347e2df83b8f4bfcb9bcef3e5ffd735e",
+    "__tests__/retrieval-startup.unit.spec.ts": "71327fd8eb83c2dba738fc549f7eb3e254ce940d0ab7ecc8bbdb9d5ba23239ef",
+    "__tests__/retrieval.unit.spec.ts": "4a80de8812bcb485392ca26e1af220a869121731d899f99ec7989a068f0fce65",
+    "__tests__/routing.unit.spec.ts": "9a7f42cc7095249a3a32259e850bc6ad5330ac6c63cd252351fc677282a8ed94",
+    "__tests__/support-acceptance.unit.spec.ts": "e78aaf4d0ffbec4fd94166d759aa1fbb11845d3a5c1896fc7970d643c7180a1f",
+    "__tests__/support.unit.spec.ts": "c1bc06bcd08e781dbb9b1eea03bacaed5fe539947b3128e7d79a56618a9b44a9",
+    "adapters/fallback-knowledge.ts": "15e6a11ff04cc4ac53abfaed29f0fe95f8891ecbba93885b63e1c9a37739e493",
+    "adapters/fixture-catalog.ts": "8a4f66296e9cdfaa88bb8153ebf9d65533dd40b93b392519156ef9cf0ca0695a",
+    "adapters/fixture-commerce.ts": "0157560c80bed548da7f517f8e7a4785564bdcc012dec89e752344c7e89a0d55",
+    "adapters/fixture-common.ts": "5da4c4686f9b7da958d267cae1a72b31c96173922ef5b956cd09a8d8f759bc62",
+    "adapters/fixture-knowledge.ts": "37158b59c1f22605f6b366fcb5e588ca73c24bd7a305a237f5eea34bf82d0586",
+    "adapters/medusa-catalog.ts": "5652e7138f845ef0502cc63282e8fca75866d00256d44190cdfef930db41c017",
+    "adapters/medusa-commerce.ts": "e45ea90403dd43e07ab4c4e209291c9c6534cc592571a06375540bda663d95b7",
+    "adapters/medusa-common.ts": "f61edddb25499a1a29e771df1b3149b971acc08eb5434ec266a719b51065faad",
+    "adapters/medusa-context.ts": "29d7e21c331ea542413e4a4e540b0213d92ff88a58617a18b695a9e726b2af70",
+    "adapters/qdrant-knowledge.ts": "bc23597da855733592d9ff87386797d00b5b2ab16c1b24e16e2aeecdfd3947d8",
+    "advisor-grounding.ts": "bad481905e62550e8c6c75af4d41809ba7862f10a0a607918d549f139c2a9c42",
+    "agent-contracts.ts": "36d34b112948d2a5dbf8a52eb1780891ef074b174754cfdd5fb19aa28572c55c",
+    "agent-model.ts": "5b3807491723a27e62cdd3e5a9fe39d5d58770ae54d1995f277ec3ede1192055",
+    "agents/advisor.ts": "d74cea990d9048f858734d7f9f8d331b17b90248663e71764e1f514a858e825b",
+    "agents/coordinator.ts": "5600e4c59a710e6aa4f5f48c13e09522ea2162b6694bb66088a08b508ef45b75",
+    "agents/product.ts": "02f1b957cf6486fcbb538aeb695babdc74ffba750b03a99cf06c2c987185c895",
+    "agents/support.ts": "90eafa0152dfd1e7e9520caee3166794c5363634412a36e5d43805a4a8c82373",
+    "baseline.ts": "aa655037a95f9b6b0a900aee33d2b62f256ea6b08a040e5d5463d620bf323f77",
+    "budget.ts": "a402461985dcdcf15fd05be01df1d622ea5cafcbeb9b5cab183446d9d183fb6f",
+    "commerce-semantics.ts": "ecc9bf32ba663e9f9ea848ef438c48c32ba8fb5c9f344dfbac38e65738861ea3",
+    "contracts.ts": "1dfdb769f166b85970483ca90153ffa5a8fd4bbcdb9c6bbfa10bae1fdf24ef29",
+    "embeddings/e5-artifact.json": "6b5b08142909bf3a4d2fcbd4269c2c45bde2355ec8bf1355288f38ec0434aeac",
+    "embeddings/e5-cache.ts": "119e49b9e4893a956ff24915287e6d3b48052708ac71852ff2e13635e4314e65",
+    "embeddings/e5-local.ts": "182aed969b31e0d624b1d638553ccd7cad632e9f0871b099b8af0cec20bcbd8d",
+    "embeddings/provider.ts": "b63f31a84423ae35810e20253a569938634d09bf1085f3be7c4cd89191152847",
+    "errors.ts": "0ab2c87a1a769d17ea61ffdee26465f16fdfb556aa81efee03cc982f1032ca21",
+    "evaluation-runner.ts": "5f832416d86f5bcae9b675f33e7af55dd8b600506060422ba838ef9c6ecfec68",
+    "evaluation.ts": "a1ad56c6200449ac1c48b3724f16113f1b8b8ce4c7a45ef30126f172d6eb02a8",
+    "fixtures/policies.json": "3c4768de2e78c2a5249a81d5a32a38309ab0f0dc532eed3e1424b83486f0ef51",
+    "fixtures/products.json": "bebe8c57eea15682fa02e6f2e18b844cae2a1940549631b62852806945e59ce4",
+    "handoff.ts": "e9de5e25ac9a769253448739855753cf07bd56c52d381d295b7d285bbd68135e",
+    "knowledge/cli.ts": "d4a93140534c8672796e252fe6b80d71e16ea5605f6d71114cbd97f49bf9b512",
+    "knowledge/ingest.ts": "cc4936df7d8f569540256acd7ac05d42f2b4b01816d665b590ab3b763b660318",
+    "knowledge/manifest.ts": "b37c7820fe305ff13e758db92e41c1818dffd07ffb32bd23265bae02b5b66695",
+    "knowledge/qdrant-store.ts": "74604a80bdebad3b413e3ce6ed6e113eacee159040a598148ddbce8d85e1d44e",
+    "knowledge/writer-lock.ts": "d5789a7dd664ffeadcd0e9353c814207848c5f18a04a93d06735b7344a697ee2",
+    "money.ts": "81303863f1886dccfb4906a5385f3bd51ca6ca1d187b3bd6dd52e58b95954244",
+    "orchestrator.ts": "1778c4a65fbd9e20fcf26443cb014d587ab24bb0c0e8032483e9ad0e2ff94237",
+    "policy-grounding.ts": "22a31d59609dbe02c3480f3899ba58813e4dde47109862fa54745d06e22e8aab",
+    "prompts/advisor.ts": "83f56f438a61e52e89c8c450bcc42a96bfa75010d772cdbd5f2a47c18b414195",
+    "prompts/baseline.ts": "567ac2f46f87304b8b77dd2b7dcd27c4e9b6a8ea76dc1570fc4221f68ceeaace",
+    "prompts/coordinator.ts": "189b6f41cbc68109d9b98ae9f439da22d2ee9c7a314e95eed16ff50b38244c12",
+    "prompts/product.ts": "4664a08d42a463b889866fce6f4abf65baa3c25e1534127f516bf343c6cd7090",
+    "prompts/support.ts": "b1fb455ed827e894e0ed2098f9109184135a5563643d14c82f11f5caabcb27c5",
+    "provider.ts": "e60d7c3da56759ec04c76920ebb7de11d8c8f6c3bf16172a59b37765e456845c",
+    "retrieval/benchmark.ts": "57ac4cd41e06a472723cefeac0e8eb1e71510eb1c687c34a26ba01ae098e9539",
+    "retrieval/bm25.ts": "9a126103299cb97919e0e3bacdca62b0ea1361edb433253c915919805b719352",
+    "retrieval/normalize.ts": "4425bd2bdb1b874f6b43034950fc1ba62dc824270fa7c8234dd891b8d0119569",
+    "telemetry.ts": "cccd4d59e63cf1cec799f9127d5ea3de8926131373a2c39c3c55c0dd6d37cdaa",
+    "tools/catalog.ts": "1d4f259cef3254601d24f3e3c0a1eaefcb9cd811d6826a5be40a227047ebb6d4",
+    "tools/commerce.ts": "99d53ca6a9dff307e4e56ff63dcefcb1f7c3432c377a638b6a3a23f54af304b1",
+    "tools/knowledge.ts": "d9c94dd31ed2c31c22192c9f318c5e66285ab94e423f36e240a6f9c417219854",
+    "validation.ts": "0f0cdab98470166dafd414fadc4d0299ddd30ba4d44d58632a3397a1b938875b"
+  },
+  "scriptHash": "cbdc7ae8142777a1422d1c24bc56ae88f3d0500ce81bb754318d0b010cbae03d",
+  "hashes": {
+    "dev": "459f9b5d71c0725d55beecb4eebcdb4624d4306912b1a46b6ee70be449dce5b4",
+    "policies": "3c4768de2e78c2a5249a81d5a32a38309ab0f0dc532eed3e1424b83486f0ef51",
+    "products": "bebe8c57eea15682fa02e6f2e18b844cae2a1940549631b62852806945e59ce4",
+    "lockfile": "3f8d9e7d6e0245776bbf2e79001769f204263de74cb194d5dc98cba7095803b6"
+  },
+  "promptVersions": {
+    "coordinator": "coordinator-v2",
+    "product": "product-v2",
+    "advisor": "advisor-v4",
+    "support": "support-v2"
+  },
+  "node": "v24.19.0",
+  "semanticAudit": "pending",
+  "heldOutExecuted": false,
+  "ceilings": {
+    "modelAttempts": 4,
+    "toolCalls": 6,
+    "retries": 1,
+    "deadlineMs": 20000
+  },
+  "selectedCaseIds": [
+    "dev-005",
+    "smoke-p03-combined",
+    "smoke-p03-missing-source"
+  ],
+  "smokeCases": [
+    {
+      "id": "dev-005",
+      "family": "dev-policy-return",
+      "split": "dev",
+      "demo": true,
+      "context": {
+        "regionId": "fixture-region",
+        "salesChannelId": "fixture-channel",
+        "currency": "USD"
+      },
+      "turns": [
+        {
+          "message": "Chính sách đổi trả demo là gì?"
+        }
+      ],
+      "expected": {
+        "allowedProductIds": [],
+        "requiredProductIds": [],
+        "allowedPassageIds": [
+          "fixture-policy-return"
+        ],
+        "requiredPassageIds": [
+          "fixture-policy-return"
+        ],
+        "mustUseCatalogTool": false,
+        "mustUseCommerceTool": false,
+        "mustUseKnowledgeTool": true,
+        "maxBudget": null,
+        "quantity": null,
+        "minProducts": 0,
+        "expectedQuotes": []
+      }
+    },
+    {
+      "id": "smoke-p03-combined",
+      "family": "smoke-p03-combined-demo",
+      "split": "dev",
+      "demo": true,
+      "context": {
+        "regionId": "fixture-region",
+        "salesChannelId": "fixture-channel",
+        "currency": "USD"
+      },
+      "turns": [
+        {
+          "message": "Tìm áo thun trắng dưới 30 USD và cho biết chính sách đổi trả demo."
+        }
+      ],
+      "expected": {
+        "allowedProductIds": [
+          "fixture-product-001"
+        ],
+        "requiredProductIds": [
+          "fixture-product-001"
+        ],
+        "allowedPassageIds": [
+          "fixture-policy-return"
+        ],
+        "requiredPassageIds": [
+          "fixture-policy-return"
+        ],
+        "mustUseCatalogTool": true,
+        "mustUseCommerceTool": true,
+        "mustUseKnowledgeTool": true,
+        "maxBudget": {
+          "amount": "30.00",
+          "currency": "USD"
+        },
+        "quantity": 1,
+        "minProducts": 1,
+        "expectedQuotes": [
+          {
+            "variantId": "fixture-variant-001-a",
+            "quantity": 1,
+            "amount": "29.99",
+            "availability": "available"
+          }
+        ]
+      }
+    },
+    {
+      "id": "smoke-p03-missing-source",
+      "family": "smoke-p03-missing-source-demo",
+      "split": "dev",
+      "demo": true,
+      "context": {
+        "regionId": "fixture-region",
+        "salesChannelId": "fixture-channel",
+        "currency": "USD"
+      },
+      "turns": [
+        {
+          "message": "Có chính sách demo giao tàu vũ trụ không?"
+        }
+      ],
+      "expected": {
+        "allowedProductIds": [],
+        "requiredProductIds": [],
+        "allowedPassageIds": [],
+        "requiredPassageIds": [],
+        "mustUseCatalogTool": false,
+        "mustUseCommerceTool": false,
+        "mustUseKnowledgeTool": true,
+        "maxBudget": null,
+        "quantity": null,
+        "minProducts": 0,
+        "expectedQuotes": []
+      }
+    }
+  ],
+  "costUsd": null
+}

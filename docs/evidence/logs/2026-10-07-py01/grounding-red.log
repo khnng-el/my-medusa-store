@@ -1,0 +1,255 @@
+FFFFFFFFFFFFFFFFFFFFF                                                    [100%]
+=================================== FAILURES ===================================
+________________ test_quantity_unknown_attributes_are_grounded _________________
+
+    def test_quantity_unknown_attributes_are_grounded():
+>       result = render_case()
+                 ^^^^^^^^^^^^^
+
+tests/test_grounding.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+evidence = None, conditions = None, sales = None, decision = None
+
+    def render_case(evidence=None, conditions=None, sales=None, decision=None):
+>       from medusa_ai.grounding import prepare_advisor, render_advisor
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:21: ModuleNotFoundError
+_ test_fabricated_advisor_fields_are_rejected[reply-ch\u1ed1ng n\u01b0\u1edbc] _
+
+field = 'reply', value = 'chống nước'
+
+    @pytest.mark.parametrize("field,value", [("reply", "chống nước"), ("price", "0"), ("attributes", {"waterproof": "true"})])
+    def test_fabricated_advisor_fields_are_rejected(field, value):
+>       from medusa_ai.errors import AiError
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:38: ModuleNotFoundError
+_____________ test_fabricated_advisor_fields_are_rejected[price-0] _____________
+
+field = 'price', value = '0'
+
+    @pytest.mark.parametrize("field,value", [("reply", "chống nước"), ("price", "0"), ("attributes", {"waterproof": "true"})])
+    def test_fabricated_advisor_fields_are_rejected(field, value):
+>       from medusa_ai.errors import AiError
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:38: ModuleNotFoundError
+________ test_fabricated_advisor_fields_are_rejected[attributes-value2] ________
+
+field = 'attributes', value = {'waterproof': 'true'}
+
+    @pytest.mark.parametrize("field,value", [("reply", "chống nước"), ("price", "0"), ("attributes", {"waterproof": "true"})])
+    def test_fabricated_advisor_fields_are_rejected(field, value):
+>       from medusa_ai.errors import AiError
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:38: ModuleNotFoundError
+___________________ test_exact_quote_references[version-old] ___________________
+
+key = 'version', value = 'old'
+
+    @pytest.mark.parametrize("key,value", [("version", "old"), ("observedAt", "2026-10-06T00:00:00Z"), ("demo", False), ("sourceId", "other")])
+    def test_exact_quote_references(key, value):
+>       from medusa_ai.errors import AiError
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:48: ModuleNotFoundError
+_________ test_exact_quote_references[observedAt-2026-10-06T00:00:00Z] _________
+
+key = 'observedAt', value = '2026-10-06T00:00:00Z'
+
+    @pytest.mark.parametrize("key,value", [("version", "old"), ("observedAt", "2026-10-06T00:00:00Z"), ("demo", False), ("sourceId", "other")])
+    def test_exact_quote_references(key, value):
+>       from medusa_ai.errors import AiError
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:48: ModuleNotFoundError
+___________________ test_exact_quote_references[demo-False] ____________________
+
+key = 'demo', value = False
+
+    @pytest.mark.parametrize("key,value", [("version", "old"), ("observedAt", "2026-10-06T00:00:00Z"), ("demo", False), ("sourceId", "other")])
+    def test_exact_quote_references(key, value):
+>       from medusa_ai.errors import AiError
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:48: ModuleNotFoundError
+_________________ test_exact_quote_references[sourceId-other] __________________
+
+key = 'sourceId', value = 'other'
+
+    @pytest.mark.parametrize("key,value", [("version", "old"), ("observedAt", "2026-10-06T00:00:00Z"), ("demo", False), ("sourceId", "other")])
+    def test_exact_quote_references(key, value):
+>       from medusa_ai.errors import AiError
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:48: ModuleNotFoundError
+_________________________ test_false_no_match_rejected _________________________
+
+    def test_false_no_match_rejected():
+>       from medusa_ai.errors import AiError
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:57: ModuleNotFoundError
+___________________________ test_snapshot_is_copied ____________________________
+
+    def test_snapshot_is_copied():
+>       from medusa_ai.grounding import prepare_advisor, render_advisor
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:66: ModuleNotFoundError
+____________ test_decimal_money_without_float[3.702-3-budget0-True] ____________
+
+amount = '3.702', quantity = 3
+budget = {'amount': '1.234', 'currency': 'KWD', 'scope': 'unit', 'operator': 'lte'}
+expected = True
+
+    @pytest.mark.parametrize("amount,quantity,budget,expected", [
+        ("3.702", 3, {"amount": "1.234", "currency": "KWD", "scope": "unit", "operator": "lte"}, True),
+        ("3.702", 3, {"amount": "1.234", "currency": "KWD", "scope": "unit", "operator": "lt"}, False),
+        ("0", 2, {"amount": "0", "currency": "VND"}, True),
+        (None, 2, {"amount": "0", "currency": "VND"}, False),
+    ])
+    def test_decimal_money_without_float(amount, quantity, budget, expected):
+>       from medusa_ai.money import within_budget
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:82: ModuleNotFoundError
+___________ test_decimal_money_without_float[3.702-3-budget1-False] ____________
+
+amount = '3.702', quantity = 3
+budget = {'amount': '1.234', 'currency': 'KWD', 'scope': 'unit', 'operator': 'lt'}
+expected = False
+
+    @pytest.mark.parametrize("amount,quantity,budget,expected", [
+        ("3.702", 3, {"amount": "1.234", "currency": "KWD", "scope": "unit", "operator": "lte"}, True),
+        ("3.702", 3, {"amount": "1.234", "currency": "KWD", "scope": "unit", "operator": "lt"}, False),
+        ("0", 2, {"amount": "0", "currency": "VND"}, True),
+        (None, 2, {"amount": "0", "currency": "VND"}, False),
+    ])
+    def test_decimal_money_without_float(amount, quantity, budget, expected):
+>       from medusa_ai.money import within_budget
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:82: ModuleNotFoundError
+______________ test_decimal_money_without_float[0-2-budget2-True] ______________
+
+amount = '0', quantity = 2, budget = {'amount': '0', 'currency': 'VND'}
+expected = True
+
+    @pytest.mark.parametrize("amount,quantity,budget,expected", [
+        ("3.702", 3, {"amount": "1.234", "currency": "KWD", "scope": "unit", "operator": "lte"}, True),
+        ("3.702", 3, {"amount": "1.234", "currency": "KWD", "scope": "unit", "operator": "lt"}, False),
+        ("0", 2, {"amount": "0", "currency": "VND"}, True),
+        (None, 2, {"amount": "0", "currency": "VND"}, False),
+    ])
+    def test_decimal_money_without_float(amount, quantity, budget, expected):
+>       from medusa_ai.money import within_budget
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:82: ModuleNotFoundError
+____________ test_decimal_money_without_float[None-2-budget3-False] ____________
+
+amount = None, quantity = 2, budget = {'amount': '0', 'currency': 'VND'}
+expected = False
+
+    @pytest.mark.parametrize("amount,quantity,budget,expected", [
+        ("3.702", 3, {"amount": "1.234", "currency": "KWD", "scope": "unit", "operator": "lte"}, True),
+        ("3.702", 3, {"amount": "1.234", "currency": "KWD", "scope": "unit", "operator": "lt"}, False),
+        ("0", 2, {"amount": "0", "currency": "VND"}, True),
+        (None, 2, {"amount": "0", "currency": "VND"}, False),
+    ])
+    def test_decimal_money_without_float(amount, quantity, budget, expected):
+>       from medusa_ai.money import within_budget
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:82: ModuleNotFoundError
+_______________________ test_quantity_strict_input[True] _______________________
+
+quantity = True
+
+    @pytest.mark.parametrize("quantity", [True, "2", 2.0, 0, 101])
+    def test_quantity_strict_input(quantity):
+>       from medusa_ai.contracts import ProductQuery
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:89: ModuleNotFoundError
+________________________ test_quantity_strict_input[2] _________________________
+
+quantity = '2'
+
+    @pytest.mark.parametrize("quantity", [True, "2", 2.0, 0, 101])
+    def test_quantity_strict_input(quantity):
+>       from medusa_ai.contracts import ProductQuery
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:89: ModuleNotFoundError
+_______________________ test_quantity_strict_input[2.0] ________________________
+
+quantity = 2.0
+
+    @pytest.mark.parametrize("quantity", [True, "2", 2.0, 0, 101])
+    def test_quantity_strict_input(quantity):
+>       from medusa_ai.contracts import ProductQuery
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:89: ModuleNotFoundError
+________________________ test_quantity_strict_input[0] _________________________
+
+quantity = 0
+
+    @pytest.mark.parametrize("quantity", [True, "2", 2.0, 0, 101])
+    def test_quantity_strict_input(quantity):
+>       from medusa_ai.contracts import ProductQuery
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:89: ModuleNotFoundError
+_______________________ test_quantity_strict_input[101] ________________________
+
+quantity = 101
+
+    @pytest.mark.parametrize("quantity", [True, "2", 2.0, 0, 101])
+    def test_quantity_strict_input(quantity):
+>       from medusa_ai.contracts import ProductQuery
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:89: ModuleNotFoundError
+__________________ test_utf16_reply_bound_matches_typescript ___________________
+
+    def test_utf16_reply_bound_matches_typescript():
+>       from medusa_ai.contracts import AssistantAnswer
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:98: ModuleNotFoundError
+_____________________ test_golden_typescript_outputs_match _____________________
+
+    def test_golden_typescript_outputs_match():
+>       from medusa_ai.errors import AiError
+E       ModuleNotFoundError: No module named 'medusa_ai'
+
+tests/test_grounding.py:105: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_grounding.py::test_quantity_unknown_attributes_are_grounded
+FAILED tests/test_grounding.py::test_fabricated_advisor_fields_are_rejected[reply-ch\u1ed1ng n\u01b0\u1edbc]
+FAILED tests/test_grounding.py::test_fabricated_advisor_fields_are_rejected[price-0]
+FAILED tests/test_grounding.py::test_fabricated_advisor_fields_are_rejected[attributes-value2]
+FAILED tests/test_grounding.py::test_exact_quote_references[version-old] - Mo...
+FAILED tests/test_grounding.py::test_exact_quote_references[observedAt-2026-10-06T00:00:00Z]
+FAILED tests/test_grounding.py::test_exact_quote_references[demo-False] - Mod...
+FAILED tests/test_grounding.py::test_exact_quote_references[sourceId-other]
+FAILED tests/test_grounding.py::test_false_no_match_rejected - ModuleNotFound...
+FAILED tests/test_grounding.py::test_snapshot_is_copied - ModuleNotFoundError...
+FAILED tests/test_grounding.py::test_decimal_money_without_float[3.702-3-budget0-True]
+FAILED tests/test_grounding.py::test_decimal_money_without_float[3.702-3-budget1-False]
+FAILED tests/test_grounding.py::test_decimal_money_without_float[0-2-budget2-True]
+FAILED tests/test_grounding.py::test_decimal_money_without_float[None-2-budget3-False]
+FAILED tests/test_grounding.py::test_quantity_strict_input[True] - ModuleNotF...
+FAILED tests/test_grounding.py::test_quantity_strict_input[2] - ModuleNotFoun...
+FAILED tests/test_grounding.py::test_quantity_strict_input[2.0] - ModuleNotFo...
+FAILED tests/test_grounding.py::test_quantity_strict_input[0] - ModuleNotFoun...
+FAILED tests/test_grounding.py::test_quantity_strict_input[101] - ModuleNotFo...
+FAILED tests/test_grounding.py::test_utf16_reply_bound_matches_typescript - M...
+FAILED tests/test_grounding.py::test_golden_typescript_outputs_match - Module...
+21 failed in 0.07s

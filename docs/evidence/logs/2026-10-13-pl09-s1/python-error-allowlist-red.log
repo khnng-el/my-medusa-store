@@ -1,0 +1,28 @@
+.....................F                                                   [100%]
+=================================== FAILURES ===================================
+___________ test_unknown_ai_error_code_cannot_bypass_stage_allowlist ___________
+
+    async def test_unknown_ai_error_code_cannot_bypass_stage_allowlist():
+        payloads = []
+        observer = Observability(TelemetryConfig("http://127.0.0.1:13090", "p", "s"),
+            transport=httpx.MockTransport(lambda r: (payloads.append(json.loads(r.content)) or httpx.Response(200, json={}))))
+        trace = observer.start("generated-server-correlation")
+        error = AiError("configuration")
+        error.code = "private-user@example.test/provider-key"  # intentionally malformed port error
+        with pytest.raises(AiError):
+            with trace.stage("product"):
+                raise error
+        trace.finish(error=error)
+        await observer.aclose()
+>       assert "private-user" not in json.dumps(payloads)
+E       assert 'private-user' not in '[{"resource...: 2}}]}]}]}]'
+E         
+E         'private-user' is contained here:
+E           gValue": "private-user@example.test/provider-key"}}, {"key": "langfuse.observation.metadata.errorGroup", "value": {"stringValue": "runtime"}}, {"key": "langfuse.observation.type", "value": {"stringValue": "span"}}], "status": {"code": 2}}, {"traceId": "919df2cf014878ba3b5aa9470b3f7cd3", "spanId": "125cb94a0f3a862e", "parentSpanId": "4a6b82cd54e40e7a", "name": "python.turn", "kind": 1, "startTimeUnixNano": "1791878337413904000", "endTimeUnixNano": "1791878337413933000", "attributes": [{"key": "langfuse.observation.metadata.stage", "value": {"stringVa...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/test_observability.py:257: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_observability.py::test_unknown_ai_error_code_cannot_bypass_stage_allowlist
+1 failed, 21 passed in 0.27s

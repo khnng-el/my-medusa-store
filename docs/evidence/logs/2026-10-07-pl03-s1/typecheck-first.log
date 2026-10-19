@@ -1,0 +1,4 @@
+src/lib/ai/knowledge/ingest.ts(23,102): error TS2339: Property 'passage' does not exist on type 'never'.
+src/lib/ai/knowledge/ingest.ts(26,80): error TS2339: Property 'pointId' does not exist on type 'never'.
+src/lib/ai/knowledge/ingest.ts(26,128): error TS2339: Property 'payload' does not exist on type 'never'.
+src/lib/ai/knowledge/manifest.ts(49,19): error TS2345: Argument of type '{ pointId: string; passage: { sourceId: string; version: string; passageId: string; text: string; demo: boolean; }; payload: { kind: "passage"; generation: string; scope: { salesChannelId: string; locale: "vi"; }; documentId: string; chunkIndex: number; passage: { sourceId: string; version: string; passageId: string...' is not assignable to parameter of type 'never'.

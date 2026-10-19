@@ -1,0 +1,6 @@
+{
+  "checkedFiles": 164,
+  "literalOrCredentialShapeMatches": [],
+  "screenshots": "reviewed authenticated metadata pages; no password/API-key form captured",
+  "scope": "generated current credentials + key/JWT shapes; not universal secret detector"
+}

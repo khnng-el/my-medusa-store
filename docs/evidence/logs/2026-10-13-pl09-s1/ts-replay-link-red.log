@@ -1,0 +1,29 @@
+FAIL src/lib/ai/__tests__/observability.unit.spec.ts
+  ✓ defaults off and rejects cloud or credential-bearing endpoints (1 ms)
+  ✓ exports one safe Medusa hierarchy with correlation and no arbitrary payload (1 ms)
+  ✓ bounds exporter rejection and overflow without surfacing errors (2 ms)
+  ✓ reports metric count/window and nullable zero-sample percentiles
+  ✓ drains an uncooperative fetch within the timeout and never retries (12 ms)
+  ✓ exports a final span enqueued while the idle worker promise is settling (1 ms)
+  ✕ links committed replay to its previous server trace without duplicating dispatch
+
+  ● links committed replay to its previous server trace without duplicating dispatch
+
+    TypeError: replay.link is not a function
+
+      89 |   })
+      90 |   const replay = observer.start("fresh-server-id")
+    > 91 |   replay.link("previous-server-id")
+         |          ^
+      92 |   replay.event("replay", { replayed: true })
+      93 |   replay.finish({ modelCalls: 0, toolCalls: 0, retries: 0 })
+      94 |   await observer.drain()
+
+      at Object.link (src/lib/ai/__tests__/observability.unit.spec.ts:91:10)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 6 passed, 7 total
+Snapshots:   0 total
+Time:        0.221 s, estimated 1 s
+Ran all test suites matching /src\/lib\/ai\/__tests__\/observability.unit.spec.ts/i.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

@@ -1,0 +1,15 @@
+# PL10-S1 T9 receipt (15/10/2026)
+
+Namespace pl10s1t41017, stack running (scripted provider overlay). Drill: infra/staging/fault-drill.py (services | autorestart | midturn | data | rotate); sidecar supervisor infra/staging/sidecar.sh. Files in t9/: services-3.json, autorestart.json, midturn.json, data.json, rotate.json plus the RED runs kept (services-RED-*, services-2-RED-*, midturn-RED-*).
+
+Findings that changed the design (RED first):
+1. `docker kill` is a manual stop: restart policy `unless-stopped` does NOT bring killed containers back (all 5 stayed exited). Drills now kill, then the operator starts.
+2. Sidecar network namespace goes stale when the backend container restarts: ai-service got 502 "network" forever (services-2 RED). Fix: sidecar.sh exits after ~10 s of backend loopback failures so the restart policy re-attaches. Re-run: backend killed -> working turn 12.7 s after `docker start`.
+3. Drill defects of mine: reused revision 0 (409 SESSION_REVISION_CONFLICT) and killed services without restarting them (midturn/data); fixed and rerun, old outputs kept.
+
+Results (services-3.json): ai-service down -> 502 network (safe), working 2.3 s after start; backend down -> gateway cannot serve, recovers 12.7 s; Redis down -> session/turn 503 fail closed, 0.5 s; Qdrant down -> turns unaffected (bm25) ; Postgres down -> session creation fails, recovers within ~0.4 s of start; old session usable after all restarts (200).
+Mid-turn backend kill (midturn.json): client 502; the request row stays `dispatching`; retries of the same requestId -> 409 TURN_IN_FLIGHT, then 410 TURN_EXPIRED; reconciled to `ambiguous`; no `committed` row for it (no double commit). The interrupted turn is not re-run automatically; the user must send a new request. One stale `dispatching` row from the aborted first attempt remains (same requestId).
+Persistence (data.json): after SIGKILL of Postgres/Redis/Qdrant and after compose down + up (volumes kept): products 3, committed turns kept, Qdrant probe point (id 1, payload marker) and Redis key (appendonly) intact; the Qdrant collection also survived the earlier aborted run. Turns work afterwards; old session usable.
+Rotation (rotate.json): before: python 422/tools 422 (token accepted, body rejected). Drift (backend new tool token, Python old) -> turn fails closed (502 network). After rotating both tokens and recreating both sides: old tokens 401, new tokens 422, turns OK. State env updated in the state dir (old copy staging.env.pre-rotation); token values never printed or stored in repo (grep clean).
+
+Gaps: (1) Automatic restart on crash is not demonstrated: the SIGTERM-from-inside probe restarted only redis (ai-service count unchanged, backend/qdrant/postgres did not exit); inconclusive, treat as unproven. (2) Backend-down recovery needs the sidecar to notice (~10 s + restart backoff). (3) With Postgres down, requests can hang until the 60 s gateway timeout; not measured separately (client timeout 15 s). (4) Only `docker kill` crashes on one host; no disk-full, network partition, or multi-host restore. (5) ambiguous turns accumulate (91+) from earlier T7/T8 drills in this disposable DB.

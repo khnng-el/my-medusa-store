@@ -1,0 +1,24 @@
+.............................................F.......................... [ 58%]
+....................................................                     [100%]
+=================================== FAILURES ===================================
+_____________ test_invalid_transport_body_is_fail_closed[not-json] _____________
+
+content = b'not-json'
+
+    @pytest.mark.parametrize("content", [b"x" * 131073, b"not-json", b'{"version":"ai-tool-v1","sequence":1,"traceId":"wrong","items":[]}'])
+    async def test_invalid_transport_body_is_fail_closed(content):
+        from medusa_ai.bridge_contracts import BridgeRequest
+        from medusa_ai.medusa_tools import MedusaTools
+        data = BridgeRequest.model_validate(envelope())
+        tools = MedusaTools("http://127.0.0.1:9000", TOKEN, data, transport=httpx.MockTransport(lambda _: httpx.Response(200, content=content)))
+        try:
+>           with pytest.raises(AiError, match="invalid_response"):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: Regex pattern did not match.
+E             Expected regex: 'invalid_response'
+E             Actual message: 'AI request failed: invalid_output'
+
+tests/test_bridge.py:212: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_bridge.py::test_invalid_transport_body_is_fail_closed[not-json]
+1 failed, 123 passed in 0.56s

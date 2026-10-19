@@ -1,0 +1,31 @@
+Resolved 72 packages in 1.94s
+   Building medusa-ai-service @ file:///Users/ngockhanh/Documents/my-medusa-store/apps/ai-service
+      Built medusa-ai-service @ file:///Users/ngockhanh/Documents/my-medusa-store/apps/ai-service
+Downloading sympy (6.0MiB)
+Downloading numpy (4.9MiB)
+Downloading onnxruntime (16.4MiB)
+Downloading hf-xet (3.4MiB)
+Downloading tokenizers (2.8MiB)
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded numpy
+ Downloaded sympy
+ Downloaded onnxruntime
+Prepared 15 packages in 1.68s
+Uninstalled 1 package in 0.87ms
+Installed 15 packages in 50ms
+ + coloredlogs==15.0.1
+ + filelock==4.0.12
+ + flatbuffers==25.12.19
+ + fsspec==2026.9.0
+ + hf-xet==1.7.0
+ + huggingface-hub==1.33.0
+ + humanfriendly==10.0
+ ~ medusa-ai-service==0.1.0 (from file:///Users/ngockhanh/Documents/my-medusa-store/apps/ai-service)
+ + mpmath==1.3.0
+ + numpy==2.3.4
+ + onnxruntime==1.23.2
+ + protobuf==7.36.2
+ + sympy==1.14.0
+ + tokenizers==0.22.1
+ + tqdm==4.70.1

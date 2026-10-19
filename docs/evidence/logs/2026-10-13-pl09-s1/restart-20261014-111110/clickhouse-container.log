@@ -1,0 +1,10 @@
+/entrypoint.sh: create new user 'clickhouse' instead 'default'
+
+STDERR
+Processing configuration file '/etc/clickhouse-server/config.xml'.
+Merging configuration file '/etc/clickhouse-server/config.d/docker_related_config.xml'.
+Logging trace to /var/log/clickhouse-server/clickhouse-server.log
+Logging errors to /var/log/clickhouse-server/clickhouse-server.err.log
+Code: 464. DB::Exception: The ELF '/usr/bin/clickhouse' is truncated (section header points after end of file). (CANNOT_PARSE_ELF), Stack trace (when copying this message, always include the lines below):
+
+ (version 25.3.6.56 (official build))

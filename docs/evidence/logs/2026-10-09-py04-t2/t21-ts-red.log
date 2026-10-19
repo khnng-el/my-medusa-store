@@ -1,0 +1,65 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- python-checkpoint
+
+FAIL src/lib/ai/__tests__/python-checkpoint.unit.spec.ts
+  ● checkpoint authority transport › canonicalizes Vietnamese exactly and omits only chat trace from input identity
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      4 |
+      5 | const helper = () => {
+    > 6 |   expect(existsSync(resolve(__dirname, "../python-bridge/checkpoint.ts"))).toBe(true)
+        |                                                                            ^
+      7 |   return require("../python-bridge/checkpoint")
+      8 | }
+      9 | const key = "a".repeat(32)
+
+      at toBe (src/lib/ai/__tests__/python-checkpoint.unit.spec.ts:6:76)
+      at Object.helper (src/lib/ai/__tests__/python-checkpoint.unit.spec.ts:20:15)
+
+  ● checkpoint authority transport › rejects tampered intent, purpose, trace, scope and expiry
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      4 |
+      5 | const helper = () => {
+    > 6 |   expect(existsSync(resolve(__dirname, "../python-bridge/checkpoint.ts"))).toBe(true)
+        |                                                                            ^
+      7 |   return require("../python-bridge/checkpoint")
+      8 | }
+      9 | const key = "a".repeat(32)
+
+      at toBe (src/lib/ai/__tests__/python-checkpoint.unit.spec.ts:6:76)
+      at Object.helper (src/lib/ai/__tests__/python-checkpoint.unit.spec.ts:31:15)
+
+  ● checkpoint authority transport › uses a separate deletion envelope and explicit mode configuration
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      4 |
+      5 | const helper = () => {
+    > 6 |   expect(existsSync(resolve(__dirname, "../python-bridge/checkpoint.ts"))).toBe(true)
+        |                                                                            ^
+      7 |   return require("../python-bridge/checkpoint")
+      8 | }
+      9 | const key = "a".repeat(32)
+
+      at toBe (src/lib/ai/__tests__/python-checkpoint.unit.spec.ts:6:76)
+      at Object.helper (src/lib/ai/__tests__/python-checkpoint.unit.spec.ts:40:15)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 3 total
+Snapshots:   0 total
+Time:        0.256 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

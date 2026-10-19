@@ -1,0 +1,29 @@
+....................F                                                    [100%]
+=================================== FAILURES ===================================
+____ test_enqueue_during_worker_transport_close_does_not_strand_last_trace _____
+
+    async def test_enqueue_during_worker_transport_close_does_not_strand_last_trace():
+        closing = asyncio.Event()
+        release = asyncio.Event()
+    
+        class Transport(httpx.AsyncBaseTransport):
+            async def handle_async_request(self, request):
+                return httpx.Response(200, json={})
+    
+            async def aclose(self):
+                closing.set()
+                await release.wait()
+    
+        observer = Observability(TelemetryConfig("http://127.0.0.1:13090", "p", "s"), transport=Transport())
+        observer.start("first").finish()
+        await closing.wait()
+        observer.start("second").finish()
+        release.set()
+        await observer.aclose()
+>       assert observer.counters["exported"] == 2
+E       assert 1 == 2
+
+tests/test_observability.py:241: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_observability.py::test_enqueue_during_worker_transport_close_does_not_strand_last_trace
+1 failed, 20 passed in 0.27s

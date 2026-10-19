@@ -1,0 +1,81 @@
+FF.....FF                                                                [100%]
+=================================== FAILURES ===================================
+______________ test_money_wire_is_ascii_decimal_string[1.\u0662] _______________
+
+amount = '1.٢'
+
+    @pytest.mark.parametrize("amount", ["1.٢", "1٢", "01", "1.00001", "-1", "1e3", 1.2])
+    def test_money_wire_is_ascii_decimal_string(amount):
+        from medusa_ai.contracts import Budget
+    
+>       with pytest.raises(ValidationError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValidationError
+
+tests/test_grounding.py:200: Failed
+_______________ test_money_wire_is_ascii_decimal_string[1\u0662] _______________
+
+amount = '1٢'
+
+    @pytest.mark.parametrize("amount", ["1.٢", "1٢", "01", "1.00001", "-1", "1e3", 1.2])
+    def test_money_wire_is_ascii_decimal_string(amount):
+        from medusa_ai.contracts import Budget
+    
+>       with pytest.raises(ValidationError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValidationError
+
+tests/test_grounding.py:200: Failed
+____________________ test_query_filter_strings_are_trimmed _____________________
+
+    def test_query_filter_strings_are_trimmed():
+        from medusa_ai.contracts import ProductQuery
+    
+        query = base_case()[1]
+        query["attributes"] = {"size": [" M "]}
+>       assert ProductQuery.model_validate(query).wire()["attributes"] == {"size": ["M"]}
+E       AssertionError: assert {'size': [' M ']} == {'size': ['M']}
+E         
+E         Differing items:
+E         {'size': [' M ']} != {'size': ['M']}
+E         Use -v to get more diff
+
+tests/test_grounding.py:209: AssertionError
+_ test_external_tracing_is_disabled_even_when_inherited_environment_enables_it _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x110e156d0>
+
+    async def test_external_tracing_is_disabled_even_when_inherited_environment_enables_it(monkeypatch):
+        from langsmith import get_tracing_context
+        from medusa_ai.graph import run_chat
+    
+        monkeypatch.setenv("LANGSMITH_TRACING", "true")
+        captured = []
+        def check(request):
+            captured.append(get_tracing_context().get("enabled"))
+            return response(plan("clarify"))
+        await run_chat(request_data(), make_runtime("clarify", steps=[check]))
+>       assert captured == [False]
+E       assert [None] == [False]
+E         
+E         At index 0 diff: None != False
+E         Use -v to get more diff
+
+tests/test_graph.py:366: AssertionError
+=============================== warnings summary ===============================
+tests/test_graph.py::test_external_tracing_is_disabled_even_when_inherited_environment_enables_it
+  /Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.venv/lib/python3.12/site-packages/langsmith/client.py:757: LangSmithMissingAPIKeyWarning: API key must be provided when using hosted LangSmith API
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_grounding.py::test_money_wire_is_ascii_decimal_string[1.\u0662]
+FAILED tests/test_grounding.py::test_money_wire_is_ascii_decimal_string[1\u0662]
+FAILED tests/test_grounding.py::test_query_filter_strings_are_trimmed - Asser...
+FAILED tests/test_graph.py::test_external_tracing_is_disabled_even_when_inherited_environment_enables_it
+4 failed, 5 passed, 50 deselected, 1 warning in 0.25s
+Failed to get info from https://api.smith.langchain.com: LangSmithConnectionError('Connection error caused failure to GET /info in LangSmith API. Please confirm your internet connection. ConnectionError(MaxRetryError(\'HTTPSConnectionPool(host=\\\'api.smith.langchain.com\\\', port=443): Max retries exceeded with url: /info (Caused by NameResolutionError("HTTPSConnection(host=\\\'api.smith.langchain.com\\\', port=443): Failed to resolve \\\'api.smith.langchain.com\\\' ([Errno 8] nodename nor servname provided, or not known)"))\'))\nContent-Length: None\nAPI Key: ')
+Run compression is not enabled. Please update to the latest version of LangSmith. Falling back to regular multipart ingestion.
+Failed to multipart ingest runs: Connection error caused failure to POST https://api.smith.langchain.com/runs/multipart in LangSmith API. Please confirm your internet connection. ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\'api.smith.langchain.com\', port=443): Max retries exceeded with url: /runs/multipart (Caused by NameResolutionError("HTTPSConnection(host=\'api.smith.langchain.com\', port=443): Failed to resolve \'api.smith.langchain.com\' ([Errno 8] nodename nor servname provided, or not known)"))'))
+Content-Length: 10468
+API Key: trace=01a1156d-181c-7902-a6f4-2ce7ef887c87,id=01a1156d-181c-7902-a6f4-2ce7ef887c87; trace=01a1156d-181c-7902-a6f4-2ce7ef887c87,id=01a1156d-1853-7a40-9f68-ed0fc6484e86; trace=01a1156d-181c-7902-a6f4-2ce7ef887c87,id=01a1156d-1854-70d3-b105-16c02710c63c; trace=01a1156d-181c-7902-a6f4-2ce7ef887c87,id=01a1156d-1855-7ef0-9211-edec82ec6084

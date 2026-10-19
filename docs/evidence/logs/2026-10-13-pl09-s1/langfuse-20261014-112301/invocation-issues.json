@@ -1,0 +1,15 @@
+{
+  "scope": "wrapper path/cwd invocation mistakes; no app test executed in these attempts",
+  "issues": [
+    {
+      "attempt": "preflight initially addressed non-existent timestamp folder112104; actual112000",
+      "exitCode": 2,
+      "rawOutputLocation": "conversation tool result; not reconstructed as file"
+    },
+    {
+      "attempt": "unit-red capture helper first called relative path from backend cwd",
+      "exitCode": 2,
+      "rawOutputLocation": "conversation tool result; not reconstructed as file"
+    }
+  ]
+}

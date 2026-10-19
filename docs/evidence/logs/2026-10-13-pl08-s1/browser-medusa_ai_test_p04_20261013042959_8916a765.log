@@ -1,0 +1,66 @@
+
+Running 10 tests using 1 worker
+
+  ✓   1 e2e/ai-chat.spec.ts:28:5 › assistant starts without a catalog seed in dev (620ms)
+  ✓   2 e2e/ai-chat.spec.ts:33:5 › search, follow-up, comparison, policy and current cards with escaped sources (5.2s)
+  ✓   3 e2e/ai-chat.spec.ts:53:5 › reload and delete keep a single durable history and clear pending storage (3.6s)
+  ✓   4 e2e/ai-chat.spec.ts:65:5 › lost action response recovers same request after reload without another model call (3.5s)
+  ✘   5 e2e/ai-chat.spec.ts:88:5 › slow, empty, failed retry and raw HTML remain controlled (14.0s)
+  ✘   6 e2e/ai-chat.spec.ts:114:5 › lost initial action response offers reload before another session creation (1.0m)
+  ✓   7 e2e/ai-chat.spec.ts:127:5 › customer opt-in/edit/disable/delete, reload and CAS conflict (13.2s)
+  ✓   8 e2e/ai-chat.spec.ts:160:5 › customer identity change and server expiry require explicit new session (8.8s)
+  ✓   9 e2e/ai-chat.spec.ts:177:5 › DOM, action/RSC responses and storage contain no private credentials or memory subject (4.0s)
+  ✓  10 e2e/ai-chat.spec.ts:215:5 › foreign and absent Origin cannot create sessions through server actions (3.3s)
+
+
+  1) e2e/ai-chat.spec.ts:88:5 › slow, empty, failed retry and raw HTML remain controlled ───────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeDisabled[2m([22m[2m)[22m failed
+
+    Locator:  getByLabel('Nhu cầu của bạn')
+    Expected: disabled
+    Received: enabled
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeDisabled" with timeout 5000ms[22m
+    [2m  - waiting for getByLabel('Nhu cầu của bạn')[22m
+    [2m    9 × locator resolved to <textarea rows="3" maxlength="4000" id="chat-message" placeholder="Ví dụ: tìm áo cotton size M…" class="w-full border rounded-xl p-3 text-sm disabled:bg-slate-50">lỗi thử nghiệm</textarea>[22m
+    [2m      - unexpected value "enabled"[22m
+
+
+      108 |   page.on("dialog", d => d.accept())
+      109 |   await page.getByRole("button", { name: "Bỏ lượt lỗi" }).click()
+    > 110 |   await expect(page.getByLabel("Nhu cầu của bạn")).toBeDisabled()
+          |                                                    ^
+      111 |   await page.getByRole("button", { name: "Tải lại phiên" }).click()
+      112 |   await expect(page.getByLabel("Nhu cầu của bạn")).toBeEnabled()
+      113 | })
+        at /private/tmp/medusa-pl08-s1-next-eROmx4/e2e/ai-chat.spec.ts:110:52
+
+    Error Context: ../../../Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-13-pl08-s1/browser-artifacts/ai-chat-slow-empty-failed--28cb6--raw-HTML-remain-controlled/error-context.md
+
+  2) e2e/ai-chat.spec.ts:114:5 › lost initial action response offers reload before another session creation 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('button', { name: 'Tải lại trang' })[22m
+
+
+      122 |   await expect(page.getByRole("alert").filter({ hasText: "UI_NETWORK" })).toBeVisible()
+      123 |   await page.unroute(path)
+    > 124 |   await page.getByRole("button", { name: "Tải lại trang" }).click()
+          |                                                             ^
+      125 |   await expect(page.getByRole("button", { name: "Bắt đầu trò chuyện" })).toBeVisible()
+      126 | })
+      127 | test("customer opt-in/edit/disable/delete, reload and CAS conflict", async ({ page, context }) => {
+        at /private/tmp/medusa-pl08-s1-next-eROmx4/e2e/ai-chat.spec.ts:124:61
+
+    Error Context: ../../../Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-13-pl08-s1/browser-artifacts/ai-chat-lost-initial-actio-ada75-re-another-session-creation/error-context.md
+
+  2 failed
+    e2e/ai-chat.spec.ts:88:5 › slow, empty, failed retry and raw HTML remain controlled ────────────
+    e2e/ai-chat.spec.ts:114:5 › lost initial action response offers reload before another session creation 
+  8 passed (2.6m)

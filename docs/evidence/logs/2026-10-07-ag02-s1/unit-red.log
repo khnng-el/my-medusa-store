@@ -1,0 +1,194 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- support-acceptance pipeline-runner
+
+FAIL src/lib/ai/__tests__/support-acceptance.unit.spec.ts
+  ● Support extractive claim acceptance › does not accept a fabricated day count even with a valid legacy citation
+
+    expect(received).rejects.toMatchObject()
+
+    Received promise resolved instead of rejected
+    Resolved to value: {"answer": {"citations": [{"passageId": "fixture-policy-return", "sourceId": "fixture-policy", "version": "p01-policies-v1"}], "productIds": [], "reply": "Đổi trả trong 30 ngày."}, "passages": [{"demo": true, "passageId": "fixture-policy-return", "sourceId": "fixture-policy", "text": "Chính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.", "version": "p01-policies-v1"}, {"demo": true, "passageId": "fixture-policy-refund", "sourceId": "fixture-policy", "text": "Chính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu.", "version": "p01-policies-v1"}]}
+
+      13 | describe("Support extractive claim acceptance", () => {
+      14 |   it("does not accept a fabricated day count even with a valid legacy citation", async () => {
+    > 15 |     await expect(answerPolicy("Đổi trả", ctxFor({ reply: "Đổi trả trong 30 ngày.", productIds: [], citations: [citation] })))
+         |           ^
+      16 |       .rejects.toMatchObject({ code: "invalid_output" })
+      17 |   })
+      18 |   it("renders supported source text and derives public citation without accepting free prose", async () => {
+
+      at expect (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:113:15)
+      at Object.expect (src/lib/ai/__tests__/support-acceptance.unit.spec.ts:15:11)
+
+  ● Support extractive claim acceptance › renders supported source text and derives public citation without accepting free prose
+
+    AI request failed: invalid_output
+
+       9 | export class AiError extends MedusaError {
+      10 |   constructor(public readonly code: AiErrorCode) {
+    > 11 |     super(MedusaError.Types.INVALID_DATA, `AI request failed: ${code}`)
+         |     ^
+      12 |   }
+      13 | }
+      14 |
+
+      at new AiError (src/lib/ai/errors.ts:11:5)
+      at validateChatResult (src/lib/ai/validation.ts:11:32)
+      at answerPolicy (src/lib/ai/agents/support.ts:65:36)
+      at Object.<anonymous> (src/lib/ai/__tests__/support-acceptance.unit.spec.ts:20:20)
+
+  ● Support extractive claim acceptance › keeps partial coverage explicit and does not invent missing terms
+
+    AI request failed: invalid_output
+
+       9 | export class AiError extends MedusaError {
+      10 |   constructor(public readonly code: AiErrorCode) {
+    > 11 |     super(MedusaError.Types.INVALID_DATA, `AI request failed: ${code}`)
+         |     ^
+      12 |   }
+      13 | }
+      14 |
+
+      at new AiError (src/lib/ai/errors.ts:11:5)
+      at validateChatResult (src/lib/ai/validation.ts:11:32)
+      at answerPolicy (src/lib/ai/agents/support.ts:65:36)
+      at Object.<anonymous> (src/lib/ai/__tests__/support-acceptance.unit.spec.ts:37:20)
+
+  ● Support extractive claim acceptance › can abstain despite nonempty retrieved passages instead of forcing a citation
+
+    AI request failed: invalid_output
+
+       9 | export class AiError extends MedusaError {
+      10 |   constructor(public readonly code: AiErrorCode) {
+    > 11 |     super(MedusaError.Types.INVALID_DATA, `AI request failed: ${code}`)
+         |     ^
+      12 |   }
+      13 | }
+      14 |
+
+      at new AiError (src/lib/ai/errors.ts:11:5)
+      at validateChatResult (src/lib/ai/validation.ts:11:32)
+      at answerPolicy (src/lib/ai/agents/support.ts:65:36)
+      at Object.<anonymous> (src/lib/ai/__tests__/support-acceptance.unit.spec.ts:43:20)
+
+  ● Support extractive claim acceptance › rejects conflicting source versions before final model or combined handoff
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 2
+
+      57 |     ctx.knowledge.retrieve = async () => [passage, { ...policies.passages[1], version: "old-version" }]
+      58 |     await expect(answerPolicy("Đổi trả", ctx)).rejects.toMatchObject({ code: "invalid_output" })
+    > 59 |     expect(ctx.budget.summary().modelCalls).toBe(1)
+         |                                             ^
+      60 |     await expect(retrievePolicy("Đổi trả", ctx)).rejects.toMatchObject({ code: "invalid_output" })
+      61 |   })
+      62 |   it("rejects inconsistent demo flags and malformed policy bodies at the shared boundary", () => {
+
+      at Object.toBe (src/lib/ai/__tests__/support-acceptance.unit.spec.ts:59:45)
+
+  ● Support extractive claim acceptance › rejects inconsistent demo flags and malformed policy bodies at the shared boundary
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "invalid_output"
+
+    Received function did not throw
+
+      63 |     const answer = { reply: "policy", productIds: [], citations: [citation] }
+      64 |     expect(() => validateChatResult(answer, [], [passage, { ...policies.passages[1], demo: false }], []))
+    > 65 |       .toThrow("invalid_output")
+         |        ^
+      66 |     expect(() => validateChatResult(answer, [], [{ ...passage, text: 14 } as any], [])).toThrow("invalid_output")
+      67 |   })
+      68 |   it("checks trusted adapter scope before any model call or retrieval", async () => {
+
+      at Object.toThrow (src/lib/ai/__tests__/support-acceptance.unit.spec.ts:65:8)
+
+  ● Support extractive claim acceptance › checks trusted adapter scope before any model call or retrieval
+
+    expect(received).rejects.toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "code": "configuration",
+    +   "code": "invalid_output",
+      }
+
+      69 |     const ctx = ctxFor(output())
+      70 |     ctx.knowledge = { scope: { salesChannelId: "foreign_channel", locale: "vi" }, retrieve: async () => [passage] } as any
+    > 71 |     await expect(answerPolicy("Đổi trả", ctx)).rejects.toMatchObject({ code: "configuration" })
+         |                                                        ^
+      72 |     expect(ctx.budget.summary()).toMatchObject({ modelCalls: 0, toolCalls: 0 })
+      73 |     await expect(retrievePolicy("Đổi trả", ctx)).rejects.toMatchObject({ code: "configuration" })
+      74 |   })
+
+      at Object.toMatchObject (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:218:22)
+      at Object.toMatchObject (src/lib/ai/__tests__/support-acceptance.unit.spec.ts:71:56)
+
+  ● Support extractive claim acceptance › cannot use unscoped non-demo policy evidence
+
+    expect(received).rejects.toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "code": "configuration",
+    +   "code": "invalid_output",
+      }
+
+      76 |     const ctx = ctxFor(output())
+      77 |     ctx.knowledge.retrieve = async () => [{ ...passage, demo: false }]
+    > 78 |     await expect(answerPolicy("Đổi trả", ctx)).rejects.toMatchObject({ code: "configuration" })
+         |                                                        ^
+      79 |   })
+      80 |   it("denies model channel override and instructions expanding permissions", async () => {
+      81 |     const ctx = context([toolResponse([{ ...retrieval, arguments: { ...retrieval.arguments, salesChannelId: "foreign" } }])])
+
+      at Object.toMatchObject (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:218:22)
+      at Object.toMatchObject (src/lib/ai/__tests__/support-acceptance.unit.spec.ts:78:56)
+
+  ● Support extractive claim acceptance › preserves multiple supported sources with separate exact references
+
+    AI request failed: invalid_output
+
+       9 | export class AiError extends MedusaError {
+      10 |   constructor(public readonly code: AiErrorCode) {
+    > 11 |     super(MedusaError.Types.INVALID_DATA, `AI request failed: ${code}`)
+         |     ^
+      12 |   }
+      13 | }
+      14 |
+
+      at new AiError (src/lib/ai/errors.ts:11:5)
+      at validateChatResult (src/lib/ai/validation.ts:11:32)
+      at answerPolicy (src/lib/ai/agents/support.ts:65:36)
+      at Object.<anonymous> (src/lib/ai/__tests__/support-acceptance.unit.spec.ts:93:20)
+
+FAIL src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+  ● pipeline integration runner safety › selects only a registered foundation suite with a bounded default
+
+    AI_TEST_MODE_INVALID
+
+      10 |   const args = rawArgs[0] === "--" ? rawArgs.slice(1) : rawArgs
+      11 |   const mode = args[0] ?? "foundation"
+    > 12 |   if (args.length > 1 || !Object.hasOwn(SUITES, mode)) { throw new Error("AI_TEST_MODE_INVALID") }
+         |                                                                ^
+      13 |   return SUITES[mode]
+      14 | }
+      15 |
+
+      at selectPipelineSuite (integration-tests/ai-pipeline-safety.cjs:12:64)
+      at Object.selectPipelineSuite (src/lib/ai/__tests__/pipeline-runner.unit.spec.ts:19:12)
+
+Test Suites: 2 failed, 2 total
+Tests:       10 failed, 38 passed, 48 total
+Snapshots:   0 total
+Time:        1.128 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

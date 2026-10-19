@@ -1,0 +1,68 @@
+{
+  "level": "scripted-provider-real-graph-metadata-trace-audit",
+  "files": [
+    {
+      "file": "bridge/python-handoff-traces.jsonl",
+      "records": 8,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "memory-runtime/memory-runtime-provider-traces.jsonl",
+      "records": 18,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "memory-runtime/policy-graph-traces.jsonl",
+      "records": 5,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "native/checkpoint-provider-traces.jsonl",
+      "records": 35,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "native/policy-graph-traces.jsonl",
+      "records": 12,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "policy/policy-graph-traces.jsonl",
+      "records": 7,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "policy/provider-http-traces.jsonl",
+      "records": 18,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "public-security/public-turn-traces-medusa_ai_test_p04_20261012032920_c2b7c47d.jsonl",
+      "records": 11,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "public-security/public-turn-traces-medusa_ai_test_p04_20261012033202_727641e9.jsonl",
+      "records": 11,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "public-security/public-turn-traces-medusa_ai_test_p04_20261012033311_83ab731a.jsonl",
+      "records": 17,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "public-security/public-turn-traces-medusa_ai_test_p04_20261012033626_5721ed3f.jsonl",
+      "records": 17,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "reservation-runtime/reservation-traces-medusa_ai_test_p04_20261012033742_0fe0c267.jsonl",
+      "records": 8,
+      "metadataAllowlist": true
+    }
+  ],
+  "records": 167,
+  "noRawUserSourceAuthMemoryPayload": true,
+  "liveModelRobustness": false
+}

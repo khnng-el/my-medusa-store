@@ -1,0 +1,182 @@
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings
+(node:36396) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ngockhanh/Documents/my-medusa-store/apps/storefront/src/lib/ai-ui/session.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ngockhanh/Documents/my-medusa-store/apps/storefront/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✖ encrypted cookie survives reload but binds identity and sales (3.65275ms)
+✖ cookie fails closed on tamper, key rotation, expiry and oversized input (0.147625ms)
+✖ exact Origin rejects absent, foreign and configured credentials (0.091958ms)
+✖ session projection never serializes capability or graph authority (1.120542ms)
+✖ preference projection only returns allowlisted values and lifecycle (0.170042ms)
+✖ reload preserves the exact retry body and rejects other-session or extra fields (0.122ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 88.972333
+
+✖ failing tests:
+
+test at tests/ai-ui.test.mjs:10:1
+✖ encrypted cookie survives reload but binds identity and sales (3.65275ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(cookie.length > 100)
+  
+      at TestContext.<anonymous> (file:///Users/ngockhanh/Documents/my-medusa-store/apps/storefront/tests/ai-ui.test.mjs:12:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/ai-ui.test.mjs:18:1
+✖ cookie fails closed on tamper, key rotation, expiry and oversized input (0.147625ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/ngockhanh/Documents/my-medusa-store/apps/storefront/tests/ai-ui.test.mjs:24:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/ai-ui.test.mjs:26:1
+✖ exact Origin rejects absent, foreign and configured credentials (0.091958ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/ngockhanh/Documents/my-medusa-store/apps/storefront/tests/ai-ui.test.mjs:29:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/ai-ui.test.mjs:34:1
+✖ session projection never serializes capability or graph authority (1.120542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + null
+  - {
+  -   expiresAt: 200000,
+  -   history: [
+  -     {
+  -       content: 'hello',
+  -       role: 'user'
+  -     }
+  -   ],
+  -   marker: 'aic_test',
+  -   revision: 2
+  - }
+  
+      at TestContext.<anonymous> (file:///Users/ngockhanh/Documents/my-medusa-store/apps/storefront/tests/ai-ui.test.mjs:38:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: { marker: 'aic_test', revision: 2, expiresAt: 200000, history: [ [Object] ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/ai-ui.test.mjs:41:1
+✖ preference projection only returns allowlisted values and lifecycle (0.170042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + null
+  - {
+  -   enabled: true,
+  -   expiresAt: 200000,
+  -   preferences: {
+  -     budget: {
+  -       amount: '300000',
+  -       currency: 'VND'
+  -     },
+  -     colors: [
+  -       'blue'
+  -     ],
+  -     sizes: [
+  -       'M'
+  -     ]
+  -   },
+  -   revision: 3
+  - }
+  
+      at TestContext.<anonymous> (file:///Users/ngockhanh/Documents/my-medusa-store/apps/storefront/tests/ai-ui.test.mjs:45:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: { revision: 3, enabled: true, expiresAt: 200000, preferences: { sizes: [Array], colors: [Array], budget: [Object] } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/ai-ui.test.mjs:50:1
+✖ reload preserves the exact retry body and rejects other-session or extra fields (0.122ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + null
+  - {
+  -   expectedRevision: 2,
+  -   marker: 'aic_test',
+  -   message: 'hello',
+  -   requestId: 'req_once'
+  - }
+  
+      at TestContext.<anonymous> (file:///Users/ngockhanh/Documents/my-medusa-store/apps/storefront/tests/ai-ui.test.mjs:52:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: { marker: 'aic_test', requestId: 'req_once', expectedRevision: 2, message: 'hello' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,207 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/medusa_ai/api.py:1:1
+   |
+ 1 | / import asyncio
+ 2 | | import hmac
+ 3 | | import os
+ 4 | | from collections.abc import Callable
+ 5 | |
+ 6 | | from fastapi import FastAPI, Request
+ 7 | | from fastapi.responses import JSONResponse
+ 8 | |
+ 9 | | from .contracts import ChatRequest
+10 | | from .bridge_contracts import BridgeRequest, ReplayGuard
+11 | | from .errors import AiError, ErrorCode
+12 | | from .graph import run_chat
+13 | | from .grounding import parse
+14 | | from .runtime import BudgetConfig, BudgetController, RunContext, parse_json
+   | |___________________________________________________________________________^
+15 |
+16 |   RuntimeFactory = Callable[[], RunContext]
+   |
+help: Organize imports
+   |
+8  |
+9  + from .bridge_contracts import BridgeRequest, ReplayGuard
+10 | from .contracts import ChatRequest
+   - from .bridge_contracts import BridgeRequest, ReplayGuard
+11 | from .errors import AiError, ErrorCode
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/medusa_ai/handoff.py:1:1
+   |
+ 1 | / from typing import Annotated, Any, Literal, Self
+ 2 | | from uuid import uuid4
+ 3 | |
+ 4 | | from pydantic import Field, model_validator
+ 5 | |
+ 6 | | from .contracts import (
+ 7 | |     ChatRequest, CoordinatorPlan, Id, PolicyPassage, ProductFact, Role, SalesContext,
+ 8 | |     VariantQuote, WireModel, unique,
+ 9 | | )
+10 | | from .errors import AiError, ErrorCode
+11 | | from .grounding import parse
+12 | | from .prompts import PROMPT_VERSIONS
+13 | | from .runtime import RunContext
+   | |_______________________________^
+help: Organize imports
+   |
+6  | from .contracts import (
+   -     ChatRequest, CoordinatorPlan, Id, PolicyPassage, ProductFact, Role, SalesContext,
+   -     VariantQuote, WireModel, unique,
+7  +     ChatRequest,
+8  +     CoordinatorPlan,
+9  +     Id,
+10 +     PolicyPassage,
+11 +     ProductFact,
+12 +     Role,
+13 +     SalesContext,
+14 +     VariantQuote,
+15 +     WireModel,
+16 +     unique,
+17 | )
+   |
+
+F401 [*] `.contracts.CoordinatorPlan` imported but unused
+  --> src/medusa_ai/runtime.py:10:24
+   |
+ 8 | from pydantic import Field
+ 9 |
+10 | from .contracts import CoordinatorPlan, ModelResponse, Role, Usage, WireModel, utf16_length
+   |                        ^^^^^^^^^^^^^^^
+11 | from .errors import AiError
+12 | from .grounding import parse
+   |
+help: Remove unused import: `.contracts.CoordinatorPlan`
+   |
+9  |
+   - from .contracts import CoordinatorPlan, ModelResponse, Role, Usage, WireModel, utf16_length
+10 + from .contracts import ModelResponse, Role, Usage, WireModel, utf16_length
+11 | from .errors import AiError
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_bridge.py:57:5
+   |
+55 |   @pytest.mark.parametrize("url", ["http://evil.test", "http://localhost:9000/path", "https://user:pass@example.com", "https://example…
+56 |   def test_fixed_tool_url_rejects_unsafe_configuration(url):
+57 | /     from medusa_ai.medusa_tools import MedusaTools
+58 | |     from medusa_ai.bridge_contracts import BridgeRequest
+   | |________________________________________________________^
+59 |       with pytest.raises(AiError, match="configuration"):
+60 |           MedusaTools(url, TOKEN, BridgeRequest.model_validate(envelope()))
+   |
+help: Organize imports
+   |
+56 | def test_fixed_tool_url_rejects_unsafe_configuration(url):
+57 +     from medusa_ai.bridge_contracts import BridgeRequest
+58 |     from medusa_ai.medusa_tools import MedusaTools
+   -     from medusa_ai.bridge_contracts import BridgeRequest
+59 |     with pytest.raises(AiError, match="configuration"):
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_bridge.py:64:5
+   |
+63 |   async def test_tools_refuse_changed_sales_before_network():
+64 | /     from medusa_ai.medusa_tools import MedusaTools
+65 | |     from medusa_ai.bridge_contracts import BridgeRequest
+66 | |     from medusa_ai.contracts import SalesContext
+   | |________________________________________________^
+67 |       tools = MedusaTools("http://127.0.0.1:9000", TOKEN, BridgeRequest.model_validate(envelope()))
+68 |       try:
+   |
+help: Organize imports
+   |
+63 | async def test_tools_refuse_changed_sales_before_network():
+   -     from medusa_ai.medusa_tools import MedusaTools
+64 |     from medusa_ai.bridge_contracts import BridgeRequest
+65 |     from medusa_ai.contracts import SalesContext
+66 +     from medusa_ai.medusa_tools import MedusaTools
+67 |     tools = MedusaTools("http://127.0.0.1:9000", TOKEN, BridgeRequest.model_validate(envelope()))
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_bridge.py:79:5
+   |
+77 |       (200, {"version": "ai-tool-v1", "traceId": "trace_demo", "sequence": 1, "items": [{"bad": "data"}]}, "invalid_response")])
+78 |   async def test_tools_validate_response_and_safe_errors(status, body, code):
+79 | /     from medusa_ai.medusa_tools import MedusaTools
+80 | |     from medusa_ai.bridge_contracts import BridgeRequest
+   | |________________________________________________________^
+81 |       data = BridgeRequest.model_validate(envelope())
+82 |       tools = MedusaTools("http://127.0.0.1:9000", TOKEN, data,
+   |
+help: Organize imports
+   |
+78 | async def test_tools_validate_response_and_safe_errors(status, body, code):
+79 +     from medusa_ai.bridge_contracts import BridgeRequest
+80 |     from medusa_ai.medusa_tools import MedusaTools
+   -     from medusa_ai.bridge_contracts import BridgeRequest
+81 |     data = BridgeRequest.model_validate(envelope())
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_bridge.py:92:5
+   |
+91 |   async def test_tools_send_no_capability_sales_or_url_and_parse_empty_result():
+92 | /     from medusa_ai.medusa_tools import MedusaTools
+93 | |     from medusa_ai.bridge_contracts import BridgeRequest
+94 | |     import json
+   | |_______________^
+95 |       data = BridgeRequest.model_validate(envelope())
+96 |       calls = []
+   |
+help: Organize imports
+   |
+91 | async def test_tools_send_no_capability_sales_or_url_and_parse_empty_result():
+   -     from medusa_ai.medusa_tools import MedusaTools
+   -     from medusa_ai.bridge_contracts import BridgeRequest
+92 |     import json
+93 +
+94 +     from medusa_ai.bridge_contracts import BridgeRequest
+95 +     from medusa_ai.medusa_tools import MedusaTools
+96 |     data = BridgeRequest.model_validate(envelope())
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_handoff.py:64:5
+   |
+63 |   def test_handoff_quote_must_have_parent_fact_and_matching_quantity():
+64 | /     from medusa_ai.handoff import create_handoff
+65 | |     from medusa_ai.contracts import VariantQuote
+   | |________________________________________________^
+66 |       _, plan, request, context = boundary()
+67 |       quote = VariantQuote(product_id="foreign", variant_id="v_foreign", amount="100", currency=request.sales.currency,
+   |
+help: Organize imports
+   |
+63 | def test_handoff_quote_must_have_parent_fact_and_matching_quantity():
+64 +     from medusa_ai.contracts import VariantQuote
+65 |     from medusa_ai.handoff import create_handoff
+   -     from medusa_ai.contracts import VariantQuote
+66 |     _, plan, request, context = boundary()
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_handoff.py:75:5
+   |
+74 |   def test_handoff_rejects_conflicting_versions_and_duplicate_facts():
+75 | /     from medusa_ai.handoff import create_handoff
+76 | |     from medusa_ai.contracts import ProductFact
+   | |_______________________________________________^
+77 |       _, plan, request, context = boundary()
+78 |       fact = ProductFact(product_id="p1", variant_ids=["v1"], title="Ao", attributes={},
+   |
+help: Organize imports
+   |
+74 | def test_handoff_rejects_conflicting_versions_and_duplicate_facts():
+75 +     from medusa_ai.contracts import ProductFact
+76 |     from medusa_ai.handoff import create_handoff
+   -     from medusa_ai.contracts import ProductFact
+77 |     _, plan, request, context = boundary()
+   |
+
+Found 9 errors.
+[*] 9 fixable with the `--fix` option.

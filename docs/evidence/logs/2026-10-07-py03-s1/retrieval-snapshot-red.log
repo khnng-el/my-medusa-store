@@ -1,0 +1,27 @@
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests/test_retrieval.py ___________________
+ImportError while importing test module '/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/tests/test_retrieval.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/private/tmp/medusa-ai-python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_retrieval.py:7: in <module>
+    from medusa_ai.retrieval import Bm25Index, normalize_vietnamese, policy_tokens
+E   ModuleNotFoundError: No module named 'medusa_ai.retrieval'
+________________ ERROR collecting tests/test_policy_snapshot.py ________________
+ImportError while importing test module '/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/tests/test_policy_snapshot.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/private/tmp/medusa-ai-python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_policy_snapshot.py:7: in <module>
+    from medusa_ai.policy_snapshot import PolicyRegistry
+E   ModuleNotFoundError: No module named 'medusa_ai.policy_snapshot'
+=========================== short test summary info ============================
+ERROR tests/test_retrieval.py
+ERROR tests/test_policy_snapshot.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+2 errors in 0.07s

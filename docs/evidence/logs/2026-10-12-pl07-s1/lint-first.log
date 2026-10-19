@@ -1,0 +1,21 @@
+
+> @dtc/backend@0.0.1 lint /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> medusa lint
+
+Error: EPERM: operation not permitted, open '/Users/ngockhanh/.config/medusa/config.json.2151715860'
+    at Object.openSync (node:fs:622:18)
+    at writeFileSync [as sync] (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/write-file-atomic@3.0.3/node_modules/write-file-atomic/index.js:205:13)
+    at Configstore.set all [as all] (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/configstore@5.0.1/node_modules/configstore/index.js:61:20)
+    at new Configstore (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/configstore@5.0.1/node_modules/configstore/index.js:25:13)
+    at Object.<anonymous> (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+cli@2.19.0_@types+node@20.19.43/node_modules/@medusajs/cli/src/util/package-manager.ts:5:16)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at node:internal/modules/cjs/loader:2003:10
+    at Object.require.extensions.<computed> [as .js] (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/ts-node@10.9.2_@swc+core@1.16.1_@swc+helpers@0.5.23__@types+node@20.19.43_typescript@5.9.3/node_modules/ts-node/src/index.ts:1608:43)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12) {
+  errno: -1,
+  code: 'EPERM',
+  syscall: 'open',
+  path: '/Users/ngockhanh/.config/medusa/config.json.2151715860'
+}
+ ELIFECYCLE  Command failed with exit code 1.

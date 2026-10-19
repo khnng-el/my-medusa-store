@@ -1,0 +1,23 @@
+{
+  "markdownFiles": 80,
+  "localLinks": 728,
+  "brokenLinks": [
+    [
+      "docs/evidence/2026-10-07-AG-02-S1.md",
+      13,
+      "../../ai-evals/runs/pl04-retrieval-20261007070701412-0003b20b/error-analysis.json"
+    ],
+    [
+      "docs/evidence/2026-10-07-AG-02-S1.md",
+      17,
+      "logs/2026-10-07-ag02-s1/docs-qa.log"
+    ]
+  ],
+  "codeFilesWhitespaceChecked": 89,
+  "trailingWhitespace": []
+}
+Traceback (most recent call last):
+  File "/private/tmp/ag02-docs-qa.py", line 25, in <module>
+    assert not broken and not whitespace
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

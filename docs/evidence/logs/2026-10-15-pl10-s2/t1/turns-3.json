@@ -1,0 +1,102 @@
+{
+  "product": {
+    "session": 201,
+    "turn": 200,
+    "ms": 153,
+    "code": null,
+    "productIds": 1,
+    "citations": 0,
+    "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Ao thun cotton trang\nThuộc tính từ nguồn: size: M\nBáo giá: 320000 VND (tổng cho 2 sản phẩ",
+    "revision": 1,
+    "replayed": false,
+    "usage": {
+      "inputTokens": 12,
+      "outputTokens": 20,
+      "modelCalls": 4,
+      "toolCalls": 2,
+      "retries": 0,
+      "totalMs": 118.4182920000012,
+      "costUsd": null
+    },
+    "replay": {
+      "status": 200,
+      "replayed": true,
+      "sameReply": true
+    }
+  },
+  "policy": {
+    "session": 201,
+    "turn": 200,
+    "ms": 100,
+    "code": null,
+    "productIds": 0,
+    "citations": 1,
+    "reply": "Thông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày.",
+    "revision": 1,
+    "replayed": false,
+    "usage": {
+      "inputTokens": 9,
+      "outputTokens": 15,
+      "modelCalls": 3,
+      "toolCalls": 1,
+      "retries": 0,
+      "totalMs": 66.86183300001858,
+      "costUsd": null
+    },
+    "replay": {
+      "status": 200,
+      "replayed": true,
+      "sameReply": true
+    }
+  },
+  "combined": {
+    "session": 201,
+    "turn": 200,
+    "ms": 186,
+    "code": null,
+    "productIds": 1,
+    "citations": 1,
+    "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Ao thun cotton trang\nThuộc tính từ nguồn: size: M\nBáo giá: 320000 VND (tổng cho 2 sản phẩ",
+    "revision": 1,
+    "replayed": false,
+    "usage": {
+      "inputTokens": 12,
+      "outputTokens": 20,
+      "modelCalls": 4,
+      "toolCalls": 3,
+      "retries": 0,
+      "totalMs": 152.1161260000099,
+      "costUsd": null
+    },
+    "replay": {
+      "status": 200,
+      "replayed": true,
+      "sameReply": true
+    }
+  },
+  "clarify": {
+    "session": 201,
+    "turn": 200,
+    "ms": 45,
+    "code": null,
+    "productIds": 0,
+    "citations": 0,
+    "reply": "Bạn cần tìm sản phẩm gì?",
+    "revision": 1,
+    "replayed": false,
+    "usage": {
+      "inputTokens": 3,
+      "outputTokens": 5,
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "retries": 0,
+      "totalMs": 16.182416999981797,
+      "costUsd": null
+    },
+    "replay": {
+      "status": 200,
+      "replayed": true,
+      "sameReply": true
+    }
+  }
+}

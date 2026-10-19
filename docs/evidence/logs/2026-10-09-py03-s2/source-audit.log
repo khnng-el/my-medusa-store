@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-09-py03-s2/source-audit.py", line 27, in <module>
+    assert not any("/.cache/" in p.name or "/.venv/" in p.name or "/.env" in p.name or p.issym() for p in archive.getmembers())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,14 @@
+### the two real stacks were not touched by the drills
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true,"vectorRuntime":true},"providerValidation":"not_probed"}
+gateway /health 200
+---
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status": "ready", "checks": {"configuration": true, "policySnapshot": true, "medusaHealth": true, "vectorRuntime": true}, "providerValidation": "scripted", "mode": "scripted"}
+gateway /health 200
+### original backup still verifies
+manifest.json: OK postgres-medusa_staging.dump: OK qdrant-ai_py_knowledge_demo_staging.snapshot: OK qdrant-pl10s2_probe.snapshot: OK 
+### owned docker objects now
+   6 pl10s2src1459
+   6 pl10s2tgt154130
+/dev/disk3s5   228Gi   178Gi   9.5Gi    95%    1.8M  100M    2%   /System/Volumes/Data

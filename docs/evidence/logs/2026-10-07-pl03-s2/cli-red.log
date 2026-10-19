@@ -1,0 +1,60 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/knowledge-cli.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/knowledge-cli.unit.spec.ts
+  ● knowledge CLI explicit local demo scope › defaults to an offline semantic preview without writes or model calls
+
+    Cannot find module '../knowledge/cli' from 'src/lib/ai/__tests__/knowledge-cli.unit.spec.ts'
+
+      2 | import { resolve } from "node:path"
+      3 |
+    > 4 | const cli = () => require("../knowledge/cli")
+        |                   ^
+      5 | describe("knowledge CLI explicit local demo scope", () => {
+      6 |   it("defaults to an offline semantic preview without writes or model calls", () => {
+      7 |     expect(cli().parseKnowledgeArgs([])).toEqual({ mode: "preview", url: "http://127.0.0.1:6333", collection: "ai_knowledge_demo_policies", salesChannelId: "sc_demo" })
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:4:19)
+      at Object.cli (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:7:12)
+
+  ● knowledge CLI explicit local demo scope › parses explicit apply and GC preview separately
+
+    Cannot find module '../knowledge/cli' from 'src/lib/ai/__tests__/knowledge-cli.unit.spec.ts'
+
+      2 | import { resolve } from "node:path"
+      3 |
+    > 4 | const cli = () => require("../knowledge/cli")
+        |                   ^
+      5 | describe("knowledge CLI explicit local demo scope", () => {
+      6 |   it("defaults to an offline semantic preview without writes or model calls", () => {
+      7 |     expect(cli().parseKnowledgeArgs([])).toEqual({ mode: "preview", url: "http://127.0.0.1:6333", collection: "ai_knowledge_demo_policies", salesChannelId: "sc_demo" })
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:4:19)
+      at Object.cli (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:12:12)
+
+  ● knowledge CLI explicit local demo scope › runs the actual script in default mode with a failing network URL unused
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      25 |     const result = spawnSync(process.execPath, [require.resolve("ts-node/dist/bin.js"), "--project", "tsconfig.json", "--transpile-only",
+      26 |       "src/scripts/ai-index-knowledge.ts", "--url", "http://127.0.0.1:65534"], { cwd: resolve(__dirname, "../../../.."), encoding: "utf8", timeout: 15000 })
+    > 27 |     expect(result.status).toBe(0)
+         |                           ^
+      28 |     expect(JSON.parse(result.stdout)).toMatchObject({ mode: "dry-run", modelCalls: 0, writes: 0, embedding: { kind: "semantic" } })
+      29 |   })
+      30 | })
+
+      at Object.toBe (src/lib/ai/__tests__/knowledge-cli.unit.spec.ts:27:27)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 8 passed, 11 total
+Snapshots:   0 total
+Time:        0.692 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

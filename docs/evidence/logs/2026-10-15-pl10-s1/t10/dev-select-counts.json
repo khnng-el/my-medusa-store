@@ -1,0 +1,15 @@
+{
+  "role": "ngockhanh",
+  "readOnly": "on",
+  "database": "medusa_ai_dev_20261005_clean",
+  "catalogCounts": {
+    "product": 0,
+    "product_variant": 0,
+    "region": 0,
+    "inventory_item": 0,
+    "stock_location": 0,
+    "product_category": 0,
+    "product_collection": 0
+  },
+  "pl10DatabasesOnHostPostgres": "0"
+}

@@ -1,0 +1,6 @@
+{
+  "url": "http://127.0.0.1:13090/auth/sign-in?targetPath=%2F",
+  "text": "Sign in to your account\nEmail\nPassword (forgot password?)\nSign in\n\nNo account yet? Sign up\n\nSign in | Langfuse",
+  "links": [],
+  "loginPasswordFields": 1
+}

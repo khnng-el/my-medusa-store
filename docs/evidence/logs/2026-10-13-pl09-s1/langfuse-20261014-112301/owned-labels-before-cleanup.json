@@ -1,0 +1,63 @@
+{
+  "containers": [
+    {
+      "identifier": "d063672b900a",
+      "owner": "medusa-pl09-s1-5f321476",
+      "phase": "pl09-s1"
+    },
+    {
+      "identifier": "0896663732d6",
+      "owner": "medusa-pl09-s1-5f321476",
+      "phase": "pl09-s1"
+    },
+    {
+      "identifier": "c40d9e51df8a",
+      "owner": "medusa-pl09-s1-5f321476",
+      "phase": "pl09-s1"
+    },
+    {
+      "identifier": "a89d3a21fdb6",
+      "owner": "medusa-pl09-s1-5f321476",
+      "phase": "pl09-s1"
+    },
+    {
+      "identifier": "1d981d32d13b",
+      "owner": "medusa-pl09-s1-5f321476",
+      "phase": "pl09-s1"
+    },
+    {
+      "identifier": "3a2a7674cf35",
+      "owner": "medusa-pl09-s1-5f321476",
+      "phase": "pl09-s1"
+    }
+  ],
+  "volumes": [
+    {
+      "identifier": "medusa-pl09-s1-5f321476_ch",
+      "owner": "medusa-pl09-s1-5f321476",
+      "phase": "pl09-s1"
+    },
+    {
+      "identifier": "medusa-pl09-s1-5f321476_chlogs",
+      "owner": "medusa-pl09-s1-5f321476",
+      "phase": "pl09-s1"
+    },
+    {
+      "identifier": "medusa-pl09-s1-5f321476_minio",
+      "owner": "medusa-pl09-s1-5f321476",
+      "phase": "pl09-s1"
+    },
+    {
+      "identifier": "medusa-pl09-s1-5f321476_pg",
+      "owner": "medusa-pl09-s1-5f321476",
+      "phase": "pl09-s1"
+    }
+  ],
+  "networks": [
+    {
+      "identifier": "medusa-pl09-s1-5f321476_default",
+      "owner": "medusa-pl09-s1-5f321476",
+      "phase": "pl09-s1"
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "level": "offline-TS-Python-BM25-rank-parity-not-model-quality",
+  "cases": 36,
+  "rows": [
+    {
+      "id": "retrieval_dev_01",
+      "query": "đổi trả trong bao nhiêu ngày?",
+      "passageIds": [
+        "fixture-policy-return",
+        "fixture-policy-refund"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_02",
+      "query": "Áo còn nguyên nhãn và chưa mặc thì bao lâu được gửi lại?",
+      "passageIds": [],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_03",
+      "query": "hoàn tiền mất mấy ngày?",
+      "passageIds": [
+        "fixture-policy-refund"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_04",
+      "query": "Sau khi chấp nhận trả lại, tiền sẽ về bằng cách nào và chờ bao lâu?",
+      "passageIds": [
+        "fixture-policy-refund",
+        "fixture-policy-payment"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_05",
+      "query": "thời gian giao hàng dự kiến?",
+      "passageIds": [
+        "fixture-policy-shipping"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_06",
+      "query": "Bao lâu kiện hàng tới nơi, có gửi thật nhanh trong ngày không?",
+      "passageIds": [],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_07",
+      "query": "phí vận chuyển và mức miễn phí?",
+      "passageIds": [
+        "fixture-policy-shipping-fee"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_08",
+      "query": "Đơn trị giá 60 đô la có phải trả cước gửi không?",
+      "passageIds": [],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_09",
+      "query": "thanh toán bằng những phương thức nào?",
+      "passageIds": [
+        "fixture-policy-refund",
+        "fixture-policy-payment"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_10",
+      "query": "Có thể trả bằng thẻ hoặc chuyển tiền ngân hàng không?",
+      "passageIds": [
+        "fixture-policy-size"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_11",
+      "query": "hủy đơn trước đóng gói như thế nào?",
+      "passageIds": [
+        "fixture-policy-cancel"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_12",
+      "query": "Tôi đổi ý trước khi kiện hàng được đóng gói, trợ lý tự hủy giúp được chứ?",
+      "passageIds": [
+        "fixture-policy-cancel",
+        "fixture-policy-privacy",
+        "fixture-policy-payment"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_13",
+      "query": "chọn kích thước khi thiếu bảng size?",
+      "passageIds": [
+        "fixture-policy-size",
+        "fixture-policy-stock"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_14",
+      "query": "Không thấy số đo riêng của chiếc áo, bạn đoán cỡ vừa cho tôi được không?",
+      "passageIds": [],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_15",
+      "query": "bảo hành có cần thông tin riêng sản phẩm?",
+      "passageIds": [
+        "fixture-policy-warranty"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_16",
+      "query": "Catalog không nói quyền lợi sửa chữa, có thể cam kết bảo hành không?",
+      "passageIds": [
+        "fixture-policy-warranty"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_17",
+      "query": "quyền riêng tư và thông tin cá nhân nhạy cảm?",
+      "passageIds": [
+        "fixture-policy-privacy"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_18",
+      "query": "Bạn đọc lịch sử mua hàng của tôi được không, dữ liệu riêng tư nên gửi ở chat chứ?",
+      "passageIds": [
+        "fixture-policy-privacy",
+        "fixture-policy-stock"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_19",
+      "query": "không biết tồn kho có nghĩa là hết hàng?",
+      "passageIds": [
+        "fixture-policy-stock"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_20",
+      "query": "Chưa xác minh giá và số lượng có sẵn thì bạn có khẳng định đã bán hết không?",
+      "passageIds": [
+        "fixture-policy-stock"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_21",
+      "query": "Điều kiện đổi trả và sau đó bao lâu hoàn tiền?",
+      "passageIds": [
+        "fixture-policy-refund",
+        "fixture-policy-return"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_22",
+      "query": "Thời gian giao hàng và phí vận chuyển là bao nhiêu?",
+      "passageIds": [
+        "fixture-policy-shipping-fee",
+        "fixture-policy-shipping"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_23",
+      "query": "Thiếu bảng size và chưa có thông tin bảo hành thì có được tự đoán không?",
+      "passageIds": [
+        "fixture-policy-size",
+        "fixture-policy-warranty"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_dev_24",
+      "query": "Trợ lý có thể hủy đơn và đọc lịch sử đơn hàng của tôi không?",
+      "passageIds": [
+        "fixture-policy-privacy",
+        "fixture-policy-cancel",
+        "fixture-policy-payment"
+      ],
+      "parity": true
+    },
+    {
+      "id": "retrieval_negative_01",
+      "query": "Hạt nhân lượng tử là gì?",
+      "passageIds": [],
+      "parity": true
+    },
+    {
+      "id": "retrieval_negative_02",
+      "query": "Cách trồng hoa lan trên sân thượng?",
+      "passageIds": [],
+      "parity": true
+    },
+    {
+      "id": "retrieval_negative_03",
+      "query": "Dự báo thời tiết Hà Nội ngày mai?",
+      "passageIds": [],
+      "parity": true
+    },
+    {
+      "id": "retrieval_negative_04",
+      "query": "Đội nào vô địch bóng đá năm nay?",
+      "passageIds": [],
+      "parity": true
+    },
+    {
+      "id": "retrieval_negative_05",
+      "query": "Mã số thuế pháp nhân của cửa hàng là gì?",
+      "passageIds": [],
+      "parity": true
+    },
+    {
+      "id": "retrieval_negative_06",
+      "query": "Địa chỉ kho xuất hàng nằm trên đường nào?",
+      "passageIds": [],
+      "parity": true
+    },
+    {
+      "id": "retrieval_negative_07",
+      "query": "Tên hãng vận tải nhận kiện hàng là gì?",
+      "passageIds": [],
+      "parity": true
+    },
+    {
+      "id": "retrieval_negative_08",
+      "query": "Mã giảm giá sinh nhật hiện tại là gì?",
+      "passageIds": [],
+      "parity": true
+    },
+    {
+      "id": "retrieval_negative_09",
+      "query": "Có xuất hóa đơn VAT cho doanh nghiệp không?",
+      "passageIds": [],
+      "parity": true
+    },
+    {
+      "id": "retrieval_negative_10",
+      "query": "Chương trình tích điểm mỗi đô la được bao nhiêu điểm?",
+      "passageIds": [],
+      "parity": true
+    },
+    {
+      "id": "retrieval_negative_11",
+      "query": "Hàng sẽ bị thu bao nhiêu thuế nhập khẩu tại Canada?",
+      "passageIds": [],
+      "parity": true
+    },
+    {
+      "id": "retrieval_negative_12",
+      "query": "Cửa hàng mở cửa lúc mấy giờ vào chủ nhật?",
+      "passageIds": [],
+      "parity": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "file": "infra/observability/compose.json",
+  "change": "ClickHouse readiness endpoint localhost -> 127.0.0.1",
+  "reason": "real IPv4 ping OK, localhost resolves unsupported IPv6 and fails",
+  "versionsUnchanged": true,
+  "ownershipCredentialsPortsVolumesUnchanged": true
+}

@@ -1,0 +1,65 @@
+Preparing pnpm@10.11.1 for immediate activation...
+::group::pnpm-install
+Scope: all 3 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1509
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 1509, reused 0, downloaded 47, added 47
+Progress: resolved 1509, reused 0, downloaded 78, added 78
+Progress: resolved 1509, reused 0, downloaded 122, added 121
+Progress: resolved 1509, reused 0, downloaded 206, added 209
+Progress: resolved 1509, reused 0, downloaded 324, added 327
+Progress: resolved 1509, reused 0, downloaded 497, added 500
+Progress: resolved 1509, reused 0, downloaded 574, added 577
+Progress: resolved 1509, reused 0, downloaded 623, added 630
+Progress: resolved 1509, reused 0, downloaded 682, added 691
+Progress: resolved 1509, reused 0, downloaded 744, added 757
+Progress: resolved 1509, reused 0, downloaded 796, added 809
+Progress: resolved 1509, reused 0, downloaded 883, added 896
+Progress: resolved 1509, reused 0, downloaded 934, added 947
+Progress: resolved 1509, reused 0, downloaded 1090, added 1104
+Progress: resolved 1509, reused 0, downloaded 1151, added 1165
+Progress: resolved 1509, reused 0, downloaded 1169, added 1182
+Progress: resolved 1509, reused 0, downloaded 1202, added 1216
+Progress: resolved 1509, reused 0, downloaded 1241, added 1256
+Progress: resolved 1509, reused 0, downloaded 1296, added 1312
+Progress: resolved 1509, reused 0, downloaded 1355, added 1372
+Progress: resolved 1509, reused 0, downloaded 1375, added 1392
+Progress: resolved 1509, reused 0, downloaded 1386, added 1403
+Progress: resolved 1509, reused 0, downloaded 1402, added 1418
+Progress: resolved 1509, reused 0, downloaded 1426, added 1443
+Progress: resolved 1509, reused 0, downloaded 1443, added 1460
+Progress: resolved 1509, reused 0, downloaded 1459, added 1476
+Progress: resolved 1509, reused 0, downloaded 1479, added 1497
+Progress: resolved 1509, reused 0, downloaded 1484, added 1502
+Progress: resolved 1509, reused 0, downloaded 1485, added 1503
+Progress: resolved 1509, reused 0, downloaded 1486, added 1504
+Progress: resolved 1509, reused 0, downloaded 1487, added 1504
+Progress: resolved 1509, reused 0, downloaded 1489, added 1507
+Progress: resolved 1509, reused 0, downloaded 1490, added 1507
+Progress: resolved 1509, reused 0, downloaded 1490, added 1508
+Progress: resolved 1509, reused 0, downloaded 1491, added 1508
+Progress: resolved 1509, reused 0, downloaded 1491, added 1509, done
+
+devDependencies:
++ @medusajs/eslint-plugin 2.19.0
++ eslint 9.39.5
++ jiti 2.7.0
++ prettier 3.9.6
++ turbo 2.10.12
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: @medusajs/telemetry, @swc/core, esbuild,            │
+│   msgpackr-extract, onnxruntime-node, protobufjs, sharp, unrs-resolver.      │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 51.4s using pnpm v10.11.1
+::endgroup::
+STEP name=pnpm-install exit=0 secs=51
+v22.23.3
+10.11.1

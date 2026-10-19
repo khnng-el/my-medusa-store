@@ -1,0 +1,16 @@
+{
+  "status": "pending-real-dashboard-not-mock-closure",
+  "hostFreeBytes": 2780381184,
+  "requiredFreeBytes": 10737418240,
+  "dockerAudit": {
+    "project": "medusa-pl09-s1-2494e9ae",
+    "status": "pending-daemon-unavailable",
+    "imageCache": "may-remain-no-shared-prune",
+    "failedReadOnlyOperation": "daemon-timeout"
+  },
+  "composeUp": "not-reached",
+  "langfuseReadiness": false,
+  "storedSpanRESTProof": false,
+  "browserWalkthrough": false,
+  "next": "host>=10GiB and Docker ready; continue owned PL09 harness, not PL10"
+}

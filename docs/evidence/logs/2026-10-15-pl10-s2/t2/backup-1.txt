@@ -1,0 +1,24 @@
+{
+  "backupDir": "/private/tmp/claude-501/-Users-ngockhanh-Documents-my-medusa-store/86c7094d-2da6-4af7-9c76-8df4d141b800/scratchpad/pl10s2-state/backups/b1",
+  "files": [
+    "manifest.json",
+    "postgres-medusa_staging.dump",
+    "qdrant-pl10s2_probe.snapshot"
+  ],
+  "tables": {
+    "ai_conversation": 12,
+    "ai_message": 24,
+    "ai_turn_execution": 12,
+    "ai_preference": 0,
+    "product": 3,
+    "product_variant": 6,
+    "sales_channel": 2,
+    "region": 1,
+    "api_key": 2,
+    "mikro_orm_migrations": 180
+  },
+  "qdrantCollections": {
+    "pl10s2_probe": 5
+  },
+  "seconds": 1.7
+}

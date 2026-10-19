@@ -1,0 +1,26 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/shopping-memory.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/shopping-memory.unit.spec.ts (5.021 s)
+  ● shopping memory contracts › returns safe validation errors without exposing invalid values or field names
+
+    Cannot find module '../memory/http' from 'src/lib/ai/__tests__/shopping-memory.unit.spec.ts'
+
+      82 |   })
+      83 |   it("returns safe validation errors without exposing invalid values or field names", () => {
+    > 84 |     const { validatePreferenceBody } = require("../memory/http")
+         |                                        ^
+      85 |     for (const body of [{ operation: "enable", expectedVersion: 0, consent: true, preferences: { colors: ["private-canary"] } },
+      86 |       { operation: "disable", expectedVersion: 0, "private-canary-field": "private-canary" }]) {
+      87 |       let status: number | undefined, output: unknown, continued = false
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/lib/ai/__tests__/shopping-memory.unit.spec.ts:84:40)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 6 passed, 7 total
+Snapshots:   0 total
+Time:        5.087 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

@@ -1,0 +1,23 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__
+
+PASS src/lib/ai/__tests__/support.unit.spec.ts
+PASS src/lib/ai/__tests__/evaluation-runner.unit.spec.ts
+PASS src/lib/ai/__tests__/retrieval.unit.spec.ts
+PASS src/lib/ai/__tests__/provider.unit.spec.ts
+PASS src/lib/ai/__tests__/routing.unit.spec.ts
+PASS src/lib/ai/__tests__/orchestrator.unit.spec.ts
+PASS src/lib/ai/__tests__/product-agent.unit.spec.ts
+PASS src/lib/ai/__tests__/fixture-adapters.unit.spec.ts
+PASS src/lib/ai/__tests__/advisor.unit.spec.ts
+PASS src/lib/ai/__tests__/baseline.unit.spec.ts
+PASS src/lib/ai/__tests__/evaluation.unit.spec.ts
+PASS src/lib/ai/__tests__/budget.unit.spec.ts
+PASS src/lib/ai/__tests__/contracts.unit.spec.ts
+
+Test Suites: 13 passed, 13 total
+Tests:       124 passed, 124 total
+Snapshots:   0 total
+Time:        5.102 s, estimated 7 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

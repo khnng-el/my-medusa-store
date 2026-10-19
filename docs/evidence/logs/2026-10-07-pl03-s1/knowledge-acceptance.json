@@ -1,0 +1,47 @@
+[
+  {
+    "caseId": "policy_corpus",
+    "level": "real-qdrant-test-double-embedding",
+    "documents": 10,
+    "passageCount": 10
+  },
+  {
+    "caseId": "ingest_read",
+    "level": "real-qdrant-test-double-embedding",
+    "manifest": {
+      "generation": "gen_8e4f00ae2fc62080280f21e77af261fcd983b6f8f3be3f44312fbc25eb649ac8",
+      "chunker": "chars600-v1",
+      "scope": {
+        "salesChannelId": "sc_ingest",
+        "locale": "vi"
+      },
+      "embedding": {
+        "id": "fixture-sha256-v1",
+        "dimension": 384,
+        "maxChars": 1200,
+        "kind": "test-double"
+      },
+      "passageCount": 1,
+      "documents": [
+        {
+          "sourceId": "fixture-policy",
+          "documentId": "returns",
+          "version": "v1",
+          "demo": true,
+          "contentHash": "39f19986b0e8c7a095d64d550adfaae6376d16d7ca9af983e031076c8d232b8f"
+        }
+      ],
+      "passages": [
+        {
+          "sourceId": "fixture-policy",
+          "version": "v1",
+          "passageId": "passage_2af0eb2992b318738cddb3517c2a79a3",
+          "demo": true,
+          "documentId": "returns",
+          "chunkIndex": 0,
+          "contentHash": "39f19986b0e8c7a095d64d550adfaae6376d16d7ca9af983e031076c8d232b8f"
+        }
+      ]
+    }
+  }
+]

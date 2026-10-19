@@ -1,0 +1,90 @@
+{
+  "checkedAtUnix": 1791949441.618353,
+  "processQueryExit": 0,
+  "dockerProcesses": [
+    "567 /Library/PrivilegedHelperTools/com.docker.vmnetd",
+    "62281 /Applications/Docker.app/Contents/MacOS/com.docker.backend",
+    "62282 /Applications/Docker.app/Contents/MacOS/com.docker.backend",
+    "62283 /Applications/Docker.app/Contents/MacOS/com.docker.backend",
+    "62332 /Applications/Docker.app/Contents/MacOS/com.docker.build",
+    "62335 /Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/MacOS/Docker Desktop",
+    "62369 /Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/Frameworks/Docker Desktop Helper.app/Contents/MacOS/Docker Desktop Helper",
+    "62370 /Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/Frameworks/Docker Desktop Helper.app/Contents/MacOS/Docker Desktop Helper",
+    "62414 /Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/Frameworks/Docker Desktop Helper (Renderer).app/Contents/MacOS/Docker Desktop Helper (Renderer)",
+    "71418 /Users/ngockhanh/.docker/cli-plugins/docker-ai"
+  ],
+  "socketExists": true,
+  "hostLogs": [
+    {
+      "name": "com.docker.backend.log.4",
+      "bytes": 1054992,
+      "modifiedUnix": 1791890093.7647545
+    },
+    {
+      "name": "com.docker.backend.log",
+      "bytes": 1003729,
+      "modifiedUnix": 1791890093.693423
+    },
+    {
+      "name": "com.docker.virtualization.log",
+      "bytes": 101299,
+      "modifiedUnix": 1791875822.9889421
+    },
+    {
+      "name": "com.docker.backend.log.0",
+      "bytes": 1048551,
+      "modifiedUnix": 1791793162.4313116
+    },
+    {
+      "name": "com.docker.backend.log.1",
+      "bytes": 1048512,
+      "modifiedUnix": 1791766534.4686818
+    },
+    {
+      "name": "com.docker.backend.log.2",
+      "bytes": 1048437,
+      "modifiedUnix": 1791621714.131293
+    },
+    {
+      "name": "com.docker.backend.log.3",
+      "bytes": 1048484,
+      "modifiedUnix": 1791551493.0597637
+    },
+    {
+      "name": "Docker Desktop.stderr.log",
+      "bytes": 10032,
+      "modifiedUnix": 1791517963.3999195
+    },
+    {
+      "name": "Docker Desktop.stdout.log",
+      "bytes": 5759,
+      "modifiedUnix": 1791517963.149362
+    },
+    {
+      "name": "Docker.log",
+      "bytes": 13543,
+      "modifiedUnix": 1791450700.474831
+    },
+    {
+      "name": "com.docker.backend.log.5",
+      "bytes": 1048470,
+      "modifiedUnix": 1791450067.4153209
+    },
+    {
+      "name": "com.docker.backend.log.6",
+      "bytes": 1048468,
+      "modifiedUnix": 1791431352.310727
+    },
+    {
+      "name": "com.docker.backend.log.7",
+      "bytes": 1048489,
+      "modifiedUnix": 1791373860.8680568
+    },
+    {
+      "name": "com.docker.backend.log.8",
+      "bytes": 1048446,
+      "modifiedUnix": 1791361130.4523208
+    }
+  ],
+  "actions": "read-only; no restart, prune or resource mutation"
+}
