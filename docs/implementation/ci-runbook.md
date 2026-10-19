@@ -1,6 +1,6 @@
 # CI runbook (PL11-S1)
 
-Trạng thái 19/10/2026: **local-CI reproduction đã chạy và đạt; actual CI run = pending** (xem giới hạn). Design: [spec](../superpowers/specs/2026-10-15-pl11-s1-ci-design.md). Evidence: [PL-11-S1](../evidence/2026-10-19-PL-11-S1.md).
+Trạng thái 19/10/2026: **local-CI reproduction đạt; actual CI run đạt 20/10/2026** (run 39291037671, commit dd55b1b, 3/3 job). Design: [spec](../superpowers/specs/2026-10-15-pl11-s1-ci-design.md). Evidence: [PL-11-S1](../evidence/2026-10-19-PL-11-S1.md).
 
 ## Cấu trúc
 
@@ -32,7 +32,7 @@ docker ps -aq --filter label=ci.owner=pl11-s1 | xargs docker rm -f -v   # dọn 
 - **Không có trong CI mặc định** (xem `ledger.json`): các suite cần process Python (`python-*`, `public-turn`, `storefront-ui`, `telemetry`, `turn-reservation*`), knowledge/vector/Qdrant/E5, Playwright e2e, provider-live. Provider-live là manual opt-in, credential và budget riêng, không dùng `secrets.*` trong workflow này.
 - **Runner DB** buộc `localhost:5432`, role Postgres = tên user OS, không mật khẩu. Local harness dùng user `root` trong container; hosted workflow dùng `POSTGRES_USER=runner` (user của runner Ubuntu) và dựa vào `psql` có sẵn trên image runner (chưa kiểm chứng trên hosted).
 - **Offline** chỉ chứng minh ở harness local; runner hosted không ép được egress.
-- **Actual CI run = pending**: `origin` là `medusajs/dtc-starter`; phần lớn source dự án chưa commit nên một run trên commit hiện tại sẽ không thấy chúng. Chỉ claim CI pass sau một run thật trên repo của bạn với source đã commit. File workflow và run local không thay cho bằng chứng đó.
+- **Actual CI run**: remote `mine` = `khnng-el/my-medusa-store` (private), `origin` vẫn là upstream Medusa. Chỉ claim CI pass cho commit đã có run thật; commit mới cần run mới. Actual CI run (20/10/2026): https://github.com/khnng-el/my-medusa-store/actions/runs/39291037671, pull_request, commit dd55b1b4de1868d3e288f560e0396d259abb02d2, success cho 3 job (node, python, db); repo private khnng-el/my-medusa-store, PR #1.
 - Action pin theo SHA (checkout v4.2.2, setup-node v4.4.0, setup-python v5.6.0, tra bằng `git ls-remote` 19/10/2026). Chưa cấu hình cache pnpm/uv (chưa đo lợi ích, tránh lẫn state).
 - Test chạy Node 22.23.3 trong container, máy dev là Node 24.19.0; không phát hiện khác biệt kết quả.
 - Dọn container luôn dùng `rm -f -v`: volume anonymous của Postgres sẽ rò nếu thiếu `-v` (đã xảy ra một lần trong S1 và được dọn).
