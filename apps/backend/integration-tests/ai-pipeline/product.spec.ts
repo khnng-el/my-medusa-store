@@ -127,11 +127,17 @@ medusaIntegrationTestRunner({ dbName, inApp: true, testSuite: ({ getContainer })
     expect(result.nextState.history).toHaveLength(4)
   })
 
-  it("rejects Product attempts to relax the Coordinator budget before tool dispatch", async () => {
+  it("ignores Product attempts to relax the Coordinator budget: the server searches with the trusted query", async () => {
     const flow = scenario(query(), { firstCalls: [{ id: "bad_search", name: "catalog_search", arguments: query({ maxBudget: null }) }] })
-    await expect(executeProductCase("relaxed_filter", flow)).rejects.toMatchObject({ code: "invalid_input" })
-    expect(flow.context.budget.summary()).toMatchObject({ modelCalls: 2, toolCalls: 0 })
-    expectHandoffs(flow.context, "error")
+    const searched: unknown[] = []
+    const original = flow.context.catalog.search.bind(flow.context.catalog)
+    flow.context.catalog.search = async (input, sales) => { searched.push(input.maxBudget); return original(input, sales) }
+    const result = await executeProductCase("relaxed_filter", flow)
+    expect(searched).toHaveLength(1)
+    expect(searched[0]).toMatchObject({ amount: "500000", currency: "VND", operator: "lte", scope: "total" })
+    expect(result.nextState.conditions).toMatchObject({ maxBudget: { amount: "500000", scope: "total", operator: "lte" } })
+    expect(flow.context.budget.summary()).toMatchObject({ toolCalls: 2 })
+    expectHandoffs(flow.context, "ok")
   })
 
   it("rejects quotes for a real but unobserved foreign-channel variant", async () => {
