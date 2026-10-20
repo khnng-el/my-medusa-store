@@ -1,5 +1,6 @@
 # CI for the AI pipeline. Configuration only: steps are scripts/ci/*.sh, the same ones the local
 # reproduction (scripts/ci/local-ci.sh) runs. No secrets, no provider keys, no dev database.
+# No dependency cache on purpose: a pnpm-store cache was measured (docs/evidence/2026-10-20-PL-11-S3.md) and saved no wall time.
 # Provider-live, Docker/Qdrant/E5 and browser e2e are intentionally not part of this workflow
 # (see docs/implementation/ci-runbook.md).
 name: CI
@@ -34,14 +35,6 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
-      - name: Prepare pnpm store
-        run: echo "npm_config_store_dir=$RUNNER_TEMP/pnpm-store" >> "$GITHUB_ENV"
-      # Dependency store only (content-addressed, verified against pnpm-lock.yaml by --frozen-lockfile); never DB or index state.
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/pnpm-store
-          key: pnpm-store-${{ runner.os }}-node${{ env.NODE_VERSION }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: pnpm-store-${{ runner.os }}-node${{ env.NODE_VERSION }}-
       - name: Install (frozen lockfile)
         run: scripts/ci/install.sh node
       - name: Static (types + lint)
@@ -93,14 +86,6 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
-      - name: Prepare pnpm store
-        run: echo "npm_config_store_dir=$RUNNER_TEMP/pnpm-store" >> "$GITHUB_ENV"
-      # Dependency store only (content-addressed, verified against pnpm-lock.yaml by --frozen-lockfile); never DB or index state.
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/pnpm-store
-          key: pnpm-store-${{ runner.os }}-node${{ env.NODE_VERSION }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: pnpm-store-${{ runner.os }}-node${{ env.NODE_VERSION }}-
       - name: Install (frozen lockfile)
         run: scripts/ci/install.sh node
       - name: Postgres-only pipeline suites
@@ -131,14 +116,6 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
-      - name: Prepare pnpm store
-        run: echo "npm_config_store_dir=$RUNNER_TEMP/pnpm-store" >> "$GITHUB_ENV"
-      # Dependency store only (content-addressed, verified against pnpm-lock.yaml by --frozen-lockfile); never DB or index state.
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/pnpm-store
-          key: pnpm-store-${{ runner.os }}-node${{ env.NODE_VERSION }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: pnpm-store-${{ runner.os }}-node${{ env.NODE_VERSION }}-
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
