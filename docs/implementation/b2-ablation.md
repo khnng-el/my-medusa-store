@@ -1,6 +1,6 @@
 # B2: multi-agent bỏ Advisor riêng (PL12-S3)
 
-Trạng thái 20/10/2026: engineering scoped đã implement và test; **chưa có live run, chưa có kết quả chất lượng**. Protocol: [evaluation-protocol](../report/evaluation-protocol.md).
+Trạng thái 20/10/2026: B2 có ở runner TypeScript (đánh giá) và ở **runtime Python production** (cấu hình triển khai, mặc định tắt); **chưa có live run, chưa có kết quả chất lượng**. Protocol: [evaluation-protocol](../report/evaluation-protocol.md).
 
 ## Định nghĩa
 
@@ -36,9 +36,19 @@ pnpm run ai:eval -- --validate --configuration B2        # sinh ai-evals/manifes
 pnpm run ai:eval -- --offline-smoke --configuration B2   # scripted, không phải kết quả chất lượng
 ```
 
+## B2 ở runtime Python (PL12-S7)
+
+Bật bằng **hai biến cùng giá trị**: `AI_RUNTIME_CONFIGURATION=B2` (Medusa) và `AI_PYTHON_CONFIGURATION=B2` (Python); mặc định `B1`. Không có tham số nào trong request hay trình duyệt chọn cấu hình.
+
+- Medusa mở session với `configurationId`/`promptVersion` của cấu hình hiện hành (`b2-pl12-v1` cho B2), từ chối lượt của session thuộc cấu hình khác, và gửi `x-ai-configuration` tới Python.
+- Python từ chối khi header khác cấu hình của chính nó, hoặc thiếu header khi đang chạy B2 (B1 chấp nhận thiếu header để giữ tương thích).
+- Python dựng đồ thị B2: Coordinator, Product, Support, rồi nút `compose` (thay Advisor, `agents/compose.py`, `no-advisor-composer-v1`) và `finalize`; nhánh policy-only dùng lại nút Support của B1. Quy tắc chọn giống bản TypeScript (xem trên). Sự kiện trace mang `configurationId: "B2"` và không có sự kiện nào của role advisor.
+- **B2 bị từ chối cùng checkpoint native** (`AI_PYTHON_CHECKPOINT_MODE` khác `off`) ở cả hai phía, fail-closed; phải cấu hình lại trước khi dùng.
+- Đã kiểm trên stack thật (Medusa + PostgreSQL + uvicorn + provider double): product 3 lần gọi model/2 tool, combined 3/3, policy 3/1, clarify 1/0; không có lượt gọi advisor; lệch cấu hình bị chặn cả hai phía.
+
 ## Giới hạn
 
-- Chỉ có trong runner TypeScript dùng cho đánh giá; **runtime Python production không có chế độ B2**. Muốn đánh giá B2 trên đúng đường chạy production cần port riêng và test tương đương.
+- B2 ở runtime Python là **cấu hình triển khai**, không phải lựa chọn theo request (xem mục dưới). Chưa hỗ trợ cùng checkpoint native vì đồ thị checkpoint là một bản cài đặt riêng.
 - Quy tắc code là một lựa chọn thiết kế; kết quả B2 so với B1 chỉ nói về đúng quy tắc này, không về mọi cách bỏ Advisor.
 - Manifest B0/B1 (06/10) đã lệch hash với source hiện tại (lockfile, retrieval, semantics, prompt, handoff), nên `--offline-smoke --configuration B1` hiện báo `configuration` vì hash không khớp. Đây là trôi có sẵn từ các đợt trước, không do B2; sinh lại manifest B0/B1/B2 cùng lúc trước freeze.
 - Scripted offline provider chỉ chứng minh luồng chạy, không chứng minh chất lượng.
