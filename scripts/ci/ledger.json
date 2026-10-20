@@ -82,6 +82,29 @@
       "ci": true
     },
     {
+      "id": "db-python",
+      "cmd": "scripts/ci/db-python.sh",
+      "cwd": ".",
+      "safety": [
+        "postgres-service",
+        "python-process",
+        "loopback-provider-double",
+        "fresh-db"
+      ],
+      "modes": [
+        "python-bridge",
+        "python-policy",
+        "python-memory",
+        "turn-reservation",
+        "public-turn",
+        "python-checkpoint",
+        "python-memory-runtime",
+        "turn-reservation-runtime",
+        "memory-python"
+      ],
+      "ci": true
+    },
+    {
       "id": "db",
       "cmd": "scripts/ci/db.sh",
       "cwd": ".",
@@ -99,14 +122,15 @@
       "ci": true
     },
     {
-      "id": "db-python",
-      "cmd": "pnpm run ai:test:pipeline -- <python-*|public-turn|storefront-ui|telemetry|turn-reservation*|memory-python>",
+      "id": "db-python-excluded",
+      "cmd": "pnpm run ai:test:pipeline -- storefront-ui|telemetry",
       "safety": [
-        "postgres",
-        "python-process"
+        "browser",
+        "docker",
+        "langfuse"
       ],
       "ci": false,
-      "reason": "needs Python service processes; local or manual job"
+      "reason": "Playwright browser (storefront-ui) and Docker/Langfuse (telemetry); run locally"
     },
     {
       "id": "knowledge-vector",
