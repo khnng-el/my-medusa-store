@@ -5,7 +5,11 @@ import { AiError } from "../errors"
 
 export const CatalogGetSchema = z.strictObject({ productIds: IdsSchema.min(1) })
 export const catalogDefinitions = [
-  { name: "catalog_search", description: "Search demo catalog (commerce-semantics-v2). Budget scope unit/total, operator lt/lte; total requires explicit quantity. Legacy unit/lte/1. Unknown attributes/price are never guessed.",
+  { name: "catalog_search", description: "Search demo catalog (commerce-semantics-v2). Budget scope unit/total, operator lt/lte; total requires explicit quantity. Legacy unit/lte/1. Unknown attributes/price are never guessed. " +
+      "Catalog vocabulary: attribute keys are only category, color, material, size (no other keys such as type); values are single " +
+      "Vietnamese words exactly as in the catalog (color: trắng, đen, xanh, đỏ, be, nâu, xám; material: cotton, denim, polyester, len; size: M, one-size). " +
+      "Write terms and values in tiếng Việt, không dịch sang tiếng Anh. Every term must match the same product, so use short terms such as 'áo thun' " +
+      "or 'quần jeans' and never join several product names or a full product title into one term (mọi term phải cùng khớp một sản phẩm).",
     parameters: z.toJSONSchema(ProductQuerySchema) },
   { name: "catalog_get", description: "Look up demo products by ID in the trusted sales context.",
     parameters: z.toJSONSchema(CatalogGetSchema) },

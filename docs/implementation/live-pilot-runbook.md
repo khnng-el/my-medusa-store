@@ -1,6 +1,6 @@
 # Live pilot qua gateway OpenAI-compatible (PL12-S9)
 
-Trạng thái 20/10/2026: smoke 3/3 đạt và pilot dev B0/B1/B2 (10 case, một lần chạy) đã chạy, đã dùng 110/300 lần gọi (85 pilot + 25 chẩn đoán); xem [evidence](../evidence/2026-10-20-PL-12-S9.md). Protocol: [evaluation-protocol](../report/evaluation-protocol.md). Không có kết quả chất lượng nào được claim.
+Trạng thái 20/10/2026: smoke 3/3 đạt và pilot dev B0/B1/B2 (10 case, một lần chạy) đã chạy, đã dùng 195/300 lần gọi (85 pilot đầu + 25 chẩn đoán + 85 lượt sau khi sửa C1-C3); xem [S9](../evidence/2026-10-20-PL-12-S9.md) và [S12](../evidence/2026-10-20-PL-12-S12.md). Protocol: [evaluation-protocol](../report/evaluation-protocol.md). Không có kết quả chất lượng nào được claim.
 
 ## Cấu hình
 
@@ -29,7 +29,7 @@ Gateway: `https://9router.pmai.space/v1` (router của bên thứ ba: prompt và
 
 - **Chẩn đoán khi lỗi:** lượt nào lỗi hoặc không đạt ràng buộc cứng sẽ có trường `diagnostics` trong bản ghi run: tối đa 8 lần trao đổi gần nhất, mỗi lần chỉ gồm 60 ký tự đầu của system prompt, tên tool, đầu vào cuối cắt 700 ký tự, đầu ra cắt 900 ký tự và tham số tool cắt 400 ký tự, hoặc mã lỗi an toàn. Không lưu toàn bộ system prompt, mô tả/schema tool, key hay lỗi thô. Lượt đạt không có trường này. Lần sau chẩn đoán không cần chạy lại tốn lần gọi.
 - **Tổng hợp nhiều lần chạy:** `pnpm run ai:pilot-summary -- --latest N` (từ `apps/backend`, chỉ đọc, từ chối run held-out) in cho mỗi cấu hình: tỷ lệ đạt từng lần, trung bình/nhỏ nhất/lớn nhất, số lần gọi model, kết quả từng case qua các lần và **danh sách case không ổn định** (kết quả đạt/không đạt khác nhau giữa các lần). Chỉ một lần chạy thì `instabilityMeasured` là `false` và không được nói về độ ổn định. "Đạt" chỉ là ràng buộc cứng tự động, không phải task success.
-- **Ngân sách cho chạy lặp:** một lượt đủ ba cấu hình trên 10 case dev tốn khoảng 82 lần gọi (pilot đầu: 28 + 31 + 23). Sổ hiện **110/300** (còn 190): đủ hai lần lặp nữa (khoảng 164) nhưng chỉ còn khoảng 26 cho việc chạy lại sau khi sửa. Chạy 3 lần lặp **sau** khi sửa cần nâng trần (ví dụ 600) hoặc giảm số case; việc nâng trần là quyết định của bạn.
+- **Ngân sách cho chạy lặp:** một lượt đủ ba cấu hình trên 10 case dev tốn khoảng 82 lần gọi (pilot đầu: 28 + 31 + 23). Sổ hiện **195/300** (còn 105). Chạy lặp đủ để đo dao động và tổng quát hóa cần nâng trần (ví dụ 600); việc nâng trần là quyết định của bạn. `ai:pilot-summary` chỉ gom các run cùng phiên bản prompt.
 
 ## Giới hạn
 

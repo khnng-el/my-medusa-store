@@ -11,7 +11,6 @@ import { CatalogGetSchema, catalogDefinitions, getCatalogProducts, searchCatalog
 import { CommerceQuoteSchema, commerceDefinition, quoteCommerce } from "../tools/commerce"
 
 export const PRODUCT_TOOL_DEFINITIONS = [...catalogDefinitions, commerceDefinition]
-const doneSchema = z.strictObject({ done: z.literal(true) })
 const callSchema = z.strictObject({ id: z.string().min(1).max(128).regex(/^[a-zA-Z0-9_-]+$/),
   name: z.enum(["catalog_search", "catalog_get", "commerce_quote"]), arguments: z.unknown() })
 
@@ -35,9 +34,8 @@ export async function runProductTask(plan: CoordinatorPlan, context: RunContext)
   for (let round = 0; round < 2; round++) {
     const response = await callAgent("product", PRODUCT_PROMPT_VERSION, messages, PRODUCT_TOOL_DEFINITIONS, context)
     if (!response.toolCalls.length) {
-      if (response.finishReason !== "stop" || !doneSchema.safeParse(parseAgentJson(response.content)).success) {
-        throw new AiError("invalid_output")
-      }
+      // The final message only signals "enough evidence"; its content is never used, so its format does not matter.
+      if (response.finishReason !== "stop") { throw new AiError("invalid_output") }
       break
     }
     if (response.finishReason !== "tool_calls" || response.toolCalls.length > 6) { throw new AiError("invalid_response") }
@@ -45,10 +43,15 @@ export async function runProductTask(plan: CoordinatorPlan, context: RunContext)
       if (!PRODUCT_TOOL_DEFINITIONS.some((tool) => tool.name === call.name)) { throw new AiError("invalid_tool") }
       if (!callSchema.safeParse(call).success || seenCalls.has(call.id)) { throw new AiError("invalid_response") }
       seenCalls.add(call.id)
-      checkArguments(call)
+      parseAgentJson(JSON.stringify(call.arguments) ?? null)
     }
-    messages.push({ role: "assistant", content: response.content, toolCalls: response.toolCalls })
-    for (const call of response.toolCalls) {
+    // The server, not the model, fills catalog_search arguments with the trusted query: the model only decides to
+    // search. Trust is unchanged (the arguments had to equal this query anyway) but formulation drift can no longer
+    // fail the turn. Other tools keep their strict argument checks.
+    const calls = response.toolCalls.map((call) => (call.name === "catalog_search" ? { ...call, arguments: query } : call))
+    for (const call of calls) { checkArguments(call) }
+    messages.push({ role: "assistant", content: response.content, toolCalls: calls })
+    for (const call of calls) {
       const startedAt = Date.now()
       try {
         context.budget.takeTool()

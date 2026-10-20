@@ -40,7 +40,7 @@ describe("dev runner selects the same B0/B1/B2 application paths", () => {
     expect(record.configurationId).toBe("B0")
     expect(record.hardConstraintsPassed).toBe(true)
     expect(record.turns[0].trace).toEqual(expect.arrayContaining([
-      expect.objectContaining({ stage: "model", configurationId: "B0", promptVersion: "b0-v2" }),
+      expect.objectContaining({ stage: "model", configurationId: "B0", promptVersion: "b0-v3" }),
     ]))
     const failed = await runScenario(firstCase(), () => context([]).provider, "B1")
     expect(failed.hardConstraintsPassed).toBe(false)

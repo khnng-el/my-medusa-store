@@ -1,4 +1,5 @@
 import { z } from "@medusajs/framework/zod"
+import { unwrapJsonFence } from "./agent-model"
 import {
   ChatResultSchema, ConversationStateSchema, IdSchema, SalesContextSchema,
 } from "./contracts"
@@ -50,7 +51,7 @@ export async function runBaseline(message: string, context: RunContext): Promise
     if (!response.toolCalls.length) {
       const validationStart = Date.now()
       try {
-        const raw: unknown = JSON.parse(response.content ?? "")
+        const raw: unknown = JSON.parse(unwrapJsonFence(response.content ?? ""))
         const answer = validateChatResult(raw, [...facts.values()], [...passages.values()], [...quotes.values()], conditions)
         const result = ChatResultSchema.parse({
           ...answer, traceId: context.traceId, usage: context.budget.summary(),

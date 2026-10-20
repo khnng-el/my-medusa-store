@@ -21,10 +21,18 @@ export async function callAgent(
   }
 }
 
+// Models sometimes wrap a JSON reply in one markdown fence. Exactly one ``` or ```json fence around the whole reply is
+// removed; prose before or after, several fences, unclosed fences and other languages are left untouched and then fail
+// to parse, so this is not a general "find the JSON somewhere" extractor.
+export function unwrapJsonFence(content: string): string {
+  const match = /^```(?:json)?[ \t]*\r?\n([\s\S]*?)\r?\n```$/.exec(content.trim())
+  return match && !match[1].includes("```") ? match[1] : content
+}
+
 export function parseAgentJson(content: string | null): unknown {
   if (!content || content.length > 16000) { throw new AiError("invalid_output") }
   try {
-    return JSON.parse(content, (key, value) => {
+    return JSON.parse(unwrapJsonFence(content), (key, value) => {
       if (["__proto__", "constructor", "prototype"].includes(key)) { throw new AiError("invalid_output") }
       return value
     })

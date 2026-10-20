@@ -181,7 +181,7 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
   } : {
     coordinator: COORDINATOR_PROMPT, product: PRODUCT_PROMPT, advisor: ADVISOR_PROMPT, support: SUPPORT_PROMPT,
   }
-  const promptVersion = configurationId === "B0" ? BASELINE_PROMPT_VERSION : configurationId === "B2" ? "b2-pl12-v1" : "b1-pl01-v1"
+  const promptVersion = configurationId === "B0" ? BASELINE_PROMPT_VERSION : configurationId === "B2" ? "b2-pl12-v2" : "b1-pl12-v2"
   const promptVersions = configurationId === "B0" ? { baseline: BASELINE_PROMPT_VERSION } : configurationId === "B2" ? {
     coordinator: COORDINATOR_PROMPT_VERSION, product: PRODUCT_PROMPT_VERSION, support: SUPPORT_PROMPT_VERSION,
     composer: NO_ADVISOR_COMPOSER_VERSION,

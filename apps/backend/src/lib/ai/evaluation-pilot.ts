@@ -3,6 +3,8 @@ import type { EvalConfiguration } from "./evaluation-runner"
 export type PilotRun = {
   runId: string
   configurationId: EvalConfiguration
+  // Hash of the prompts used by the run. Runs of one configuration are only comparable when it is identical.
+  promptHash?: string
   records: Array<{
     caseId: string
     family: string
@@ -31,6 +33,7 @@ export function summarizePilot(runs: readonly PilotRun[]) {
     if (!group.length) { continue }
     const caseSet = (run: PilotRun) => run.records.map((r) => r.caseId).sort().join("|")
     if (group.some((run) => caseSet(run) !== caseSet(group[0]))) { throw new Error("case_set_mismatch") }
+    if (group.some((run) => run.promptHash !== group[0].promptHash)) { throw new Error("mixed_prompt_versions") }
     const outcomes: Record<string, Outcome[]> = {}
     const perRun = group.map((run) => {
       let pass = 0, error = 0, modelCalls = 0

@@ -123,6 +123,13 @@ describe("summarizePilot aggregates repeated runs per configuration", () => {
     expect(summary.configurations.B1).toBeUndefined()
   })
 
+  it("refuses to treat runs of different prompt versions as repeats of one configuration", () => {
+    const a = { ...run("r1", "B1", [rec("a", true)]), promptHash: "h1" }
+    const b = { ...run("r2", "B1", [rec("a", false)]), promptHash: "h2" }
+    expect(() => summarizePilot([a, b])).toThrow("mixed_prompt_versions")
+    expect(summarizePilot([a, { ...b, promptHash: "h1" }]).configurations.B1!.runs).toBe(2)
+  })
+
   it("refuses runs that disagree about the case set within a configuration", () => {
     expect(() => summarizePilot([run("r1", "B0", [rec("a", true)]), run("r2", "B0", [rec("b", true)])])).toThrow("case_set_mismatch")
   })

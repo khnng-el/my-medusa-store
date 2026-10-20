@@ -10,7 +10,7 @@ const eventSchema = z.object({
   tool: z.enum(["catalog_search", "catalog_get", "commerce_quote", "knowledge_retrieve"]).optional(),
   model: z.string().max(128).regex(/^(deepseek-[a-zA-Z0-9.-]+|scripted-offline|(?:alitp-intl|cx|ag)\/[a-z0-9.-]+)$/i).optional(),
   agent: z.enum(["coordinator", "product", "advisor", "support"]).optional(),
-  promptVersion: z.enum(["b0-v1", "b0-v2", "coordinator-v1", "coordinator-v2", "product-v1", "product-v2",
+  promptVersion: z.enum(["b0-v1", "b0-v2", "b0-v3", "coordinator-v1", "coordinator-v2", "coordinator-v3", "product-v1", "product-v2", "product-v3",
     "advisor-v1", "advisor-v2", "advisor-v3", "advisor-v4", "support-v1", "support-v2"]).optional(),
   configurationId: z.enum(["B0", "B1", "B2"]).optional(),
   branch: z.enum(["clarify", "product", "policy", "combined"]).optional(),

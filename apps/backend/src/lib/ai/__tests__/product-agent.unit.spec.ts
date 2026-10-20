@@ -39,10 +39,26 @@ describe("Product specialist permissions and evidence", () => {
   it.each([
     { ...query, maxBudget: null }, { ...query, terms: [] },
     { ...query, attributes: {} }, { ...query, productIds: ["fixture-product-008"] },
-  ])("does not relax or replace Coordinator constraints", async (arguments_) => {
-    const ctx = context([toolResponse([{ ...searchCall, arguments: arguments_ }])])
-    await expect(runProductTask(plan, ctx)).rejects.toMatchObject({ code: "invalid_input" })
-    expect(ctx.budget.summary().toolCalls).toBe(0)
+    { unexpected: true }, {},
+  ])("always searches with the trusted query, whatever arguments the model sends", async (arguments_) => {
+    const ctx = context([toolResponse([{ ...searchCall, arguments: arguments_ }]), toolResponse([quoteCall])])
+    const seen: unknown[] = []
+    const search = ctx.catalog.search.bind(ctx.catalog)
+    ctx.catalog.search = async (input, sales) => { seen.push(input); return search(input, sales) }
+    const result = await runProductTask(plan, ctx)
+    expect(seen).toEqual([query])
+    expect(result.facts.map((fact) => fact.productId)).toEqual(["fixture-product-001"])
+    expect(ctx.budget.summary().toolCalls).toBe(2)
+  })
+
+  it("keeps the model's call as a signal only: the transcript shows the trusted arguments, not the drifted ones", async () => {
+    const seen: string[] = []
+    const ctx = context([toolResponse([{ ...searchCall, arguments: { terms: ["white"], attributes: { type: ["t-shirt"] } } }]), toolResponse([quoteCall])])
+    const complete = ctx.provider.complete
+    ctx.provider.complete = async (request, signal) => { seen.push(JSON.stringify(request.messages)); return complete(request, signal) }
+    await runProductTask(plan, ctx)
+    expect(seen[1]).toContain("áo thun")
+    expect(seen[1]).not.toContain("t-shirt")
   })
 
   it("denies catalog_get bypass of filters and IDs not requested by Coordinator", async () => {
@@ -106,9 +122,13 @@ describe("Product specialist permissions and evidence", () => {
     await expect(runProductTask(plan, timed)).rejects.toMatchObject({ code: "timeout" })
   })
 
-  it("rejects fabricated handoff JSON rather than treating model facts as real", async () => {
-    await expect(runProductTask(plan, context([jsonResponse({ done: true, facts: [{ productId: "invented" }] })])))
-      .rejects.toMatchObject({ code: "invalid_output" })
+  it("never lets a model's final message introduce facts: its content is ignored", async () => {
+    const result = await runProductTask(plan, context([jsonResponse({ done: true, facts: [{ productId: "invented" }] })]))
+    expect(result).toEqual({ facts: [], quotes: [] })
+    const prose = { ...jsonResponse({}), content: "No match. Search trả rỗng.\n```json\n{\"done\":true}\n```" }
+    expect(await runProductTask(plan, context([prose]))).toEqual({ facts: [], quotes: [] })
+    const truncated = { ...jsonResponse({ done: true }), finishReason: "tool_calls" as const }
+    await expect(runProductTask(plan, context([truncated]))).rejects.toMatchObject({ code: "invalid_output" })
     const failed = context([])
     failed.provider.complete = async () => { throw new AiError("auth") }
     await expect(runProductTask(plan, failed)).rejects.toMatchObject({ code: "auth" })

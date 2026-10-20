@@ -1,11 +1,11 @@
 {
   "version": "pl12-b0-split-v1",
   "status": "provisional",
-  "generatedAt": "2026-10-20T09:31:29.115Z",
+  "generatedAt": "2026-10-20T10:16:30.963Z",
   "configurationId": "B0",
-  "promptVersion": "b0-v2",
+  "promptVersion": "b0-v3",
   "promptVersions": {
-    "baseline": "b0-v2"
+    "baseline": "b0-v3"
   },
   "semanticVersion": "commerce-semantics-v2",
   "handoffVersion": null,
@@ -22,10 +22,10 @@
     "heldOut": "c2992ab27342a6cb8dab5f5aa6f6804a5c1c5a895c623e54e81491dc641e0b33",
     "products": "bebe8c57eea15682fa02e6f2e18b844cae2a1940549631b62852806945e59ce4",
     "policies": "3c4768de2e78c2a5249a81d5a32a38309ab0f0dc532eed3e1424b83486f0ef51",
-    "prompt": "2eaac92df852ab7b5c52a9317345525caa794bbc839e55a897bfd48e7219a3d6",
+    "prompt": "7526c88323562330d270ce856765517d323a5b7c332e7e951e12b9c98409fb0d",
     "retrieval": "8bf8f2ee8d81e5c89221c75dbbd79fda4a9d3d991e6d3ed5e21d6e957a2da5bd",
     "lockfile": "44370e67eb59fd17a596e6fe71b855c7d44e05ca4e25196ffd23eebe20b2e6eb",
-    "semantics": "1aec95da687dfd2ba97e42f44f541ff8982e29a3bb282d6ccbf77d250a6cd25e",
+    "semantics": "ca2f85ad3f36ee7195d4074e3ed30128a484e0bb3a7d3753a0d2ad5903226a5b",
     "handoff": null
   },
   "devCount": 60,
