@@ -24,10 +24,11 @@ describe("deployment-wide runtime configuration (B1 default, B2 opt-in)", () => 
     expect(() => runtimeConfiguration({ AI_RUNTIME_CONFIGURATION: value })).toThrow("configuration")
   })
 
-  it("fails closed when B2 is combined with native checkpoints, which have their own graph", () => {
-    expect(() => runtimeConfiguration({ AI_RUNTIME_CONFIGURATION: "B2", AI_PYTHON_CHECKPOINT_MODE: "postgres" })).toThrow("configuration")
-    expect(runtimeConfiguration({ AI_RUNTIME_CONFIGURATION: "B2", AI_PYTHON_CHECKPOINT_MODE: "off" }).configurationId).toBe("B2")
-    expect(runtimeConfiguration({ AI_RUNTIME_CONFIGURATION: "B1", AI_PYTHON_CHECKPOINT_MODE: "postgres" }).configurationId).toBe("B1")
+  it("supports B2 with and without native checkpoints", () => {
+    for (const mode of [undefined, "off", "postgres"]) {
+      expect(runtimeConfiguration({ AI_RUNTIME_CONFIGURATION: "B2", AI_PYTHON_CHECKPOINT_MODE: mode }).configurationId).toBe("B2")
+      expect(runtimeConfiguration({ AI_RUNTIME_CONFIGURATION: "B1", AI_PYTHON_CHECKPOINT_MODE: mode }).configurationId).toBe("B1")
+    }
   })
 
   it("is read from the server environment only and tells Python which configuration it expects", async () => {

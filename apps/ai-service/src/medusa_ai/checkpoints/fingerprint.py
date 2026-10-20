@@ -27,4 +27,7 @@ def runtime_fingerprint(env: Mapping[str, str] | None = None) -> str:
         "retrievalMode": configured.get("AI_PYTHON_RETRIEVAL_MODE", "bm25"),
         "vectorThreshold": float(configured.get("AI_PYTHON_VECTOR_THRESHOLD", "0.86")),
         "memoryMode": configured.get("AI_PYTHON_MEMORY_MODE", "off")}).decode()
+    # B1 keeps its historical inputs; B2 runs a different graph, so its checkpoints must never resume under B1.
+    if configured.get("AI_PYTHON_CONFIGURATION", "B1") == "B2":
+        versions["configuration"] = "B2"
     return fingerprint(Path(str(files("medusa_ai"))), versions)

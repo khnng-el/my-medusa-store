@@ -9,11 +9,14 @@ from ..errors import AiError
 from ..graph import (
     GraphState,
     advisor_node,
+    compose_node,
     coordinator_node,
     finalize_node,
     instrument_node,
     product_node,
+    product_node_b2,
     support_node,
+    support_node_b2,
 )
 from ..runtime import RunContext
 from .execution import NativeExecution
@@ -41,6 +44,10 @@ async def recover_plan(branch: Branch, request: ChatRequest, context: RunContext
 
 async def execute_safe_graph(execution: NativeExecution, request: ChatRequest, context: RunContext) -> ChatResult:
     transient: GraphState = {"request": request}
+    b2 = context.configuration_id == "B2"
+    product_step = product_node_b2 if b2 else product_node
+    support_step = support_node_b2 if b2 else support_node
+    final_step = compose_node if b2 else advisor_node
 
     async def plan(state: SafeGraphState, runtime: Runtime[RunContext]) -> None:
         if "plan" not in transient:
@@ -55,16 +62,17 @@ async def execute_safe_graph(execution: NativeExecution, request: ChatRequest, c
 
     async def products(runtime: Runtime[RunContext]) -> None:
         if "evidence" not in transient:
-            transient.update(await product_node(transient, runtime))
+            transient.update(await product_step(transient, runtime))
 
     async def support(runtime: Runtime[RunContext]) -> None:
-        transient.update(await support_node(transient, runtime))
+        transient.update(await support_step(transient, runtime))
 
     async def advice(runtime: Runtime[RunContext]) -> None:
         await products(runtime)
-        if transient["plan"].branch == "combined" and "support_handoff" not in transient:
+        support_done = "passages" in transient if b2 else "support_handoff" in transient
+        if transient["plan"].branch == "combined" and not support_done:
             await support(runtime)
-        transient.update(await advisor_node(transient, runtime))
+        transient.update(await final_step(transient, runtime))
 
     async def coordinator(state: SafeGraphState, runtime: Runtime[RunContext]) -> SafeGraphState:
         transient.update(await coordinator_node(transient, runtime))
@@ -100,8 +108,10 @@ async def execute_safe_graph(execution: NativeExecution, request: ChatRequest, c
         return {"next_step": "revalidate_finalize"}
 
     graph = StateGraph(SafeGraphState, context_schema=RunContext)
+    # Node names are part of the stored checkpoint schema (checkpoints/native.py), so B2 keeps the name `advisor`
+    # for its compose stage and only changes what runs; observability gets no advisor span for it.
     for name, node in [("coordinator", coordinator), ("product", product), ("support", policies), ("advisor", advisor), ("finalize", finalize)]:
-        graph.add_node(name, instrument_node(name, node))
+        graph.add_node(name, instrument_node("compose" if b2 and name == "advisor" else name, node))
     graph.add_edge(START, "coordinator")
     graph.add_conditional_edges("coordinator", lambda s: s["branch"],
         {"clarify": "finalize", "policy": "support", "product": "product", "combined": "product"})
@@ -110,7 +120,7 @@ async def execute_safe_graph(execution: NativeExecution, request: ChatRequest, c
     graph.add_edge("advisor", "finalize")
     graph.add_edge("finalize", END)
     saver = SafeNativeSaver(execution)
-    compiled = graph.compile(checkpointer=saver, name="medusa-safe-native-v1")
+    compiled = graph.compile(checkpointer=saver, name="medusa-safe-native-b2-v1" if b2 else "medusa-safe-native-v1")
     initial: SafeGraphState | None = None if execution.resumed else {"version": "checkpoint-progress-v1", "next_step": "coordinator", "branch": None}
     await compiled.ainvoke(initial, context=context, config={**saver.config(), "callbacks": [], "recursion_limit": 8})
     if "result" not in transient:

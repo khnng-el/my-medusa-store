@@ -90,9 +90,12 @@ class NativeExecution:
 
     @classmethod
     async def create(cls, store: NativeStore, issuer: ExecutionIssuer, envelope: ExecutionEnvelope,
-                     authorize: Callable[[], Awaitable[None]]) -> "NativeExecution":
+                     authorize: Callable[[], Awaitable[None]], configuration: str | None = None) -> "NativeExecution":
         try:
             proof = issuer.verify_execution(envelope)
+            # The signed binding names the session's configuration; a runtime serving another one must not touch storage.
+            if configuration is not None and proof.binding.configuration_id != configuration:
+                raise AiError("configuration")
             await authorize()
             run = await store.open_run(proof, envelope.intent)
             claim = await store.claim_execution(proof, run.run_id, run.revision)

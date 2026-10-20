@@ -115,7 +115,7 @@ def test_configuration_env_and_bridge_header_are_fail_closed():
     assert ProductionConfig.load(env).configuration == "B1"
     assert ProductionConfig.load({**env, "AI_PYTHON_CONFIGURATION": "B2"}).configuration == "B2"
     for bad in [{"AI_PYTHON_CONFIGURATION": "B3"}, {"AI_PYTHON_CONFIGURATION": "B0"}, {"AI_PYTHON_CONFIGURATION": ""},
-                {"AI_PYTHON_CONFIGURATION": "B2", "AI_PYTHON_CHECKPOINT_MODE": "postgres"}]:
+                ]:
         with pytest.raises(AiError, match="configuration"):
             ProductionConfig.load({**env, **bad})
     assert_configuration(None, "B1")

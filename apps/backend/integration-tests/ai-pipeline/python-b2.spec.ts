@@ -148,8 +148,4 @@ medusaIntegrationTestRunner({ dbName, inApp: true, testSuite: ({ api, getContain
     } finally { process.env.AI_RUNTIME_CONFIGURATION = "B2" }
   })
 
-  it("refuses B2 together with native checkpoints", async () => {
-    process.env.AI_PYTHON_CHECKPOINT_MODE = "postgres"
-    try { expect(await rejection(open())).toContain("configuration") } finally { delete process.env.AI_PYTHON_CHECKPOINT_MODE }
-  })
 } })

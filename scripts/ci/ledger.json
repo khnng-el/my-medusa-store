@@ -9,7 +9,7 @@
   "minimums": {
     "backendUnit": 566,
     "storefrontUnit": 8,
-    "pytest": 429
+    "pytest": 439
   },
   "jobs": [
     {
@@ -101,7 +101,8 @@
         "python-memory-runtime",
         "turn-reservation-runtime",
         "memory-python",
-        "python-b2"
+        "python-b2",
+        "python-b2-native"
       ],
       "ci": true
     },

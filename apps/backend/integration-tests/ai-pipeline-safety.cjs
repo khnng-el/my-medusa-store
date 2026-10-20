@@ -6,6 +6,7 @@ const SUITES = Object.freeze({
   "memory-cases": "integration-tests/ai-pipeline/memory-cases.spec.ts",
   "memory-python": "integration-tests/ai-pipeline/memory-python.spec.ts",
   "python-b2": "integration-tests/ai-pipeline/python-b2.spec.ts",
+  "python-b2-native": "integration-tests/ai-pipeline/python-b2-native.spec.ts",
   foundation: "integration-tests/ai-pipeline/foundation.spec.ts",
   "storefront-ui": "integration-tests/ai-pipeline/storefront-ui.spec.ts",
   "python-bridge": "integration-tests/ai-pipeline/python-bridge.spec.ts",

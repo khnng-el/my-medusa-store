@@ -101,8 +101,7 @@ class ProductionConfig:
                 or any(not 32 <= len(t) <= 512 or not all(33 <= ord(c) <= 126 for c in t) for t in [service, tool])):
             raise AiError("configuration")
         configuration = env.get("AI_PYTHON_CONFIGURATION", "B1")
-        # B2 replaces the graph, so it is only supported without native checkpoints (their graph is separate).
-        if configuration not in {"B1", "B2"} or (configuration == "B2" and env.get("AI_PYTHON_CHECKPOINT_MODE", "off") != "off"):
+        if configuration not in {"B1", "B2"}:
             raise AiError("configuration")
         return cls(service, tool, key, fixed_base_url(env.get("AI_MEDUSA_TOOL_URL", "")), path,
                    env.get("AI_MODEL", "deepseek-flash"), mode,
@@ -220,7 +219,7 @@ def create_production_app(
                 await checkpoints.assert_ready()
                 execution = request.execution
                 native = await NativeExecution.create(checkpoints, issuer, execution,
-                            lambda: tools.authorize_execution(execution))
+                            lambda: tools.authorize_execution(execution), configuration=config.configuration)
             runtime = RunContext(provider, tools, tools, BridgeKnowledge(snapshot, tools, request.chat.sales, vector),
                               close_callback=close, execution=native,
                               memory=request.memory.model_copy(deep=True) if request.memory else None,
