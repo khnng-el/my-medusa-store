@@ -1,0 +1,3 @@
+docker: images=16 containers=9 volumes=8 networks=7
+test dbs: 0
+stray processes: 0
