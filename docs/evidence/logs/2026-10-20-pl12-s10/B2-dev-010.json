@@ -1,0 +1,230 @@
+{
+  "config": "B2",
+  "caseId": "dev-010",
+  "message": "Tìm quần short xanh dưới 30 USD.",
+  "turns": [
+    {
+      "index": 1,
+      "errorCode": null,
+      "usage": {
+        "inputTokens": 12572,
+        "outputTokens": 515,
+        "modelCalls": 3,
+        "toolCalls": 2,
+        "retries": 0,
+        "totalMs": 8505,
+        "costUsd": null
+      },
+      "hard": {
+        "passed": true,
+        "checks": {
+          "allowedIds": true,
+          "requiredIds": true,
+          "minimumProducts": true,
+          "catalogTool": true,
+          "commerceTool": true,
+          "knowledgeTool": true,
+          "citations": true,
+          "quoteFacts": true,
+          "budget": true
+        }
+      },
+      "trace": [
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B2",
+          "branch": "product"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "errorCode": null,
+      "usage": {
+        "inputTokens": 12685,
+        "outputTokens": 994,
+        "modelCalls": 3,
+        "toolCalls": 2,
+        "retries": 0,
+        "totalMs": 9777,
+        "costUsd": null
+      },
+      "hard": {
+        "passed": true,
+        "checks": {
+          "allowedIds": true,
+          "requiredIds": true,
+          "minimumProducts": true,
+          "catalogTool": true,
+          "commerceTool": true,
+          "knowledgeTool": true,
+          "citations": true,
+          "quoteFacts": true,
+          "budget": true
+        }
+      },
+      "trace": [
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B2",
+          "branch": "product"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "systemHead": "Bạn là Coordinator của trợ lý mua sắm tiếng Việt.\n",
+      "nMessages": 3,
+      "tools": [],
+      "lastRole": "user",
+      "last": "{\"message\":\"Tìm quần short xanh dưới 30 USD.\",\"userHistory\":[]}",
+      "finish": "stop",
+      "content": "{\"branch\":\"product\",\"conditionsUpdate\":{\"terms\":[\"quần short\"],\"attributes\":{\"color\":[\"xanh\"]},\"maxBudget\":{\"amount\":\"30\",\"currency\":\"USD\",\"operator\":\"lt\",\"scope\":\"unit\"}},\"resetConditions\":false,\"quantity\":null,\"policyQuery\":null,\"clarification\":null}",
+      "toolCalls": []
+    },
+    {
+      "systemHead": "Bạn là Product specialist. Chỉ lấy dữ kiện, không ",
+      "nMessages": 2,
+      "tools": [
+        "catalog_search",
+        "catalog_get",
+        "commerce_quote"
+      ],
+      "lastRole": "system",
+      "last": "{\"trustedQuery\":{\"terms\":[\"quần short\"],\"attributes\":{\"color\":[\"xanh\"]},\"maxBudget\":{\"amount\":\"30\",\"currency\":\"USD\",\"operator\":\"lt\",\"scope\":\"unit\"},\"productIds\":[],\"limit\":5},\"trustedQuantity\":1,\"trustedSalesContext\":{\"regionId\":\"fixture-region\",\"salesChannelId\":\"fixture-channel\",\"currency\":\"USD\"},\"toolRounds\":2}",
+      "finish": "tool_calls",
+      "content": "",
+      "toolCalls": [
+        {
+          "id": "call_1380632540be4b4ebde8901c",
+          "name": "catalog_search",
+          "arguments": {
+            "terms": [
+              "quần short"
+            ],
+            "attributes": {
+              "color": [
+                "xanh"
+              ]
+            },
+            "maxBudget": {
+              "amount": "30",
+              "currency": "USD",
+              "operator": "lt",
+              "scope": "unit"
+            },
+            "productIds": [],
+            "limit": 5
+          }
+        }
+      ]
+    },
+    {
+      "systemHead": "Bạn là Product specialist. Chỉ lấy dữ kiện, không ",
+      "nMessages": 4,
+      "tools": [
+        "catalog_search",
+        "catalog_get",
+        "commerce_quote"
+      ],
+      "lastRole": "tool",
+      "last": "[{\"productId\":\"fixture-product-022\",\"variantIds\":[\"fixture-variant-022-a\"],\"title\":\"Quần short xanh\",\"attributes\":{\"category\":\"quần short\",\"color\":\"xanh\",\"material\":\"cotton\",\"size\":\"one-size\"},\"evidence\":{\"sourceId\":\"fixture-catalog\",\"version\":\"p01-fixtures-v1\",\"observedAt\":\"2026-10-05T00:00:00.000Z\",\"demo\":true}}]",
+      "finish": "tool_calls",
+      "content": "",
+      "toolCalls": [
+        {
+          "id": "call_25256b96fdba470188bc7cb8",
+          "name": "commerce_quote",
+          "arguments": {
+            "variantIds": [
+              "fixture-variant-022-a"
+            ],
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "systemHead": "Bạn là Coordinator của trợ lý mua sắm tiếng Việt.\n",
+      "nMessages": 3,
+      "tools": [],
+      "lastRole": "user",
+      "last": "{\"message\":\"Lấy 2 chiếc loại vừa tìm, báo tổng giá; tổng ngân sách 60 USD.\",\"userHistory\":[{\"role\":\"user\",\"content\":\"Tìm quần short xanh dưới 30 USD.\"}]}",
+      "finish": "stop",
+      "content": "{\"branch\":\"product\",\"conditionsUpdate\":{\"maxBudget\":{\"amount\":\"60\",\"currency\":\"USD\",\"operator\":\"lte\",\"scope\":\"total\"}},\"resetConditions\":false,\"quantity\":2,\"policyQuery\":null,\"clarification\":null}",
+      "toolCalls": []
+    },
+    {
+      "systemHead": "Bạn là Product specialist. Chỉ lấy dữ kiện, không ",
+      "nMessages": 2,
+      "tools": [
+        "catalog_search",
+        "catalog_get",
+        "commerce_quote"
+      ],
+      "lastRole": "system",
+      "last": "{\"trustedQuery\":{\"terms\":[\"quần short\"],\"attributes\":{\"color\":[\"xanh\"]},\"maxBudget\":{\"amount\":\"60\",\"currency\":\"USD\",\"operator\":\"lte\",\"scope\":\"total\"},\"quantity\":2,\"productIds\":[],\"limit\":5},\"trustedQuantity\":2,\"trustedSalesContext\":{\"regionId\":\"fixture-region\",\"salesChannelId\":\"fixture-channel\",\"currency\":\"USD\"},\"toolRounds\":2}",
+      "finish": "tool_calls",
+      "content": "",
+      "toolCalls": [
+        {
+          "id": "call_560503fbec2a4cd2a84dcd7e",
+          "name": "catalog_search",
+          "arguments": {
+            "terms": [
+              "quần short"
+            ],
+            "attributes": {
+              "color": [
+                "xanh"
+              ]
+            },
+            "maxBudget": {
+              "amount": "60",
+              "currency": "USD",
+              "operator": "lte",
+              "scope": "total"
+            },
+            "productIds": [],
+            "limit": 5,
+            "quantity": 2
+          }
+        }
+      ]
+    },
+    {
+      "systemHead": "Bạn là Product specialist. Chỉ lấy dữ kiện, không ",
+      "nMessages": 4,
+      "tools": [
+        "catalog_search",
+        "catalog_get",
+        "commerce_quote"
+      ],
+      "lastRole": "tool",
+      "last": "[{\"productId\":\"fixture-product-022\",\"variantIds\":[\"fixture-variant-022-a\"],\"title\":\"Quần short xanh\",\"attributes\":{\"category\":\"quần short\",\"color\":\"xanh\",\"material\":\"cotton\",\"size\":\"one-size\"},\"evidence\":{\"sourceId\":\"fixture-catalog\",\"version\":\"p01-fixtures-v1\",\"observedAt\":\"2026-10-05T00:00:00.000Z\",\"demo\":true}}]",
+      "finish": "tool_calls",
+      "content": "",
+      "toolCalls": [
+        {
+          "id": "call_92a7edc766e94d4895540000",
+          "name": "commerce_quote",
+          "arguments": {
+            "variantIds": [
+              "fixture-variant-022-a"
+            ],
+            "quantity": 2
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Live pilot qua gateway OpenAI-compatible (PL12-S9)
 
-Trạng thái 20/10/2026: smoke 3/3 đạt và pilot dev B0/B1/B2 (10 case, một lần chạy) đã chạy, đã dùng 85/300 lần gọi; xem [evidence](../evidence/2026-10-20-PL-12-S9.md). Protocol: [evaluation-protocol](../report/evaluation-protocol.md). Không có kết quả chất lượng nào được claim.
+Trạng thái 20/10/2026: smoke 3/3 đạt và pilot dev B0/B1/B2 (10 case, một lần chạy) đã chạy, đã dùng 110/300 lần gọi (85 pilot + 25 chẩn đoán); xem [evidence](../evidence/2026-10-20-PL-12-S9.md). Protocol: [evaluation-protocol](../report/evaluation-protocol.md). Không có kết quả chất lượng nào được claim.
 
 ## Cấu hình
 

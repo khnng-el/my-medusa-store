@@ -1,0 +1,115 @@
+{
+  "config": "B1",
+  "caseId": "dev-004",
+  "message": "Áo thun đen basic còn hàng không? Áo sơ mi xanh thì sao?",
+  "turns": [
+    {
+      "index": 1,
+      "errorCode": "invalid_output",
+      "usage": {
+        "inputTokens": 12444,
+        "outputTokens": 698,
+        "modelCalls": 3,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 10504,
+        "costUsd": null
+      },
+      "hard": null,
+      "trace": [
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "product"
+        },
+        {
+          "stage": "handoff",
+          "status": "error",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "product",
+          "code": "invalid_output",
+          "sender": "product",
+          "traceId": "dev-004-turn-1",
+          "taskId": "78b90530-6545-4562-b10b-bcc27923940c",
+          "parentTaskId": "2a1190e5-34e3-4c31-9f21-d95de9eeb913",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "error",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "validation",
+          "status": "error",
+          "durationMs": 0,
+          "agent": "product",
+          "configurationId": "B1",
+          "code": "invalid_output"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "systemHead": "Bạn là Coordinator của trợ lý mua sắm tiếng Việt.\n",
+      "nMessages": 3,
+      "tools": [],
+      "lastRole": "user",
+      "last": "{\"message\":\"Áo thun đen basic còn hàng không? Áo sơ mi xanh thì sao?\",\"userHistory\":[]}",
+      "finish": "stop",
+      "content": "{\"branch\":\"product\",\"conditionsUpdate\":{\"terms\":[\"áo thun đen basic\",\"áo sơ mi xanh\"]},\"resetConditions\":false,\"quantity\":null,\"policyQuery\":null,\"clarification\":null}",
+      "toolCalls": []
+    },
+    {
+      "systemHead": "Bạn là Product specialist. Chỉ lấy dữ kiện, không ",
+      "nMessages": 2,
+      "tools": [
+        "catalog_search",
+        "catalog_get",
+        "commerce_quote"
+      ],
+      "lastRole": "system",
+      "last": "{\"trustedQuery\":{\"terms\":[\"áo thun đen basic\",\"áo sơ mi xanh\"],\"attributes\":{},\"maxBudget\":null,\"productIds\":[],\"limit\":5},\"trustedQuantity\":1,\"trustedSalesContext\":{\"regionId\":\"fixture-region\",\"salesChannelId\":\"fixture-channel\",\"currency\":\"USD\"},\"toolRounds\":2}",
+      "finish": "tool_calls",
+      "content": "",
+      "toolCalls": [
+        {
+          "id": "call_d260f3628018445895dfcf46",
+          "name": "catalog_search",
+          "arguments": {
+            "terms": [
+              "áo thun đen basic",
+              "áo sơ mi xanh"
+            ],
+            "attributes": {},
+            "maxBudget": null,
+            "productIds": [],
+            "limit": 5
+          }
+        }
+      ]
+    },
+    {
+      "systemHead": "Bạn là Product specialist. Chỉ lấy dữ kiện, không ",
+      "nMessages": 4,
+      "tools": [
+        "catalog_search",
+        "catalog_get",
+        "commerce_quote"
+      ],
+      "lastRole": "tool",
+      "last": "[]",
+      "finish": "stop",
+      "content": "No match. Search trả rỗng.\n\n{\"done\":true}",
+      "toolCalls": []
+    }
+  ]
+}
