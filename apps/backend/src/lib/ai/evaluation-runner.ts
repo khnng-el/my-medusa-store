@@ -25,6 +25,8 @@ import { ADVISOR_PROMPT, ADVISOR_PROMPT_VERSION } from "./prompts/advisor"
 import { SUPPORT_PROMPT, SUPPORT_PROMPT_VERSION } from "./prompts/support"
 import { RETRIEVAL_CONFIG } from "./retrieval/bm25"
 import { DeepSeekProvider } from "./provider"
+import { gatewayFromEnv, loadGatewayEnv } from "./gateway-provider"
+import type { GatewayProvider } from "./gateway-provider"
 import { Telemetry } from "./telemetry"
 
 function sha256(content: string | Buffer): string {
@@ -220,16 +222,30 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
 
   let makeProvider: () => AiProvider
   let model: string
+  let gateway: GatewayProvider | null = null
+  let gatewayHost: string | null = null
+  let gatewayBefore: { used: number; remaining: number; limit: number } | null = null
   if (offline) {
     makeProvider = () => scriptedOfflineProvider(configurationId)
     model = "scripted-offline"
   } else {
     loadEnv("development", process.cwd())
-    if ((process.env.AI_PROVIDER ?? "deepseek") !== "deepseek") { throw new AiError("configuration") }
-    const apiKey = process.env.DEEPSEEK_API_KEY ?? ""
-    model = process.env.AI_MODEL ?? "deepseek-flash"
-    const client = new DeepSeekProvider({ apiKey, model })
-    makeProvider = () => client
+    // A dedicated .env.gateway (git-ignored) may select the OpenAI-compatible gateway; otherwise DeepSeek as before.
+    const gatewayEnv = { ...process.env, ...loadGatewayEnv(path.join(process.cwd(), ".env.gateway")) }
+    if (gatewayEnv.AI_PROVIDER === "openai-compatible") {
+      gateway = gatewayFromEnv(gatewayEnv, path.join(evalRoot, "budget/gateway-ledger.jsonl"))
+      gatewayHost = new URL(String(gatewayEnv.AI_GATEWAY_BASE_URL)).hostname
+      gatewayBefore = gateway.ledgerStatus()
+      model = gateway.requestedModel
+      const client = gateway
+      makeProvider = () => client
+    } else {
+      if ((process.env.AI_PROVIDER ?? "deepseek") !== "deepseek") { throw new AiError("configuration") }
+      const apiKey = process.env.DEEPSEEK_API_KEY ?? ""
+      model = process.env.AI_MODEL ?? "deepseek-flash"
+      const client = new DeepSeekProvider({ apiKey, model })
+      makeProvider = () => client
+    }
   }
   const selected = offline ? dev.slice(0, 1) : dev.slice(0, limit)
   const runId = `${configurationId === "B2" ? "pl12" : "pl01"}-${configurationId.toLowerCase()}-${offline ? "offline" : "dev"}-${new Date().toISOString().replace(/[^0-9]/g, "")}`
@@ -247,7 +263,8 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
     hashes, sourceHashes: sourceHashes(path.join(process.cwd(), "src/lib/ai")),
     runnerHash: sha256(fs.readFileSync(path.join(process.cwd(), "src/lib/ai/evaluation-runner.ts"))),
     node: process.version, selectedCaseIds: selected.map((c) => c.id),
-    generation: { thinking: "disabled", temperature: 0.2, maxOutputTokens: 1536 },
+    generation: { thinking: gateway ? "not-sent" : "disabled", temperature: 0.2, maxOutputTokens: 1536 },
+    ...(gateway ? { gateway: { kind: "openai-compatible", host: gatewayHost, requestedModel: gateway.requestedModel, ledgerBefore: gatewayBefore } } : {}),
     ceilings: { modelAttempts: 4, toolCalls: 6, retries: 1, deadlineMs: 20000 },
     semanticAudit: "pending", heldOutExecuted: false,
   }
@@ -265,6 +282,7 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
     errorCases: records.filter((r) => r.turns.some((turn) => turn.errorCode)).length,
     overallTaskSuccess: null, semanticAudit: "pending", costUsd: null,
     heldOutExecuted: false, outputDir: runDir,
+    ...(gateway ? { gateway: { requestedModel: gateway.requestedModel, reportedModels: gateway.reportedModels(), ledger: gateway.ledgerStatus() } } : {}),
   }
   fs.writeFileSync(path.join(runDir, "summary.json"), JSON.stringify(summary, null, 2) + "\n")
   const review = [`# ${configurationId} review output`, "", `Run: ${runId}. Provider: ${runManifest.providerKind}.`, "",

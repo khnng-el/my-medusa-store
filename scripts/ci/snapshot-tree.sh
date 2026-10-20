@@ -14,7 +14,7 @@ git ls-files -co --exclude-standard -z \
   | grep -Ev '(^|/)\.env(\.[^/]*)?$|\.env\.template$|(^|/)(node_modules|\.next|\.medusa|\.venv|\.cache|\.ci-out|\.turbo|__pycache__)/' \
   > "$list" || true
 # .env.template files are wanted: re-add them explicitly
-git ls-files -co --exclude-standard | grep -E '\.env\.template$' >> "$list" || true
+git ls-files -co --exclude-standard | grep -E '\.env(\.[^/]*)?\.template$' >> "$list" || true
 sort -u "$list" | while IFS= read -r f; do [ -f "$f" ] && printf '%s\n' "$f"; done > "$list.final"
 tar -cf - -T "$list.final" | tar -xf - -C "$out"
 ( cd "$out" && xargs -I{} shasum -a 256 "{}" < "$list.final" | LC_ALL=C sort -k2 ) > "$out.manifest"
