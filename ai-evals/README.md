@@ -140,3 +140,7 @@ Theo user07/10, AI target chuyểnPython/FastAPI/Pydantic/LangGraph Python ở [
 ## B2 (PL-12-S3)
 
 `--configuration B2` chạy B1 không có Advisor riêng (code composer). Xem [b2-ablation](../docs/implementation/b2-ablation.md). Manifest `pl12-b2-split-v1.json` do `--validate` sinh; manifest B0/B1 cũ đã lệch hash với source hiện tại.
+
+## Memory study (PL-12-S4)
+
+`cases/memory-dev.jsonl` (23 dev case, `memory-dev-v1`) và `pnpm run ai:memory-cases` (từ `apps/backend`, chỉ đọc). Xem [memory-study](../docs/implementation/memory-study.md).

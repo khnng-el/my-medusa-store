@@ -29,6 +29,8 @@ cli_protocol() { node_modules/.bin/ts-node --project tsconfig.json --transpile-o
 cli_protocol check >/dev/null || { echo "FAIL protocol check"; rc=1; }
 if cli_protocol freeze >/dev/null 2>&1; then echo "FAIL premature freeze not refused"; rc=1; else echo "premature freeze refused (ok)"; fi
 [ ! -e ../../ai-evals/manifests/protocol/evaluation-protocol-v1.frozen.json ] || { echo "FAIL frozen file exists"; rc=1; }
+cli_memory() { node_modules/.bin/ts-node --project tsconfig.json --transpile-only ../../ai-evals/scripts/memory-cases.ts "$@"; }
+cli_memory >/dev/null || { echo "FAIL memory cases validation"; rc=1; }
 cd ../..
 after="$(cat "$raw/records.jsonl" "$raw/manifest.json" | node -e "process.stdin.pipe(require('crypto').createHash('sha256').setEncoding('hex')).on('data',d=>console.log(d))")"
 [ "$before" = "$after" ] && echo "raw run files unchanged (ok)" || { echo "FAIL raw run files changed"; rc=1; }

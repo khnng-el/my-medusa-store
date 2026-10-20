@@ -8,9 +8,10 @@ const read = (rel: string) => fs.readFileSync(path.join(repo, rel), "utf8")
 const sha = (text: string) => createHash("sha256").update(text).digest("hex")
 const devText = read("ai-evals/cases/dev.jsonl")
 const heldText = read("ai-evals/cases/held-out.jsonl")
+const memoryText = read("ai-evals/cases/memory-dev.jsonl")
 const draft = () => JSON.parse(read("ai-evals/manifests/protocol/evaluation-protocol-v1.json"))
 const ctx = (runs: Array<{ runId: string; configurationId: string; heldOutExecuted: boolean }> = []) =>
-  ({ devText, heldText, runs })
+  ({ devText, heldText, memoryText, runs })
 const codes = (r: { errors: Array<{ code: string }> }) => r.errors.map((e) => e.code)
 
 // Fully specified synthetic manifest (labelled test data): everything pending in the real draft is filled.
@@ -23,7 +24,6 @@ function complete() {
   m.shared.ceilings = { maxModelCalls: 12, maxToolCalls: 12, deadlineMs: 60000 }
   m.shared.pricing = { verified: true, source: "synthetic-test" }
   m.audit.seed = "synthetic-audit-seed"
-  m.studies.memory.cases = { version: "memory-dev-v1", count: 12 }
   m.readiness = { b2Implemented: true, liveProviderPilotDone: true, humanRubricAvailable: true, allEngineeringGatesVerified: true }
   return m
 }
@@ -35,10 +35,11 @@ describe("evaluation protocol check and freeze (PL12-S2)", () => {
     expect(result.freezable).toBe(false)
     expect(result.pending).toEqual(expect.arrayContaining([
       "shared.model", "shared.toolContractVersion", "perConfig.B0.promptVersion", "perConfig.B1.promptVersion", "perConfig.B2.promptVersion", "shared.generation", "shared.ceilings", "shared.pricing", "audit.seed",
-      "studies.memory.cases", "readiness.liveProviderPilotDone",
+      "readiness.liveProviderPilotDone",
       "readiness.humanRubricAvailable", "readiness.allEngineeringGatesVerified",
     ]))
     expect(result.pending).not.toContain("readiness.b2Implemented")
+    expect(result.pending).not.toContain("studies.memory.cases")
     expect(draft().readiness.b2Implemented).toBe(true)
     expect(draft().protocolVersion).toBe(PROTOCOL_VERSION)
     expect(draft().status).toBe("draft")
@@ -66,6 +67,14 @@ describe("evaluation protocol check and freeze (PL12-S2)", () => {
     expect(codes(checkProtocol(extra, ctx()))).toContain("schema_invalid")
     const perConfigShared = structuredClone(m); perConfigShared.perConfig.B0.model = "other"
     expect(codes(checkProtocol(perConfigShared, ctx()))).toContain("schema_invalid")
+  })
+
+  it("binds the memory study to the exact memory-dev case file", () => {
+    expect(draft().studies.memory.cases).toMatchObject({ version: "memory-dev-v1", count: memoryText.trim().split("\n").length })
+    expect(codes(checkProtocol(draft(), { ...ctx(), memoryText: memoryText + "{}\n" }))).toContain("memory_cases_mismatch")
+    expect(codes(checkProtocol(draft(), { devText, heldText, runs: [] }))).toContain("memory_cases_mismatch")
+    const wrongHash = draft(); wrongHash.studies.memory.cases.sha256 = "0".repeat(64)
+    expect(codes(checkProtocol(wrongHash, ctx()))).toContain("memory_cases_mismatch")
   })
 
   it("requires at least two held-out runs per configuration (360 runs minimum)", () => {

@@ -99,7 +99,11 @@
       "varies": [
         "memory: off vs opt-in preferences"
       ],
-      "cases": null
+      "cases": {
+        "version": "memory-dev-v1",
+        "count": 23,
+        "sha256": "8aa94c144a55755fdb2f0da1adac688321b753a646017a5c46180d0119a9afe9"
+      }
     }
   },
   "readiness": {

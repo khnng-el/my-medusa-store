@@ -18,6 +18,8 @@ function context() {
   return {
     devText: fs.readFileSync(path.join(repo, "ai-evals/cases/dev.jsonl"), "utf8"),
     heldText: fs.readFileSync(path.join(repo, "ai-evals/cases/held-out.jsonl"), "utf8"),
+    memoryText: fs.existsSync(path.join(repo, "ai-evals/cases/memory-dev.jsonl"))
+      ? fs.readFileSync(path.join(repo, "ai-evals/cases/memory-dev.jsonl"), "utf8") : undefined,
     runs,
   }
 }

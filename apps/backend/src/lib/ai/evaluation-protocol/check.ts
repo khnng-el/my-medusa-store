@@ -4,10 +4,11 @@ import type { Protocol } from "./schema"
 
 export type ProtocolErrorCode =
   | "schema_invalid" | "case_hash_mismatch" | "case_count_mismatch" | "runs_insufficient"
-  | "held_out_executed_before_freeze" | "frozen_incomplete" | "frozen_with_pending" | "frozen_hash_mismatch"
+  | "memory_cases_mismatch" | "held_out_executed_before_freeze" | "frozen_incomplete" | "frozen_with_pending" | "frozen_hash_mismatch"
 export type ProtocolContext = {
   devText: string
   heldText: string
+  memoryText?: string
   runs: ReadonlyArray<{ runId: string; configurationId: string; heldOutExecuted: boolean }>
 }
 
@@ -60,6 +61,12 @@ export function checkProtocol(input: unknown, ctx: ProtocolContext) {
   if (m.runs.heldOutRunsPerConfiguration < 2 || m.runs.heldOutRunsPerConfiguration * 3 * m.runs.scenariosPerRun < m.runs.minimumTotalRuns ||
     m.runs.minimumTotalRuns < 360) {
     add("runs_insufficient", "need >= 2 held-out runs per configuration and >= 360 scenario runs in total")
+  }
+  if (m.studies.memory.cases) {
+    const cases = m.studies.memory.cases
+    if (ctx.memoryText === undefined || sha256(ctx.memoryText) !== cases.sha256 || countLines(ctx.memoryText) !== cases.count) {
+      add("memory_cases_mismatch", "memory study cases file is missing or differs from the protocol")
+    }
   }
   const pending = pendingItems(m)
   if (m.status === "draft") {

@@ -43,7 +43,7 @@ export const ProtocolSchema = z.strictObject({
     retrieval: z.strictObject({ version: z.string().min(1), split: z.literal("dev"), protocolManifest: z.string().min(1),
       fixed: z.array(z.string()), varies: z.array(z.string()) }),
     memory: z.strictObject({ version: z.string().min(1), split: z.literal("dev"), fixed: z.array(z.string()),
-      varies: z.array(z.string()), cases: z.strictObject({ version: z.string().min(1), count: z.number().int().positive() }).nullable() }),
+      varies: z.array(z.string()), cases: z.strictObject({ version: z.string().min(1), count: z.number().int().positive(), sha256: Sha256 }).nullable() }),
   }),
   readiness: z.strictObject({ b2Implemented: z.boolean(), liveProviderPilotDone: z.boolean(), humanRubricAvailable: z.boolean(), allEngineeringGatesVerified: z.boolean() }),
   heldOutPolicy: z.strictObject({ executedBeforeFreeze: z.literal(false), tuneOnHeldOut: z.literal(false) }),
