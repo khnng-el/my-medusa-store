@@ -148,3 +148,5 @@ Theo user07/10, AI target chuyểnPython/FastAPI/Pydantic/LangGraph Python ở [
 Harness stack thật cho memory: `pnpm run ai:test:pipeline -- memory-cases` (từ `apps/backend`, cần Postgres cục bộ; có trong job DB của CI).
 
 Memory qua lượt Python thật: `pnpm run ai:test:pipeline -- memory-python` (cần `apps/ai-service/.venv`; có trong job CI `db-python`).
+
+Từ PL-12 mọi cấu hình (B0/B1/B2) viết manifest `pl12-<config>-split-v1.json` và run `pl12-<config>-...`; các manifest `pl01-*` giữ nguyên làm lịch sử (hash đã lệch so với source hiện tại, runner không dùng chúng).

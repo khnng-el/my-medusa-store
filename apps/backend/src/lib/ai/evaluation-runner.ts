@@ -202,7 +202,7 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
     handoff: configurationId !== "B0" ? sha256(JSON.stringify(handoffFiles
       .map((file) => fs.readFileSync(path.join(process.cwd(), "src/lib/ai", file), "utf8")))) : null,
   }
-  const manifestVersion = `${configurationId === "B2" ? "pl12" : "pl01"}-${configurationId.toLowerCase()}-split-v1`
+  const manifestVersion = `pl12-${configurationId.toLowerCase()}-split-v1`
   const manifestPath = path.join(evalRoot, "manifests", `${manifestVersion}.json`)
   if (validate) {
     fs.mkdirSync(path.dirname(manifestPath), { recursive: true })
@@ -248,7 +248,7 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
     }
   }
   const selected = offline ? dev.slice(0, 1) : dev.slice(0, limit)
-  const runId = `${configurationId === "B2" ? "pl12" : "pl01"}-${configurationId.toLowerCase()}-${offline ? "offline" : "dev"}-${new Date().toISOString().replace(/[^0-9]/g, "")}`
+  const runId = `pl12-${configurationId.toLowerCase()}-${offline ? "offline" : "dev"}-${new Date().toISOString().replace(/[^0-9]/g, "")}`
   IdSchema.parse(runId)
   const runDir = path.join(evalRoot, "runs", runId)
   fs.mkdirSync(path.dirname(runDir), { recursive: true })

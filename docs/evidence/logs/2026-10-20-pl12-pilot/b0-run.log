@@ -1,0 +1,11 @@
+dev-001: needs review
+dev-002: needs review
+dev-003: needs review
+dev-004: hard constraints pass
+dev-005: needs review
+dev-006: hard constraints pass
+dev-007: needs review
+dev-008: hard constraints pass
+dev-009: needs review
+dev-010: needs review
+{"runId":"pl12-b0-dev-20261020093135824","providerKind":"live-candidate","scenarios":10,"hardConstraintPassCases":3,"errorCases":3,"overallTaskSuccess":null,"semanticAudit":"pending","costUsd":null,"heldOutExecuted":false,"outputDir":"/Users/ngockhanh/Documents/my-medusa-store/ai-evals/runs/pl12-b0-dev-20261020093135824","gateway":{"requestedModel":"alitp-intl/deepseek-v4.1-flash","reportedModels":["deepseek-v4.1-flash"],"ledger":{"used":31,"remaining":269,"limit":300}}}
