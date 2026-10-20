@@ -43,12 +43,12 @@ Bật bằng **hai biến cùng giá trị**: `AI_RUNTIME_CONFIGURATION=B2` (Med
 - Medusa mở session với `configurationId`/`promptVersion` của cấu hình hiện hành (`b2-pl12-v1` cho B2), từ chối lượt của session thuộc cấu hình khác, và gửi `x-ai-configuration` tới Python.
 - Python từ chối khi header khác cấu hình của chính nó, hoặc thiếu header khi đang chạy B2 (B1 chấp nhận thiếu header để giữ tương thích).
 - Python dựng đồ thị B2: Coordinator, Product, Support, rồi nút `compose` (thay Advisor, `agents/compose.py`, `no-advisor-composer-v1`) và `finalize`; nhánh policy-only dùng lại nút Support của B1. Quy tắc chọn giống bản TypeScript (xem trên). Sự kiện trace mang `configurationId: "B2"` và không có sự kiện nào của role advisor.
-- **B2 bị từ chối cùng checkpoint native** (`AI_PYTHON_CHECKPOINT_MODE` khác `off`) ở cả hai phía, fail-closed; phải cấu hình lại trước khi dùng.
-- Đã kiểm trên stack thật (Medusa + PostgreSQL + uvicorn + provider double): product 3 lần gọi model/2 tool, combined 3/3, policy 3/1, clarify 1/0; không có lượt gọi advisor; lệch cấu hình bị chặn cả hai phía.
+- **B2 chạy được cùng checkpoint native** (PL12-S8): đồ thị checkpoint an toàn giữ nguyên tên node và tên bước (chúng nằm trong schema lưu trữ), chỉ đổi phần việc: nút `advisor` của B2 chạy composer, Product/Support không tạo handoff sang advisor. Binding đã ký của execution mang `configurationId`; Python từ chối khi khác cấu hình của mình trước khi đụng tới lưu trữ. Runtime fingerprint chỉ thêm `configuration` khi là B2 (đầu vào của B1 không đổi), nên checkpoint của B2 không bao giờ nạp lại dưới B1.
+- Đã kiểm trên stack thật (Medusa + PostgreSQL + uvicorn + provider double), cả khi tắt và khi bật checkpoint native với DB checkpoint riêng: product 3 lần gọi model/2 tool, combined 3/3, policy 3/1, clarify 1/0; không có lượt gọi advisor; checkpoint chỉ lưu tiến trình; lệch cấu hình bị chặn cả hai phía.
 
 ## Giới hạn
 
-- B2 ở runtime Python là **cấu hình triển khai**, không phải lựa chọn theo request (xem mục dưới). Chưa hỗ trợ cùng checkpoint native vì đồ thị checkpoint là một bản cài đặt riêng.
+- B2 ở runtime Python là **cấu hình triển khai**, không phải lựa chọn theo request (xem mục dưới). Quy tắc code và số lần gọi giống nhau trên hai đường (thường và checkpoint native).
 - Quy tắc code là một lựa chọn thiết kế; kết quả B2 so với B1 chỉ nói về đúng quy tắc này, không về mọi cách bỏ Advisor.
 - Manifest B0/B1 (06/10) đã lệch hash với source hiện tại (lockfile, retrieval, semantics, prompt, handoff), nên `--offline-smoke --configuration B1` hiện báo `configuration` vì hash không khớp. Đây là trôi có sẵn từ các đợt trước, không do B2; sinh lại manifest B0/B1/B2 cùng lúc trước freeze.
 - Scripted offline provider chỉ chứng minh luồng chạy, không chứng minh chất lượng.
