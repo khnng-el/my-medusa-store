@@ -93,7 +93,8 @@
         "foundation",
         "adapters",
         "product",
-        "advisor"
+        "advisor",
+        "memory-cases"
       ],
       "ci": true
     },

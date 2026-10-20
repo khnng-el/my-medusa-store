@@ -25,6 +25,7 @@ describe("pipeline integration runner safety", () => {
     expect(selectPipelineSuite(["--", "foundation"])).toBe("integration-tests/ai-pipeline/foundation.spec.ts")
     expect(selectPipelineSuite(["adapters"])).toBe("integration-tests/ai-pipeline/adapters.spec.ts")
     expect(selectPipelineSuite(["python-policy"])).toBe("integration-tests/ai-pipeline/python-policy.spec.ts")
+    expect(selectPipelineSuite(["memory-cases"])).toBe("integration-tests/ai-pipeline/memory-cases.spec.ts")
     expect(selectPipelineSuite(["python-checkpoint"])).toBe("integration-tests/ai-pipeline/python-checkpoint.spec.ts")
     expect(selectPipelineSuite(["turn-reservation"])).toBe("integration-tests/ai-pipeline/turn-reservation.spec.ts")
     expect(selectPipelineSuite(["turn-reservation-runtime"])).toBe("integration-tests/ai-pipeline/turn-reservation-runtime.spec.ts")

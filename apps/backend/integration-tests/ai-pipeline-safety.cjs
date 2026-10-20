@@ -3,6 +3,7 @@ const { resolve } = require("node:path")
 const { randomBytes } = require("node:crypto")
 const SUITES = Object.freeze({
   telemetry: "integration-tests/ai-pipeline/telemetry.spec.ts",
+  "memory-cases": "integration-tests/ai-pipeline/memory-cases.spec.ts",
   foundation: "integration-tests/ai-pipeline/foundation.spec.ts",
   "storefront-ui": "integration-tests/ai-pipeline/storefront-ui.spec.ts",
   "python-bridge": "integration-tests/ai-pipeline/python-bridge.spec.ts",
