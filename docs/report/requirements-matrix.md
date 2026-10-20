@@ -1,0 +1,35 @@
+# Phụ lục: ma trận yêu cầu và bằng chứng
+
+Bản nháp 20/10/2026, ánh xạ từ [requirements](../implementation/requirements.md). Nhãn: **đạt (phạm vi)** = đã kiểm bằng test, chạy cục bộ hoặc CI và có evidence, **không** có nghĩa là đã nghiệm thu với model live hay trên dữ liệu thật; **chờ** = chưa làm hoặc thiếu điều kiện. Chưa có rubric của trường nên chưa có cột tiêu chí giảng viên.
+
+| ID | Yêu cầu (tóm tắt) | Trạng thái | Bằng chứng | Còn thiếu |
+|---|---|---|---|---|
+| R01 | Starter riêng, DB mới chưa seed | đạt (phạm vi) | [P00-T1](../evidence/2026-10-05-P00-T1.md), [T2](../evidence/2026-10-05-P00-T2.md), [T3](../evidence/2026-10-05-P00-T3.md) | không |
+| R02 | Hợp đồng độc lập dataset, fixture có nhãn | đạt (phạm vi) | [P01-T1](../evidence/2026-10-05-P01-T1.md), [T2](../evidence/2026-10-05-P01-T2.md) | không |
+| R03 | Một provider thật, JSON schema, usage, timeout, lỗi | đạt (phạm vi) | [P01-T3](../evidence/2026-10-05-P01-T3.md), [PL-12-S9](../evidence/2026-10-20-PL-12-S9.md) (smoke 3/3 qua gateway) | pricing chưa xác minh |
+| R04 | B0 cùng tool/dữ liệu như B1 | đạt (phạm vi) | [protocol](evaluation-protocol.md), [b2-ablation](../implementation/b2-ablation.md) | so sánh công bằng cần freeze |
+| R05 | Coordinator/Product/Advisor, quyền riêng, handoff | đạt (phạm vi) | [P02-T3](../evidence/2026-10-06-P02-T3.md), [PL-01-S3](../evidence/2026-10-06-PL-01-S3.md) | live traces mới ở pilot dev |
+| R06 | Support/RAG có nguồn | đạt (phạm vi) | [P03-T1](../evidence/2026-10-06-P03-T1.md), [PL-04](../evidence/2026-10-07-PL-04.md) | độ hữu ích và entailment với model live |
+| R07 | Hội thoại server-side, chống truy cập chéo | đạt (phạm vi) | [P03-T3](../evidence/2026-10-06-P03-T3.md), [PL-06-S2](../evidence/2026-10-11-PL-06-S2.md) | live E2E |
+| R08 | Giá/tồn kho/region/channel đúng ngữ cảnh | đạt (phạm vi) | [P04-T1-S2](../evidence/2026-10-07-P04-T1-S2.md), [S3](../evidence/2026-10-07-P04-T1-S3.md) | dữ liệu thật |
+| R09 | UI chat có thẻ, nguồn, lỗi; publishable key đúng scope | đạt (phạm vi) | [PL-08-S1](../evidence/2026-10-13-PL-08-S1.md) (E2E trình duyệt scripted) | live E2E, review UI của người |
+| R10 | Validator, quota, deadline, trace đã làm sạch | đạt (phạm vi) | [PL-07-S1](../evidence/2026-10-12-PL-07-S1.md), [PL-09-S1](../evidence/2026-10-13-PL-09-S1.md) | production gateway/limiter |
+| R11 | 120 case, B0/B1/B2, tối thiểu 2 run held-out | **chờ** | case 60/60 và manifest có; [pilot dev](../evidence/2026-10-20-PL-12-S12.md) | chưa freeze, chưa chạy held-out |
+| R12 | Metric chất lượng, citation, nhiều lượt, độ trễ/chi phí, phân tích lỗi | **chờ** | [protocol](evaluation-protocol.md) định nghĩa | cần kết quả P05 |
+| R13 | Báo cáo phân biệt starter, sơ đồ, runbook, slide, demo | đang làm | [outline](outline.md) | related work, kết quả, kết luận |
+| R14 | Tái lập từ checkout sạch, regression, snapshot cuối | một phần | [PL-11-S1](../evidence/2026-10-19-PL-11-S1.md), [S2](../evidence/2026-10-20-PL-11-S2.md) (CI thật) | P07 fresh-environment, snapshot cuối |
+| R15 | Một điểm điều hướng, đồ thị giới hạn, handoff kiểu, phiên/checkpoint | đạt (phạm vi) | [PY-04-T2](../evidence/2026-10-09-PY-04-T2.md), [PL-12-S8](../evidence/2026-10-20-PL-12-S8.md) | live routing |
+| R16 | Ingestion/Qdrant có phiên bản/phạm vi, so BM25 | đạt (phạm vi) | [PL-03-S2](../evidence/2026-10-07-PL-03-S2.md), [PL-04](../evidence/2026-10-07-PL-04.md) | chất lượng ngữ nghĩa trên dữ liệu thật |
+| R17 | Bộ nhớ ngắn/dài/chia sẻ, opt-in, retention | đạt (phạm vi) | [PY-04-T3](../evidence/2026-10-09-PY-04-T3.md), [PL-12-S4](../evidence/2026-10-20-PL-12-S4.md), [S5](../evidence/2026-10-20-PL-12-S5.md), [S6](../evidence/2026-10-20-PL-12-S6.md) | tác động xếp hạng chưa chấm (BL-11) |
+| R18 | Reservation/replay/deadline, không claim exactly-once | đạt (phạm vi) | [PL-06-S1](../evidence/2026-10-11-PL-06-S1.md), [S2](../evidence/2026-10-11-PL-06-S2.md) | kiểm sự cố trên hosting thật |
+| R19 | Langfuse trace sạch, dashboard, lỗi | đạt (phạm vi) | [PL-09-S1](../evidence/2026-10-13-PL-09-S1.md) | model live |
+| R20 | Docker Compose, readiness, sao lưu/khôi phục | đạt (phạm vi) | [PL-10-S1](../evidence/2026-10-15-PL-10-S1.md), [S2](../evidence/2026-10-15-PL-10-S2.md) | fresh-environment P07, hosting |
+| R21 | CI, runner an toàn, manifest phiên bản | đạt (phạm vi) | [PL-11-S1](../evidence/2026-10-19-PL-11-S1.md), [S2](../evidence/2026-10-20-PL-11-S2.md), [S3](../evidence/2026-10-20-PL-11-S3.md) | Playwright, Langfuse/Docker chưa trong CI |
+| R22 | Bốn agent: cổng engineering và live riêng | một phần | [AG-02-S1](../evidence/2026-10-07-AG-02-S1.md), [AG-03-S1](../evidence/2026-10-07-AG-03-S1.md); pilot dev | nghiệm thu live theo vai trò |
+| R23 | Ma trận QA và E2E UI/lỗi | một phần | [testing-strategy](../implementation/testing-strategy.md) | QA-08 cần held-out |
+| R24 | Semantic layer thương mại | đạt (phạm vi) | [PL-01-S1](../evidence/2026-10-06-PL-01-S1.md), [S2](../evidence/2026-10-06-PL-01-S2.md) | không |
+| R25 | 1 Coordinator + 3 chuyên viên, agent cards, handoff | đạt (phạm vi) | [PL-01-S3](../evidence/2026-10-06-PL-01-S3.md), [agent-cards](../implementation/agent-cards.md) | không |
+| R26 | Review verdict của người, feedback có kiểm soát | một phần | [PL-12-S1](../evidence/2026-10-20-PL-12-S1.md), [S10](../evidence/2026-10-20-PL-12-S10.md) (công cụ, danh sách review) | review của người (BL-07) |
+| R27 | Staging, quy trách nhiệm lỗi, rollback/fallback có nhãn | đạt (phạm vi) | [PL-10-S2](../evidence/2026-10-15-PL-10-S2.md), [PL-09-S1](../evidence/2026-10-13-PL-09-S1.md) | hosting thật |
+
+Cập nhật khi đóng backlog hoặc có kết quả P05. Mỗi dòng "chờ" hoặc "một phần" đã có mục tương ứng trong [backlog](../implementation/backlog.md).
