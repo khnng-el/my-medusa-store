@@ -17,6 +17,7 @@ Trạng thái 19/10/2026: **local-CI reproduction đạt; actual CI run đạt 2
 | node | install/static/unit/docs | `pnpm install --frozen-lockfile`; backend tsc + `medusa lint`; storefront lint **phạm vi AI**; backend unit; storefront unit; docs links; quét dạng credential | offline sau cài, không DB |
 | python | install/python | `uv sync --frozen` (uv 0.12.5); pytest, ruff, mypy | offline sau cài, không DB |
 | db | db | Postgres service riêng; runner an toàn chạy `foundation adapters product advisor memory-cases` | DB tạo mới theo run, runner tự dọn |
+| db-python | install/db-python | Postgres service + `uv sync --frozen`; 9 suite khởi động service Python (uvicorn) thật với provider double loopback: `python-bridge python-policy python-memory turn-reservation public-turn python-checkpoint python-memory-runtime turn-reservation-runtime memory-python` (144 test) | DB tạo mới theo run, process Python do test tự dừng, không Docker/Qdrant/trình duyệt/model tải về |
 
 Chạy local (từ repo root, Docker chạy, image đã pull theo digest trong `local-ci.sh`):
 
@@ -29,8 +30,8 @@ docker ps -aq --filter label=ci.owner=pl11-s1 | xargs docker rm -f -v   # dọn 
 ## Quyết định và hạn chế cần giữ
 
 - **Storefront lint**: `next lint` toàn bộ đỏ do code starter upstream (`cart.ts`, `language-select`...). CI gate chỉ lint đường dẫn thuộc dự án (`src/lib/ai-ui`, `src/modules/chat`, route assistant, `ai-chat.ts`, nav); lint đầy đủ chạy dạng INFORMATIONAL, không làm fail job.
-- **Không có trong CI mặc định** (xem `ledger.json`): các suite cần process Python (`python-*`, `public-turn`, `storefront-ui`, `telemetry`, `turn-reservation*`), knowledge/vector/Qdrant/E5, Playwright e2e, provider-live. Provider-live là manual opt-in, credential và budget riêng, không dùng `secrets.*` trong workflow này.
-- **Runner DB** buộc `localhost:5432`, role Postgres = tên user OS, không mật khẩu. Local harness dùng user `root` trong container; hosted workflow dùng `POSTGRES_USER=runner` (user của runner Ubuntu) và dựa vào `psql` có sẵn trên image runner (chưa kiểm chứng trên hosted).
+- **Không có trong CI mặc định** (xem `ledger.json`): `storefront-ui` (Playwright), `telemetry` (Docker/Langfuse), knowledge/vector/Qdrant/E5, Playwright e2e, provider-live. Các suite Python còn lại đã vào job `db-python`. Provider-live là manual opt-in, credential và budget riêng, không dùng `secrets.*` trong workflow này.
+- **Runner DB** buộc `localhost:5432`, role Postgres = tên user OS, không mật khẩu. Local harness dùng user `root` trong container; hosted workflow dùng `POSTGRES_USER=runner` (user của runner Ubuntu) và dựa vào `psql` có sẵn trên image runner (đã kiểm chứng trên runner thật qua các run của job `db`/`db-python`).
 - **Offline** chỉ chứng minh ở harness local; runner hosted không ép được egress.
 - **Actual CI run**: remote `mine` = `khnng-el/my-medusa-store` (private), `origin` vẫn là upstream Medusa. Chỉ claim CI pass cho commit đã có run thật; commit mới cần run mới. Actual CI run (20/10/2026): https://github.com/khnng-el/my-medusa-store/actions/runs/39291037671, pull_request, commit dd55b1b4de1868d3e288f560e0396d259abb02d2, success cho 3 job (node, python, db); repo private khnng-el/my-medusa-store, PR #1.
 - Action pin theo SHA (checkout v4.2.2, setup-node v4.4.0, setup-python v5.6.0, tra bằng `git ls-remote` 19/10/2026). Chưa cấu hình cache pnpm/uv (chưa đo lợi ích, tránh lẫn state).
