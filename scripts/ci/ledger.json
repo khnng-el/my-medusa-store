@@ -100,7 +100,7 @@
     },
     {
       "id": "db-python",
-      "cmd": "pnpm run ai:test:pipeline -- <python-*|public-turn|storefront-ui|telemetry|turn-reservation*>",
+      "cmd": "pnpm run ai:test:pipeline -- <python-*|public-turn|storefront-ui|telemetry|turn-reservation*|memory-python>",
       "safety": [
         "postgres",
         "python-process"

@@ -134,6 +134,9 @@ async def model_double(request: Request):
                 denied not in raw for denied in ["aipref_", "sourceTurn", "eventId", "@example.test", "Bearer "]),
                 trustedCurrentSizePreserved=any(c.get("trustedConditions", {}).get("attributes", {}).get("size") == ["M"] for c in hints),
                 preferredSizeConflictsWithCurrent=any(c["shoppingPreferences"].get("sizes") == ["L"] for c in hints))
+            if os.environ.get("AI_TEST_MEMORY_CONTENT") == "1":
+                # Opt-in test evidence: the preference values the model actually received (memory-python suite).
+                metadata.update(hintPreferences=[c["shoppingPreferences"] for c in hints])
         out.write(json.dumps(metadata) + "\n")
     tool_calls = [{"id": c["id"], "type": "function", "function": {
         "name": c["name"], "arguments": json.dumps(c["arguments"], ensure_ascii=False),

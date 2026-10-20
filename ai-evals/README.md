@@ -146,3 +146,5 @@ Theo user07/10, AI target chuyểnPython/FastAPI/Pydantic/LangGraph Python ở [
 `cases/memory-dev.jsonl` (23 dev case, `memory-dev-v1`) và `pnpm run ai:memory-cases` (từ `apps/backend`, chỉ đọc). Xem [memory-study](../docs/implementation/memory-study.md).
 
 Harness stack thật cho memory: `pnpm run ai:test:pipeline -- memory-cases` (từ `apps/backend`, cần Postgres cục bộ; có trong job DB của CI).
+
+Memory qua lượt Python thật: `pnpm run ai:test:pipeline -- memory-python` (cục bộ, cần `apps/ai-service/.venv`, không nằm trong job CI).
