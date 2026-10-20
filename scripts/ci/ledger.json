@@ -7,9 +7,9 @@
     "uv": "0.12.5"
   },
   "minimums": {
-    "backendUnit": 557,
+    "backendUnit": 566,
     "storefrontUnit": 8,
-    "pytest": 418
+    "pytest": 429
   },
   "jobs": [
     {
@@ -100,7 +100,8 @@
         "python-checkpoint",
         "python-memory-runtime",
         "turn-reservation-runtime",
-        "memory-python"
+        "memory-python",
+        "python-b2"
       ],
       "ci": true
     },

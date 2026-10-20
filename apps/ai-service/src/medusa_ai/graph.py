@@ -9,6 +9,7 @@ from langgraph.runtime import Runtime
 from langsmith import tracing_context
 
 from .agents.advisor import advise
+from .agents.compose import compose_without_advisor
 from .agents.coordinator import coordinate
 from .agents.product import product_task
 from .agents.support import answer_policy, retrieve_policy
@@ -176,12 +177,60 @@ def instrument_node(role: str, node: Any) -> Any:
     return observed
 
 
-def build_graph() -> CompiledStateGraph[GraphState, RunContext, GraphState, GraphState]:
+async def product_node_b2(state: GraphState, runtime: Runtime[RunContext]) -> GraphState:
+    context, request, plan = runtime.context, state["request"], state["plan"]
+    create_handoff("coordinator", "product", plan, request, context)
+    return {"evidence": await product_task(plan, request, context)}
+
+
+async def support_node_b2(state: GraphState, runtime: Runtime[RunContext]) -> GraphState:
+    # Policy-only turns are identical to B1; combined turns only retrieve (the composer attaches the passages).
+    if state["plan"].branch == "policy":
+        return await support_node(state, runtime)
+    context, request, plan = runtime.context, state["request"], state["plan"]
+    create_handoff("coordinator", "support", plan, request, context)
+    passages = await retrieve_policy({"query": plan.policy_query, "limit": 3}, request, context)
+    return {"passages": passages}
+
+
+async def compose_node(state: GraphState, runtime: Runtime[RunContext]) -> GraphState:
+    context, request, plan = runtime.context, state["request"], state["plan"]
+    if plan.conditions is None:
+        raise AiError("invalid_input")
+    rendered = compose_without_advisor(
+        state["evidence"],
+        plan.conditions,
+        request.sales,
+        state.get("passages", []),
+        plan.branch == "combined",
+    )
+    context.record(
+        "validation",
+        "coordinator",
+        PROMPT_VERSIONS["coordinator"],
+        status="ok",
+        durationMs=0,
+        adviceStatus=rendered["status"],
+        selectionCount=rendered["selectionCount"],
+    )
+    return {"answer": parse(AssistantAnswer, rendered["answer"])}
+
+
+def build_graph(
+    configuration: Any = "B1",
+) -> CompiledStateGraph[GraphState, RunContext, GraphState, GraphState]:
+    if configuration not in {"B1", "B2"}:
+        raise AiError("configuration")
+    b2 = configuration == "B2"
     graph = StateGraph(GraphState, context_schema=RunContext)
     graph.add_node("coordinator", instrument_node("coordinator", coordinator_node))
-    graph.add_node("product", instrument_node("product", product_node))
-    graph.add_node("support", instrument_node("support", support_node))
-    graph.add_node("advisor", instrument_node("advisor", advisor_node))
+    graph.add_node("product", instrument_node("product", product_node_b2 if b2 else product_node))
+    graph.add_node("support", instrument_node("support", support_node_b2 if b2 else support_node))
+    final_stage = "compose" if b2 else "advisor"
+    graph.add_node(
+        final_stage,
+        instrument_node(final_stage, compose_node if b2 else advisor_node),
+    )
     graph.add_node("finalize", instrument_node("finalize", finalize_node))
     graph.add_edge(START, "coordinator")
     graph.add_conditional_edges(
@@ -190,14 +239,14 @@ def build_graph() -> CompiledStateGraph[GraphState, RunContext, GraphState, Grap
         {"clarify": "finalize", "product": "product", "policy": "support", "combined": "product"},
     )
     graph.add_conditional_edges(
-        "product", lambda s: s["plan"].branch, {"product": "advisor", "combined": "support"}
+        "product", lambda s: s["plan"].branch, {"product": final_stage, "combined": "support"}
     )
     graph.add_conditional_edges(
-        "support", lambda s: s["plan"].branch, {"policy": "finalize", "combined": "advisor"}
+        "support", lambda s: s["plan"].branch, {"policy": "finalize", "combined": final_stage}
     )
-    graph.add_edge("advisor", "finalize")
+    graph.add_edge(final_stage, "finalize")
     graph.add_edge("finalize", END)
-    return graph.compile(name="medusa-python-multi-agent-v1")
+    return graph.compile(name="medusa-python-multi-agent-b2-v1" if b2 else "medusa-python-multi-agent-v1")
 
 
 async def run_chat(value: Any, context: RunContext) -> ChatResult:
@@ -208,13 +257,15 @@ async def run_chat(value: Any, context: RunContext) -> ChatResult:
     owns_trace = context.observability is not None and context.observability_trace is None
     if owns_trace and context.observability:
         context.observability_trace = context.observability.start(request.trace_id, bridged=False)
+    if context.observability_trace:
+        context.observability_trace.configuration_id = context.configuration_id
     telemetry_error: BaseException | None = None
     try:
         with tracing_context(enabled=False, parent=False):
             async with asyncio.timeout(context.budget.remaining_seconds()):
                 if context.execution is not None:
                     return await context.execution.execute(request, context)
-                output = await build_graph().ainvoke(
+                output = await build_graph(context.configuration_id).ainvoke(
                     {"request": request},
                     context=context,
                     config={"recursion_limit": 8, "callbacks": []},

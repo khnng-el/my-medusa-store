@@ -10,6 +10,7 @@ import type { ToolLease } from "./lease"
 import { ReceiptSchema, verifyReceipt } from "./checkpoint"
 import type { ExecutionEnvelope, ResultReceipt, DeletionEnvelope } from "./checkpoint"
 import type { MemoryEnvelope } from "../memory/contracts"
+import { runtimeConfiguration } from "../runtime-configuration"
 
 export type PythonEnvelope = { version: "python-medusa-v1"; authority: Authority; vectorAuthority?: VectorAuthority; execution?: ExecutionEnvelope; memory?: MemoryEnvelope;
   chat: { version: "python-chat-v1"; message: string; traceId: string; sales: SalesContext; state: ConversationState } }
@@ -66,7 +67,8 @@ export async function callPython(envelope: PythonEnvelope, baseUrl: string, toke
   const timer = setTimeout(() => controller.abort(), Math.min(20000, ms))
   try {
     const response = await fetcher(`${url}/internal/v1/medusa-chat`, { method: "POST", redirect: "error",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json",
+        "x-ai-configuration": runtimeConfiguration().configurationId },
       body: JSON.stringify(envelope), signal: controller.signal })
     if (response.status >= 300 && response.status < 400) { throw new AiError("upstream") }
     const reader = response.body?.getReader()

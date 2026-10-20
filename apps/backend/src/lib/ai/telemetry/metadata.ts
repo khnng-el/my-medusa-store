@@ -1,4 +1,10 @@
 import { createHash, randomBytes } from "node:crypto"
+import { runtimeConfiguration } from "../runtime-configuration"
+
+// Telemetry must never break a turn: an invalid deployment setting already fails the turn itself.
+function activeConfiguration(): "B1" | "B2" {
+  try { return runtimeConfiguration().configurationId } catch { return "B1" }
+}
 
 export type MetadataConfig = { url: string; publicKey: string; secretKey: string; timeoutMs?: number }
 type Span = Record<string, unknown>
@@ -21,7 +27,7 @@ export function metadataConfig(env: NodeJS.ProcessEnv): MetadataConfig | null {
 }
 
 function attributes(stage: string, data: Record<string, unknown>) {
-  const safe: Record<string, string | number | boolean> = { stage, role: "coordinator", configurationId: "B1", runtimeVersion: "medusa-2.19-pl09", costState: "unknown" }
+  const safe: Record<string, string | number | boolean> = { stage, role: "coordinator", configurationId: activeConfiguration(), runtimeVersion: "medusa-2.19-pl09", costState: "unknown" }
   if (data.status === "ok" || data.status === "error") { safe.status = data.status }
   if (typeof data.code === "string" && codes.has(data.code)) {
     safe.code = data.code

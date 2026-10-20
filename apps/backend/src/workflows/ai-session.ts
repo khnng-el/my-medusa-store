@@ -5,6 +5,7 @@ import { SalesContext } from "../lib/ai/contracts"
 import { AI_CONVERSATION_MODULE } from "../modules/ai-conversation"
 import AiConversationModuleService from "../modules/ai-conversation/service"
 import { Credentials, SessionError } from "../modules/ai-conversation/contracts"
+import { runtimeConfiguration } from "../lib/ai/runtime-configuration"
 
 type TrustedScope = { allowedSalesChannelIds: string[]; customerId?: string }
 type CreateSessionInput = TrustedScope & { sales: SalesContext }
@@ -31,7 +32,7 @@ const aiCreateSessionStep = createStep("ai-create-session", async (input: Create
   }
   const service = container.resolve<AiConversationModuleService>(AI_CONVERSATION_MODULE)
   const created = await service.openSession({ sales: input.sales, customerId: input.customerId,
-    configurationId: "B1", promptVersion: "b1-p03-v1" })
+    ...runtimeConfiguration() })
   return new StepResponse(created, created.session.id)
 }, async (id, { container }) => {
   if (id) { await container.resolve<AiConversationModuleService>(AI_CONVERSATION_MODULE).deleteAiConversations(id) }

@@ -3,7 +3,7 @@ import json
 import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
-from typing import Annotated, Any, Protocol
+from typing import Annotated, Any, Literal, Protocol
 
 from pydantic import Field
 
@@ -99,6 +99,8 @@ class RunContext:
     execution: ExecutionPort | None = None
     memory: MemoryEnvelope | None = None
     authorize_callback: Callable[[], Awaitable[None]] | None = None
+    # B1 is the production default; B2 (no separate Advisor call) is selected per deployment, never per request.
+    configuration_id: Literal["B1", "B2"] = "B1"
 
     async def reserve(self, kind: str) -> None:
         if self.memory:
@@ -140,13 +142,15 @@ class RunContext:
         if set(metadata) - allowed:
             raise AiError("configuration")
         if self.observability_trace:
-            self.observability_trace.record(stage, role, version, **metadata)
+            self.observability_trace.record(
+                stage, role, version, configurationId=self.configuration_id, **metadata
+            )
         self.trace.append(
             {
                 "stage": stage,
                 "agent": role,
                 "promptVersion": version,
-                "configurationId": "B1",
+                "configurationId": self.configuration_id,
                 **metadata,
             }
         )

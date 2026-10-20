@@ -22,6 +22,19 @@ from .grounding import parse
 from .observability import Observability
 from .runtime import BudgetConfig, BudgetController, RunContext, parse_json
 
+
+def assert_configuration(header: str | None, configured: str) -> None:
+    """Medusa names the configuration it expects in `x-ai-configuration`; a mismatch fails closed.
+
+    A missing header is only accepted for B1 so existing B1 callers keep working; B2 always needs it.
+    """
+    if header is None:
+        if configured != "B1":
+            raise AiError("configuration")
+        return
+    if header not in {"B1", "B2"} or header != configured:
+        raise AiError("configuration")
+
 RuntimeFactory = Callable[[], RunContext]
 MAX_BODY_BYTES = 131072
 
@@ -192,6 +205,8 @@ def create_app(
             if not isinstance(runtime, RunContext):
                 return failure("configuration", 503)
             runtime.observability_trace = getattr(request.state, "ai_trace", None)
+            if envelope:
+                assert_configuration(request.headers.get("x-ai-configuration"), runtime.configuration_id)
             if envelope and ((envelope.execution is None) != (runtime.execution is None)):
                 raise AiError("configuration")
             if envelope and envelope.memory != runtime.memory:

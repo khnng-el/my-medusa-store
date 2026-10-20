@@ -40,6 +40,7 @@ import {
   resolvePreferenceIdentity,
 } from "./preference-service"
 import { LeaseRegistry } from "../../lib/ai/python-bridge/lease"
+import { runtimeConfiguration } from "../../lib/ai/runtime-configuration"
 import {
   authorizeSession,
   CommitTurnSchema,
@@ -75,7 +76,7 @@ class AiConversationModuleService extends MedusaService({ AiConversation, AiMess
     if (row.revision >= SESSION_MAX_TURNS) {
       throw new SessionError("SESSION_LIMIT")
     }
-    if (row.configuration_id !== "B1") {
+    if (row.configuration_id !== runtimeConfiguration().configurationId) {
       throw new AiError("configuration")
     }
     const memory = await this.loadSessionMemory(row.id, input.credentials, context)

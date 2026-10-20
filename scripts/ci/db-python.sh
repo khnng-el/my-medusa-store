@@ -4,7 +4,7 @@
 # Expects a dedicated Postgres at localhost:5432 (role = OS user, trust auth) and apps/ai-service/.venv (uv sync --frozen).
 . "$(dirname "$0")/lib.sh"
 enable_pnpm
-: "${CI_DB_PYTHON_MODES:=python-bridge python-policy python-memory turn-reservation public-turn python-checkpoint python-memory-runtime turn-reservation-runtime memory-python}"
+: "${CI_DB_PYTHON_MODES:=python-bridge python-policy python-memory turn-reservation public-turn python-checkpoint python-memory-runtime turn-reservation-runtime memory-python python-b2}"
 [ -x apps/ai-service/.venv/bin/python ] || { echo "missing apps/ai-service/.venv (run scripts/ci/install.sh python)"; exit 1; }
 # The specs only accept evidence directories under a known docs/evidence/logs phase; this one lives in the job workspace only.
 export AI_PYTHON_TEST_EVIDENCE_DIR="$PWD/docs/evidence/logs/2026-10-13-pl09-s1/ci"

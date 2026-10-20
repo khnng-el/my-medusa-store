@@ -13,6 +13,7 @@ import { AI_CONVERSATION_MODULE } from "../modules/ai-conversation"
 import AiConversationModuleService from "../modules/ai-conversation/service"
 import { SessionError, SESSION_MAX_TURNS } from "../modules/ai-conversation/contracts"
 import { metadataObserver } from "../lib/ai/telemetry/metadata"
+import { runtimeConfiguration } from "../lib/ai/runtime-configuration"
 import { readAiSessionWorkflow } from "./ai-session"
 
 export const PythonTurnSchema = z.strictObject({ sessionId: IdSchema, capability: z.string().max(128),
@@ -41,7 +42,7 @@ const pythonAiTurnStep = createStep("python-ai-turn", async (value: PythonTurnIn
   }
   if (session.revision !== input.expectedRevision) { throw new SessionError("SESSION_REVISION_CONFLICT") }
   if (session.revision >= SESSION_MAX_TURNS) { throw new SessionError("SESSION_LIMIT") }
-  if (session.configurationId !== "B1") { throw new AiError("configuration") }
+  if (session.configurationId !== runtimeConfiguration().configurationId) { throw new AiError("configuration") }
   const traceId = randomUUID()
   const trace = metadataObserver().start(traceId)
   const toolLeases = service.pythonToolLeases

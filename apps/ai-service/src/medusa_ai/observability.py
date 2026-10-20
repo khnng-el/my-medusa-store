@@ -38,6 +38,7 @@ CODES = {
     "configuration",
 }
 ENUMS = {
+    "configurationId": {"B1", "B2"},
     "status": {"ok", "error", "sent", "received"},
     "model": {"deepseek-flash", "deepseek-pro", "scripted-offline"},
     "code": CODES,
@@ -221,6 +222,7 @@ class MetadataTrace:
         self.monotonic = time.monotonic()
         self.spans: list[dict[str, Any]] = []
         self.finished = False
+        self.configuration_id = "B1"
 
     def append(
         self,
@@ -262,7 +264,7 @@ class MetadataTrace:
             "validation" if role == "finalize" else "runtime",
             "coordinator" if role == "finalize" else role,
             PROMPT_LABELS.get(role, ""),
-            {"status": "ok"},
+            {"status": "ok", "configurationId": self.configuration_id},
         )
         try:
             yield
@@ -303,6 +305,7 @@ class MetadataTrace:
             PROMPT_VERSIONS["coordinator"],
             {
                 **(usage or {}),
+                "configurationId": self.configuration_id,
                 "durationMs": duration,
                 "status": "error" if error else "ok",
                 **(

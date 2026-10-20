@@ -8,7 +8,7 @@ from collections.abc import AsyncIterator, Mapping
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal, cast
 
 import httpx
 from fastapi import FastAPI
@@ -74,6 +74,7 @@ class ProductionConfig:
     lock_root: Path
     threshold: float
     memory_mode: str
+    configuration: Literal["B1", "B2"] = "B1"
 
     @classmethod
     def load(cls, env: Mapping[str, str]) -> "ProductionConfig":
@@ -99,9 +100,14 @@ class ProductionConfig:
                 or not 1 <= len(key) <= 512 or not all(33 <= ord(c) <= 126 for c in key)
                 or any(not 32 <= len(t) <= 512 or not all(33 <= ord(c) <= 126 for c in t) for t in [service, tool])):
             raise AiError("configuration")
+        configuration = env.get("AI_PYTHON_CONFIGURATION", "B1")
+        # B2 replaces the graph, so it is only supported without native checkpoints (their graph is separate).
+        if configuration not in {"B1", "B2"} or (configuration == "B2" and env.get("AI_PYTHON_CHECKPOINT_MODE", "off") != "off"):
+            raise AiError("configuration")
         return cls(service, tool, key, fixed_base_url(env.get("AI_MEDUSA_TOOL_URL", "")), path,
                    env.get("AI_MODEL", "deepseek-flash"), mode,
-                   env.get("AI_PYTHON_QDRANT_URL", ""), env.get("AI_PYTHON_QDRANT_COLLECTION", ""), cache, lock_root, threshold, memory_mode(env))
+                   env.get("AI_PYTHON_QDRANT_URL", ""), env.get("AI_PYTHON_QDRANT_COLLECTION", ""), cache, lock_root, threshold, memory_mode(env),
+                   cast(Literal["B1", "B2"], configuration))
 
 
 def create_production_app(
@@ -218,7 +224,8 @@ def create_production_app(
             runtime = RunContext(provider, tools, tools, BridgeKnowledge(snapshot, tools, request.chat.sales, vector),
                               close_callback=close, execution=native,
                               memory=request.memory.model_copy(deep=True) if request.memory else None,
-                              authorize_callback=tools.authorize_memory if request.memory and not native else None)
+                              authorize_callback=tools.authorize_memory if request.memory and not native else None,
+                              configuration_id=config.configuration)
             if native:
                 runtime.budget = native.budget
             return runtime
