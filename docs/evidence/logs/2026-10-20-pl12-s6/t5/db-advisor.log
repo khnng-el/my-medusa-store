@@ -1,0 +1,813 @@
+Dedicated pipeline test database: medusa_ai_test_p04_20261020031003_c9afcb9e; suite: integration-tests/ai-pipeline/advisor.spec.ts
+(node:68040) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"level":"info","message":"Disabling admin as we run integration tests","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"redisUrl not found. A fake redis instance will be used.","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"Creating database medusa_ai_test_p04_20261020031003_c9afcb9e","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"Creating migrations table 'mikro_orm_migrations'...","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"Migrations table created successfully","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"Migrating database with core migrations and links medusa_ai_test_p04_20261020031003_c9afcb9e","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"MODULE: stock_location","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20240307161216","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20240307161216","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20241210073813","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20241210073813","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250106142624","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250106142624","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250120110820","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250120110820","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"MODULE: inventory","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20240307132720","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20240307132720","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20240719123015","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20240719123015","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20241213063611","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20241213063611","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20251010131115","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20251010131115","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"MODULE: product","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating InitialSetup20240401153642","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated InitialSetup20240401153642","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20240601111544","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20240601111544","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration202408271511","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration202408271511","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20241122120331","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20241122120331","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20241125090957","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20241125090957","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250411073236","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250411073236","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250516081326","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250516081326","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250910154539","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250910154539","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250911092221","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250911092221","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250929204438","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250929204438","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20251008132218","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20251008132218","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20251011090511","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20251011090511","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20251022153442","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20251022153442","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20251029150809","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20251029150809","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20251110180907","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20251110180907","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20251113183352","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20251113183352","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20260224120000","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20260224120000","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20260301002050","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20260301002050","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20260306120000","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20260306120000","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20260623180000","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20260623180000","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20260730104846","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20260730104846","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"MODULE: pricing","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20230929122253","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20230929122253","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20240322094407","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20240322094407","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20240322113359","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20240322113359","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20240322120125","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20240322120125","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20240626133555","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20240626133555","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20240704094505","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20240704094505","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20241127114534","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20241127114534","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20241127223829","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20241127223829","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20241128055359","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20241128055359","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20241212190401","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20241212190401","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250408145122","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250408145122","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250409122219","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250409122219","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20251009110625","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20251009110625","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20251112192723","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20251112192723","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20260429163502","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20260429163502","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"MODULE: promotion","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20240227120221","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20240227120221","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20240617102917","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20240617102917","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20240624153824","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20240624153824","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20241211061114","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20241211061114","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250113094144","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250113094144","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250120110700","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250120110700","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250226130616","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250226130616","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250508081510","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250508081510","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250828075407","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250828075407","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250909083125","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250909083125","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250916120552","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250916120552","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250917143818","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250917143818","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20250919122137","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20250919122137","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20251006000000","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20251006000000","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20251015113934","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20251015113934","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20251107050148","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20251107050148","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"MODULE: customer","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20240124154000","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20240124154000","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20240524123112","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20240524123112","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20240602110946","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20240602110946","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20241211074630","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20241211074630","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ● Migrating Migration20251010130829","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"  ✔ Migrated Migration20251010130829","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:05"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: sales_channel","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240115152146","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240115152146","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: cart","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240222170223","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240222170223","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240831125857","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240831125857","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20241106085918","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20241106085918","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20241205095237","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20241205095237","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20241216183049","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20241216183049","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20241218091938","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20241218091938","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250120115059","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250120115059","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250212131240","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250212131240","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250326151602","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250326151602","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250508081553","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250508081553","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251017153909","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251017153909","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251208130704","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251208130704","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20260626000000","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20260626000000","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: region","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240205173216","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240205173216","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240624200006","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240624200006","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250120110744","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250120110744","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: api_key","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating InitialSetup20240221144943","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated InitialSetup20240221144943","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240604080145","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240604080145","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20241205122700","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20241205122700","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251015123842","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251015123842","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: store","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating InitialSetup20240227075933","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated InitialSetup20240227075933","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240621145944","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240621145944","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20241206083313","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20241206083313","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251202184737","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251202184737","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251212161429","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251212161429","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: tax","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240227090331","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240227090331","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240710135844","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240710135844","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240924114005","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240924114005","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20241212052837","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20241212052837","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: currency","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating InitialSetup20240228133303","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated InitialSetup20240228133303","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240624082354","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240624082354","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: payment","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240225134525","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240225134525","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240806072619","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240806072619","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20241211151053","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20241211151053","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250115160517","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250115160517","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250120110552","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250120110552","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250123122334","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250123122334","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250206105639","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250206105639","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250207132723","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250207132723","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250625084134","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250625084134","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250924135437","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250924135437","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250929124701","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250929124701","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20260411223700","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20260411223700","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: order","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240219102530","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240219102530","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240604100512","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240604100512","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240715102100","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240715102100","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240715174100","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240715174100","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240716081800","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240716081800","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240801085921","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240801085921","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240821164505","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240821164505","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240821170920","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240821170920","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240827133639","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240827133639","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240902195921","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240902195921","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240913092514","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240913092514","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240930122627","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240930122627","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20241014142943","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20241014142943","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20241106085223","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20241106085223","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20241129124827","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20241129124827","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20241217162224","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20241217162224","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250326151554","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250326151554","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250522181137","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250522181137","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250702095353","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250702095353","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250704120229","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250704120229","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250910130000","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250910130000","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251016160403","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251016160403","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251016182939","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251016182939","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251017155709","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251017155709","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251114100559","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251114100559","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251125164002","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251125164002","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251210112909","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251210112909","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251210112924","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251210112924","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251225120947","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251225120947","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20260106185528","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20260106185528","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20260625000000","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20260625000000","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20260729154253","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20260729154253","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: settings","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250717162007","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250717162007","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20260127081758","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20260127081758","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20260615151246","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20260615151246","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: auth","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240205025928","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240205025928","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240529080336","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240529080336","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20241202100304","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20241202100304","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20260514083900","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20260514083900","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20260525090000","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20260525090000","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20260604120000","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20260604120000","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20260616075929","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20260616075929","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: auth","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Skipped. Database is up-to-date for module.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: auth","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Skipped. Database is up-to-date for module.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: user","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240214033943","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240214033943","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240703095850","timestamp":"2026-10-20 10:10:06"}
+  console.info
+    Note: If the index "IDX_user_email" fails to create, then delete any existing users with duplicate emails before retrying the migration.
+
+      at Migration20240703095850.up (../../node_modules/.pnpm/@medusajs+user@2.19.0_@medusajs+framework@2.19.0_@medusajs+cli@2.19.0_@types+node@20.19_5edd3e490d76d6bdd84829ac335f0383/node_modules/@medusajs/user/src/migrations/Migration20240703095850.ts:11:13)
+
+{"level":"info","message":"  ✔ Migrated Migration20240703095850","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20241202103352","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20241202103352","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: fulfillment","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240311145700_InitialSetupMigration","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240311145700_InitialSetupMigration","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240821170957","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240821170957","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240917161003","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240917161003","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20241217110416","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20241217110416","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250113122235","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250113122235","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250120115002","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250120115002","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250822130931","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250822130931","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250825132614","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250825132614","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251114133146","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251114133146","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: fulfillment","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Skipped. Database is up-to-date for module.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: fulfillment","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Skipped. Database is up-to-date for module.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: notification","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240509083918_InitialSetupMigration","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240509083918_InitialSetupMigration","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240628075401","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240628075401","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20240830094712","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20240830094712","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250120110514","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250120110514","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251028172715","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251028172715","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251121123942","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251121123942","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20251121150408","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20251121150408","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: notification","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Skipped. Database is up-to-date for module.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: notification","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Skipped. Database is up-to-date for module.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: cache","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Skipped. Database is up-to-date for module.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: event_bus","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Skipped. Database is up-to-date for module.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: workflows","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20231228143900","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20231228143900","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20241206101446","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20241206101446","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250128174331","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250128174331","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250505092459","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250505092459","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250819104213","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250819104213","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250819110924","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250819110924","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20250908080305","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20250908080305","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: locking","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Skipped. Database is up-to-date for module.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: file","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Skipped. Database is up-to-date for module.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: file","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Skipped. Database is up-to-date for module.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: file","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Skipped. Database is up-to-date for module.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"MODULE: ai_conversation","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20261006065239","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20261006065239","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20261009132538","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20261009132538","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ● Migrating Migration20261011145309","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"  ✔ Migrated Migration20261011145309","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Completed successfully","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"No link to load from /Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+draft-order@2.19.0_@medusajs+admin-sdk@2.19.0_@medusajs+cli@2.19.0_@types+nod_ab547186112aa2cacb92323532778ff2/node_modules/@medusajs/draft-order/.medusa/server/src/links. skipped.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" cart_payment_collection","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" cart_promotion","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" customer_account_holder","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" location_fulfillment_provider","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" location_fulfillment_set","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" invite_rbac_role","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" order_cart","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" order_fulfillment","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" order_payment_collection","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" order_promotion","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" return_fulfillment","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" product_sales_channel","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" product_shipping_profile","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" product_variant_inventory_item","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" product_variant_price_set","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" publishable_api_key_sales_channel","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" region_payment_provider","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" sales_channel_stock_location","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" shipping_option_price_set","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Sync links: \"create\" user_rbac_role","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"Locking module: Using \"in-memory\" as default.","timestamp":"2026-10-20 10:10:06"}
+{"level":"warn","message":"Local Event Bus installed. This is not recommended for production.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"redisUrl not found. A fake redis instance will be used.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"No link to load from /Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+draft-order@2.19.0_@medusajs+admin-sdk@2.19.0_@medusajs+cli@2.19.0_@types+nod_ab547186112aa2cacb92323532778ff2/node_modules/@medusajs/draft-order/.medusa/server/src/links. skipped.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"No workflow to load from /Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+draft-order@2.19.0_@medusajs+admin-sdk@2.19.0_@medusajs+cli@2.19.0_@types+nod_ab547186112aa2cacb92323532778ff2/node_modules/@medusajs/draft-order/.medusa/server/src/workflows. skipped.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"No subscriber to load from /Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+draft-order@2.19.0_@medusajs+admin-sdk@2.19.0_@medusajs+cli@2.19.0_@types+nod_ab547186112aa2cacb92323532778ff2/node_modules/@medusajs/draft-order/.medusa/server/src/subscribers. skipped.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"No job to load from /Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+medusa@2.19.0_55fd7992ca4da9f7822a18399b6ccf4a/node_modules/@medusajs/medusa/dist/jobs. skipped.","timestamp":"2026-10-20 10:10:06"}
+{"level":"info","message":"No job to load from /Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+draft-order@2.19.0_@medusajs+admin-sdk@2.19.0_@medusajs+cli@2.19.0_@types+nod_ab547186112aa2cacb92323532778ff2/node_modules/@medusajs/draft-order/.medusa/server/src/jobs. skipped.","timestamp":"2026-10-20 10:10:06"}
+(node:68040) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    AI_ADVISOR_ACCEPTANCE {"id":"quantity_total","level":"scripted-medusa-db-bm25","result":{"reply":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.","productIds":["prod_01M5BMK9Z0V7D2HQMTX6E64EWM"],"citations":[],"nextState":{"conditions":{"terms":["ao"],"attributes":{"size":["M"],"color":["do"]},"maxBudget":{"amount":"500000","currency":"VND","operator":"lte","scope":"total"},"quantity":2,"productIds":[],"limit":5},"history":[{"role":"user","content":"Tư vấn theo dữ liệu demo"},{"role":"assistant","content":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."}]},"traceId":"ag03_quantity_total","usage":{"inputTokens":null,"outputTokens":null,"modelCalls":4,"toolCalls":2,"retries":0,"totalMs":72,"costUsd":null}},"evidence":{"facts":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantIds":["variant_01M5BMKA0CTEQP0PR9YHE49EA7"],"title":"Áo cotton","attributes":{"color":"Đỏ","material":"Cotton","size":"M"},"evidence":{"sourceId":"medusa_product_prod_01M5BMK9Z0V7D2HQMTX6E64EWM","version":"sha256_ee7827cbdc61a773cd056c44a901e3566e1cdde718e6fb2e53e4e4c9964d9833","observedAt":"2026-10-20T03:10:07.939Z","demo":true}}],"quotes":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantId":"variant_01M5BMKA0CTEQP0PR9YHE49EA7","amount":"500000","currency":"VND","quantity":2,"availability":"available","evidence":{"sourceId":"medusa_variant_variant_01M5BMKA0CTEQP0PR9YHE49EA7","version":"sha256_3403b4c71fe145fe13fd55ff1c8d42e051d047642d73686ac3dc7a546188144b","observedAt":"2026-10-20T03:10:07.961Z","demo":true}}]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"product"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"product","sender":"coordinator","traceId":"ag03_quantity_total","taskId":"f143a9ee-d5ad-4178-851b-fa1b205f0739","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":35,"tool":"catalog_search","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":21,"tool":"commerce_quote","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"product","sender":"product","traceId":"ag03_quantity_total","taskId":"4d290eac-122e-428b-907e-b22822b53332","parentTaskId":"f143a9ee-d5ad-4178-851b-fa1b205f0739","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":1,"quoteCount":1,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":1,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","adviceStatus":"selected","selectionCount":1},{"stage":"validation","status":"ok","durationMs":0,"configurationId":"B1","branch":"product"}],"sales":{"regionId":"reg_01M5BMK9YJCDN5MV2G1DREJAGE","salesChannelId":"sc_01M5BMK9YN8ZTJR9GDDA643A62","currency":"VND"},"llmApiCalls":0,"semanticAudit":"pending"}
+
+      at log (integration-tests/ai-pipeline/advisor.spec.ts:24:15)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    AI_ADVISOR_ACCEPTANCE {"id":"compare","level":"scripted-medusa-db-bm25","result":{"reply":"So sánh từ nguồn sản phẩm:\n1. Bộ phụ kiện (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nBáo giá: 100000 VND (tổng cho 1 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\n2. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; material: Cotton; size: chưa có dữ liệu\nBáo giá: 250000 VND (tổng cho 1 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.","productIds":["prod_01M5BMK9Z05Z1BJ9NAAN879HB8","prod_01M5BMK9Z0V7D2HQMTX6E64EWM"],"citations":[],"nextState":{"conditions":{"terms":[],"attributes":{},"maxBudget":null,"productIds":["prod_01M5BMK9Z0V7D2HQMTX6E64EWM","prod_01M5BMK9Z05Z1BJ9NAAN879HB8"],"limit":5},"history":[{"role":"user","content":"Tư vấn theo dữ liệu demo"},{"role":"assistant","content":"So sánh từ nguồn sản phẩm:\n1. Bộ phụ kiện (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nBáo giá: 100000 VND (tổng cho 1 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\n2. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; material: Cotton; size: chưa có dữ liệu\nBáo giá: 250000 VND (tổng cho 1 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."}]},"traceId":"ag03_compare","usage":{"inputTokens":null,"outputTokens":null,"modelCalls":4,"toolCalls":2,"retries":0,"totalMs":50,"costUsd":null}},"evidence":{"facts":[{"productId":"prod_01M5BMK9Z05Z1BJ9NAAN879HB8","variantIds":["variant_01M5BMKA0DRABV9SDVP1M5HW44"],"title":"Bộ phụ kiện","attributes":{"material":"Cotton","size":"One"},"evidence":{"sourceId":"medusa_product_prod_01M5BMK9Z05Z1BJ9NAAN879HB8","version":"sha256_586c394350a1a95f41bfcd38628319a5ed5c40cc2ee0975cd16cc328290fa0e8","observedAt":"2026-10-20T03:10:08.432Z","demo":true}},{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantIds":["variant_01M5BMKA0CTEQP0PR9YHE49EA7","variant_01M5BMKA0D76TK6Y9A1FHMWSNF"],"title":"Áo cotton","attributes":{"color":null,"material":"Cotton","size":null},"evidence":{"sourceId":"medusa_product_prod_01M5BMK9Z0V7D2HQMTX6E64EWM","version":"sha256_029c4f7a435fe454074856277b7b113d2f8727ab5701cd6d3771894a4e84b996","observedAt":"2026-10-20T03:10:08.432Z","demo":true}}],"quotes":[{"productId":"prod_01M5BMK9Z05Z1BJ9NAAN879HB8","variantId":"variant_01M5BMKA0DRABV9SDVP1M5HW44","amount":"100000","currency":"VND","quantity":1,"availability":"available","evidence":{"sourceId":"medusa_variant_variant_01M5BMKA0DRABV9SDVP1M5HW44","version":"sha256_483abf5c7c6b219ed28947bb7001beaf5f94e0209abc08f71f412e7f2ae72b0b","observedAt":"2026-10-20T03:10:08.450Z","demo":true}},{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantId":"variant_01M5BMKA0CTEQP0PR9YHE49EA7","amount":"250000","currency":"VND","quantity":1,"availability":"available","evidence":{"sourceId":"medusa_variant_variant_01M5BMKA0CTEQP0PR9YHE49EA7","version":"sha256_3dfdee880a7205b884971e6e03aa9a6be2abd32b6b11881b221db9bb9fd728e8","observedAt":"2026-10-20T03:10:08.450Z","demo":true}},{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantId":"variant_01M5BMKA0D76TK6Y9A1FHMWSNF","amount":"300000","currency":"VND","quantity":1,"availability":"unavailable","evidence":{"sourceId":"medusa_variant_variant_01M5BMKA0D76TK6Y9A1FHMWSNF","version":"sha256_5122961a40474eac24e77c56c8e6d6730a5b8f4136b96e8db855c6ea86d50d3d","observedAt":"2026-10-20T03:10:08.450Z","demo":true}}]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"product"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"product","sender":"coordinator","traceId":"ag03_compare","taskId":"79e44116-f913-47ec-98ac-9440f196377d","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":26,"tool":"catalog_get","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":17,"tool":"commerce_quote","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"product","sender":"product","traceId":"ag03_compare","taskId":"d77e60a7-2c60-4c73-8a66-e4f57d059b68","parentTaskId":"79e44116-f913-47ec-98ac-9440f196377d","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":2,"quoteCount":3,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","adviceStatus":"selected","selectionCount":2},{"stage":"validation","status":"ok","durationMs":1,"configurationId":"B1","branch":"product"}],"sales":{"regionId":"reg_01M5BMK9YJCDN5MV2G1DREJAGE","salesChannelId":"sc_01M5BMK9YN8ZTJR9GDDA643A62","currency":"VND"},"llmApiCalls":0,"semanticAudit":"pending"}
+
+      at log (integration-tests/ai-pipeline/advisor.spec.ts:24:15)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    AI_ADVISOR_ACCEPTANCE {"id":"unknown","level":"scripted-medusa-db-bm25","result":{"reply":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo chưa có giá VND (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nGiá: chưa có dữ liệu\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.","productIds":["prod_01M5BMK9Z0JEH6KFBZD80J07VX"],"citations":[],"nextState":{"conditions":{"terms":[],"attributes":{},"maxBudget":null,"productIds":["prod_01M5BMK9Z0JEH6KFBZD80J07VX"],"limit":5},"history":[{"role":"user","content":"Tư vấn theo dữ liệu demo"},{"role":"assistant","content":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo chưa có giá VND (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nGiá: chưa có dữ liệu\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."}]},"traceId":"ag03_unknown","usage":{"inputTokens":null,"outputTokens":null,"modelCalls":4,"toolCalls":2,"retries":0,"totalMs":66,"costUsd":null}},"evidence":{"facts":[{"productId":"prod_01M5BMK9Z0JEH6KFBZD80J07VX","variantIds":["variant_01M5BMKA0D59PC84D4P6WCC21D"],"title":"Áo chưa có giá VND","attributes":{"material":"Cotton","size":"One"},"evidence":{"sourceId":"medusa_product_prod_01M5BMK9Z0JEH6KFBZD80J07VX","version":"sha256_f8184a53542432cdc422c8d9838da23c6a3bb4ae99092252ae71da722bcf800f","observedAt":"2026-10-20T03:10:08.744Z","demo":true}}],"quotes":[{"productId":"prod_01M5BMK9Z0JEH6KFBZD80J07VX","variantId":"variant_01M5BMKA0D59PC84D4P6WCC21D","amount":null,"currency":"VND","quantity":1,"availability":"unknown","evidence":{"sourceId":"medusa_variant_variant_01M5BMKA0D59PC84D4P6WCC21D","version":"sha256_8c9ae991ca13e8494f3e447d2dcb62606d6b4acd405e34247398efb350ac1705","observedAt":"2026-10-20T03:10:08.759Z","demo":true}}]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"product"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"product","sender":"coordinator","traceId":"ag03_unknown","taskId":"eaeb1144-c95a-47a5-86f4-f8463e5e667d","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":48,"tool":"catalog_search","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":14,"tool":"commerce_quote","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"product","sender":"product","traceId":"ag03_unknown","taskId":"0fad2231-5068-4b95-8df7-1993b23f18c6","parentTaskId":"eaeb1144-c95a-47a5-86f4-f8463e5e667d","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":1,"quoteCount":1,"passageCount":0},{"stage":"model","status":"ok","durationMs":1,"model":"scripted-offline","agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","adviceStatus":"selected","selectionCount":1},{"stage":"validation","status":"ok","durationMs":0,"configurationId":"B1","branch":"product"}],"sales":{"regionId":"reg_01M5BMK9YJCDN5MV2G1DREJAGE","salesChannelId":"sc_01M5BMK9YN8ZTJR9GDDA643A62","currency":"VND"},"llmApiCalls":0,"semanticAudit":"pending"}
+
+      at log (integration-tests/ai-pipeline/advisor.spec.ts:24:15)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    AI_ADVISOR_ACCEPTANCE {"id":"zero","level":"scripted-medusa-db-bm25","result":{"reply":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo chưa có giá VND (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nBáo giá: 0 USD (tổng cho 1 sản phẩm)\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.","productIds":["prod_01M5BMK9Z0JEH6KFBZD80J07VX"],"citations":[],"nextState":{"conditions":{"terms":[],"attributes":{},"maxBudget":null,"productIds":["prod_01M5BMK9Z0JEH6KFBZD80J07VX"],"limit":5},"history":[{"role":"user","content":"Tư vấn theo dữ liệu demo"},{"role":"assistant","content":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo chưa có giá VND (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nBáo giá: 0 USD (tổng cho 1 sản phẩm)\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."}]},"traceId":"ag03_zero","usage":{"inputTokens":null,"outputTokens":null,"modelCalls":4,"toolCalls":2,"retries":0,"totalMs":48,"costUsd":null}},"evidence":{"facts":[{"productId":"prod_01M5BMK9Z0JEH6KFBZD80J07VX","variantIds":["variant_01M5BMKA0D59PC84D4P6WCC21D"],"title":"Áo chưa có giá VND","attributes":{"material":"Cotton","size":"One"},"evidence":{"sourceId":"medusa_product_prod_01M5BMK9Z0JEH6KFBZD80J07VX","version":"sha256_9ed6f35c3dfbf10619b2699fac71c942347820e99395a53859ade7a760e90a61","observedAt":"2026-10-20T03:10:09.225Z","demo":true}}],"quotes":[{"productId":"prod_01M5BMK9Z0JEH6KFBZD80J07VX","variantId":"variant_01M5BMKA0D59PC84D4P6WCC21D","amount":"0","currency":"USD","quantity":1,"availability":"unknown","evidence":{"sourceId":"medusa_variant_variant_01M5BMKA0D59PC84D4P6WCC21D","version":"sha256_f90fc9018ed5814215f92fded48a722335a41121a13111158eee47e651081d69","observedAt":"2026-10-20T03:10:09.240Z","demo":true}}]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"product"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"product","sender":"coordinator","traceId":"ag03_zero","taskId":"5432f9a6-1859-47e0-b3f8-c34abc4484d2","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":1,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":30,"tool":"catalog_search","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":14,"tool":"commerce_quote","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"product","sender":"product","traceId":"ag03_zero","taskId":"432becc6-6b4a-4f29-8d7b-8a794aa00c77","parentTaskId":"5432f9a6-1859-47e0-b3f8-c34abc4484d2","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":1,"quoteCount":1,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","adviceStatus":"selected","selectionCount":1},{"stage":"validation","status":"ok","durationMs":0,"configurationId":"B1","branch":"product"}],"sales":{"regionId":"reg_01M5BMK9YJZ02WY6QWYAM3PQEF","salesChannelId":"sc_01M5BMK9YN8ZTJR9GDDA643A62","currency":"USD"},"llmApiCalls":0,"semanticAudit":"pending"}
+
+      at log (integration-tests/ai-pipeline/advisor.spec.ts:24:15)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    AI_ADVISOR_ACCEPTANCE {"id":"kwd","level":"scripted-medusa-db-bm25","result":{"reply":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 3.702 KWD (tổng cho 3 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.","productIds":["prod_01M5BMK9Z0V7D2HQMTX6E64EWM"],"citations":[],"nextState":{"conditions":{"terms":["ao"],"attributes":{"size":["M"],"color":["do"]},"maxBudget":null,"quantity":3,"productIds":[],"limit":5},"history":[{"role":"user","content":"Tư vấn theo dữ liệu demo"},{"role":"assistant","content":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 3.702 KWD (tổng cho 3 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."}]},"traceId":"ag03_kwd","usage":{"inputTokens":null,"outputTokens":null,"modelCalls":4,"toolCalls":2,"retries":0,"totalMs":56,"costUsd":null}},"evidence":{"facts":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantIds":["variant_01M5BMKA0CTEQP0PR9YHE49EA7"],"title":"Áo cotton","attributes":{"color":"Đỏ","material":"Cotton","size":"M"},"evidence":{"sourceId":"medusa_product_prod_01M5BMK9Z0V7D2HQMTX6E64EWM","version":"sha256_c3842faef03c87cc45f6d8cba40912addb634f61be6eeefd498f63f0863fd9be","observedAt":"2026-10-20T03:10:09.563Z","demo":true}}],"quotes":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantId":"variant_01M5BMKA0CTEQP0PR9YHE49EA7","amount":"3.702","currency":"KWD","quantity":3,"availability":"available","evidence":{"sourceId":"medusa_variant_variant_01M5BMKA0CTEQP0PR9YHE49EA7","version":"sha256_7eabe62a70ec3de67534b6ed3aeeae1c809fc11fe4c88862b24e9f0ce02ed221","observedAt":"2026-10-20T03:10:09.579Z","demo":true}}]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"product"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"product","sender":"coordinator","traceId":"ag03_kwd","taskId":"f309a615-8eee-437d-8b04-99b7b722ce64","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":35,"tool":"catalog_search","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":16,"tool":"commerce_quote","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"product","sender":"product","traceId":"ag03_kwd","taskId":"fa12c3b7-393a-4d21-808d-e42d8a868a3d","parentTaskId":"f309a615-8eee-437d-8b04-99b7b722ce64","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":1,"quoteCount":1,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":1,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","adviceStatus":"selected","selectionCount":1},{"stage":"validation","status":"ok","durationMs":0,"configurationId":"B1","branch":"product"}],"sales":{"regionId":"reg_01M5BMK9YJ2970VP3KMAQ2VZDQ","salesChannelId":"sc_01M5BMK9YN8ZTJR9GDDA643A62","currency":"KWD"},"llmApiCalls":0,"semanticAudit":"pending"}
+
+      at log (integration-tests/ai-pipeline/advisor.spec.ts:24:15)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    AI_ADVISOR_ACCEPTANCE {"id":"tier_unavailable","level":"scripted-medusa-db-bm25","result":{"reply":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Bộ phụ kiện (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nBáo giá: 30 USD (tổng cho 3 sản phẩm)\nTồn kho: không đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.","productIds":["prod_01M5BMK9Z05Z1BJ9NAAN879HB8"],"citations":[],"nextState":{"conditions":{"terms":[],"attributes":{},"maxBudget":{"amount":"30","currency":"USD","operator":"lte","scope":"total"},"quantity":3,"productIds":["prod_01M5BMK9Z05Z1BJ9NAAN879HB8"],"limit":5},"history":[{"role":"user","content":"Tư vấn theo dữ liệu demo"},{"role":"assistant","content":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Bộ phụ kiện (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nBáo giá: 30 USD (tổng cho 3 sản phẩm)\nTồn kho: không đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."}]},"traceId":"ag03_tier_unavailable","usage":{"inputTokens":null,"outputTokens":null,"modelCalls":4,"toolCalls":2,"retries":0,"totalMs":49,"costUsd":null}},"evidence":{"facts":[{"productId":"prod_01M5BMK9Z05Z1BJ9NAAN879HB8","variantIds":["variant_01M5BMKA0DRABV9SDVP1M5HW44"],"title":"Bộ phụ kiện","attributes":{"material":"Cotton","size":"One"},"evidence":{"sourceId":"medusa_product_prod_01M5BMK9Z05Z1BJ9NAAN879HB8","version":"sha256_25e027968aa2b87256b14231e76abe0c1cdf38dec001067801cbb129ae27606e","observedAt":"2026-10-20T03:10:09.857Z","demo":true}}],"quotes":[{"productId":"prod_01M5BMK9Z05Z1BJ9NAAN879HB8","variantId":"variant_01M5BMKA0DRABV9SDVP1M5HW44","amount":"30","currency":"USD","quantity":3,"availability":"unavailable","evidence":{"sourceId":"medusa_variant_variant_01M5BMKA0DRABV9SDVP1M5HW44","version":"sha256_da0468b07bcfcf3f172e2f561fe9cc5e53b642e0cd2d7bbf1e66d53f0bef7fe2","observedAt":"2026-10-20T03:10:09.881Z","demo":true}}]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"product"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"product","sender":"coordinator","traceId":"ag03_tier_unavailable","taskId":"12c88182-d9e4-439f-9b5d-76b8cbe3b419","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":20,"tool":"catalog_search","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":24,"tool":"commerce_quote","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"product","sender":"product","traceId":"ag03_tier_unavailable","taskId":"7a2f173d-f0d1-4a9c-883d-4c8c90674179","parentTaskId":"12c88182-d9e4-439f-9b5d-76b8cbe3b419","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":1,"quoteCount":1,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","adviceStatus":"selected","selectionCount":1},{"stage":"validation","status":"ok","durationMs":0,"configurationId":"B1","branch":"product"}],"sales":{"regionId":"reg_01M5BMK9YJZ02WY6QWYAM3PQEF","salesChannelId":"sc_01M5BMK9YN8ZTJR9GDDA643A62","currency":"USD"},"llmApiCalls":0,"semanticAudit":"pending"}
+
+      at log (integration-tests/ai-pipeline/advisor.spec.ts:24:15)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    AI_ADVISOR_ACCEPTANCE {"id":"combined","level":"scripted-medusa-db-bm25","result":{"reply":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nNguồn 1 (chính sách demo):\nChính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.\n\nNguồn 2 (chính sách demo):\nChính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu.","productIds":["prod_01M5BMK9Z0V7D2HQMTX6E64EWM"],"citations":[{"passageId":"fixture-policy-return","sourceId":"fixture-policy","version":"p01-policies-v1"},{"passageId":"fixture-policy-refund","sourceId":"fixture-policy","version":"p01-policies-v1"}],"nextState":{"conditions":{"terms":["ao"],"attributes":{"size":["M"],"color":["do"]},"maxBudget":{"amount":"500000","currency":"VND","operator":"lte","scope":"total"},"quantity":2,"productIds":[],"limit":5},"history":[{"role":"user","content":"Tư vấn theo dữ liệu demo"},{"role":"assistant","content":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nNguồn 1 (chính sách demo):\nChính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.\n\nNguồn 2 (chính sách demo):\nChính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu."}]},"traceId":"ag03_combined","usage":{"inputTokens":null,"outputTokens":null,"modelCalls":4,"toolCalls":3,"retries":0,"totalMs":55,"costUsd":null}},"evidence":{"facts":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantIds":["variant_01M5BMKA0CTEQP0PR9YHE49EA7"],"title":"Áo cotton","attributes":{"color":"Đỏ","material":"Cotton","size":"M"},"evidence":{"sourceId":"medusa_product_prod_01M5BMK9Z0V7D2HQMTX6E64EWM","version":"sha256_ee7827cbdc61a773cd056c44a901e3566e1cdde718e6fb2e53e4e4c9964d9833","observedAt":"2026-10-20T03:10:10.543Z","demo":true}}],"quotes":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantId":"variant_01M5BMKA0CTEQP0PR9YHE49EA7","amount":"500000","currency":"VND","quantity":2,"availability":"available","evidence":{"sourceId":"medusa_variant_variant_01M5BMKA0CTEQP0PR9YHE49EA7","version":"sha256_3403b4c71fe145fe13fd55ff1c8d42e051d047642d73686ac3dc7a546188144b","observedAt":"2026-10-20T03:10:10.555Z","demo":true}}]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"combined"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"combined","sender":"coordinator","traceId":"ag03_combined","taskId":"18749e0a-2e3b-450e-bef7-8f13f6218ee9","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":1,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":33,"tool":"catalog_search","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":12,"tool":"commerce_quote","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"combined","sender":"product","traceId":"ag03_combined","taskId":"1fd3580e-d36f-43a3-8753-271e578c90a1","parentTaskId":"18749e0a-2e3b-450e-bef7-8f13f6218ee9","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":1,"quoteCount":1,"passageCount":0},{"stage":"handoff","status":"ok","durationMs":0,"agent":"support","promptVersion":"support-v2","configurationId":"B1","branch":"combined","sender":"coordinator","traceId":"ag03_combined","taskId":"5920711d-38c3-4fd1-9e67-735084f99abe","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"tool","status":"ok","durationMs":1,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"combined","sender":"support","traceId":"ag03_combined","taskId":"615b86b0-13c9-4986-bd41-76899a34e3c3","parentTaskId":"5920711d-38c3-4fd1-9e67-735084f99abe","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":2},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":1,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","supportStatus":"supported","claimCount":2,"adviceStatus":"selected","selectionCount":1},{"stage":"validation","status":"ok","durationMs":0,"configurationId":"B1","branch":"combined"}],"sales":{"regionId":"reg_01M5BMK9YJCDN5MV2G1DREJAGE","salesChannelId":"sc_01M5BMK9YN8ZTJR9GDDA643A62","currency":"VND"},"llmApiCalls":0,"semanticAudit":"pending"}
+
+      at log (integration-tests/ai-pipeline/advisor.spec.ts:24:15)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    AI_ADVISOR_ACCEPTANCE {"id":"partial","level":"scripted-medusa-db-bm25","result":{"reply":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nThông tin từ nguồn chính sách demo:\nChính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.\n\nNguồn hiện có chỉ hỗ trợ một phần câu hỏi; phần còn lại chưa có đủ dữ liệu để xác minh.","productIds":["prod_01M5BMK9Z0V7D2HQMTX6E64EWM"],"citations":[{"passageId":"fixture-policy-return","sourceId":"fixture-policy","version":"p01-policies-v1"}],"nextState":{"conditions":{"terms":["ao"],"attributes":{"size":["M"],"color":["do"]},"maxBudget":{"amount":"500000","currency":"VND","operator":"lte","scope":"total"},"quantity":2,"productIds":[],"limit":5},"history":[{"role":"user","content":"Tư vấn theo dữ liệu demo"},{"role":"assistant","content":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nThông tin từ nguồn chính sách demo:\nChính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.\n\nNguồn hiện có chỉ hỗ trợ một phần câu hỏi; phần còn lại chưa có đủ dữ liệu để xác minh."}]},"traceId":"ag03_partial","usage":{"inputTokens":null,"outputTokens":null,"modelCalls":4,"toolCalls":3,"retries":0,"totalMs":51,"costUsd":null}},"evidence":{"facts":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantIds":["variant_01M5BMKA0CTEQP0PR9YHE49EA7"],"title":"Áo cotton","attributes":{"color":"Đỏ","material":"Cotton","size":"M"},"evidence":{"sourceId":"medusa_product_prod_01M5BMK9Z0V7D2HQMTX6E64EWM","version":"sha256_ee7827cbdc61a773cd056c44a901e3566e1cdde718e6fb2e53e4e4c9964d9833","observedAt":"2026-10-20T03:10:10.825Z","demo":true}}],"quotes":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantId":"variant_01M5BMKA0CTEQP0PR9YHE49EA7","amount":"500000","currency":"VND","quantity":2,"availability":"available","evidence":{"sourceId":"medusa_variant_variant_01M5BMKA0CTEQP0PR9YHE49EA7","version":"sha256_3403b4c71fe145fe13fd55ff1c8d42e051d047642d73686ac3dc7a546188144b","observedAt":"2026-10-20T03:10:10.838Z","demo":true}}]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"combined"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"combined","sender":"coordinator","traceId":"ag03_partial","taskId":"80cb4c2f-461b-4e4d-9a51-61380a2fd67b","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":34,"tool":"catalog_search","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":13,"tool":"commerce_quote","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"combined","sender":"product","traceId":"ag03_partial","taskId":"f8ab3657-ad43-4bfc-baeb-78b2d6d46587","parentTaskId":"80cb4c2f-461b-4e4d-9a51-61380a2fd67b","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":1,"quoteCount":1,"passageCount":0},{"stage":"handoff","status":"ok","durationMs":0,"agent":"support","promptVersion":"support-v2","configurationId":"B1","branch":"combined","sender":"coordinator","traceId":"ag03_partial","taskId":"366f1460-a3c2-46c6-bcf1-681059dcd6a7","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"tool","status":"ok","durationMs":0,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"combined","sender":"support","traceId":"ag03_partial","taskId":"c95e9cea-de09-4a47-a4e2-a34c25823ebb","parentTaskId":"366f1460-a3c2-46c6-bcf1-681059dcd6a7","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":2},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","supportStatus":"partial","claimCount":1,"adviceStatus":"selected","selectionCount":1},{"stage":"validation","status":"ok","durationMs":0,"configurationId":"B1","branch":"combined"}],"sales":{"regionId":"reg_01M5BMK9YJCDN5MV2G1DREJAGE","salesChannelId":"sc_01M5BMK9YN8ZTJR9GDDA643A62","currency":"VND"},"llmApiCalls":0,"semanticAudit":"pending"}
+
+      at log (integration-tests/ai-pipeline/advisor.spec.ts:24:15)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    AI_ADVISOR_ACCEPTANCE {"id":"combined_abstention","level":"scripted-medusa-db-bm25","result":{"reply":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nChưa có đủ nguồn chính sách phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau.","productIds":["prod_01M5BMK9Z0V7D2HQMTX6E64EWM"],"citations":[],"nextState":{"conditions":{"terms":["ao"],"attributes":{"size":["M"],"color":["do"]},"maxBudget":{"amount":"500000","currency":"VND","operator":"lte","scope":"total"},"quantity":2,"productIds":[],"limit":5},"history":[{"role":"user","content":"Tư vấn theo dữ liệu demo"},{"role":"assistant","content":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nChưa có đủ nguồn chính sách phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau."}]},"traceId":"ag03_combined_abstention","usage":{"inputTokens":null,"outputTokens":null,"modelCalls":4,"toolCalls":3,"retries":0,"totalMs":46,"costUsd":null}},"evidence":{"facts":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantIds":["variant_01M5BMKA0CTEQP0PR9YHE49EA7"],"title":"Áo cotton","attributes":{"color":"Đỏ","material":"Cotton","size":"M"},"evidence":{"sourceId":"medusa_product_prod_01M5BMK9Z0V7D2HQMTX6E64EWM","version":"sha256_ee7827cbdc61a773cd056c44a901e3566e1cdde718e6fb2e53e4e4c9964d9833","observedAt":"2026-10-20T03:10:11.107Z","demo":true}}],"quotes":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantId":"variant_01M5BMKA0CTEQP0PR9YHE49EA7","amount":"500000","currency":"VND","quantity":2,"availability":"available","evidence":{"sourceId":"medusa_variant_variant_01M5BMKA0CTEQP0PR9YHE49EA7","version":"sha256_3403b4c71fe145fe13fd55ff1c8d42e051d047642d73686ac3dc7a546188144b","observedAt":"2026-10-20T03:10:11.119Z","demo":true}}]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"combined"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"combined","sender":"coordinator","traceId":"ag03_combined_abstention","taskId":"ae27b8fc-d7e3-42d0-804f-07932b0a365f","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":29,"tool":"catalog_search","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":12,"tool":"commerce_quote","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"combined","sender":"product","traceId":"ag03_combined_abstention","taskId":"435976d9-6ef3-4212-8027-aaf7419341e8","parentTaskId":"ae27b8fc-d7e3-42d0-804f-07932b0a365f","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":1,"quoteCount":1,"passageCount":0},{"stage":"handoff","status":"ok","durationMs":0,"agent":"support","promptVersion":"support-v2","configurationId":"B1","branch":"combined","sender":"coordinator","traceId":"ag03_combined_abstention","taskId":"916ce040-3f90-4d95-8384-6ee00e31f84b","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"tool","status":"ok","durationMs":0,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"combined","sender":"support","traceId":"ag03_combined_abstention","taskId":"1bc14617-d5fe-4b8c-87f0-56073219bcd4","parentTaskId":"916ce040-3f90-4d95-8384-6ee00e31f84b","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":2},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":1,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","supportStatus":"insufficient","claimCount":0,"adviceStatus":"selected","selectionCount":1},{"stage":"validation","status":"ok","durationMs":0,"configurationId":"B1","branch":"combined"}],"sales":{"regionId":"reg_01M5BMK9YJCDN5MV2G1DREJAGE","salesChannelId":"sc_01M5BMK9YN8ZTJR9GDDA643A62","currency":"VND"},"llmApiCalls":0,"semanticAudit":"pending"}
+
+      at log (integration-tests/ai-pipeline/advisor.spec.ts:24:15)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    AI_ADVISOR_ACCEPTANCE {"id":"no_policy_source","level":"scripted-medusa-db-bm25","result":{"reply":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nChưa có đủ nguồn chính sách phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau.","productIds":["prod_01M5BMK9Z0V7D2HQMTX6E64EWM"],"citations":[],"nextState":{"conditions":{"terms":["ao"],"attributes":{"size":["M"],"color":["do"]},"maxBudget":{"amount":"500000","currency":"VND","operator":"lte","scope":"total"},"quantity":2,"productIds":[],"limit":5},"history":[{"role":"user","content":"Tư vấn theo dữ liệu demo"},{"role":"assistant","content":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nChưa có đủ nguồn chính sách phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau."}]},"traceId":"ag03_no_policy_source","usage":{"inputTokens":null,"outputTokens":null,"modelCalls":4,"toolCalls":3,"retries":0,"totalMs":46,"costUsd":null}},"evidence":{"facts":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantIds":["variant_01M5BMKA0CTEQP0PR9YHE49EA7"],"title":"Áo cotton","attributes":{"color":"Đỏ","material":"Cotton","size":"M"},"evidence":{"sourceId":"medusa_product_prod_01M5BMK9Z0V7D2HQMTX6E64EWM","version":"sha256_ee7827cbdc61a773cd056c44a901e3566e1cdde718e6fb2e53e4e4c9964d9833","observedAt":"2026-10-20T03:10:11.383Z","demo":true}}],"quotes":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantId":"variant_01M5BMKA0CTEQP0PR9YHE49EA7","amount":"500000","currency":"VND","quantity":2,"availability":"available","evidence":{"sourceId":"medusa_variant_variant_01M5BMKA0CTEQP0PR9YHE49EA7","version":"sha256_3403b4c71fe145fe13fd55ff1c8d42e051d047642d73686ac3dc7a546188144b","observedAt":"2026-10-20T03:10:11.399Z","demo":true}}]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"combined"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"combined","sender":"coordinator","traceId":"ag03_no_policy_source","taskId":"9d6e356b-c68d-4dde-aab1-1b34e86b8a87","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":27,"tool":"catalog_search","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":15,"tool":"commerce_quote","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"combined","sender":"product","traceId":"ag03_no_policy_source","taskId":"ed1b8920-f590-4f77-9d83-e75f858d673d","parentTaskId":"9d6e356b-c68d-4dde-aab1-1b34e86b8a87","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":1,"quoteCount":1,"passageCount":0},{"stage":"handoff","status":"ok","durationMs":0,"agent":"support","promptVersion":"support-v2","configurationId":"B1","branch":"combined","sender":"coordinator","traceId":"ag03_no_policy_source","taskId":"066ce684-30e0-4aea-9910-028d257a41eb","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"tool","status":"ok","durationMs":0,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"combined","sender":"support","traceId":"ag03_no_policy_source","taskId":"cc9c4a35-d395-48f2-bdc1-abe10524fb1b","parentTaskId":"066ce684-30e0-4aea-9910-028d257a41eb","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"empty","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","supportStatus":"insufficient","claimCount":0,"adviceStatus":"selected","selectionCount":1},{"stage":"validation","status":"ok","durationMs":0,"configurationId":"B1","branch":"combined"}],"sales":{"regionId":"reg_01M5BMK9YJCDN5MV2G1DREJAGE","salesChannelId":"sc_01M5BMK9YN8ZTJR9GDDA643A62","currency":"VND"},"llmApiCalls":0,"semanticAudit":"pending"}
+
+      at log (integration-tests/ai-pipeline/advisor.spec.ts:24:15)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    AI_ADVISOR_ACCEPTANCE {"id":"no_product_policy_present","level":"scripted-medusa-db-bm25","result":{"reply":"Chưa tìm thấy lựa chọn có báo giá đáp ứng điều kiện hiện tại. Bạn có thể nới điều kiện màu, kích thước hoặc ngân sách.\n\nNguồn 1 (chính sách demo):\nChính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.\n\nNguồn 2 (chính sách demo):\nChính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu.","productIds":[],"citations":[{"passageId":"fixture-policy-return","sourceId":"fixture-policy","version":"p01-policies-v1"},{"passageId":"fixture-policy-refund","sourceId":"fixture-policy","version":"p01-policies-v1"}],"nextState":{"conditions":{"terms":["ao"],"attributes":{"size":["M"],"color":["Xanh"]},"maxBudget":{"amount":"500000","currency":"VND","operator":"lte","scope":"total"},"quantity":2,"productIds":[],"limit":5},"history":[{"role":"user","content":"Tư vấn theo dữ liệu demo"},{"role":"assistant","content":"Chưa tìm thấy lựa chọn có báo giá đáp ứng điều kiện hiện tại. Bạn có thể nới điều kiện màu, kích thước hoặc ngân sách.\n\nNguồn 1 (chính sách demo):\nChính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.\n\nNguồn 2 (chính sách demo):\nChính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu."}]},"traceId":"ag03_no_product_policy_present","usage":{"inputTokens":null,"outputTokens":null,"modelCalls":4,"toolCalls":2,"retries":0,"totalMs":33,"costUsd":null}},"evidence":{"facts":[],"quotes":[]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"combined"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"combined","sender":"coordinator","traceId":"ag03_no_product_policy_present","taskId":"320e3830-9761-4813-a9dd-78c417a17f64","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":28,"tool":"catalog_search","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"combined","sender":"product","traceId":"ag03_no_product_policy_present","taskId":"2f0d10f1-c10e-4fe6-98a5-2b592f44fe0e","parentTaskId":"320e3830-9761-4813-a9dd-78c417a17f64","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"empty","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"handoff","status":"ok","durationMs":0,"agent":"support","promptVersion":"support-v2","configurationId":"B1","branch":"combined","sender":"coordinator","traceId":"ag03_no_product_policy_present","taskId":"e6690739-7e48-4b27-9a25-ef62551c29e9","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"tool","status":"ok","durationMs":0,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"combined","sender":"support","traceId":"ag03_no_product_policy_present","taskId":"0b99a452-ce09-49ac-9b86-f03c234ee1d4","parentTaskId":"e6690739-7e48-4b27-9a25-ef62551c29e9","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":2},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","supportStatus":"supported","claimCount":2,"adviceStatus":"no-match","selectionCount":0},{"stage":"validation","status":"ok","durationMs":0,"configurationId":"B1","branch":"combined"}],"sales":{"regionId":"reg_01M5BMK9YJCDN5MV2G1DREJAGE","salesChannelId":"sc_01M5BMK9YN8ZTJR9GDDA643A62","currency":"VND"},"llmApiCalls":0,"semanticAudit":"pending"}
+
+      at log (integration-tests/ai-pipeline/advisor.spec.ts:24:15)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    AI_ADVISOR_ACCEPTANCE {"id":"stale_quote","level":"scripted-medusa-db-bm25","errorCode":"invalid_output","evidence":{"facts":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantIds":["variant_01M5BMKA0CTEQP0PR9YHE49EA7"],"title":"Áo cotton","attributes":{"color":"Đỏ","material":"Cotton","size":"M"},"evidence":{"sourceId":"medusa_product_prod_01M5BMK9Z0V7D2HQMTX6E64EWM","version":"sha256_ee7827cbdc61a773cd056c44a901e3566e1cdde718e6fb2e53e4e4c9964d9833","observedAt":"2026-10-20T03:10:11.922Z","demo":true}}],"quotes":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantId":"variant_01M5BMKA0CTEQP0PR9YHE49EA7","amount":"500000","currency":"VND","quantity":2,"availability":"available","evidence":{"sourceId":"medusa_variant_variant_01M5BMKA0CTEQP0PR9YHE49EA7","version":"sha256_3403b4c71fe145fe13fd55ff1c8d42e051d047642d73686ac3dc7a546188144b","observedAt":"2026-10-20T03:10:11.936Z","demo":true}}]},"trace":[{"stage":"model","status":"ok","durationMs":1,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"product"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"product","sender":"coordinator","traceId":"ag03_stale_quote","taskId":"3682522b-aea3-46db-a5ca-0b65e1bb463a","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":27,"tool":"catalog_search","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":14,"tool":"commerce_quote","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"product","sender":"product","traceId":"ag03_stale_quote","taskId":"af3f842d-3c44-4f8a-85be-31d4b13ad329","parentTaskId":"3682522b-aea3-46db-a5ca-0b65e1bb463a","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":1,"quoteCount":1,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1"},{"stage":"validation","status":"error","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","code":"invalid_output"},{"stage":"validation","status":"error","durationMs":0,"agent":"advisor","configurationId":"B1","code":"invalid_output"}],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":4,"toolCalls":2,"retries":0,"totalMs":44,"costUsd":null},"llmApiCalls":0}
+
+      at log (integration-tests/ai-pipeline/advisor.spec.ts:28:15)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    AI_ADVISOR_ACCEPTANCE {"id":"forged_prose","level":"scripted-medusa-db-bm25","errorCode":"invalid_output","evidence":{"facts":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantIds":["variant_01M5BMKA0CTEQP0PR9YHE49EA7"],"title":"Áo cotton","attributes":{"color":"Đỏ","material":"Cotton","size":"M"},"evidence":{"sourceId":"medusa_product_prod_01M5BMK9Z0V7D2HQMTX6E64EWM","version":"sha256_ee7827cbdc61a773cd056c44a901e3566e1cdde718e6fb2e53e4e4c9964d9833","observedAt":"2026-10-20T03:10:12.130Z","demo":true}}],"quotes":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantId":"variant_01M5BMKA0CTEQP0PR9YHE49EA7","amount":"500000","currency":"VND","quantity":2,"availability":"available","evidence":{"sourceId":"medusa_variant_variant_01M5BMKA0CTEQP0PR9YHE49EA7","version":"sha256_3403b4c71fe145fe13fd55ff1c8d42e051d047642d73686ac3dc7a546188144b","observedAt":"2026-10-20T03:10:12.145Z","demo":true}}]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"combined"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"combined","sender":"coordinator","traceId":"ag03_forged_prose","taskId":"67c2aea3-1139-459a-961b-b25e7cfc87ec","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":30,"tool":"catalog_search","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":1,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":14,"tool":"commerce_quote","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"combined","sender":"product","traceId":"ag03_forged_prose","taskId":"4ba0031b-7169-4f9d-b550-8de9bdb859a9","parentTaskId":"67c2aea3-1139-459a-961b-b25e7cfc87ec","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":1,"quoteCount":1,"passageCount":0},{"stage":"handoff","status":"ok","durationMs":0,"agent":"support","promptVersion":"support-v2","configurationId":"B1","branch":"combined","sender":"coordinator","traceId":"ag03_forged_prose","taskId":"9f98e1df-a080-4f79-a74f-001cfe3adef5","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"tool","status":"ok","durationMs":1,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"combined","sender":"support","traceId":"ag03_forged_prose","taskId":"4b112b3c-f214-4b95-b485-d2498ca2d54d","parentTaskId":"9f98e1df-a080-4f79-a74f-001cfe3adef5","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":2},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1"},{"stage":"validation","status":"error","durationMs":1,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","code":"invalid_output"},{"stage":"validation","status":"error","durationMs":0,"agent":"advisor","configurationId":"B1","code":"invalid_output"}],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":4,"toolCalls":3,"retries":0,"totalMs":51,"costUsd":null},"llmApiCalls":0}
+
+      at log (integration-tests/ai-pipeline/advisor.spec.ts:28:15)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    AI_ADVISOR_ACCEPTANCE {"id":"false_no_match","level":"scripted-medusa-db-bm25","errorCode":"invalid_output","evidence":{"facts":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantIds":["variant_01M5BMKA0CTEQP0PR9YHE49EA7"],"title":"Áo cotton","attributes":{"color":"Đỏ","material":"Cotton","size":"M"},"evidence":{"sourceId":"medusa_product_prod_01M5BMK9Z0V7D2HQMTX6E64EWM","version":"sha256_ee7827cbdc61a773cd056c44a901e3566e1cdde718e6fb2e53e4e4c9964d9833","observedAt":"2026-10-20T03:10:12.346Z","demo":true}}],"quotes":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantId":"variant_01M5BMKA0CTEQP0PR9YHE49EA7","amount":"500000","currency":"VND","quantity":2,"availability":"available","evidence":{"sourceId":"medusa_variant_variant_01M5BMKA0CTEQP0PR9YHE49EA7","version":"sha256_3403b4c71fe145fe13fd55ff1c8d42e051d047642d73686ac3dc7a546188144b","observedAt":"2026-10-20T03:10:12.364Z","demo":true}}]},"trace":[{"stage":"model","status":"ok","durationMs":1,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"product"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"product","sender":"coordinator","traceId":"ag03_false_no_match","taskId":"386e489b-ddf4-498b-901a-103805b56dd4","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":36,"tool":"catalog_search","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":17,"tool":"commerce_quote","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"product","sender":"product","traceId":"ag03_false_no_match","taskId":"eb4a739f-c1a6-4779-a5c9-1151de4eced2","parentTaskId":"386e489b-ddf4-498b-901a-103805b56dd4","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":1,"quoteCount":1,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1"},{"stage":"validation","status":"error","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","code":"invalid_output"},{"stage":"validation","status":"error","durationMs":0,"agent":"advisor","configurationId":"B1","code":"invalid_output"}],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":4,"toolCalls":2,"retries":0,"totalMs":58,"costUsd":null},"llmApiCalls":0}
+
+      at log (integration-tests/ai-pipeline/advisor.spec.ts:28:15)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    AI_ADVISOR_ACCEPTANCE {"id":"multi_first","level":"scripted-medusa-db-bm25","result":{"reply":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.","productIds":["prod_01M5BMK9Z0V7D2HQMTX6E64EWM"],"citations":[],"nextState":{"conditions":{"terms":["ao"],"attributes":{"size":["M"],"color":["do"]},"maxBudget":{"amount":"500000","currency":"VND","operator":"lte","scope":"total"},"quantity":2,"productIds":[],"limit":5},"history":[{"role":"user","content":"Tư vấn theo dữ liệu demo"},{"role":"assistant","content":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."}]},"traceId":"ag03_multi_first","usage":{"inputTokens":null,"outputTokens":null,"modelCalls":4,"toolCalls":2,"retries":0,"totalMs":57,"costUsd":null}},"evidence":{"facts":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantIds":["variant_01M5BMKA0CTEQP0PR9YHE49EA7"],"title":"Áo cotton","attributes":{"color":"Đỏ","material":"Cotton","size":"M"},"evidence":{"sourceId":"medusa_product_prod_01M5BMK9Z0V7D2HQMTX6E64EWM","version":"sha256_ee7827cbdc61a773cd056c44a901e3566e1cdde718e6fb2e53e4e4c9964d9833","observedAt":"2026-10-20T03:10:12.570Z","demo":true}}],"quotes":[{"productId":"prod_01M5BMK9Z0V7D2HQMTX6E64EWM","variantId":"variant_01M5BMKA0CTEQP0PR9YHE49EA7","amount":"500000","currency":"VND","quantity":2,"availability":"available","evidence":{"sourceId":"medusa_variant_variant_01M5BMKA0CTEQP0PR9YHE49EA7","version":"sha256_3403b4c71fe145fe13fd55ff1c8d42e051d047642d73686ac3dc7a546188144b","observedAt":"2026-10-20T03:10:12.587Z","demo":true}}]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"product"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"product","sender":"coordinator","traceId":"ag03_multi_first","taskId":"4d82b679-b197-4bbc-9ba9-fb958302629c","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":35,"tool":"catalog_search","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":17,"tool":"commerce_quote","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"product","sender":"product","traceId":"ag03_multi_first","taskId":"d6ccaa92-10a6-4b7f-81ff-c2947dc9b03e","parentTaskId":"4d82b679-b197-4bbc-9ba9-fb958302629c","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":1,"quoteCount":1,"passageCount":0},{"stage":"model","status":"ok","durationMs":1,"model":"scripted-offline","agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","adviceStatus":"selected","selectionCount":1},{"stage":"validation","status":"ok","durationMs":0,"configurationId":"B1","branch":"product"}],"sales":{"regionId":"reg_01M5BMK9YJCDN5MV2G1DREJAGE","salesChannelId":"sc_01M5BMK9YN8ZTJR9GDDA643A62","currency":"VND"},"llmApiCalls":0,"semanticAudit":"pending"}
+
+      at log (integration-tests/ai-pipeline/advisor.spec.ts:24:15)
+
+  console.log
+    AI_ADVISOR_ACCEPTANCE {"id":"multi_changed_color","level":"scripted-medusa-db-bm25","result":{"reply":"Chưa tìm thấy lựa chọn có báo giá đáp ứng điều kiện hiện tại. Bạn có thể nới điều kiện màu, kích thước hoặc ngân sách.","productIds":[],"citations":[],"nextState":{"conditions":{"terms":["ao"],"attributes":{"size":["M"],"color":["Xanh"]},"maxBudget":{"amount":"500000","currency":"VND","operator":"lte","scope":"total"},"quantity":2,"productIds":[],"limit":5},"history":[{"role":"user","content":"Tư vấn theo dữ liệu demo"},{"role":"assistant","content":"Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."},{"role":"user","content":"Giữ size M, đổi sang xanh"},{"role":"assistant","content":"Chưa tìm thấy lựa chọn có báo giá đáp ứng điều kiện hiện tại. Bạn có thể nới điều kiện màu, kích thước hoặc ngân sách."}]},"traceId":"ag03_multi_changed_color","usage":{"inputTokens":null,"outputTokens":null,"modelCalls":4,"toolCalls":1,"retries":0,"totalMs":15,"costUsd":null}},"evidence":{"facts":[],"quotes":[]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"product"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"product","sender":"coordinator","traceId":"ag03_multi_changed_color","taskId":"001112ef-38ab-48b2-956b-b5e51028e57a","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":14,"tool":"catalog_search","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","branch":"product","sender":"product","traceId":"ag03_multi_changed_color","taskId":"49e943ff-b080-4e47-96f0-56275ca60661","parentTaskId":"001112ef-38ab-48b2-956b-b5e51028e57a","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"empty","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v4","configurationId":"B1","adviceStatus":"no-match","selectionCount":0},{"stage":"validation","status":"ok","durationMs":0,"configurationId":"B1","branch":"product"}],"sales":{"regionId":"reg_01M5BMK9YJCDN5MV2G1DREJAGE","salesChannelId":"sc_01M5BMK9YN8ZTJR9GDDA643A62","currency":"VND"},"llmApiCalls":0,"semanticAudit":"pending"}
+
+      at log (integration-tests/ai-pipeline/advisor.spec.ts:24:15)
+
+PASS integration-tests/ai-pipeline/advisor.spec.ts (8.542 s)
+    ✓ renders actual Medusa attributes and quantity-total quote with bounded counters (513 ms)
+    ✓ compares independent offers without computing a fictional cart total (486 ms)
+    ✓ renders null price and unmanaged stock from Medusa as unknown (307 ms)
+    ✓ retains a real zero USD offer while keeping stock unknown (480 ms)
+    ✓ keeps exact KWD total without deriving rounded unit prices (341 ms)
+    ✓ renders quantity-tier quote and unavailable inventory without promising checkout (303 ms)
+    ✓ renders combined exact BM25 policy text and correlated source handoffs (672 ms)
+    ✓ keeps partial coverage explicit with only selected actual policy passages (281 ms)
+    ✓ can abstain on policy despite retrieved sources without losing product advice (282 ms)
+    ✓ does not invent policy when default retrieval returns no source (280 ms)
+    ✓ keeps independent policy answers when product query has no matching variant (261 ms)
+    ✓ rejects stale quote provenance with an otherwise real Medusa product ID (275 ms)
+    ✓ rejects fabricated advantages and policy prose even with valid IDs/citations (211 ms)
+    ✓ rejects a no-match declaration while observed offers meet the active conditions (218 ms)
+    ✓ uses the latest filter turn and preserves prior quantity/budget without stale cards (241 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       15 passed, 15 total
+Snapshots:   0 total
+Time:        8.571 s, estimated 10 s
+Ran all test suites within paths "integration-tests/ai-pipeline/advisor.spec.ts".
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
