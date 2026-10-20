@@ -45,7 +45,7 @@ Chất lượng tư vấn và độ hỗ trợ của citation chấm bằng rubr
 ## 6. Hai nghiên cứu riêng (trên dev, tránh confound)
 
 - **Retrieval study** (`retrieval-study-v1`): giữ cố định model, agents, graph, prompts, corpus, chunking, scope; chỉ đổi retriever (BM25 và E5 vector) và ngưỡng similarity. Metric recall@3, MRR, no-answer accuracy theo [`retrieval/protocol-v1.json`](../../ai-evals/manifests/retrieval/protocol-v1.json). Không gọi LLM.
-- **Memory study** (`memory-study-v1`): giữ cố định model, agents, graph, prompts, retriever; chỉ đổi memory (tắt và preference opt-in). Metric: nhất quán qua lượt/phiên, cô lập giữa owner (rò chéo = 0 là blocker), hết hạn, opt-in/xóa. Cases `memory-dev-v1` (23 case, dev-only) đã có và được gắn vào manifest bằng hash/số lượng: xem [memory-study](../implementation/memory-study.md). Chưa có harness chạy trên hệ thống thật và v1 chưa chấm tác động xếp hạng (chưa có mapping từ vựng preference sang catalog).
+- **Memory study** (`memory-study-v1`): giữ cố định model, agents, graph, prompts, retriever; chỉ đổi memory (tắt và preference opt-in). Metric: nhất quán qua lượt/phiên, cô lập giữa owner (rò chéo = 0 là blocker), hết hạn, opt-in/xóa. Cases `memory-dev-v1` (23 case, dev-only) đã có và được gắn vào manifest bằng hash/số lượng: xem [memory-study](../implementation/memory-study.md). Harness chạy trên Medusa + PostgreSQL thật đã có (dừng ở envelope trao cho Python, chưa qua Advisor) và v1 chưa chấm tác động xếp hạng (chưa có mapping từ vựng preference sang catalog).
 
 ## 7. Quy trình freeze
 

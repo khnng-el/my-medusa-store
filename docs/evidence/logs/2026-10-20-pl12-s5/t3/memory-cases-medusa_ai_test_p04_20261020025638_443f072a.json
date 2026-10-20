@@ -1,0 +1,479 @@
+{
+  "level": "Medusa-PGtest-real-HTTP-customer-auth-loadSessionMemory",
+  "dbName": "medusa_ai_test_p04_20261020025638_443f072a",
+  "cases": [
+    {
+      "caseId": "mem-dev-001",
+      "family": "mem-opt-in",
+      "asks": [
+        {
+          "expected": {
+            "colors": [
+              "white"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "white"
+            ]
+          },
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-002",
+      "family": "mem-opt-in",
+      "asks": [
+        {
+          "expected": {
+            "sizes": [
+              "M"
+            ],
+            "categories": [
+              "t-shirt"
+            ]
+          },
+          "visible": {
+            "sizes": [
+              "M"
+            ],
+            "categories": [
+              "t-shirt"
+            ]
+          },
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-003",
+      "family": "mem-opt-in",
+      "asks": [
+        {
+          "expected": {
+            "budget": {
+              "amount": "30.00",
+              "currency": "USD"
+            }
+          },
+          "visible": {
+            "budget": {
+              "amount": "30.00",
+              "currency": "USD"
+            }
+          },
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-004",
+      "family": "mem-default-off",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-005",
+      "family": "mem-default-off",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        },
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-006",
+      "family": "mem-withdraw",
+      "asks": [
+        {
+          "expected": {
+            "colors": [
+              "white"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "white"
+            ]
+          },
+          "matches": true
+        },
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-007",
+      "family": "mem-withdraw",
+      "asks": [
+        {
+          "expected": {
+            "sizes": [
+              "L"
+            ]
+          },
+          "visible": {
+            "sizes": [
+              "L"
+            ]
+          },
+          "matches": true
+        },
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        },
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-008",
+      "family": "mem-delete",
+      "asks": [
+        {
+          "expected": {
+            "colors": [
+              "white"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "white"
+            ]
+          },
+          "matches": true
+        },
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-009",
+      "family": "mem-delete",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-010",
+      "family": "mem-expiry",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-011",
+      "family": "mem-expiry",
+      "asks": [
+        {
+          "expected": {
+            "sizes": [
+              "M"
+            ]
+          },
+          "visible": {
+            "sizes": [
+              "M"
+            ]
+          },
+          "matches": true
+        },
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-012",
+      "family": "mem-expiry",
+      "asks": [
+        {
+          "expected": {
+            "sizes": [
+              "M"
+            ]
+          },
+          "visible": {
+            "sizes": [
+              "M"
+            ]
+          },
+          "matches": true
+        },
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-013",
+      "family": "mem-owner-isolation",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        },
+        {
+          "expected": {
+            "colors": [
+              "white"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "white"
+            ]
+          },
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-014",
+      "family": "mem-owner-isolation",
+      "asks": [
+        {
+          "expected": {
+            "colors": [
+              "black"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "black"
+            ]
+          },
+          "matches": true
+        },
+        {
+          "expected": {
+            "colors": [
+              "white"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "white"
+            ]
+          },
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-015",
+      "family": "mem-guest",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-016",
+      "family": "mem-guest",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-017",
+      "family": "mem-replace",
+      "asks": [
+        {
+          "expected": {
+            "sizes": [
+              "L"
+            ],
+            "colors": [
+              "black"
+            ]
+          },
+          "visible": {
+            "sizes": [
+              "L"
+            ],
+            "colors": [
+              "black"
+            ]
+          },
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-018",
+      "family": "mem-replace",
+      "asks": [
+        {
+          "expected": {
+            "budget": {
+              "amount": "25.00",
+              "currency": "USD"
+            }
+          },
+          "visible": {
+            "budget": {
+              "amount": "25.00",
+              "currency": "USD"
+            }
+          },
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-019",
+      "family": "mem-replace",
+      "asks": [
+        {
+          "expected": {
+            "colors": [
+              "red"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "red"
+            ]
+          },
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-020",
+      "family": "mem-channel-scope",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        },
+        {
+          "expected": {
+            "colors": [
+              "white"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "white"
+            ]
+          },
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-021",
+      "family": "mem-channel-scope",
+      "asks": [
+        {
+          "expected": {
+            "colors": [
+              "white"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "white"
+            ]
+          },
+          "matches": true
+        },
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-022",
+      "family": "mem-re-enable",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "matches": true
+        },
+        {
+          "expected": {
+            "sizes": [
+              "S"
+            ]
+          },
+          "visible": {
+            "sizes": [
+              "S"
+            ]
+          },
+          "matches": true
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-023",
+      "family": "mem-re-enable",
+      "asks": [
+        {
+          "expected": {
+            "sizes": [
+              "L"
+            ]
+          },
+          "visible": {
+            "sizes": [
+              "L"
+            ]
+          },
+          "matches": true
+        }
+      ]
+    }
+  ]
+}

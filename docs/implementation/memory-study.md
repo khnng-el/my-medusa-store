@@ -1,6 +1,6 @@
 # Memory study: cases `memory-dev-v1` (PL12-S4)
 
-Trạng thái 20/10/2026: 23 dev case, validator, mô hình tham chiếu và scorer đã có test; **chưa có run nào trên hệ thống** (không live, không Medusa/Python chạy thật). Protocol: [evaluation-protocol](../report/evaluation-protocol.md). Dữ liệu: [`ai-evals/cases/memory-dev.jsonl`](../../ai-evals/cases/memory-dev.jsonl). Nguồn hành vi: [python-memory-runbook](python-memory-runbook.md).
+Trạng thái 20/10/2026: 23 dev case, validator, mô hình tham chiếu, scorer và **harness chạy trên Medusa + PostgreSQL test thật** (HTTP có xác thực khách); chưa chạy qua Python/Advisor và không live. Protocol: [evaluation-protocol](../report/evaluation-protocol.md). Dữ liệu: [`ai-evals/cases/memory-dev.jsonl`](../../ai-evals/cases/memory-dev.jsonl). Nguồn hành vi: [python-memory-runbook](python-memory-runbook.md).
 
 ## Câu hỏi nghiên cứu
 
@@ -19,11 +19,13 @@ Memory (sở thích mua sắm có đồng ý) có đúng vòng đời và có c�
 
 Câu hỏi và oracle sản phẩm của mỗi `ask` lấy từ **dev case có sẵn**, không đặt nhãn mới và không thể trùng held-out. 10 nhóm hành vi, mỗi nhóm >= 2 case: `mem-opt-in, mem-default-off, mem-withdraw, mem-delete, mem-expiry, mem-owner-isolation, mem-guest, mem-replace, mem-channel-scope, mem-re-enable`. Gồm biên hết hạn (hết hạn đúng tại hạn), ttl 30 ngày, replace thay toàn bộ giá trị và đặt lại hạn, cô lập giữa hai khách, giữa kênh bán, guest luôn null, bật lại sau hết hạn không hồi sinh giá trị cũ.
 
-## Ba lớp kiểm chứng đã có
+## Bốn lớp kiểm chứng đã có
 
 1. **Validator** (`pnpm run ai:memory-cases`): schema chặt, id không trùng, family không trùng held-out, base case phải là dev, bước hợp lệ (guest không đổi sở thích, replace cần opt-in đang hiệu lực, preferences không rỗng), đủ 10 nhóm.
 2. **Mô hình tham chiếu** (`evaluation-memory/reference.ts`): oracle viết tay phải bằng kết quả mô phỏng, nếu không là `oracle_mismatch` (23/23 khớp).
 3. **Replay qua logic thật**: `evaluation-memory-replay.unit.spec.ts` chạy từng case qua `changePreference`, `expirePreference`, `preferenceSnapshot` thật với CRUD trong bộ nhớ và đồng hồ giả; 23/23 khớp oracle, và một test cho thấy oracle sai thì replay lệch (không xanh giả).
+
+4. **Stack thật** (`pnpm run ai:test:pipeline -- memory-cases`, suite `integration-tests/ai-pipeline/memory-cases.spec.ts`, có trong job DB của CI): ứng dụng Medusa thật + PostgreSQL test riêng. Sở thích ghi qua HTTP `/store/ai/preferences/:channel` với JWT của khách và publishable key theo kênh; thời gian trôi bằng cách dịch `Date.now` trong tiến trình; giá trị quan sát là snapshot mà `loadSessionMemory` (envelope mà một lượt trao cho Python) cho Advisor thấy; guest là session thật không có khách; mỗi lượt hỏi của khách còn được đối chiếu với `GET` của API. Kết quả: 23/23 case, 35/35 lượt hỏi khớp oracle, không rò chéo chủ/kênh/guest. Hai test chống xanh giả (oracle sai về biên hết hạn và rò chéo chủ) phải lệch.
 
 ## Scorer
 
@@ -31,8 +33,8 @@ Câu hỏi và oracle sản phẩm của mỗi `ask` lấy từ **dev case có s
 
 ## Giới hạn
 
-- **Chưa có harness chạy trên hệ thống thật**: cần một runner tạo khách, gọi API preferences, chạy lượt Python/Medusa và đọc snapshot Advisor nhận được rồi đưa vào scorer. Replay hiện tại kiểm business logic, không kiểm Postgres lock, HTTP, Python hay capability.
+- **Harness dừng ở envelope**: đã kiểm API, Postgres, xác thực và snapshot trao cho Python, nhưng chưa chạy một lượt Python/Advisor thật để xem gợi ý có tới prompt đúng và không lọt vào conditions/history ở đầu ra model. Phần `memory_in_conditions`/`memory_in_history` của scorer vì vậy chưa có quan sát thật; Python đã có unit test riêng cho snapshot và `hint()`.
 - **Chưa chấm tác động xếp hạng**: từ vựng preference (tiếng Anh: `white`, `t-shirt`...) chưa có mapping sang thuộc tính catalog (tiếng Việt: `trắng`, `áo thun`...). Runbook ghi mapping thuộc bước data sau. Vì vậy v1 chỉ chấm vòng đời, cô lập và không can thiệp điều kiện, **không** chấm việc preference có làm đổi thứ tự gợi ý.
-- CRUD giả dùng gán nông; production tránh deep-merge của Medusa bằng cách thay JSON trước khi cập nhật, nên kết quả tương đương nhưng chưa được kiểm trên Postgres.
+- Thời gian trôi bằng dịch `Date.now` trong tiến trình (JWT dùng hạn 400 ngày để không hết hạn), không phải đồng hồ hệ thống; bảng chỉ lưu thời điểm do dịch vụ tính, nên kết quả tương đương cho logic hết hạn nhưng không kiểm cleanup job chạy theo lịch.
 - 23 case, dev-only: phục vụ tuning và kiểm cơ chế, không đủ cho kết luận thống kê. Chưa có memory case held-out.
 - Chỉ preference nhập qua cài đặt; hệ thống chưa tự trích sở thích từ hội thoại nên study không đo việc đó.

@@ -16,7 +16,7 @@ Trạng thái 19/10/2026: **local-CI reproduction đạt; actual CI run đạt 2
 |---|---|---|---|
 | node | install/static/unit/docs | `pnpm install --frozen-lockfile`; backend tsc + `medusa lint`; storefront lint **phạm vi AI**; backend unit; storefront unit; docs links; quét dạng credential | offline sau cài, không DB |
 | python | install/python | `uv sync --frozen` (uv 0.12.5); pytest, ruff, mypy | offline sau cài, không DB |
-| db | db | Postgres service riêng; runner an toàn chạy `foundation adapters product advisor` | DB tạo mới theo run, runner tự dọn |
+| db | db | Postgres service riêng; runner an toàn chạy `foundation adapters product advisor memory-cases` | DB tạo mới theo run, runner tự dọn |
 
 Chạy local (từ repo root, Docker chạy, image đã pull theo digest trong `local-ci.sh`):
 
