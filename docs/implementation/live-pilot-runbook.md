@@ -25,6 +25,12 @@ Gateway: `https://9router.pmai.space/v1` (router của bên thứ ba: prompt và
 3. **Review**: chọn mẫu audit bằng `ai:review audit-sample`, ghi review record theo [review-rubric](review-rubric.md); phân tích lỗi thô, không sửa kết quả.
 4. Chỉ sau pilot mới điền các mục `pending` của protocol (model, generation, ceilings, tool/prompt versions, seed audit) và sinh lại manifest B0/B1/B2 cùng lúc; held-out **không** chạy trước freeze.
 
+## Chẩn đoán lỗi và chạy lặp (PL12-S11)
+
+- **Chẩn đoán khi lỗi:** lượt nào lỗi hoặc không đạt ràng buộc cứng sẽ có trường `diagnostics` trong bản ghi run: tối đa 8 lần trao đổi gần nhất, mỗi lần chỉ gồm 60 ký tự đầu của system prompt, tên tool, đầu vào cuối cắt 700 ký tự, đầu ra cắt 900 ký tự và tham số tool cắt 400 ký tự, hoặc mã lỗi an toàn. Không lưu toàn bộ system prompt, mô tả/schema tool, key hay lỗi thô. Lượt đạt không có trường này. Lần sau chẩn đoán không cần chạy lại tốn lần gọi.
+- **Tổng hợp nhiều lần chạy:** `pnpm run ai:pilot-summary -- --latest N` (từ `apps/backend`, chỉ đọc, từ chối run held-out) in cho mỗi cấu hình: tỷ lệ đạt từng lần, trung bình/nhỏ nhất/lớn nhất, số lần gọi model, kết quả từng case qua các lần và **danh sách case không ổn định** (kết quả đạt/không đạt khác nhau giữa các lần). Chỉ một lần chạy thì `instabilityMeasured` là `false` và không được nói về độ ổn định. "Đạt" chỉ là ràng buộc cứng tự động, không phải task success.
+- **Ngân sách cho chạy lặp:** một lượt đủ ba cấu hình trên 10 case dev tốn khoảng 82 lần gọi (pilot đầu: 28 + 31 + 23). Sổ hiện **110/300** (còn 190): đủ hai lần lặp nữa (khoảng 164) nhưng chỉ còn khoảng 26 cho việc chạy lại sau khi sửa. Chạy 3 lần lặp **sau** khi sửa cần nâng trần (ví dụ 600) hoặc giảm số case; việc nâng trần là quyết định của bạn.
+
 ## Giới hạn
 
 Runner TypeScript trên fixture demo (24 sản phẩm), không phải đường chạy production Python; provider Python hiện vẫn chỉ hỗ trợ DeepSeek (chưa có hỗ trợ gateway ở đó). Tool calling qua gateway chưa được kiểm cho tới khi chạy smoke. Số lần gọi thật phụ thuộc retry và độ dài hội thoại; trần 300 là trần cộng dồn của cả pilot.

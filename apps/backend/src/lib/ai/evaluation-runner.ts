@@ -28,6 +28,7 @@ import { DeepSeekProvider } from "./provider"
 import { gatewayFromEnv, loadGatewayEnv } from "./gateway-provider"
 import type { GatewayProvider } from "./gateway-provider"
 import { Telemetry } from "./telemetry"
+import { RecordingProvider } from "./evaluation-diagnostics"
 
 function sha256(content: string | Buffer): string {
   return createHash("sha256").update(content).digest("hex")
@@ -62,9 +63,10 @@ export async function runScenario(item: EvalCase, makeProvider: () => AiProvider
     const knowledge = new FixtureKnowledge()
     const budget = new Budget()
     const telemetry = new Telemetry()
+    const recorder = new RecordingProvider(makeProvider())
     const context: RunContext = {
       traceId: `${item.id}-turn-${index + 1}`, configurationId, state,
-      sales: item.context, provider: makeProvider(), budget, telemetry,
+      sales: item.context, provider: recorder, budget, telemetry,
       catalog: {
         search: async (query, sales) => { const facts = await catalog.search(query, sales); evidence.facts.push(...facts); return facts },
         getProducts: async (ids, sales) => { const facts = await catalog.getProducts(ids, sales); evidence.facts.push(...facts); return facts },
@@ -80,14 +82,16 @@ export async function runScenario(item: EvalCase, makeProvider: () => AiProvider
       const result = await EXECUTORS[configurationId](turn.message, context)
       const score = scoreHardConstraints(turn.expected ?? item.expected, result, evidence, telemetry.events)
       turns.push({ index: index + 1, message: turn.message, result, evidence, trace: telemetry.events,
-        usage: budget.summary(), hardConstraints: score, errorCode: null, semanticAudit: "pending" })
+        usage: budget.summary(), hardConstraints: score, errorCode: null, semanticAudit: "pending",
+        // Sanitized model exchanges are kept only for turns that did not pass, so they can be diagnosed without a rerun.
+        ...(score.passed ? {} : { diagnostics: recorder.exchanges() }) })
       passed = passed && score.passed
       state = result.nextState
     } catch (error) {
       const code = error instanceof AiError ? error.code : "invalid_output"
       turns.push({ index: index + 1, message: turn.message, result: null, evidence,
         trace: telemetry.events, usage: budget.summary(), hardConstraints: null,
-        errorCode: code, semanticAudit: "pending" })
+        errorCode: code, semanticAudit: "pending", diagnostics: recorder.exchanges() })
       passed = false
       break
     }
