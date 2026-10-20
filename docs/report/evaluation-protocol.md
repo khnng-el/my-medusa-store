@@ -45,7 +45,7 @@ Chất lượng tư vấn và độ hỗ trợ của citation chấm bằng rubr
 ## 6. Hai nghiên cứu riêng (trên dev, tránh confound)
 
 - **Retrieval study** (`retrieval-study-v1`): giữ cố định model, agents, graph, prompts, corpus, chunking, scope; chỉ đổi retriever (BM25 và E5 vector) và ngưỡng similarity. Metric recall@3, MRR, no-answer accuracy theo [`retrieval/protocol-v1.json`](../../ai-evals/manifests/retrieval/protocol-v1.json). Không gọi LLM.
-- **Memory study** (`memory-study-v1`): giữ cố định model, agents, graph, prompts, retriever; chỉ đổi memory (tắt và preference opt-in). Metric: nhất quán qua lượt/phiên, cô lập giữa owner (rò chéo = 0 là blocker), hết hạn, opt-in/xóa. **Chưa có case riêng**; `studies.memory.cases` đang pending và các case phải được version hóa và kiểm leakage trước khi dùng.
+- **Memory study** (`memory-study-v1`): giữ cố định model, agents, graph, prompts, retriever; chỉ đổi memory (tắt và preference opt-in). Metric: nhất quán qua lượt/phiên, cô lập giữa owner (rò chéo = 0 là blocker), hết hạn, opt-in/xóa. Cases `memory-dev-v1` (23 case, dev-only) đã có và được gắn vào manifest bằng hash/số lượng: xem [memory-study](../implementation/memory-study.md). Chưa có harness chạy trên hệ thống thật và v1 chưa chấm tác động xếp hạng (chưa có mapping từ vựng preference sang catalog).
 
 ## 7. Quy trình freeze
 
@@ -59,6 +59,6 @@ Số mẫu và mẫu số, khoảng tin cậy, kết quả từng lần chạy, 
 
 ## 9. Điều còn thiếu (blocker cho freeze)
 
-chưa có live provider pilot, model, generation, trần ngân sách, pricing; chưa có memory-study cases; chưa có tool contract/prompt version chốt; chưa có rubric của trường; chưa có seed audit. Danh sách đầy đủ do `pnpm run ai:protocol -- check` in ra.
+chưa có live provider pilot, model, generation, trần ngân sách, pricing; memory study mới có cases dev (chưa có harness chạy thật); chưa có tool contract/prompt version chốt; chưa có rubric của trường; chưa có seed audit. Danh sách đầy đủ do `pnpm run ai:protocol -- check` in ra.
 
 Manifest B0/B1 cũ (06/10) đã lệch hash so với source hiện tại (lockfile, retrieval, semantics, prompt, handoff). Vì vậy manifest B0/B1/B2 phải được sinh lại cùng một lúc ngay trước freeze, và prompt version của ba cấu hình được điền từ các manifest mới đó.
