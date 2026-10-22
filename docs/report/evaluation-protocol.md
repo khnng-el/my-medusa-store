@@ -1,6 +1,6 @@
-# Evaluation protocol `eval-protocol-v1` (bản nháp, chưa freeze)
+# Evaluation protocol `eval-protocol-v1` (đã freeze 22/10/2026)
 
-Ngày 20/10/2026. Trạng thái: **draft**. Manifest máy đọc: [`ai-evals/manifests/protocol/evaluation-protocol-v1.json`](../../ai-evals/manifests/protocol/evaluation-protocol-v1.json). Nguồn: [đề cương mục 6](../do-an-ai-multi-agent.md), [master plan PL-12](../superpowers/plans/2026-10-06-complete-pipeline.md), [review-rubric](../implementation/review-rubric.md), [testing-strategy QA-08](../implementation/testing-strategy.md). Mục tiêu 85% task success, 90% citation, p95 12 giây là **mục tiêu đề xuất, chưa đo**. Chưa có kết quả đánh giá nào được claim.
+Ngày 20/10/2026, freeze 22/10/2026 (`evaluation-protocol-v1.frozen.json`, hash `e20c5dd85279a106c2039b38e99eb38d5df1ca4023347d70304923aa8fff7d11`; pricing khai báo không có; held-out thực tế chỉ một lần chạy mỗi cấu hình, xem [results](results.md)). Văn bản dưới đây là bản thiết kế gốc; mục 7 và 9 mô tả điều kiện trước freeze và đã được đáp ứng. Manifest máy đọc: [`ai-evals/manifests/protocol/evaluation-protocol-v1.json`](../../ai-evals/manifests/protocol/evaluation-protocol-v1.json). Nguồn: [đề cương mục 6](../do-an-ai-multi-agent.md), [master plan PL-12](../superpowers/plans/2026-10-06-complete-pipeline.md), [review-rubric](../implementation/review-rubric.md), [testing-strategy QA-08](../implementation/testing-strategy.md). Mục tiêu 85% task success, 90% citation, p95 12 giây là **mục tiêu đề xuất, chưa đo**. Chưa có kết quả đánh giá nào được claim.
 
 ## 1. Dữ liệu và split
 
@@ -57,7 +57,7 @@ Trước khi freeze: mọi cổng engineering của agent xong, B2 đã được
 
 Số mẫu và mẫu số, khoảng tin cậy, kết quả từng lần chạy, ví dụ failure thô, tách lỗi hệ thống và lỗi nội dung, chi phí/độ trễ theo cấu hình (chỉ khi pricing đã xác minh), giới hạn (fixture, 10 family mỗi split, một nhà cung cấp, một model). Offline scripted smoke **không** được dùng như kết quả chất lượng.
 
-## 9. Điều còn thiếu (blocker cho freeze)
+## 9. Điều từng là blocker cho freeze (lịch sử, đã đóng 22/10/2026)
 
 chưa có live provider pilot, model, generation, trần ngân sách, pricing; memory study mới có cases dev (chưa có harness chạy thật); chưa có tool contract/prompt version chốt; chưa có rubric của trường; chưa có seed audit. Danh sách đầy đủ do `pnpm run ai:protocol -- check` in ra.
 

@@ -31,10 +31,10 @@ Chỉ điền từ run manifest của P05 (có cỡ mẫu, khoảng tin cậy v�
 
 | Câu hỏi | Trả lời dựa trên bằng chứng |
 |---|---|
-| Vì sao cần nhiều agent? | Đó chính là câu hỏi nghiên cứu; B0 là baseline dùng cùng công cụ, B2 là ablation; chưa có kết luận nếu chưa có held-out |
+| Vì sao cần nhiều agent? | Đó chính là câu hỏi nghiên cứu; B0 là baseline dùng cùng công cụ, B2 là ablation; held-out vòng 1: B0 37/60, B1 19/60 (chủ yếu timeout), B2 42/60, một lần chạy, chỉ là ràng buộc cứng ([results](../report/results.md)) |
 | So sánh có công bằng không? | Cùng model, công cụ, dữ liệu, retrieval, trần ngân sách và validator; chỉ prompt và vai trò khác ([protocol](../report/evaluation-protocol.md)) |
-| Có rò rỉ held-out không? | Held-out chưa chạy trước freeze; công cụ chặn review lên held-out và chặn candidate trùng; tinh chỉnh chỉ trên dev |
-| Độ trễ và chi phí? | Đếm số lần gọi thực tế; chi phí tiền chưa có vì giá gateway chưa xác minh; một lần quá hạn 20 giây ở pilot |
+| Có rò rỉ held-out không? | Held-out chỉ chạy sau freeze và runner từ chối chạy nếu protocol chưa freeze; công cụ chặn review lên held-out và chặn candidate trùng; tinh chỉnh chỉ trên dev |
+| Độ trễ và chi phí? | Đếm số lần gọi thực tế; chi phí tiền chưa có vì giá gateway chưa xác minh; B1 chạm trần 20 giây ở 25 lượt held-out (p50 15,6 giây) |
 | Vì sao kết quả pilot thay đổi giữa các lần? | Model không xác định hoàn toàn (temperature 0,2); đã thấy 2/7 lượt đổi kết quả; vì vậy cần chạy lặp |
 | Dữ liệu có thật không? | Không: fixture demo 24 sản phẩm và chính sách giả lập có nhãn |
 | Phần nào là của sinh viên? | [implementation](../report/implementation.md) mục 2; catalog, giá, tồn kho, thanh toán, xác thực là Medusa |

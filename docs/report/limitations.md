@@ -11,10 +11,10 @@ Bản nháp 20/10/2026; cập nhật khi có kết quả P05. Xếp theo mức �
 ## Model và thực nghiệm
 
 - Một model (`alitp-intl/deepseek-v4.1-flash`) qua **gateway bên thứ ba**; gateway báo model là `deepseek-v4.1-flash` (chỉ khác tiền tố định tuyến) nhưng không có bảo đảm độc lập về model được phục vụ. Chưa xác minh giá nên chưa có chi phí tiền ([backlog](../implementation/backlog.md) BL-09).
-- **Chưa chạy held-out và chưa freeze protocol**; chỉ có pilot dev 10 case, một lần chạy mỗi cấu hình, **trong mẫu** (đã dùng lỗi của chính các case đó để sửa). Dao động giữa các lần chạy đã quan sát (2/7 lượt đổi kết quả khi chạy lại), nên số pilot không dùng để so sánh cấu hình.
-- Chưa có review của người; chấm tự động chỉ là ràng buộc cứng (ID, quote, ngân sách), không phải chất lượng tư vấn hay độ hỗ trợ của citation. Schema review v1 là giả định chờ rubric của trường.
+- Protocol đã freeze và held-out chạy **một lần mỗi cấu hình** (protocol yêu cầu hai, bỏ vì giới hạn chi phí): chưa đo biến thiên giữa các lần ở held-out. Pilot dev (10 case) là trong mẫu, đã dùng lỗi của chính các case đó để sửa; dao động giữa các lần chạy dev (ví dụ B1 dev-003/004 đổi chỗ timeout) cho thấy số một lần chạy không đủ để kết luận mạnh. B1 thất bại chủ yếu do timeout 20 giây, chưa tách được khỏi độ trễ gateway.
+- Review của người trên dev chỉ ở mức xác nhận bảng do judge đề xuất (9/33 lượt, không mù) và chưa có trên held-out; chấm tự động chỉ là ràng buộc cứng (ID, quote, ngân sách), không phải chất lượng tư vấn hay độ hỗ trợ của citation. Schema review v1 là giả định chờ rubric của trường.
 - B2 đo đúng **một** quy tắc bỏ Advisor; kết quả không nói về mọi cách bỏ Advisor.
-- Một số lỗi đã chẩn đoán chưa sửa (truy vấn hội không biểu diễn được hai sản phẩm, định dạng thuộc tính, lỗi riêng của B0): xem [error-analysis](error-analysis.md) và backlog BL-01..05.
+- D1/D2 đã sửa ở TypeScript (`coordinator-v4`, `alternatives`), chưa port sang Python; còn lỗi riêng của B0 (D4/D5) và timeout (D3): xem [error-analysis](error-analysis.md) và backlog BL-01..05.
 
 ## Hệ thống
 
