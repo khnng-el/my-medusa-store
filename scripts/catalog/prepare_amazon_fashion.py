@@ -74,7 +74,7 @@ CATEGORIES = [
     ("accessories", r"\b(hat|cap|beanie|scarf|belt|sunglasses|glove|tie|bandana)s?\b", "onesize", 60),
     ("clothing", r"\b(shirt|dress|jacket|pants|jeans|shorts|hoodie|sweater|skirt|top|tee|t-shirt|coat|legging|bra|sock|underwear|pajama|blouse|cardigan|vest|swimsuit|bikini)s?\b", "clothing", 280),
 ]
-DENY = re.compile(r"\b(costume|mask|shot glass|football|keychain|sticker|poster|toy|game|decor|candle|mug|yarmulke)s?\b", re.I)
+DENY = re.compile(r"\b(costume|mask|shot glass|football|keychain|sticker|poster|toy|game|decor|candle|mug|yarmulke|horn|cleaner|polish|insole|shoelace)s?\b", re.I)
 
 
 def categorize(product: dict) -> tuple[str, str] | None:
