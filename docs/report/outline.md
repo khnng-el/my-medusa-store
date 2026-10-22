@@ -1,6 +1,6 @@
 # Báo cáo đồ án: dàn ý và trạng thái từng chương
 
-Cập nhật 20/10/2026. Đề tài: *Design and Evaluation of a Tool-Grounded Multi-Agent Shopping Assistant on Medusa* ([định hướng](../do-an-ai-multi-agent.md)). Đây là báo cáo kỹ thuật độc lập; **rubric của trường chưa được cung cấp**, nên phần hình thức chưa đối chiếu và không tự nhận đáp ứng quy định nào của trường (xem [backlog](../implementation/backlog.md) BL-13, BL-16).
+Cập nhật 22/10/2026. Đề tài: *Design and Evaluation of a Tool-Grounded Multi-Agent Shopping Assistant on Medusa* ([định hướng](../do-an-ai-multi-agent.md)). Đây là báo cáo kỹ thuật độc lập; **rubric của trường chưa được cung cấp**, nên phần hình thức chưa đối chiếu và không tự nhận đáp ứng quy định nào của trường (xem [backlog](../implementation/backlog.md) BL-13, BL-16).
 
 | Chương | File | Trạng thái | Phụ thuộc / lý do chưa xong |
 |---|---|---|---|
@@ -8,13 +8,13 @@ Cập nhật 20/10/2026. Đề tài: *Design and Evaluation of a Tool-Grounded M
 | 2. Nghiên cứu liên quan | [related-work](related-work.md) | **bản nháp, mức đọc tóm tắt/HTML** | 18 nguồn đã truy cập thật 22/10/2026; chưa ai đọc toàn văn, chưa phải khảo sát có hệ thống (BL-14) |
 | 3. Thiết kế hệ thống | [design](design.md) | **bản nháp đầy đủ** | khớp code và trace đến 20/10/2026 |
 | 4. Triển khai và đóng góp so với starter | [implementation](implementation.md) | **bản nháp đầy đủ** | số test/CI sẽ cũ dần, ghi rõ ngày |
-| 5. Thiết kế thực nghiệm | [evaluation-protocol](evaluation-protocol.md) | **bản nháp, chưa freeze** | còn mục pending (BL-08) |
-| 6. Kết quả | [results](results.md) | **chưa có kết quả** | cần held-out sau freeze (BL-08, BL-15); pilot dev không thay thế |
-| 7. Phân tích lỗi | [error-analysis](error-analysis.md) | **sơ bộ từ pilot dev** | phân loại lỗi đã chẩn đoán; chưa có phân tích trên held-out |
+| 5. Thiết kế thực nghiệm | [evaluation-protocol](evaluation-protocol.md) | **đã freeze 22/10/2026** | hash `e20c5dd8...`; giá khai báo không có; ghi sai khác về số lần chạy ở [results](results.md) |
+| 6. Kết quả | [results](results.md) | **bản nháp đầy đủ** | held-out vòng 1 (1 lần chạy mỗi cấu hình); thiếu lần chạy thứ hai và review người (backlog) |
+| 7. Phân tích lỗi | [error-analysis](error-analysis.md) | **sơ bộ từ pilot dev** + loại lỗi held-out ở [results](results.md) mục 6.3 | chưa phân tích nội dung từng ca held-out |
 | 8. Giới hạn | [limitations](limitations.md) | **bản nháp đầy đủ** | cập nhật khi có kết quả |
-| 9. Kết luận | [conclusion](conclusion.md) | **chưa viết** | cần kết quả thật |
+| 9. Kết luận | [conclusion](conclusion.md) | **bản nháp đầy đủ** | dựa trên held-out vòng 1; cập nhật nếu chạy đủ 2 lần |
 | Phụ lục: ma trận yêu cầu | [requirements-matrix](requirements-matrix.md) | **bản nháp đầy đủ** | cập nhật theo evidence |
-| Phụ lục: hồ sơ bảo vệ | [demo/script](../demo/script.md), [demo/slide-outline](../demo/slide-outline.md) | **bản nháp** | bảng B0/B1/B2 chờ kết quả thật |
+| Phụ lục: hồ sơ bảo vệ | [demo/script](../demo/script.md), [demo/slide-outline](../demo/slide-outline.md) | **bản nháp** | điền bảng B0/B1/B2 từ [results](results.md) (1 lần chạy mỗi cấu hình) |
 
 ## Quy ước
 
