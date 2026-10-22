@@ -29,9 +29,10 @@ cli_protocol() { node_modules/.bin/ts-node --project tsconfig.json --transpile-o
 cli_protocol check >/dev/null || { echo "FAIL protocol check"; rc=1; }
 frozen_file=../../ai-evals/manifests/protocol/evaluation-protocol-v1.frozen.json
 [ -e "$frozen_file" ] || { echo "FAIL frozen file missing"; rc=1; }
-frozen_before="$(shasum -a 256 "$frozen_file" | cut -d' ' -f1)"
+file_sha() { node -e "process.stdout.write(require('crypto').createHash('sha256').update(require('fs').readFileSync(process.argv[1])).digest('hex'))" "$1"; }
+frozen_before="$(file_sha "$frozen_file")"
 if cli_protocol freeze --write >/dev/null 2>&1; then echo "FAIL re-freeze not refused"; rc=1; else echo "re-freeze refused (ok)"; fi
-[ "$frozen_before" = "$(shasum -a 256 "$frozen_file" | cut -d' ' -f1)" ] || { echo "FAIL frozen file changed"; rc=1; }
+[ "$frozen_before" = "$(file_sha "$frozen_file")" ] || { echo "FAIL frozen file changed"; rc=1; }
 cli_memory() { node_modules/.bin/ts-node --project tsconfig.json --transpile-only ../../ai-evals/scripts/memory-cases.ts "$@"; }
 cli_memory >/dev/null || { echo "FAIL memory cases validation"; rc=1; }
 node_modules/.bin/ts-node --project tsconfig.json --transpile-only ../../ai-evals/scripts/pilot-summary.ts -- --latest 5 >/dev/null || { echo "FAIL pilot summary"; rc=1; }
