@@ -8,7 +8,7 @@ import {
 } from "@medusajs/medusa/core-flows"
 import { assertCatalogTarget } from "../lib/catalog/guard"
 import { toProductInput, stockBySku } from "../lib/catalog/plan"
-import { CatalogRecordSchema } from "../lib/catalog/schema"
+import { loadCatalog } from "../lib/catalog/load"
 
 const CHANNEL = "Catalog demo channel"
 const KEY_TITLE = "Catalog demo publishable key"
@@ -23,11 +23,10 @@ export default async function catalogImport({ container }: ExecArgs) {
 
   const file = process.env.CATALOG_FILE ?? ""
   if (!file.startsWith("/") || !fs.existsSync(file)) { throw new MedusaError(MedusaError.Types.INVALID_DATA, "CATALOG_FILE must be an existing absolute path") }
-  const records = fs.readFileSync(file, "utf8").split("\n").filter(Boolean).map((line, i) => {
-    const parsed = CatalogRecordSchema.safeParse(JSON.parse(line))
-    if (!parsed.success) { throw new MedusaError(MedusaError.Types.INVALID_DATA, `invalid catalog record on line ${i + 1}`) }
-    return parsed.data
-  })
+  // Optional Vietnamese translations (data/catalog/translations-vi.jsonl); products without one keep the English text.
+  let records
+  try { records = loadCatalog(file, process.env.CATALOG_TRANSLATIONS || undefined) }
+  catch { throw new MedusaError(MedusaError.Types.INVALID_DATA, "invalid catalog or translations file") }
 
   const { data: existing } = await query.graph({ entity: "sales_channel", fields: ["id"], filters: { name: CHANNEL } })
   if (existing.length) { throw new MedusaError(MedusaError.Types.DUPLICATE_ERROR, "catalog already imported") }

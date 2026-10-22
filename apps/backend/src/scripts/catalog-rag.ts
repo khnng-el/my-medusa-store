@@ -7,19 +7,15 @@ import type { Mode } from "../lib/catalog/rag/pipeline"
 import { ChunkStore } from "../lib/catalog/rag/store"
 import { relevantSet, summarize } from "../lib/catalog/rag/eval"
 import type { QuerySpec } from "../lib/catalog/rag/eval"
-import { CatalogRecordSchema } from "../lib/catalog/schema"
-import type { CatalogRecord } from "../lib/catalog/schema"
+import { loadCatalog } from "../lib/catalog/load"
 
 // Catalog RAG over Qdrant (chunked, local E5, hybrid with BM25). No LLM calls.
-//   index  [--file f] [--url http://127.0.0.1:56333]
+//   index  [--file f] [--translations f | --english] [--url http://127.0.0.1:56333]
 //   search "<query>" [--limit 5] [--mode dense|sparse|hybrid] [--category quần áo] [--max-price 30]
 //   eval   [--file f] [--out dir]    compares whole-product dense, chunk dense, BM25 and hybrid on ai-evals/cases/catalog-retrieval-dev.json
 const repo = path.resolve(process.cwd(), "../..")
 const flag = (args: string[], name: string, fallback?: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : fallback }
 
-function load(file: string): CatalogRecord[] {
-  return fs.readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => CatalogRecordSchema.parse(JSON.parse(l)))
-}
 const cosine = (a: number[], b: number[]) => a.reduce((s, v, i) => s + v * b[i], 0) // E5 vectors are L2-normalized
 
 async function main() {
@@ -30,7 +26,8 @@ async function main() {
   const embedding = await loadE5Local()
   try {
     const store = new ChunkStore(url, embedding.model.dimension)
-    const records = load(file)
+    const translations = flag(args, "--translations", path.join(repo, "data/catalog/translations-vi.jsonl"))!
+    const records = args.includes("--english") ? loadCatalog(file) : loadCatalog(file, translations)
     if (command === "index") {
       console.log(JSON.stringify({ ...(await buildIndex(store, embedding, records)), llmCalls: 0 }))
     } else if (command === "search" && rest[0]) {

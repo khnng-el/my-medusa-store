@@ -72,9 +72,14 @@ export class GatewayProvider implements AiProvider {
   private readonly fetcher: typeof fetch
   private readonly ledger: GatewayLedger
   private readonly reported = new Set<string>()
+  private readonly maxOutputTokens: number
 
-  constructor(config: { apiKey: string; baseUrl: string; model: string; ledger: GatewayLedger; fetcher?: typeof fetch }) {
-    if (!GATEWAY_MODELS.has(config.model) || !config.apiKey.trim()) { throw new AiError("configuration") }
+  // maxOutputTokens defaults to the frozen evaluation setting (1536); only offline data tools (catalog translation) raise it.
+  constructor(config: { apiKey: string; baseUrl: string; model: string; ledger: GatewayLedger; fetcher?: typeof fetch; maxOutputTokens?: number }) {
+    const maxOutputTokens = config.maxOutputTokens ?? 1536
+    if (!GATEWAY_MODELS.has(config.model) || !config.apiKey.trim() || !Number.isInteger(maxOutputTokens) ||
+      maxOutputTokens < 256 || maxOutputTokens > 8192) { throw new AiError("configuration") }
+    this.maxOutputTokens = maxOutputTokens
     this.endpoint = gatewayEndpoint(config.baseUrl)
     this.apiKey = config.apiKey
     this.model = config.model
@@ -96,7 +101,7 @@ export class GatewayProvider implements AiProvider {
         method: "POST", signal, redirect: "error",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${this.apiKey}` },
         body: JSON.stringify({
-          model: this.model, temperature: 0.2, max_tokens: 1536, stream: false, response_format: { type: "json_object" },
+          model: this.model, temperature: 0.2, max_tokens: this.maxOutputTokens, stream: false, response_format: { type: "json_object" },
           tool_choice: request.tools.length ? "auto" : "none",
           messages: request.messages.map((message) => ({
             role: message.role, content: message.content,
@@ -143,12 +148,12 @@ export class GatewayProvider implements AiProvider {
   }
 }
 
-export function gatewayFromEnv(env: Record<string, string | undefined>, ledgerFile: string): GatewayProvider {
+export function gatewayFromEnv(env: Record<string, string | undefined>, ledgerFile: string, options: { maxOutputTokens?: number } = {}): GatewayProvider {
   const cap = env.AI_GATEWAY_MAX_MODEL_CALLS ?? ""
   if (env.AI_PROVIDER !== "openai-compatible" || !env.AI_GATEWAY_BASE_URL || !env.AI_GATEWAY_API_KEY || !env.AI_MODEL ||
     !/^[1-9]\d{0,6}$/.test(cap)) { throw new AiError("configuration") }
   return new GatewayProvider({ apiKey: env.AI_GATEWAY_API_KEY, baseUrl: env.AI_GATEWAY_BASE_URL, model: env.AI_MODEL,
-    ledger: new GatewayLedger(ledgerFile, Number(cap)) })
+    ledger: new GatewayLedger(ledgerFile, Number(cap)), maxOutputTokens: options.maxOutputTokens })
 }
 
 const GATEWAY_KEYS = new Set(["AI_PROVIDER", "AI_GATEWAY_BASE_URL", "AI_GATEWAY_API_KEY", "AI_MODEL", "AI_GATEWAY_MAX_MODEL_CALLS"])

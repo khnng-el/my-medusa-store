@@ -67,6 +67,17 @@ describe("gateway transport", () => {
       toolCalls: [{ id: "call_1", name: "catalog_search", arguments: { terms: ["áo"] } }] })
   })
 
+  it("keeps the frozen 1536-token default and lets only an explicit option raise it within bounds", async () => {
+    const bodies: Array<Record<string, unknown>> = []
+    const fetcher = async (_url: unknown, init?: RequestInit) => { bodies.push(JSON.parse(String(init?.body))); return new Response(JSON.stringify(payload())) }
+    const raised = new GatewayProvider({ apiKey: KEY, baseUrl: BASE, model: MODEL, ledger: new GatewayLedger(ledgerFile(), 5), fetcher: fetcher as typeof fetch, maxOutputTokens: 4096 })
+    await raised.complete(request, new AbortController().signal)
+    expect(bodies[0].max_tokens).toBe(4096)
+    for (const bad of [100, 9000, 1.5]) {
+      expect(() => new GatewayProvider({ apiKey: KEY, baseUrl: BASE, model: MODEL, ledger: new GatewayLedger(ledgerFile(), 5), maxOutputTokens: bad })).toThrow("configuration")
+    }
+  })
+
   it("maps failures to safe codes and never leaks the key, body or upstream detail", async () => {
     const run = async (response: () => Response | Promise<Response>) => {
       try { await make(async () => response()).complete(request, new AbortController().signal) } catch (error) { return error as Error }
