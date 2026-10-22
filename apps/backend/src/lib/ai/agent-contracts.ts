@@ -26,6 +26,23 @@ export const CoordinatorOutputSchema = z.strictObject({
     ctx.addIssue({ code: "custom", message: "Inconsistent routing fields" })
   }
 })
+/**
+ * Models often fill every key of the output schema with null. For the optional update fields null means "no change",
+ * exactly like omission, so it is dropped here; maxBudget keeps null (it means "remove the budget").
+ */
+const NULLABLE_PLACEHOLDERS = new Set(["terms", "attributes", "alternatives", "productIds", "limit"])
+export function normalizeCoordinatorOutput(raw: unknown): unknown {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) { return raw }
+  const output: Record<string, unknown> = { ...raw }
+  if (output.conditionsUpdate === null) { output.conditionsUpdate = {} }
+  if (output.resetConditions === null) { output.resetConditions = false }
+  const update = output.conditionsUpdate
+  if (typeof update === "object" && update !== null && !Array.isArray(update)) {
+    output.conditionsUpdate = Object.fromEntries(Object.entries(update).filter(
+      ([key, value]) => value !== null || !NULLABLE_PLACEHOLDERS.has(key)))
+  }
+  return output
+}
 export type CoordinatorPlan = {
   branch: "clarify" | "product" | "policy" | "combined"
   conditions: ProductQuery | null

@@ -56,3 +56,24 @@ describe("D2: a query may carry alternatives, a product matches when any alterna
     expect(eligible({ ...fact, attributes: { color: "đỏ" } }, quote, query)).toBe(false)
   })
 })
+
+import { CoordinatorOutputSchema, normalizeCoordinatorOutput } from "../agent-contracts"
+
+describe("null placeholders for optional update fields mean no change", () => {
+  const plan = { branch: "product", resetConditions: false, quantity: null, policyQuery: null, clarification: null }
+  it("accepts the nulls seen in the live pilot but keeps maxBudget:null as removal", () => {
+    const raw = { ...plan, conditionsUpdate: { terms: ["áo"], attributes: null, alternatives: [], productIds: null, limit: null, maxBudget: null } }
+    expect(CoordinatorOutputSchema.safeParse(raw).success).toBe(false)
+    const parsed = CoordinatorOutputSchema.parse(normalizeCoordinatorOutput(raw))
+    expect(parsed.conditionsUpdate).toEqual({ terms: ["áo"], alternatives: [], maxBudget: null })
+    const policy = CoordinatorOutputSchema.parse(normalizeCoordinatorOutput({ ...plan, branch: "policy",
+      conditionsUpdate: null, resetConditions: null, policyQuery: "đổi trả?" }))
+    expect(policy.conditionsUpdate).toEqual({})
+    expect(policy.resetConditions).toBe(false)
+  })
+  it("still rejects unknown keys and non-null wrong types", () => {
+    expect(CoordinatorOutputSchema.safeParse(normalizeCoordinatorOutput({ ...plan, conditionsUpdate: { limit: "5" } })).success).toBe(false)
+    expect(CoordinatorOutputSchema.safeParse(normalizeCoordinatorOutput({ ...plan, conditionsUpdate: { foo: null } })).success).toBe(false)
+    expect(normalizeCoordinatorOutput("x")).toBe("x")
+  })
+})

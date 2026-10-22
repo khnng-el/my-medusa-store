@@ -50,3 +50,9 @@ Lập 20/10/2026 theo yêu cầu của chủ dự án ("chỉnh sau, ghi lại �
 2. Trước khi đẩy: chạy unit **và** các mode DB (`foundation adapters product advisor memory-cases`) và `scripts/ci/db-python.sh` (đã có bài học ở S12).
 3. Mọi lần gọi model qua sổ đếm; không nâng trần khi chưa có quyết định của chủ dự án.
 4. Không claim kết quả chất lượng từ pilot dev; held-out chỉ chạy sau freeze.
+
+
+## Cập nhật 22/10/2026 (S13)
+
+- BL-01 (D1) và BL-02 (D2): đã sửa trong `coordinator-v4` + `alternatives` (TS); xem [S13](../evidence/2026-10-22-PL-12-S13.md). Còn nợ: **port `alternatives` và `normalizeCoordinatorOutput` sang Python**, và đo dao động (chạy lặp cùng phiên bản).
+- Phiếu review cho chủ dự án: [review-sheet-pilot-iter1.md](review-sheet-pilot-iter1.md) (33 lượt từ lượt pilot lặp 1; chưa có phiếu cho lap 2).

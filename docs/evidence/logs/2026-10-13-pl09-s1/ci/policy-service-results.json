@@ -1,6 +1,6 @@
 {
   "level": "Medusa-PGtest-Uvicorn-provider-HTTP-double",
-  "dbName": "medusa_ai_test_p04_20261022041348_99e6b82b",
+  "dbName": "medusa_ai_test_p04_20261022042815_91e5552e",
   "processStopped": true,
   "cases": [
     {
@@ -41,14 +41,14 @@
               }
             ]
           },
-          "traceId": "ef29535d-97e1-418f-a49b-24e1c5bec5ac",
+          "traceId": "a17bdfc2-ad0c-4c45-bdf8-280bdf63e726",
           "usage": {
             "inputTokens": 9,
             "outputTokens": 15,
             "modelCalls": 3,
             "toolCalls": 1,
             "retries": 0,
-            "totalMs": 39.619959017727524,
+            "totalMs": 33.88133301632479,
             "costUsd": null
           }
         },
@@ -62,7 +62,7 @@
         "result": {
           "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nThông tin từ nguồn chính sách demo:\nChính sách demo đổi trả: trong 14 ngày, giữ nhãn và hóa đơn.",
           "productIds": [
-            "prod_01M5GX1GX86JQACKVSQH3NXPCK"
+            "prod_01M5GXVXZW0YYWVX502CHFP27S"
           ],
           "citations": [
             {
@@ -97,14 +97,14 @@
               }
             ]
           },
-          "traceId": "c83a50a7-c825-42df-a2e1-ca6d2e201410",
+          "traceId": "e5780df3-c4a3-4f2f-a837-e9f2cd1b305a",
           "usage": {
             "inputTokens": 12,
             "outputTokens": 20,
             "modelCalls": 4,
             "toolCalls": 3,
             "retries": 0,
-            "totalMs": 121.31604203023016,
+            "totalMs": 105.34495796309784,
             "costUsd": null
           }
         },
@@ -132,14 +132,14 @@
               }
             ]
           },
-          "traceId": "9366fafc-a2fe-4e0b-9246-75202ff6d9a7",
+          "traceId": "47e9a85e-b4d8-4fcc-a298-4e3489de72f6",
           "usage": {
             "inputTokens": 6,
             "outputTokens": 10,
             "modelCalls": 2,
             "toolCalls": 1,
             "retries": 0,
-            "totalMs": 33.24245801195502,
+            "totalMs": 33.28112495364621,
             "costUsd": null
           }
         },
@@ -181,14 +181,14 @@
               }
             ]
           },
-          "traceId": "1b7931f5-baba-4ec8-b78e-d5b625d199b8",
+          "traceId": "a746debb-3682-4f02-87f4-206ee8c16559",
           "usage": {
             "inputTokens": null,
             "outputTokens": null,
             "modelCalls": 4,
             "toolCalls": 1,
             "retries": 1,
-            "totalMs": 57.22225003410131,
+            "totalMs": 40.89712502900511,
             "costUsd": null
           }
         },

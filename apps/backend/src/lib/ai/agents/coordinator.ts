@@ -1,5 +1,5 @@
 import { z } from "@medusajs/framework/zod"
-import { CoordinatorOutputSchema, mergeConditions } from "../agent-contracts"
+import { CoordinatorOutputSchema, mergeConditions, normalizeCoordinatorOutput } from "../agent-contracts"
 import type { CoordinatorPlan } from "../agent-contracts"
 import { callAgent, parseAgentJson } from "../agent-model"
 import { ConversationStateSchema, SalesContextSchema } from "../contracts"
@@ -24,7 +24,7 @@ export async function coordinate(message: string, context: RunContext): Promise<
   ], [], context)
   if (response.toolCalls.length) { throw new AiError("invalid_tool") }
   if (response.finishReason !== "stop") { throw new AiError("invalid_output") }
-  const parsed = CoordinatorOutputSchema.safeParse(parseAgentJson(response.content))
+  const parsed = CoordinatorOutputSchema.safeParse(normalizeCoordinatorOutput(parseAgentJson(response.content)))
   if (!parsed.success) { throw new AiError("invalid_output") }
   const output = parsed.data
   const previousQuantity = state.data.conditions?.quantity ?? 1
