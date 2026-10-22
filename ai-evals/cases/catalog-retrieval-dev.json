@@ -1,0 +1,334 @@
+{
+ "version": "catalog-retrieval-dev-v1",
+ "note": "Relevance is defined by lexical predicates over title, description and features within the category (all: every regex must match; any: at least one). It favors lexical retrieval on English queries; the Vietnamese queries are the cross-lingual test.",
+ "queries": [
+  {
+   "id": "wallet-leather",
+   "en": "leather wallet for women",
+   "vi": "ví da cho nữ",
+   "category": "túi",
+   "all": [
+    "wallet",
+    "leather"
+   ]
+  },
+  {
+   "id": "backpack-school",
+   "en": "school backpack for kids",
+   "vi": "balo đi học cho trẻ em",
+   "category": "túi",
+   "all": [
+    "backpack"
+   ],
+   "any": [
+    "kid",
+    "school",
+    "child",
+    "girl",
+    "boy"
+   ]
+  },
+  {
+   "id": "tote-canvas",
+   "en": "canvas tote bag",
+   "vi": "túi tote vải canvas",
+   "category": "túi",
+   "all": [
+    "tote"
+   ]
+  },
+  {
+   "id": "crossbody",
+   "en": "crossbody bag",
+   "vi": "túi đeo chéo",
+   "category": "túi",
+   "all": [
+    "crossbody"
+   ]
+  },
+  {
+   "id": "handbag-purse",
+   "en": "women handbag purse",
+   "vi": "túi xách nữ",
+   "category": "túi",
+   "all": [
+    "handbag|purse"
+   ]
+  },
+  {
+   "id": "watch-leather-men",
+   "en": "men watch with leather strap",
+   "vi": "đồng hồ nam dây da",
+   "category": "đồng hồ",
+   "all": [
+    "watch",
+    "men|man"
+   ],
+   "any": [
+    "leather"
+   ]
+  },
+  {
+   "id": "watch-quartz",
+   "en": "quartz wrist watch",
+   "vi": "đồng hồ đeo tay quartz",
+   "category": "đồng hồ",
+   "all": [
+    "watch",
+    "quartz"
+   ]
+  },
+  {
+   "id": "sandal-women",
+   "en": "women sandals",
+   "vi": "dép sandal nữ",
+   "category": "giày",
+   "all": [
+    "sandal"
+   ],
+   "any": [
+    "women",
+    "womens",
+    "ladies"
+   ]
+  },
+  {
+   "id": "boots-winter",
+   "en": "winter boots",
+   "vi": "bốt đi tuyết mùa đông",
+   "category": "giày",
+   "all": [
+    "boot"
+   ],
+   "any": [
+    "winter",
+    "snow",
+    "warm",
+    "fur"
+   ]
+  },
+  {
+   "id": "sneaker-running",
+   "en": "running sneakers",
+   "vi": "giày chạy bộ",
+   "category": "giày",
+   "all": [
+    "sneaker|running|athletic"
+   ]
+  },
+  {
+   "id": "slipper-indoor",
+   "en": "indoor slippers",
+   "vi": "dép đi trong nhà",
+   "category": "giày",
+   "all": [
+    "slipper"
+   ]
+  },
+  {
+   "id": "heels",
+   "en": "high heel shoes",
+   "vi": "giày cao gót",
+   "category": "giày",
+   "all": [
+    "heel"
+   ]
+  },
+  {
+   "id": "cap-baseball",
+   "en": "baseball cap hat",
+   "vi": "mũ lưỡi trai",
+   "category": "phụ kiện",
+   "all": [
+    "cap|hat"
+   ],
+   "any": [
+    "baseball",
+    "snapback",
+    "trucker"
+   ]
+  },
+  {
+   "id": "scarf-winter",
+   "en": "warm winter scarf",
+   "vi": "khăn quàng cổ mùa đông",
+   "category": "phụ kiện",
+   "all": [
+    "scarf"
+   ]
+  },
+  {
+   "id": "belt-leather",
+   "en": "leather belt for men",
+   "vi": "thắt lưng da nam",
+   "category": "phụ kiện",
+   "all": [
+    "belt",
+    "leather"
+   ]
+  },
+  {
+   "id": "gloves",
+   "en": "winter gloves",
+   "vi": "găng tay mùa đông",
+   "category": "phụ kiện",
+   "all": [
+    "glove"
+   ]
+  },
+  {
+   "id": "necklace-silver",
+   "en": "silver necklace pendant",
+   "vi": "dây chuyền bạc mặt dây",
+   "category": "trang sức",
+   "all": [
+    "necklace|pendant",
+    "silver"
+   ]
+  },
+  {
+   "id": "earrings",
+   "en": "earrings for women",
+   "vi": "bông tai nữ",
+   "category": "trang sức",
+   "all": [
+    "earring"
+   ]
+  },
+  {
+   "id": "bracelet",
+   "en": "charm bracelet",
+   "vi": "vòng tay",
+   "category": "trang sức",
+   "all": [
+    "bracelet"
+   ]
+  },
+  {
+   "id": "dress-summer",
+   "en": "summer floral dress",
+   "vi": "váy hoa mùa hè",
+   "category": "quần áo",
+   "all": [
+    "dress"
+   ],
+   "any": [
+    "summer",
+    "floral",
+    "flower",
+    "beach"
+   ]
+  },
+  {
+   "id": "tshirt-cotton",
+   "en": "cotton t-shirt",
+   "vi": "áo thun cotton",
+   "category": "quần áo",
+   "all": [
+    "t-shirt|tee|shirt",
+    "cotton"
+   ]
+  },
+  {
+   "id": "hoodie",
+   "en": "pullover hoodie",
+   "vi": "áo hoodie nỉ",
+   "category": "quần áo",
+   "all": [
+    "hoodie"
+   ]
+  },
+  {
+   "id": "jeans-denim",
+   "en": "denim jeans",
+   "vi": "quần jean",
+   "category": "quần áo",
+   "all": [
+    "jean|denim"
+   ]
+  },
+  {
+   "id": "leggings-yoga",
+   "en": "yoga leggings",
+   "vi": "quần legging tập yoga",
+   "category": "quần áo",
+   "all": [
+    "legging"
+   ]
+  },
+  {
+   "id": "socks",
+   "en": "socks pack",
+   "vi": "tất vớ",
+   "category": "quần áo",
+   "all": [
+    "sock"
+   ]
+  },
+  {
+   "id": "pajama-women",
+   "en": "women pajama set",
+   "vi": "bộ đồ ngủ nữ",
+   "category": "quần áo",
+   "all": [
+    "pajama|sleepwear|nightgown"
+   ]
+  },
+  {
+   "id": "swimsuit",
+   "en": "swimsuit bikini",
+   "vi": "đồ bơi bikini",
+   "category": "quần áo",
+   "all": [
+    "swimsuit|bikini|swimwear"
+   ]
+  },
+  {
+   "id": "jacket-winter",
+   "en": "winter jacket coat",
+   "vi": "áo khoác mùa đông",
+   "category": "quần áo",
+   "all": [
+    "jacket|coat"
+   ],
+   "any": [
+    "winter",
+    "warm",
+    "fleece",
+    "puffer"
+   ]
+  },
+  {
+   "id": "kids-boys-shirt",
+   "en": "boys shirt for kids",
+   "vi": "áo sơ mi bé trai",
+   "category": "quần áo",
+   "all": [
+    "boy"
+   ],
+   "any": [
+    "shirt",
+    "tee",
+    "top"
+   ]
+  },
+  {
+   "id": "skirt",
+   "en": "women skirt",
+   "vi": "chân váy nữ",
+   "category": "quần áo",
+   "all": [
+    "skirt"
+   ]
+  },
+  {
+   "id": "bra",
+   "en": "women bra",
+   "vi": "áo ngực nữ",
+   "category": "quần áo",
+   "all": [
+    "bra"
+   ]
+  }
+ ]
+}

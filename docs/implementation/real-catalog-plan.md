@@ -15,7 +15,7 @@ Thực đo (22/10/2026): tệp `meta_Amazon_Fashion.jsonl.gz` 224 MB, 826 108 s�
 | A | Script tải, lọc, chọn 600 sản phẩm, size/tồn kho tổng hợp gắn nhãn `synthetic` | không | **xong** (`scripts/catalog/prepare_amazon_fashion.py`) |
 | B | Dịch tiêu đề, mô tả, features sang tiếng Việt, có cache và tiếp tục được khi dừng | **khoảng 150-180 lần gọi** (gateway giới hạn 1536 token đầu ra mỗi lần, nên khoảng 4 sản phẩm mỗi lần; cần trần >= khoảng 1300) | chờ chủ dự án nâng trần |
 | C | Nạp vào Medusa trong **database demo mới** (Docker Postgres), region/kênh bán/publishable key riêng như `staging-fixture.ts`, từ chối chạy trên database khác | không | **xong** (`catalog-import.ts`, `infra/catalog/compose.yaml`) |
-| D | Chỉ mục vector Qdrant (Docker) cho mô tả và features, embedding E5 đa ngôn ngữ đã có trong repo, metadata `productId`, kênh bán | không | **xong** (`catalog:vector index/search`) |
+| D | Pipeline RAG: chia đoạn theo trường có tiêu đề ngữ cảnh và chồng lấp, embedding E5 đa ngôn ngữ, chỉ mục Qdrant có phiên bản (đổi alias), truy xuất lai vector + BM25 + RRF, đánh giá hit/MRR/nDCG | không | **xong** (`catalog:rag index/search/eval`, [runbook](real-catalog-runbook.md)) |
 | E | Công cụ tìm kiếm ngữ nghĩa cho agent Product; sản phẩm tìm được vẫn phải qua Medusa (giá, tồn kho, kênh) và validator như hiện nay | chỉ khi đo | chưa |
 | F | Bộ câu hỏi đánh giá trên catalog thật (protocol mới, không dùng lại held-out cũ) | có (đo) | để đồ án tốt nghiệp |
 | G | Docker Compose (Postgres, Qdrant), một lệnh dựng và kiểm chứng, runbook; chạy Medusa và Python trong container: chưa | không | **xong phần Postgres/Qdrant** ([runbook](real-catalog-runbook.md)) |

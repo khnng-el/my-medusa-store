@@ -26,5 +26,5 @@ npx medusa exec ./src/scripts/catalog-import.ts > "$ROOT/data/catalog/import.log
 # The ids (including the publishable key) stay in a private file under the ignored data directory.
 grep '^{"salesChannelId"' "$ROOT/data/catalog/import.log" > "$ROOT/data/catalog/ids.json"; chmod 600 "$ROOT/data/catalog/ids.json"
 echo "[5/5] index into Qdrant (local E5 model)"
-pnpm run -s catalog:vector -- index
-echo "done: ids in data/catalog/ids.json (private); try: pnpm run catalog:vector -- search \"wallet small leather\" --category túi"
+pnpm run -s catalog:rag -- index
+echo "done: ids in data/catalog/ids.json (private); try: pnpm run catalog:rag -- search \"wallet small leather\" --category túi"
