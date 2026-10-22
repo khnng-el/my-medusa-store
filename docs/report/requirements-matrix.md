@@ -14,9 +14,9 @@ Bản nháp 20/10/2026, ánh xạ từ [requirements](../implementation/requirem
 | R08 | Giá/tồn kho/region/channel đúng ngữ cảnh | đạt (phạm vi) | [P04-T1-S2](../evidence/2026-10-07-P04-T1-S2.md), [S3](../evidence/2026-10-07-P04-T1-S3.md) | dữ liệu thật |
 | R09 | UI chat có thẻ, nguồn, lỗi; publishable key đúng scope | đạt (phạm vi) | [PL-08-S1](../evidence/2026-10-13-PL-08-S1.md) (E2E trình duyệt scripted) | live E2E, review UI của người |
 | R10 | Validator, quota, deadline, trace đã làm sạch | đạt (phạm vi) | [PL-07-S1](../evidence/2026-10-12-PL-07-S1.md), [PL-09-S1](../evidence/2026-10-13-PL-09-S1.md) | production gateway/limiter |
-| R11 | 120 case, B0/B1/B2, tối thiểu 2 run held-out | **chờ** | case 60/60 và manifest có; [pilot dev](../evidence/2026-10-20-PL-12-S12.md) | chưa freeze, chưa chạy held-out |
-| R12 | Metric chất lượng, citation, nhiều lượt, độ trễ/chi phí, phân tích lỗi | **chờ** | [protocol](evaluation-protocol.md) định nghĩa | cần kết quả P05 |
-| R13 | Báo cáo phân biệt starter, sơ đồ, runbook, slide, demo | đang làm | [outline](outline.md) | related work, kết quả, kết luận |
+| R11 | 120 case, B0/B1/B2, tối thiểu 2 run held-out | một phần | protocol đã freeze; [S14](../evidence/2026-10-22-PL-12-S14.md), [results](results.md) | **1 run** mỗi cấu hình (protocol cần 2; dừng theo giới hạn chi phí của chủ dự án, backlog) |
+| R12 | Metric chất lượng, citation, nhiều lượt, độ trễ/chi phí, phân tích lỗi | một phần | [results](results.md) (ràng buộc cứng, Wilson, bootstrap theo family, loại lỗi, độ trễ, token) | chất lượng/citation do người chấm trên held-out; chi phí tiền (giá chưa xác minh) |
+| R13 | Báo cáo phân biệt starter, sơ đồ, runbook, slide, demo | đạt (phạm vi) | [outline](outline.md), [results](results.md), [conclusion](conclusion.md), [related-work](related-work.md) | rà soát cuối của chủ dự án; slide/demo theo [script](../demo/script.md) |
 | R14 | Tái lập từ checkout sạch, regression, snapshot cuối | một phần | [PL-11-S1](../evidence/2026-10-19-PL-11-S1.md), [S2](../evidence/2026-10-20-PL-11-S2.md) (CI thật) | P07 fresh-environment, snapshot cuối |
 | R15 | Một điểm điều hướng, đồ thị giới hạn, handoff kiểu, phiên/checkpoint | đạt (phạm vi) | [PY-04-T2](../evidence/2026-10-09-PY-04-T2.md), [PL-12-S8](../evidence/2026-10-20-PL-12-S8.md) | live routing |
 | R16 | Ingestion/Qdrant có phiên bản/phạm vi, so BM25 | đạt (phạm vi) | [PL-03-S2](../evidence/2026-10-07-PL-03-S2.md), [PL-04](../evidence/2026-10-07-PL-04.md) | chất lượng ngữ nghĩa trên dữ liệu thật |
@@ -29,7 +29,7 @@ Bản nháp 20/10/2026, ánh xạ từ [requirements](../implementation/requirem
 | R23 | Ma trận QA và E2E UI/lỗi | một phần | [testing-strategy](../implementation/testing-strategy.md) | QA-08 cần held-out |
 | R24 | Semantic layer thương mại | đạt (phạm vi) | [PL-01-S1](../evidence/2026-10-06-PL-01-S1.md), [S2](../evidence/2026-10-06-PL-01-S2.md) | không |
 | R25 | 1 Coordinator + 3 chuyên viên, agent cards, handoff | đạt (phạm vi) | [PL-01-S3](../evidence/2026-10-06-PL-01-S3.md), [agent-cards](../implementation/agent-cards.md) | không |
-| R26 | Review verdict của người, feedback có kiểm soát | một phần | [PL-12-S1](../evidence/2026-10-20-PL-12-S1.md), [S10](../evidence/2026-10-20-PL-12-S10.md) (công cụ, danh sách review) | review của người (BL-07) |
+| R26 | Review verdict của người, feedback có kiểm soát | một phần | [PL-12-S1](../evidence/2026-10-20-PL-12-S1.md), [S10](../evidence/2026-10-20-PL-12-S10.md); 33 record llm-judge + 9 record `human` (xác nhận, không mù) trên dev | review người trên held-out |
 | R27 | Staging, quy trách nhiệm lỗi, rollback/fallback có nhãn | đạt (phạm vi) | [PL-10-S2](../evidence/2026-10-15-PL-10-S2.md), [PL-09-S1](../evidence/2026-10-13-PL-09-S1.md) | hosting thật |
 
 Cập nhật khi đóng backlog hoặc có kết quả P05. Mỗi dòng "chờ" hoặc "một phần" đã có mục tương ứng trong [backlog](../implementation/backlog.md).
