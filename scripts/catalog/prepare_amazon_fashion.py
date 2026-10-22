@@ -58,7 +58,7 @@ def usable(item: dict) -> dict | None:
     image = next((i.get("hi_res") or i.get("large") for i in images if i.get("variant") == "MAIN"), None) or images[0].get("large")
     details = item.get("details") or {}
     return {
-        "sourceId": item["parent_asin"], "title": title[:200], "description": description[:1500], "features": features[:8],
+        "sourceId": item["parent_asin"], "title": title[:200], "description": description[:1400].strip(), "features": [f[:300].strip() for f in features[:8]],
         "priceUsd": round(float(price), 2), "store": clean(item.get("store") or "")[:80], "image": image,
         "details": {k: clean(str(v))[:120] for k, v in details.items()
                     if k in {"Department", "Material", "Fabric type", "Color", "Brand", "Style", "Closure type", "Care instructions"}},

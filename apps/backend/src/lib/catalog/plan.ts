@@ -1,0 +1,52 @@
+import { CATEGORY_LABELS } from "./schema"
+import type { CatalogRecord } from "./schema"
+
+export const CATALOG_SOURCE = "amazon-fashion-2023"
+
+const short = (value: string | undefined, max = 60) => (value && value.length <= max ? value : undefined)
+
+export function skuOf(record: CatalogRecord, size: string): string {
+  return `${record.sourceId}-${size}`.toUpperCase().replace(/[^A-Z0-9-]/g, "")
+}
+
+/** Attributes the AI catalog adapter reads from `metadata.ai_attributes` (string values only, keys lower-case). */
+export function aiAttributes(record: CatalogRecord): Record<string, string> {
+  const out: Record<string, string> = { category: CATEGORY_LABELS[record.category] }
+  const material = short(record.details.Material ?? record.details["Fabric type"])
+  const color = short(record.details.Color, 40)
+  const brand = short(record.details.Brand ?? record.store, 60)
+  if (material) { out.material = material }
+  if (color) { out.color = color }
+  if (brand) { out.brand = brand }
+  return out
+}
+
+/** Pure mapping from a catalog record to a Medusa product input; the script adds channel and shipping profile ids. */
+export function toProductInput(record: CatalogRecord, ids: { salesChannelId: string; shippingProfileId: string }) {
+  const text = record.vi ?? { title: record.title, description: record.description, features: record.features }
+  return {
+    title: text.title,
+    handle: `p-${record.sourceId.toLowerCase()}`,
+    description: text.description,
+    status: "published" as const,
+    shipping_profile_id: ids.shippingProfileId,
+    thumbnail: record.image,
+    images: [{ url: record.image }],
+    options: [{ title: "Size", values: record.inventory.variants.map((v) => v.size) }],
+    variants: record.inventory.variants.map((v) => ({
+      title: v.size, sku: skuOf(record, v.size), options: { Size: v.size }, manage_inventory: true,
+      prices: [{ amount: record.priceUsd, currency_code: "usd" }],
+    })),
+    sales_channels: [{ id: ids.salesChannelId }],
+    metadata: {
+      ai_source: CATALOG_SOURCE, ai_synthetic_inventory: true, ai_attributes: aiAttributes(record),
+      source_id: record.sourceId, features: text.features, translated: Boolean(record.vi),
+      title_en: record.title, description_en: record.description, features_en: record.features,
+    },
+  }
+}
+
+/** SKU to synthetic stocked quantity, applied as inventory levels after the products exist. */
+export function stockBySku(records: readonly CatalogRecord[]): Map<string, number> {
+  return new Map(records.flatMap((record) => record.inventory.variants.map((v) => [skuOf(record, v.size), v.stock] as const)))
+}
