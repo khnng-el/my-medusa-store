@@ -29,8 +29,8 @@ Lập 20/10/2026 theo yêu cầu của chủ dự án ("chỉnh sau, ghi lại �
 
 | ID | Việc | Điều kiện | Ghi chú |
 |---|---|---|---|
-| BL-14 | **Related work với nguồn đọc thật** | **Một phần (22/10/2026)**: 11 nguồn đã truy cập thật ở mức tóm tắt, đã viết [related-work](../report/related-work.md) | Còn: đọc **toàn văn** các nguồn dùng làm lập luận chính; phủ thêm chủ đề chưa có (trợ lý mua sắm hội thoại, thống kê trong protocol, bộ nhớ dài hạn, prompt injection qua dữ liệu công cụ) |
-| BL-21 | **Cân nhắc chỉ số nhất quán kiểu pass^k** (đề xuất trong τ-bench) trong protocol | Quyết định của chủ dự án | Gợi ý từ dao động đã quan sát ở pilot; chưa làm, đổi protocol phải có version mới |
+| BL-14 | **Related work với nguồn đọc thật** | **Một phần (22/10/2026)**: 18 nguồn đã truy cập thật (tóm tắt hoặc bản HTML), đã viết [related-work](../report/related-work.md) kèm các chủ đề mua sắm hội thoại, bộ nhớ, prompt injection, thống kê | Còn: người viết **đọc toàn văn** các nguồn làm lập luận chính và đối chiếu số liệu/tác giả/ngày; đối chiếu bản gốc của Brown-Cai-DasGupta (chưa tải được); benchmark theo ngôn ngữ/tiếng Việt, hỏi làm rõ, so sánh BM25 và embedding, grounding; không phải khảo sát có hệ thống |
+| BL-21 | **Cân nhắc chỉ số nhất quán kiểu pass^k** (đề xuất trong τ-bench) trong protocol | Quyết định của chủ dự án | Gợi ý từ dao động đã quan sát ở pilot; chưa làm, đổi protocol phải có version mới. Theo τ-bench, pass^k = `E_task[C(c,k)/C(n,k)]` cần n ≥ k lần chạy mỗi tác vụ; protocol hiện chỉ có 2 lần chạy held-out nên tối đa pass^2 |
 | BL-15 | Chương **kết quả** và **phân tích lỗi** | Có kết quả P05 (held-out) | Hiện chỉ có pilot dev trong mẫu; không dùng thay kết quả |
 | BL-16 | Slide/Word/PDF theo mẫu trường | Yêu cầu và mẫu của trường | Hiện chỉ outline Markdown |
 

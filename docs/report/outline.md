@@ -5,7 +5,7 @@ Cập nhật 20/10/2026. Đề tài: *Design and Evaluation of a Tool-Grounded M
 | Chương | File | Trạng thái | Phụ thuộc / lý do chưa xong |
 |---|---|---|---|
 | 1. Giới thiệu, mục tiêu, câu hỏi nghiên cứu, đóng góp | [introduction](introduction.md) | **bản nháp đầy đủ** | không |
-| 2. Nghiên cứu liên quan | [related-work](related-work.md) | **bản nháp, mức đọc tóm tắt** | 11 nguồn đã truy cập thật 22/10/2026; còn đọc toàn văn và phủ thêm chủ đề (BL-14) |
+| 2. Nghiên cứu liên quan | [related-work](related-work.md) | **bản nháp, mức đọc tóm tắt/HTML** | 18 nguồn đã truy cập thật 22/10/2026; chưa ai đọc toàn văn, chưa phải khảo sát có hệ thống (BL-14) |
 | 3. Thiết kế hệ thống | [design](design.md) | **bản nháp đầy đủ** | khớp code và trace đến 20/10/2026 |
 | 4. Triển khai và đóng góp so với starter | [implementation](implementation.md) | **bản nháp đầy đủ** | số test/CI sẽ cũ dần, ghi rõ ngày |
 | 5. Thiết kế thực nghiệm | [evaluation-protocol](evaluation-protocol.md) | **bản nháp, chưa freeze** | còn mục pending (BL-08) |
