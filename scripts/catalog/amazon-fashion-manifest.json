@@ -1,0 +1,24 @@
+{
+  "source": "Amazon Reviews 2023, Amazon_Fashion item metadata (McAuley Lab, UCSD)",
+  "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Amazon_Fashion.jsonl.gz",
+  "licenseNote": "no license stated by the source; research use; raw data and subset are not committed",
+  "rawSha256": "0b121c7494b0216ba3bf80adce9c79286fe08f14086966f841fe6716e1a24b73",
+  "scanned": 826108,
+  "usable": 13728,
+  "selected": 600,
+  "seed": "pl-catalog-v1",
+  "filter": "title, description >= 80 chars, >= 2 features, price 5-500 USD, image; fashion category by title keywords with a deny list; per-category quotas",
+  "categories": {
+    "shoes": 100,
+    "bags": 60,
+    "watches": 40,
+    "jewelry": 60,
+    "accessories": 60,
+    "clothing": 280
+  },
+  "syntheticFields": [
+    "inventory.variants.size",
+    "inventory.variants.stock"
+  ],
+  "subsetSha256": "dfbe0bb43145809518e80b182211d9f2320faba5802c96fad1a92edb9047a3f9"
+}
