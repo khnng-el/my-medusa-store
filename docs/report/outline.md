@@ -22,3 +22,6 @@ Cập nhật 20/10/2026. Đề tài: *Design and Evaluation of a Tool-Grounded M
 - Phân biệt rõ phần của Medusa starter (catalog, giá, tồn kho, checkout, auth nền) với đóng góp của đồ án ([implementation](implementation.md) mục 2).
 - Dữ liệu là fixture demo 24 sản phẩm và chính sách giả lập, có nhãn demo; không suy ra hiệu quả trên dữ liệu thật.
 - Không viết kết quả, citation hay độ chính xác khi chưa có nguồn thật.
+
+
+Phạm vi và phần dành cho đồ án tốt nghiệp: [scope](scope.md).
