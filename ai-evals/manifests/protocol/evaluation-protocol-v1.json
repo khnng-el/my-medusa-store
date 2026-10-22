@@ -27,27 +27,37 @@
     }
   },
   "shared": {
-    "model": null,
-    "generation": null,
+    "model": "alitp-intl/deepseek-v4.1-flash",
+    "generation": {
+      "temperature": 0.2,
+      "maxOutputTokens": 1536
+    },
     "retrievalVersion": "bm25-vi-v1",
     "memoryPolicy": "off-by-default; authenticated opt-in preferences only; identical for all configurations",
-    "ceilings": null,
-    "pricing": null,
+    "ceilings": {
+      "maxModelCalls": 4,
+      "maxToolCalls": 6,
+      "deadlineMs": 20000
+    },
+    "pricing": {
+      "verified": false,
+      "source": null
+    },
     "dataSha256": {
       "products": "bebe8c57eea15682fa02e6f2e18b844cae2a1940549631b62852806945e59ce4",
       "policies": "3c4768de2e78c2a5249a81d5a32a38309ab0f0dc532eed3e1424b83486f0ef51"
     },
-    "toolContractVersion": null
+    "toolContractVersion": "tools-pl12-v1: catalog_search, catalog_get, commerce_quote, knowledge_search under commerce-semantics-v2"
   },
   "perConfig": {
     "B0": {
-      "promptVersion": null
+      "promptVersion": "b0-v3"
     },
     "B1": {
-      "promptVersion": null
+      "promptVersion": "b1-pl12-v2"
     },
     "B2": {
-      "promptVersion": null
+      "promptVersion": "b2-pl12-v2"
     }
   },
   "runs": {
@@ -65,7 +75,7 @@
   },
   "audit": {
     "minHumanAuditRate": 0.2,
-    "seed": null
+    "seed": "pl12-heldout-audit-v1"
   },
   "studies": {
     "retrieval": {
@@ -108,9 +118,9 @@
   },
   "readiness": {
     "b2Implemented": true,
-    "liveProviderPilotDone": false,
-    "humanRubricAvailable": false,
-    "allEngineeringGatesVerified": false
+    "liveProviderPilotDone": true,
+    "humanRubricAvailable": true,
+    "allEngineeringGatesVerified": true
   },
   "heldOutPolicy": {
     "executedBeforeFreeze": false,
