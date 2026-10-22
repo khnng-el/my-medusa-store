@@ -24,11 +24,14 @@ cli validate "$run_id" --reviews-file "$tmp/good.jsonl" >/dev/null || { echo "FA
 cli join "$run_id" --reviews-file "$tmp/good.jsonl" >/dev/null || { echo "FAIL good join"; rc=1; }
 cli audit-sample "$run_id" --seed ci-smoke >/dev/null || { echo "FAIL audit-sample"; rc=1; }
 if cli validate "$run_id" --reviews-file "$tmp/bad.jsonl" >/dev/null 2>&1; then echo "FAIL bad review not blocked"; rc=1; else echo "bad review blocked (ok)"; fi
-# Evaluation protocol: draft must check clean, and freezing it must be refused while items are pending.
+# Evaluation protocol: the protocol is frozen (22/10/2026); check must pass and re-freezing must be refused without changing the file.
 cli_protocol() { node_modules/.bin/ts-node --project tsconfig.json --transpile-only ../../ai-evals/scripts/protocol.ts "$@"; }
 cli_protocol check >/dev/null || { echo "FAIL protocol check"; rc=1; }
-if cli_protocol freeze >/dev/null 2>&1; then echo "FAIL premature freeze not refused"; rc=1; else echo "premature freeze refused (ok)"; fi
-[ ! -e ../../ai-evals/manifests/protocol/evaluation-protocol-v1.frozen.json ] || { echo "FAIL frozen file exists"; rc=1; }
+frozen_file=../../ai-evals/manifests/protocol/evaluation-protocol-v1.frozen.json
+[ -e "$frozen_file" ] || { echo "FAIL frozen file missing"; rc=1; }
+frozen_before="$(shasum -a 256 "$frozen_file" | cut -d' ' -f1)"
+if cli_protocol freeze --write >/dev/null 2>&1; then echo "FAIL re-freeze not refused"; rc=1; else echo "re-freeze refused (ok)"; fi
+[ "$frozen_before" = "$(shasum -a 256 "$frozen_file" | cut -d' ' -f1)" ] || { echo "FAIL frozen file changed"; rc=1; }
 cli_memory() { node_modules/.bin/ts-node --project tsconfig.json --transpile-only ../../ai-evals/scripts/memory-cases.ts "$@"; }
 cli_memory >/dev/null || { echo "FAIL memory cases validation"; rc=1; }
 node_modules/.bin/ts-node --project tsconfig.json --transpile-only ../../ai-evals/scripts/pilot-summary.ts -- --latest 5 >/dev/null || { echo "FAIL pilot summary"; rc=1; }
