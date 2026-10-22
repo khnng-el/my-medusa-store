@@ -1,0 +1,1 @@
+src/api/store/ai/turn-http.ts(47,12): error TS2339: Property 'publishable_key_context' does not exist on type 'Request<ParamsDictionary, any, any, ParsedQs, Record<string, any>>'.

@@ -1,0 +1,12 @@
+{
+  "runId": "p03-policy-offline-20261007073302502",
+  "scenarios": 3,
+  "hardConstraintPassCases": 3,
+  "errorCases": 0,
+  "overallTaskSuccess": null,
+  "semanticAudit": "pending",
+  "costUsd": null,
+  "providerKind": "scripted-offline",
+  "heldOutExecuted": false,
+  "outputDir": "/Users/ngockhanh/Documents/my-medusa-store/ai-evals/runs/p03-policy-offline-20261007073302502"
+}

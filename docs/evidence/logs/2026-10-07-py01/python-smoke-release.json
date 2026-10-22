@@ -1,0 +1,679 @@
+{
+  "version": "py01-smoke-v1",
+  "createdAt": "2026-10-07T08:20:57.555243+00:00",
+  "level": "real-langgraph-scripted-model-test-double-tools",
+  "cases": 4,
+  "llmApiCalls": 0,
+  "heldOutRead": false,
+  "devCatalogWrites": 0,
+  "pythonVersion": "3.12.14",
+  "packages": {
+    "langgraph": "1.2.14",
+    "fastapi": "0.142.2",
+    "pydantic": "2.13.5",
+    "langsmith": "0.14.4"
+  },
+  "promptVersions": {
+    "coordinator": "coordinator-v2",
+    "product": "product-v2",
+    "support": "support-v2",
+    "advisor": "advisor-v4"
+  },
+  "sourceHashes": {
+    "__init__.py": "78130ebec4eebebdada40a2b3a0ca516cf72356a450d3411a61efc31c13502c2",
+    "agents/__init__.py": "48175865359d992e4c2141984436755eb03ddee154c8da9f8136b09366c1ab1d",
+    "agents/advisor.py": "1d49c3990c867faa85158645ddb3ac72a885055b11ca4fa8a651367a61382cb0",
+    "agents/coordinator.py": "a49358f35f629799098a2e6c805af9de488a6ec0eac058fd07ba3085a0b08cd6",
+    "agents/product.py": "65596e7e96a35de127f88a937cfaf1304813128fc1c36f6970c47cfb98852e03",
+    "agents/support.py": "dd96324b2f3625d1a12ae6c0dfab2651bad7ba687d287908735c969c48979a84",
+    "api.py": "8b59b707bd27e20d5ef8fda5cf5a7d3b3162c0e95eabe24b2316a0d74f425387",
+    "contracts.py": "3e539d4b2db13c8066545b130387144c7f96455f696e37aef4e2992ac4af98a8",
+    "errors.py": "bef37a021522235baaeb27e90afc8c759db43a06266a1aaffee3e3a2d63636f1",
+    "graph.py": "bf0bfc6820d9ef0ea1ea3ce67f2af4167e9c654f9f127fb976f18f4f160727c0",
+    "grounding.py": "a2c64fdd31f810f0e88779ab59db86a6e2d066b91c0e94bd20f88a34b42c45b9",
+    "money.py": "ef189b31360f8353d87f9d86ca4432fa9d28cf103f1b6bd4c3b654ee2407b1da",
+    "ports.py": "792f4f6faee0ca9ed0c2771fb92f918b6d1758a8a5c01bbe0454b5d84806c310",
+    "prompts.py": "f169ab7313e5b2bfac4cf682a45ec228042b52cc0b36bd9391ba24b1b7f8b106",
+    "runtime.py": "b5000bd687e27fd1bf1e2bb4998b4de78b5b64747f2fc254c7cee5092e9d846d",
+    "smoke.py": "6cc078041791dc542e219336a49412149cf33cf342115ef8cda77ab3e31ff76b",
+    "testing.py": "93e0709526ae09852a1a3d827b10c2df279840406e18925b182e7cd110c08e71"
+  },
+  "records": [
+    {
+      "branch": "clarify",
+      "request": {
+        "version": "python-chat-v1",
+        "message": "Tìm áo size M, mua 2 chiếc và hỏi đổi trả",
+        "traceId": "py01_clarify",
+        "sales": {
+          "regionId": "reg1",
+          "salesChannelId": "sc1",
+          "currency": "VND"
+        },
+        "state": {
+          "conditions": null,
+          "history": []
+        }
+      },
+      "result": {
+        "reply": "Bạn cần tìm sản phẩm gì?",
+        "productIds": [],
+        "citations": [],
+        "nextState": {
+          "conditions": null,
+          "history": [
+            {
+              "role": "user",
+              "content": "Tìm áo size M, mua 2 chiếc và hỏi đổi trả"
+            },
+            {
+              "role": "assistant",
+              "content": "Bạn cần tìm sản phẩm gì?"
+            }
+          ]
+        },
+        "traceId": "py01_clarify",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 1,
+          "toolCalls": 0,
+          "retries": 0,
+          "totalMs": 3.525416999764275,
+          "costUsd": null
+        }
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "model": "scripted-offline",
+          "durationMs": 0.03275000199209899
+        },
+        {
+          "stage": "routing",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "branch": "clarify"
+        },
+        {
+          "stage": "validation",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "branch": "clarify"
+        }
+      ],
+      "semanticAudit": "pending"
+    },
+    {
+      "branch": "product",
+      "request": {
+        "version": "python-chat-v1",
+        "message": "Tìm áo size M, mua 2 chiếc và hỏi đổi trả",
+        "traceId": "py01_product",
+        "sales": {
+          "regionId": "reg1",
+          "salesChannelId": "sc1",
+          "currency": "VND"
+        },
+        "state": {
+          "conditions": null,
+          "history": []
+        }
+      },
+      "result": {
+        "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+        "productIds": [
+          "p1"
+        ],
+        "citations": [],
+        "nextState": {
+          "conditions": {
+            "terms": [
+              "ao"
+            ],
+            "attributes": {
+              "size": [
+                "M"
+              ]
+            },
+            "maxBudget": null,
+            "quantity": 2,
+            "productIds": [],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "Tìm áo size M, mua 2 chiếc và hỏi đổi trả"
+            },
+            {
+              "role": "assistant",
+              "content": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."
+            }
+          ]
+        },
+        "traceId": "py01_product",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 2,
+          "retries": 0,
+          "totalMs": 4.678000001149485,
+          "costUsd": null
+        }
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "model": "scripted-offline",
+          "durationMs": 0.019584000256145373
+        },
+        {
+          "stage": "routing",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "branch": "product"
+        },
+        {
+          "stage": "handoff",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "sender": "coordinator",
+          "traceId": "py01_product",
+          "taskId": "e775b0bb-b2ab-4f98-9d8d-f6592f5702ae",
+          "parentTaskId": null,
+          "handoffStatus": "ok",
+          "branch": "product",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "model": "scripted-offline",
+          "durationMs": 0.044124997657490894
+        },
+        {
+          "stage": "tool",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0.1933330022438895,
+          "tool": "catalog_search"
+        },
+        {
+          "stage": "model",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "model": "scripted-offline",
+          "durationMs": 0.025125002139247954
+        },
+        {
+          "stage": "tool",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0.08512500062352046,
+          "tool": "commerce_quote"
+        },
+        {
+          "stage": "handoff",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "sender": "product",
+          "traceId": "py01_product",
+          "taskId": "ce088365-b114-4c41-8620-62d6ea0498e8",
+          "parentTaskId": null,
+          "handoffStatus": "ok",
+          "branch": "product",
+          "factCount": 1,
+          "quoteCount": 1,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "status": "ok",
+          "model": "scripted-offline",
+          "durationMs": 0.13079100244794972
+        },
+        {
+          "stage": "validation",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "adviceStatus": "selected",
+          "selectionCount": 1
+        },
+        {
+          "stage": "validation",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "branch": "product"
+        }
+      ],
+      "semanticAudit": "pending"
+    },
+    {
+      "branch": "policy",
+      "request": {
+        "version": "python-chat-v1",
+        "message": "Tìm áo size M, mua 2 chiếc và hỏi đổi trả",
+        "traceId": "py01_policy",
+        "sales": {
+          "regionId": "reg1",
+          "salesChannelId": "sc1",
+          "currency": "VND"
+        },
+        "state": {
+          "conditions": null,
+          "history": []
+        }
+      },
+      "result": {
+        "reply": "Thông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+        "productIds": [],
+        "citations": [
+          {
+            "passageId": "returns",
+            "sourceId": "policy",
+            "version": "v1"
+          }
+        ],
+        "nextState": {
+          "conditions": null,
+          "history": [
+            {
+              "role": "user",
+              "content": "Tìm áo size M, mua 2 chiếc và hỏi đổi trả"
+            },
+            {
+              "role": "assistant",
+              "content": "Thông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày, hàng chưa dùng và còn nhãn."
+            }
+          ]
+        },
+        "traceId": "py01_policy",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 3,
+          "toolCalls": 1,
+          "retries": 0,
+          "totalMs": 3.0098329989414196,
+          "costUsd": null
+        }
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "model": "scripted-offline",
+          "durationMs": 0.015875000826781616
+        },
+        {
+          "stage": "routing",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "branch": "policy"
+        },
+        {
+          "stage": "handoff",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "sender": "coordinator",
+          "traceId": "py01_policy",
+          "taskId": "3e08a0e0-66ac-4910-9fe3-8a9b82f3fa32",
+          "parentTaskId": null,
+          "handoffStatus": "ok",
+          "branch": "policy",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "model": "scripted-offline",
+          "durationMs": 0.016375000996049494
+        },
+        {
+          "stage": "tool",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0.06550000034621917,
+          "tool": "knowledge_retrieve"
+        },
+        {
+          "stage": "model",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "model": "scripted-offline",
+          "durationMs": 0.019292001525172964
+        },
+        {
+          "stage": "validation",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "supportStatus": "supported",
+          "claimCount": 1
+        },
+        {
+          "stage": "handoff",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "sender": "support",
+          "traceId": "py01_policy",
+          "taskId": "55d3b544-102f-4296-a38f-c8b0a593378f",
+          "parentTaskId": null,
+          "handoffStatus": "ok",
+          "branch": "policy",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 1
+        },
+        {
+          "stage": "validation",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "branch": "policy"
+        }
+      ],
+      "semanticAudit": "pending"
+    },
+    {
+      "branch": "combined",
+      "request": {
+        "version": "python-chat-v1",
+        "message": "Tìm áo size M, mua 2 chiếc và hỏi đổi trả",
+        "traceId": "py01_combined",
+        "sales": {
+          "regionId": "reg1",
+          "salesChannelId": "sc1",
+          "currency": "VND"
+        },
+        "state": {
+          "conditions": null,
+          "history": []
+        }
+      },
+      "result": {
+        "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nThông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+        "productIds": [
+          "p1"
+        ],
+        "citations": [
+          {
+            "passageId": "returns",
+            "sourceId": "policy",
+            "version": "v1"
+          }
+        ],
+        "nextState": {
+          "conditions": {
+            "terms": [
+              "ao"
+            ],
+            "attributes": {
+              "size": [
+                "M"
+              ]
+            },
+            "maxBudget": null,
+            "quantity": 2,
+            "productIds": [],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "Tìm áo size M, mua 2 chiếc và hỏi đổi trả"
+            },
+            {
+              "role": "assistant",
+              "content": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: chưa có dữ liệu; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: chưa xác minh\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nThông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày, hàng chưa dùng và còn nhãn."
+            }
+          ]
+        },
+        "traceId": "py01_combined",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "retries": 0,
+          "totalMs": 4.361999999673571,
+          "costUsd": null
+        }
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "model": "scripted-offline",
+          "durationMs": 0.0145840022014454
+        },
+        {
+          "stage": "routing",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "branch": "combined"
+        },
+        {
+          "stage": "handoff",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "sender": "coordinator",
+          "traceId": "py01_combined",
+          "taskId": "335deaa4-913c-4f19-b617-b7985e477e8a",
+          "parentTaskId": null,
+          "handoffStatus": "ok",
+          "branch": "combined",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "model": "scripted-offline",
+          "durationMs": 0.026792000426212326
+        },
+        {
+          "stage": "tool",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0.10154200208489783,
+          "tool": "catalog_search"
+        },
+        {
+          "stage": "model",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "model": "scripted-offline",
+          "durationMs": 0.020542000129353255
+        },
+        {
+          "stage": "tool",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0.05604099715128541,
+          "tool": "commerce_quote"
+        },
+        {
+          "stage": "handoff",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "sender": "product",
+          "traceId": "py01_combined",
+          "taskId": "1191f1b2-eb37-4323-a9ca-1dbb63d5f8db",
+          "parentTaskId": null,
+          "handoffStatus": "ok",
+          "branch": "combined",
+          "factCount": 1,
+          "quoteCount": 1,
+          "passageCount": 0
+        },
+        {
+          "stage": "handoff",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "sender": "coordinator",
+          "traceId": "py01_combined",
+          "taskId": "680141ef-2105-49b8-9854-13ef86128584",
+          "parentTaskId": null,
+          "handoffStatus": "ok",
+          "branch": "combined",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "tool",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0.06324999776552431,
+          "tool": "knowledge_retrieve"
+        },
+        {
+          "stage": "handoff",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "sender": "support",
+          "traceId": "py01_combined",
+          "taskId": "92d35f2f-a4f8-4bb7-8df8-a9bfade34153",
+          "parentTaskId": null,
+          "handoffStatus": "ok",
+          "branch": "combined",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 1
+        },
+        {
+          "stage": "model",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "status": "ok",
+          "model": "scripted-offline",
+          "durationMs": 0.13808299991069362
+        },
+        {
+          "stage": "validation",
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "adviceStatus": "selected",
+          "selectionCount": 1,
+          "supportStatus": "supported",
+          "claimCount": 1
+        },
+        {
+          "stage": "validation",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "status": "ok",
+          "durationMs": 0,
+          "branch": "combined"
+        }
+      ],
+      "semanticAudit": "pending"
+    }
+  ]
+}

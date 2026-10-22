@@ -1,0 +1,18 @@
+{"level":"info","message":"redisUrl not found. A fake redis instance will be used.","timestamp":"2026-10-11 21:49:03"}
+{"level":"info","message":"No link to load from /Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+draft-order@2.19.0_@medusajs+admin-sdk@2.19.0_@medusajs+cli@2.19.0_@types+nod_ab547186112aa2cacb92323532778ff2/node_modules/@medusajs/draft-order/.medusa/server/src/links. skipped.","timestamp":"2026-10-11 21:49:03"}
+{"level":"info","message":"Generating migrations...","timestamp":"2026-10-11 21:49:03"}
+{"level":"info","message":"Creating migrations table 'mikro_orm_migrations'...","timestamp":"2026-10-11 21:49:03"}
+{"level":"info","message":"Migrations table created successfully","timestamp":"2026-10-11 21:49:03"}
+{"level":"info","message":"","timestamp":"2026-10-11 21:49:03"}
+{"level":"info","message":"","timestamp":"2026-10-11 21:49:03"}
+{"level":"info","message":"MODULE: ai_conversation","timestamp":"2026-10-11 21:49:03"}
+{"level":"info","message":"Generated successfully (Migration20261011144903.ts).","timestamp":"2026-10-11 21:49:03"}
+{"level":"info","message":"","timestamp":"2026-10-11 21:49:04"}
+{"level":"info","message":"Migrations generated","timestamp":"2026-10-11 21:49:04"}
+
+{"database": "medusa_ai_test_p04_20261011144901_0881cc2d", "newMigrations": [], "remainingTestDatabases": "0", "temporaryProjectRemoved": true}
+Traceback (most recent call last):
+  File "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-11-pl06-s1/generate-migration.py", line 61, in <module>
+    assert 'alter table' not in text.lower() and 'ai_conversation' not in text and 'ai_message' not in text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

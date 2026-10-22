@@ -1,0 +1,3 @@
+{"name": "known-good", "customModuleMigrations": ["Migration20261006065239", "Migration20261009132538", "Migration20261011145309"], "compat": {}}
+{"name": "candidate-additive", "customModuleMigrations": ["Migration20261006065239", "Migration20261009132538", "Migration20261011145309", "Migration20261020000001"], "compat": {"Migration20261020000001": "additive"}}
+{"name": "candidate-breaking", "customModuleMigrations": ["Migration20261006065239", "Migration20261009132538", "Migration20261011145309", "Migration20261020000002"], "compat": {"Migration20261020000002": "breaking"}}

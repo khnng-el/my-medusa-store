@@ -1,0 +1,26 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- python-bridge.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/python-bridge.unit.spec.ts
+  ● Python bridge authority › accepts the serialized UTC expiry returned by a Medusa workflow
+
+    TypeError: session.expiresAt.getTime is not a function
+
+      24 |     }
+      25 |     const issuedAt = this.now()
+    > 26 |     const expiresAt = Math.min(issuedAt + 20000, session.expiresAt.getTime())
+         |                                                                    ^
+      27 |     if (expiresAt <= issuedAt) { throw new AiError("auth") }
+      28 |     const authority = { leaseId: randomBytes(32).toString("base64url"), issuedAt, expiresAt }
+      29 |     this.leases.set(authority.leaseId, { authority: { ...authority }, traceId, sessionId: session.id,
+
+      at LeaseRegistry.getTime [as issue] (src/lib/ai/python-bridge/lease.ts:26:68)
+      at Object.issue (src/lib/ai/__tests__/python-bridge.unit.spec.ts:27:32)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 6 passed, 7 total
+Snapshots:   0 total
+Time:        0.801 s, estimated 1 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

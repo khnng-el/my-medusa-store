@@ -1,0 +1,8 @@
+{
+  "docs": 10,
+  "relativeLinks": 156,
+  "missingLinks": [],
+  "trailingWhitespace": [],
+  "selfReview": "S2 constraints/DoD compared with actual implementation; S3/live pending",
+  "gitDiffCheckExitCode": 0
+}

@@ -1,0 +1,61 @@
+{
+  "beforeProcesses": {
+    "62281": "/Applications/Docker.app/Contents/MacOS/com.docker.backend",
+    "62282": "/Applications/Docker.app/Contents/MacOS/com.docker.backend",
+    "62283": "/Applications/Docker.app/Contents/MacOS/com.docker.backend",
+    "62332": "/Applications/Docker.app/Contents/MacOS/com.docker.build",
+    "62335": "/Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/MacOS/Docker Desktop",
+    "62369": "/Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/Frameworks/Docker Desktop Helper.app/Contents/MacOS/Docker Desktop Helper",
+    "62370": "/Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/Frameworks/Docker Desktop Helper.app/Contents/MacOS/Docker Desktop Helper",
+    "62414": "/Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/Frameworks/Docker Desktop Helper (Renderer).app/Contents/MacOS/Docker Desktop Helper (Renderer)"
+  },
+  "signals": [
+    {
+      "pid": 62281,
+      "path": "/Applications/Docker.app/Contents/MacOS/com.docker.backend",
+      "signal": "TERM"
+    },
+    {
+      "pid": 62282,
+      "path": "/Applications/Docker.app/Contents/MacOS/com.docker.backend",
+      "signal": "TERM"
+    },
+    {
+      "pid": 62283,
+      "path": "/Applications/Docker.app/Contents/MacOS/com.docker.backend",
+      "signal": "TERM"
+    },
+    {
+      "pid": 62332,
+      "path": "/Applications/Docker.app/Contents/MacOS/com.docker.build",
+      "signal": "TERM"
+    },
+    {
+      "pid": 62335,
+      "path": "/Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/MacOS/Docker Desktop",
+      "signal": "TERM"
+    },
+    {
+      "pid": 62369,
+      "path": "/Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/Frameworks/Docker Desktop Helper.app/Contents/MacOS/Docker Desktop Helper",
+      "signal": "TERM"
+    },
+    {
+      "pid": 62370,
+      "path": "/Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/Frameworks/Docker Desktop Helper.app/Contents/MacOS/Docker Desktop Helper",
+      "signal": "TERM"
+    },
+    {
+      "pid": 62414,
+      "path": "/Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/Frameworks/Docker Desktop Helper (Renderer).app/Contents/MacOS/Docker Desktop Helper (Renderer)",
+      "signal": "TERM"
+    },
+    {
+      "pid": 62281,
+      "path": "/Applications/Docker.app/Contents/MacOS/com.docker.backend",
+      "signal": "KILL"
+    }
+  ],
+  "residualDockerAppProcesses": {},
+  "dataImagesVolumesModified": false
+}

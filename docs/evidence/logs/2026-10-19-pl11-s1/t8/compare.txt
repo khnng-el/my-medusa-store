@@ -1,0 +1,17 @@
+MANIFESTS_IDENTICAL_EXCLUDING_OWN_EVIDENCE
+[a] node-unit: COUNT backend unit passed: 489 (min 489) ok COUNT storefront unit passed: 8 (min 8) ok 
+[b] node-unit: COUNT backend unit passed: 489 (min 489) ok COUNT storefront unit passed: 8 (min 8) ok 
+[a] python-checks: COUNT pytest passed: 418 (min 418) ok 
+[b] python-checks: COUNT pytest passed: 418 (min 418) ok 
+[a] node-versions: v22.23.3 10.11.1 44370e67eb59fd17a596e6fe71b855c7d44e05ca4e25196ffd23eebe20b2e6eb  pnpm-lock.yaml 
+[b] node-versions: v22.23.3 10.11.1 44370e67eb59fd17a596e6fe71b855c7d44e05ca4e25196ffd23eebe20b2e6eb  pnpm-lock.yaml 
+[a] python-versions: Python 3.12.14 d3d2dff441105fa962f58962678a4c0f20aad6d1ef3401d84d8125536df05684  apps/ai-service/uv.lock 
+[b] python-versions: Python 3.12.14 d3d2dff441105fa962f58962678a4c0f20aad6d1ef3401d84d8125536df05684  apps/ai-service/uv.lock 
+Tests:       4 passed, 4 total Tests:       21 passed, 21 total Tests:       23 passed, 23 total Tests:       15 passed, 15 total 
+Tests:       4 passed, 4 total Tests:       21 passed, 21 total Tests:       23 passed, 23 total Tests:       15 passed, 15 total 
+COUNT backend unit passed: 489 (min 489) ok COUNT storefront unit passed: 8 (min 8) ok  [a run1]
+COUNT backend unit passed: 489 (min 489) ok COUNT storefront unit passed: 8 (min 8) ok  [a run2]
+COUNT backend unit passed: 489 (min 489) ok COUNT storefront unit passed: 8 (min 8) ok  [a run3]
+COUNT backend unit passed: 489 (min 489) ok COUNT storefront unit passed: 8 (min 8) ok  [b run1]
+COUNT backend unit passed: 489 (min 489) ok COUNT storefront unit passed: 8 (min 8) ok  [b run2]
+COUNT backend unit passed: 489 (min 489) ok COUNT storefront unit passed: 8 (min 8) ok  [b run3]

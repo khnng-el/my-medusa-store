@@ -1,0 +1,8 @@
+COMMENT
+fixture applied; details (including publishable key) in /private/tmp/claude-501/-Users-ngockhanh-Documents-my-medusa-store/86c7094d-2da6-4af7-9c76-8df4d141b800/scratchpad/pl10s1-state/fixture.json
+exit=0
+product|3
+variant|6
+region|1
+channel|2
+apikey|2

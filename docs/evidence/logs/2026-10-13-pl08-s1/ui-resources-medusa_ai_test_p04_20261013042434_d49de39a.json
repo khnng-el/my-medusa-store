@@ -1,0 +1,13 @@
+{
+  "database": "medusa_ai_test_p04_20261013042434_d49de39a",
+  "ownedPythonPid": 69683,
+  "browserPid": 69803,
+  "cases": [
+    "auth-before-bounded-presentation-body",
+    "published-channel-price-stock-projection",
+    "current-conditions-price-refresh-old-prose-labelled",
+    "reset-condition-durable-reload",
+    "exact-current-policy-version-channel-revocation"
+  ],
+  "pythonStopped": true
+}

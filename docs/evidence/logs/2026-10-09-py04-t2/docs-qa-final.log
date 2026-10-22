@@ -1,0 +1,36 @@
+{
+  "markdownFiles": 116,
+  "localLinks": 1192,
+  "brokenLinks": [],
+  "codeFilesWhitespaceChecked": 186,
+  "trailingWhitespace": [],
+  "finalSuccessfulCommandsReviewed": [
+    "ruff-final",
+    "mypy-final",
+    "medusa-lint-final",
+    "python-unit-final",
+    "ts-types-final",
+    "ts-unit-final",
+    "native-db-release",
+    "storage-regression-source",
+    "t23-service-release",
+    "py02-service-regression",
+    "py03-s1-service-regression",
+    "storage-regression-wheel",
+    "native-db-wheel",
+    "package-final",
+    "package-source-audit-final",
+    "db-resource-audit"
+  ],
+  "countsMatchRawLogs": true,
+  "defaultCheckpointOffAndT3Planned": true,
+  "currentStatusPagesReviewed": [
+    "docs/README.md",
+    "ROADMAP.md",
+    "docs/implementation/progress.md",
+    "docs/implementation/python-ai-runbook.md",
+    "apps/ai-service/README.md"
+  ],
+  "sourcePackageResourceReportsConsistent": true,
+  "review": "local scoped self-review; no independent reviewer"
+}

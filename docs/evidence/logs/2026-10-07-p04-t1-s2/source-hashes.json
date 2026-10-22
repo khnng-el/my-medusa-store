@@ -1,0 +1,34 @@
+{
+  "phase": "P04-T1-S2",
+  "baseCommit": "b08e6d9d3a8b75de2902e8a0cf4f9f179237b40c",
+  "dirty": true,
+  "files": {
+    "apps/backend/src/lib/ai/adapters/medusa-common.ts": "f61edddb25499a1a29e771df1b3149b971acc08eb5434ec266a719b51065faad",
+    "apps/backend/src/lib/ai/adapters/medusa-catalog.ts": "5652e7138f845ef0502cc63282e8fca75866d00256d44190cdfef930db41c017",
+    "apps/backend/src/lib/ai/adapters/medusa-commerce.ts": "e45ea90403dd43e07ab4c4e209291c9c6534cc592571a06375540bda663d95b7",
+    "apps/backend/src/lib/ai/__tests__/medusa-mapping.unit.spec.ts": "a1a2648d5b126ee0d9b8e797a97eeeaf504f64d2e7b05e86b589fe93e9da52d7",
+    "apps/backend/src/lib/ai/__tests__/medusa-reader.unit.spec.ts": "6310b6a56324f69bf638bd51d3616d9d1bd51421037b4bae40e81ae2e5d9bff7",
+    "apps/backend/src/lib/ai/__tests__/pipeline-runner.unit.spec.ts": "2d1b37e6d621870741e23e54ffe9af9a4f77166880d042ebd416498fd8e74ae7",
+    "apps/backend/integration-tests/ai-pipeline/adapter-fixtures.ts": "8cbd843640dcf35f620bd2a0203233244adcce67458bff0a27ce788cfe18b38d",
+    "apps/backend/integration-tests/ai-pipeline/adapters.spec.ts": "e55e128e0236949a6cb612148044bc95feb96295a53d7688ea6dc3d11b6c3531",
+    "apps/backend/integration-tests/ai-pipeline-safety.cjs": "2ac04a7f279cf4432cf6aa35cdca36ffb519c93401690f9206f125034668cfea",
+    "apps/backend/integration-tests/ai-pipeline-runner.cjs": "b070765a4a7fc4cef8ad1984ddf8386da3dcb9809fe4a7af1746b409092983c2",
+    "apps/backend/integration-tests/ai-pipeline/foundation.spec.ts": "8e0502614aa82aea48cef4f2fc7ca6ff3aede30f71c8169488340687a26f267c",
+    "apps/backend/package.json": "da99a167bf47a098523daa5000db800202390f2efd18c1fc2fc6aee34b64d45c",
+    "apps/backend/jest.config.js": "b8165978ab201d2fe80ba9177f8f8ab0bccdfabec3754fee564f2f31f72dfd3d",
+    "pnpm-lock.yaml": "f99f523a361c8e6a8bf93a9d6a30068aff82c945a5513f78b45cb6c28e746d95"
+  },
+  "pl01Comparison": {
+    "previous": "docs/evidence/logs/2026-10-06-pl01/source-hashes.json",
+    "checkedFiles": 51,
+    "changedFiles": []
+  },
+  "s1Comparison": {
+    "previous": "docs/evidence/logs/2026-10-07-p04-t1-s1/source-hashes.json",
+    "checkedFiles": 7,
+    "changedFiles": [
+      "apps/backend/integration-tests/ai-pipeline-safety.cjs",
+      "apps/backend/src/lib/ai/__tests__/pipeline-runner.unit.spec.ts"
+    ]
+  }
+}

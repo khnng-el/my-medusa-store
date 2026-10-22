@@ -1,0 +1,28 @@
+{
+  "baselineFiles": 215,
+  "changedBaseline": [
+    "apps/ai-service/README.md",
+    "apps/ai-service/pyproject.toml",
+    "apps/ai-service/uv.lock"
+  ],
+  "missing": [],
+  "allExistingPythonRuntimeGraphAndTestsUnchanged": true,
+  "allExistingMedusaSourceAndDependencyFilesUnchanged": true,
+  "packagedSourcesMatched": 39,
+  "cachesEnvAndSymlinksExcluded": true,
+  "migrationSqlPackaged": true,
+  "previousS2DependencyDelta": {
+    "added": {
+      "psycopg": "3.2.10",
+      "psycopg-binary": "3.2.10",
+      "tzdata": "2026.5"
+    },
+    "removed": [],
+    "changedVersions": {}
+  },
+  "artifactHashes": {
+    "medusa_ai_service-0.1.0-py3-none-any.whl": "f20a6447ba09a44c9eeda81f54e3eb86b1c7e05b7e929bdb10e3658f906045ab",
+    "medusa_ai_service-0.1.0.tar.gz": "083170d3cd9ae7c11707c36323e185cd0795d4bdd64b2d3888ff86fbc9dd8b13"
+  },
+  "elapsedWallSecondsSinceBaseline": 1174.3228092193604
+}

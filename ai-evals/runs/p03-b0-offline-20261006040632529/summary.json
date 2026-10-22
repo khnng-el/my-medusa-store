@@ -1,0 +1,12 @@
+{
+  "runId": "p03-b0-offline-20261006040632529",
+  "providerKind": "scripted-offline",
+  "scenarios": 1,
+  "hardConstraintPassCases": 1,
+  "errorCases": 0,
+  "overallTaskSuccess": null,
+  "semanticAudit": "pending",
+  "costUsd": null,
+  "heldOutExecuted": false,
+  "outputDir": "/Users/ngockhanh/Documents/my-medusa-store/ai-evals/runs/p03-b0-offline-20261006040632529"
+}

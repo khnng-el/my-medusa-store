@@ -1,0 +1,6 @@
+storefront-unit exit=0 secs=0
+pytest exit=0 secs=3
+ruff exit=0
+mypy exit=0
+tsc exit=0 secs=5
+backend-unit exit=0 secs=18

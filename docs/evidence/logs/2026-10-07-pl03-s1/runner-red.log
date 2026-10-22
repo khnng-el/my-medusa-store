@@ -1,0 +1,265 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/knowledge-runner.unit.spec.ts src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/knowledge-runner.unit.spec.ts
+  ● owned Qdrant test resource safety › accepts only the allocated loopback test namespace
+
+    Cannot find module '../../../../integration-tests/ai-knowledge-safety.cjs' from 'src/lib/ai/__tests__/knowledge-runner.unit.spec.ts'
+
+    > 1 | const safety = () => require("../../../../integration-tests/ai-knowledge-safety.cjs")
+        |                      ^
+      2 | const namespace = "ai_knowledge_test_20261007000000_1234abcd"
+      3 | const ownedId = "a".repeat(64)
+      4 | const image = "qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46"
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:1:22)
+      at Object.safety (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:9:12)
+
+  ● owned Qdrant test resource safety › rejects unsafe overrides before Qdrant access
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI_KNOWLEDGE_TARGET_INVALID"
+    Received message:   "Cannot find module '../../../../integration-tests/ai-knowledge-safety.cjs' from 'src/lib/ai/__tests__/knowledge-runner.unit.spec.ts'"
+
+        > 1 | const safety = () => require("../../../../integration-tests/ai-knowledge-safety.cjs")
+            |                      ^
+          2 | const namespace = "ai_knowledge_test_20261007000000_1234abcd"
+          3 | const ownedId = "a".repeat(64)
+          4 | const image = "qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46"
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:1:22)
+      at safety (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:77)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:77)
+
+  ● owned Qdrant test resource safety › rejects unsafe overrides before Qdrant access
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI_KNOWLEDGE_TARGET_INVALID"
+    Received message:   "Cannot find module '../../../../integration-tests/ai-knowledge-safety.cjs' from 'src/lib/ai/__tests__/knowledge-runner.unit.spec.ts'"
+
+        > 1 | const safety = () => require("../../../../integration-tests/ai-knowledge-safety.cjs")
+            |                      ^
+          2 | const namespace = "ai_knowledge_test_20261007000000_1234abcd"
+          3 | const ownedId = "a".repeat(64)
+          4 | const image = "qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46"
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:1:22)
+      at safety (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:77)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:77)
+
+  ● owned Qdrant test resource safety › rejects unsafe overrides before Qdrant access
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI_KNOWLEDGE_TARGET_INVALID"
+    Received message:   "Cannot find module '../../../../integration-tests/ai-knowledge-safety.cjs' from 'src/lib/ai/__tests__/knowledge-runner.unit.spec.ts'"
+
+        > 1 | const safety = () => require("../../../../integration-tests/ai-knowledge-safety.cjs")
+            |                      ^
+          2 | const namespace = "ai_knowledge_test_20261007000000_1234abcd"
+          3 | const ownedId = "a".repeat(64)
+          4 | const image = "qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46"
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:1:22)
+      at safety (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:77)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:77)
+
+  ● owned Qdrant test resource safety › rejects unsafe overrides before Qdrant access
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI_KNOWLEDGE_TARGET_INVALID"
+    Received message:   "Cannot find module '../../../../integration-tests/ai-knowledge-safety.cjs' from 'src/lib/ai/__tests__/knowledge-runner.unit.spec.ts'"
+
+        > 1 | const safety = () => require("../../../../integration-tests/ai-knowledge-safety.cjs")
+            |                      ^
+          2 | const namespace = "ai_knowledge_test_20261007000000_1234abcd"
+          3 | const ownedId = "a".repeat(64)
+          4 | const image = "qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46"
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:1:22)
+      at safety (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:77)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:77)
+
+  ● owned Qdrant test resource safety › rejects unsafe overrides before Qdrant access
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI_KNOWLEDGE_TARGET_INVALID"
+    Received message:   "Cannot find module '../../../../integration-tests/ai-knowledge-safety.cjs' from 'src/lib/ai/__tests__/knowledge-runner.unit.spec.ts'"
+
+        > 1 | const safety = () => require("../../../../integration-tests/ai-knowledge-safety.cjs")
+            |                      ^
+          2 | const namespace = "ai_knowledge_test_20261007000000_1234abcd"
+          3 | const ownedId = "a".repeat(64)
+          4 | const image = "qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46"
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:1:22)
+      at safety (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:77)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:77)
+
+  ● owned Qdrant test resource safety › rejects unsafe overrides before Qdrant access
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI_KNOWLEDGE_TARGET_INVALID"
+    Received message:   "Cannot find module '../../../../integration-tests/ai-knowledge-safety.cjs' from 'src/lib/ai/__tests__/knowledge-runner.unit.spec.ts'"
+
+        > 1 | const safety = () => require("../../../../integration-tests/ai-knowledge-safety.cjs")
+            |                      ^
+          2 | const namespace = "ai_knowledge_test_20261007000000_1234abcd"
+          3 | const ownedId = "a".repeat(64)
+          4 | const image = "qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46"
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:1:22)
+      at safety (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:77)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:77)
+
+  ● owned Qdrant test resource safety › rejects unsafe overrides before Qdrant access
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI_KNOWLEDGE_TARGET_INVALID"
+    Received message:   "Cannot find module '../../../../integration-tests/ai-knowledge-safety.cjs' from 'src/lib/ai/__tests__/knowledge-runner.unit.spec.ts'"
+
+        > 1 | const safety = () => require("../../../../integration-tests/ai-knowledge-safety.cjs")
+            |                      ^
+          2 | const namespace = "ai_knowledge_test_20261007000000_1234abcd"
+          3 | const ownedId = "a".repeat(64)
+          4 | const image = "qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46"
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:1:22)
+      at safety (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:77)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:16:77)
+
+  ● owned Qdrant test resource safety › allows cleanup only for matching ID, immutable image and ownership label
+
+    Cannot find module '../../../../integration-tests/ai-knowledge-safety.cjs' from 'src/lib/ai/__tests__/knowledge-runner.unit.spec.ts'
+
+    > 1 | const safety = () => require("../../../../integration-tests/ai-knowledge-safety.cjs")
+        |                      ^
+      2 | const namespace = "ai_knowledge_test_20261007000000_1234abcd"
+      3 | const ownedId = "a".repeat(64)
+      4 | const image = "qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46"
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:1:22)
+      at Object.safety (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:19:12)
+
+  ● owned Qdrant test resource safety › refuses cleanup when container identity/label/image is different
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI_KNOWLEDGE_OWNER_INVALID"
+    Received message:   "Cannot find module '../../../../integration-tests/ai-knowledge-safety.cjs' from 'src/lib/ai/__tests__/knowledge-runner.unit.spec.ts'"
+
+        > 1 | const safety = () => require("../../../../integration-tests/ai-knowledge-safety.cjs")
+            |                      ^
+          2 | const namespace = "ai_knowledge_test_20261007000000_1234abcd"
+          3 | const ownedId = "a".repeat(64)
+          4 | const image = "qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46"
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:1:22)
+      at safety (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:26:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:26:81)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:26:81)
+
+  ● owned Qdrant test resource safety › refuses cleanup when container identity/label/image is different
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI_KNOWLEDGE_OWNER_INVALID"
+    Received message:   "Cannot find module '../../../../integration-tests/ai-knowledge-safety.cjs' from 'src/lib/ai/__tests__/knowledge-runner.unit.spec.ts'"
+
+        > 1 | const safety = () => require("../../../../integration-tests/ai-knowledge-safety.cjs")
+            |                      ^
+          2 | const namespace = "ai_knowledge_test_20261007000000_1234abcd"
+          3 | const ownedId = "a".repeat(64)
+          4 | const image = "qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46"
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:1:22)
+      at safety (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:26:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:26:81)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:26:81)
+
+  ● owned Qdrant test resource safety › refuses cleanup when container identity/label/image is different
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI_KNOWLEDGE_OWNER_INVALID"
+    Received message:   "Cannot find module '../../../../integration-tests/ai-knowledge-safety.cjs' from 'src/lib/ai/__tests__/knowledge-runner.unit.spec.ts'"
+
+        > 1 | const safety = () => require("../../../../integration-tests/ai-knowledge-safety.cjs")
+            |                      ^
+          2 | const namespace = "ai_knowledge_test_20261007000000_1234abcd"
+          3 | const ownedId = "a".repeat(64)
+          4 | const image = "qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46"
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:1:22)
+      at safety (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:26:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:26:81)
+      at toThrow (src/lib/ai/__tests__/knowledge-runner.unit.spec.ts:26:81)
+
+FAIL src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+  ● pipeline integration runner safety › selects only a registered foundation suite with a bounded default
+
+    AI_TEST_MODE_INVALID
+
+       7 |   const args = rawArgs[0] === "--" ? rawArgs.slice(1) : rawArgs
+       8 |   const mode = args[0] ?? "foundation"
+    >  9 |   if (args.length > 1 || !Object.hasOwn(SUITES, mode)) { throw new Error("AI_TEST_MODE_INVALID") }
+         |                                                                ^
+      10 |   return SUITES[mode]
+      11 | }
+      12 |
+
+      at selectPipelineSuite (integration-tests/ai-pipeline-safety.cjs:9:64)
+      at Object.selectPipelineSuite (src/lib/ai/__tests__/pipeline-runner.unit.spec.ts:18:12)
+
+Test Suites: 2 failed, 2 total
+Tests:       13 failed, 28 passed, 41 total
+Snapshots:   0 total
+Time:        0.381 s, estimated 1 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

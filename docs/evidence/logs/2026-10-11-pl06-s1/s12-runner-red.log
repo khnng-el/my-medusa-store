@@ -1,0 +1,27 @@
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+  ● pipeline integration runner safety › selects only a registered foundation suite with a bounded default
+
+    AI_TEST_MODE_INVALID
+
+      19 |   const args = rawArgs[0] === "--" ? rawArgs.slice(1) : rawArgs
+      20 |   const mode = args[0] ?? "foundation"
+    > 21 |   if (args.length > 1 || !Object.hasOwn(SUITES, mode)) { throw new Error("AI_TEST_MODE_INVALID") }
+         |                                                                ^
+      22 |   return SUITES[mode]
+      23 | }
+      24 |
+
+      at selectPipelineSuite (integration-tests/ai-pipeline-safety.cjs:21:64)
+      at Object.selectPipelineSuite (src/lib/ai/__tests__/pipeline-runner.unit.spec.ts:29:12)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 29 passed, 30 total
+Snapshots:   0 total
+Time:        0.686 s, estimated 2 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

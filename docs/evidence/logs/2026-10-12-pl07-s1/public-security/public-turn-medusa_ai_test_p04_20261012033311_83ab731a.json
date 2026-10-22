@@ -1,0 +1,35 @@
+{
+  "level": "real-Medusa-PG-Uvicorn-scripted-model-fault-tests",
+  "dbName": "medusa_ai_test_p04_20261012033311_83ab731a",
+  "ownedPythonPid": 1658,
+  "processStopped": true,
+  "cases": [
+    {
+      "case": "session-bearer-no-guest-downgrade"
+    },
+    {
+      "case": "session-bounded-json-safe-errors"
+    },
+    {
+      "case": "private-auth-before-malformed-oversized-body"
+    },
+    {
+      "case": "guest-commit-safe-projection-replay-one-model"
+    },
+    {
+      "case": "auth-before-body-customer-capability-channel-publishable"
+    },
+    {
+      "case": "parallel-request-one-delivery-one-charge"
+    },
+    {
+      "case": "lost-response-terminal-no-second-model"
+    },
+    {
+      "case": "commit-ACK-loss-safe500-replay200"
+    },
+    {
+      "case": "principal-admission-before-reservation-upstream"
+    }
+  ]
+}

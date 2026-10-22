@@ -1,0 +1,6 @@
+### switch the same stack to the LABELLED scripted fallback
+ Container pl10s2tgt154130-ai-service-1 Started 
+200 {"status": "ready", "checks": {"configuration": true, "policySnapshot": true, "medusaHealth": true, "vectorRuntime": true}, "providerValidation": "scripted", "mode": "scripted"} scripted
+retry the SAME requestId that failed during the outage -> (410, {'code': 'TURN_EXPIRED', 'retryable': False}, 'scripted')
+new requestId on the same session (fallback, labelled) -> (200, {'revision': 1, 'replayed': False}, 'scripted')
+### the user-visible outage message mapping exists in the storefront

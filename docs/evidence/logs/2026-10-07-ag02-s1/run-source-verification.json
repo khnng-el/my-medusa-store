@@ -1,0 +1,17 @@
+{
+  "support": {
+    "runId": "ag02-support-20261007070536253-be9a0e1b",
+    "sourceFilesVerified": 79,
+    "mismatches": []
+  },
+  "retrieval": {
+    "runId": "pl04-retrieval-20261007070701412-0003b20b",
+    "sourceFilesVerified": 33,
+    "mismatches": []
+  },
+  "smoke": {
+    "runId": "p03-policy-offline-20261007070543660",
+    "sourceFilesVerified": 79,
+    "mismatches": []
+  }
+}

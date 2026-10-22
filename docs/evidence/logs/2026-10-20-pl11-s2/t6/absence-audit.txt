@@ -1,0 +1,6 @@
+docker: images=16 containers=9 volumes=8 networks=7 owned=0
+test dbs: 0
+checkpoint dbs: 0
+stray processes: 0
+repo evidence dir leftovers: 0
+frozen file: 0

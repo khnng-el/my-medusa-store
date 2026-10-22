@@ -1,0 +1,44 @@
+{
+  "developmentDatabase": "medusa_ai_dev_20261005_clean",
+  "catalogCounts": {
+    "product": 0,
+    "product_variant": 0,
+    "region": 0,
+    "inventory_item": 0,
+    "stock_location": 0,
+    "product_category": 0,
+    "product_collection": 0
+  },
+  "ownedTestDatabaseNamesAudited": [
+    "medusa_ai_test_p03_20261007101030_bf1e1cec",
+    "medusa_ai_test_p03_20261007101030_bf1e1cec-template",
+    "medusa_ai_test_p03_20261007101031_841e377e",
+    "medusa_ai_test_p03_20261007101031_841e377e-template",
+    "medusa_ai_test_p04_20261007092913_2fb0016d",
+    "medusa_ai_test_p04_20261007092913_2fb0016d-template",
+    "medusa_ai_test_p04_20261007100016_ce9fdb36",
+    "medusa_ai_test_p04_20261007100016_ce9fdb36-template",
+    "medusa_ai_test_p04_20261007100134_fb13731f",
+    "medusa_ai_test_p04_20261007100134_fb13731f-template",
+    "medusa_ai_test_p04_20261007100253_83601ad2",
+    "medusa_ai_test_p04_20261007100253_83601ad2-template",
+    "medusa_ai_test_p04_20261007100340_b522c96e",
+    "medusa_ai_test_p04_20261007100340_b522c96e-template",
+    "medusa_ai_test_p04_20261007100446_b5e5fff9",
+    "medusa_ai_test_p04_20261007100446_b5e5fff9-template",
+    "medusa_ai_test_p04_20261007100710_c7613b9f",
+    "medusa_ai_test_p04_20261007100710_c7613b9f-template",
+    "medusa_ai_test_p04_20261007100820_f7f0cd23",
+    "medusa_ai_test_p04_20261007100820_f7f0cd23-template",
+    "medusa_ai_test_p04_20261007100912_bb5edb09",
+    "medusa_ai_test_p04_20261007100912_bb5edb09-template"
+  ],
+  "residualOwnedDatabases": [
+    "medusa_ai_test_p03_20261007101031_841e377e"
+  ]
+}
+Traceback (most recent call last):
+  File "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-07-py02/db-audit.py", line 23, in <module>
+    assert not any(counts.values()) and not residual
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

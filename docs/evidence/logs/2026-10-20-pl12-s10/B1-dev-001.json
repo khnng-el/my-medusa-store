@@ -1,0 +1,130 @@
+{
+  "config": "B1",
+  "caseId": "dev-001",
+  "message": "Tìm áo thun trắng dưới 30 USD.",
+  "turns": [
+    {
+      "index": 1,
+      "errorCode": null,
+      "usage": {
+        "inputTokens": 17673,
+        "outputTokens": 858,
+        "modelCalls": 4,
+        "toolCalls": 2,
+        "retries": 0,
+        "totalMs": 10417,
+        "costUsd": null
+      },
+      "hard": {
+        "passed": true,
+        "checks": {
+          "allowedIds": true,
+          "requiredIds": true,
+          "minimumProducts": true,
+          "catalogTool": true,
+          "commerceTool": true,
+          "knowledgeTool": true,
+          "citations": true,
+          "quoteFacts": true,
+          "budget": true
+        }
+      },
+      "trace": [
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "product"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "systemHead": "Bạn là Coordinator của trợ lý mua sắm tiếng Việt.\n",
+      "nMessages": 3,
+      "tools": [],
+      "lastRole": "user",
+      "last": "{\"message\":\"Tìm áo thun trắng dưới 30 USD.\",\"userHistory\":[]}",
+      "finish": "stop",
+      "content": "{\"branch\":\"product\",\"conditionsUpdate\":{\"terms\":[\"áo thun\"],\"attributes\":{\"color\":[\"trắng\"]},\"maxBudget\":{\"amount\":\"30\",\"currency\":\"USD\",\"operator\":\"lt\",\"scope\":\"unit\"}},\"resetConditions\":false,\"quantity\":null,\"policyQuery\":null,\"clarification\":null}",
+      "toolCalls": []
+    },
+    {
+      "systemHead": "Bạn là Product specialist. Chỉ lấy dữ kiện, không ",
+      "nMessages": 2,
+      "tools": [
+        "catalog_search",
+        "catalog_get",
+        "commerce_quote"
+      ],
+      "lastRole": "system",
+      "last": "{\"trustedQuery\":{\"terms\":[\"áo thun\"],\"attributes\":{\"color\":[\"trắng\"]},\"maxBudget\":{\"amount\":\"30\",\"currency\":\"USD\",\"operator\":\"lt\",\"scope\":\"unit\"},\"productIds\":[],\"limit\":5},\"trustedQuantity\":1,\"trustedSalesContext\":{\"regionId\":\"fixture-region\",\"salesChannelId\":\"fixture-channel\",\"currency\":\"USD\"},\"toolRounds\":2}",
+      "finish": "tool_calls",
+      "content": "",
+      "toolCalls": [
+        {
+          "id": "call_123d679b552242f8b58c5d30",
+          "name": "catalog_search",
+          "arguments": {
+            "terms": [
+              "áo thun"
+            ],
+            "attributes": {
+              "color": [
+                "trắng"
+              ]
+            },
+            "maxBudget": {
+              "amount": "30",
+              "currency": "USD",
+              "operator": "lt",
+              "scope": "unit"
+            },
+            "productIds": [],
+            "limit": 5
+          }
+        }
+      ]
+    },
+    {
+      "systemHead": "Bạn là Product specialist. Chỉ lấy dữ kiện, không ",
+      "nMessages": 4,
+      "tools": [
+        "catalog_search",
+        "catalog_get",
+        "commerce_quote"
+      ],
+      "lastRole": "tool",
+      "last": "[{\"productId\":\"fixture-product-001\",\"variantIds\":[\"fixture-variant-001-a\",\"fixture-variant-001-b\"],\"title\":\"Áo thun trắng cotton\",\"attributes\":{\"category\":\"áo thun\",\"color\":\"trắng\",\"material\":\"cotton\",\"size\":\"M\"},\"evidence\":{\"sourceId\":\"fixture-catalog\",\"version\":\"p01-fixtures-v1\",\"observedAt\":\"2026-10-05T00:00:00.000Z\",\"demo\":true}}]",
+      "finish": "tool_calls",
+      "content": "",
+      "toolCalls": [
+        {
+          "id": "call_213d27ac2b2b4534a3a5ce74",
+          "name": "commerce_quote",
+          "arguments": {
+            "variantIds": [
+              "fixture-variant-001-a",
+              "fixture-variant-001-b"
+            ],
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "systemHead": "Bạn là Advisor, viết tư vấn mua sắm tiếng Việt từ ",
+      "nMessages": 3,
+      "tools": [],
+      "lastRole": "user",
+      "last": "{\"message\":\"Tìm áo thun trắng dưới 30 USD.\",\"evidence\":{\"facts\":[{\"productId\":\"fixture-product-001\",\"variantIds\":[\"fixture-variant-001-a\",\"fixture-variant-001-b\"],\"title\":\"Áo thun trắng cotton\",\"attributes\":{\"category\":\"áo thun\",\"color\":\"trắng\",\"material\":\"cotton\",\"size\":\"M\"},\"evidence\":{\"sourceId\":\"fixture-catalog\",\"version\":\"p01-fixtures-v1\",\"observedAt\":\"2026-10-05T00:00:00.000Z\",\"demo\":true}}],\"quotes\":[{\"productId\":\"fixture-product-001\",\"variantId\":\"fixture-variant-001-a\",\"amount\":\"29.99\",\"currency\":\"USD\",\"quantity\":1,\"availability\":\"available\",\"evidence\":{\"sourceId\":\"fixture-catalog\",\"version\":\"p01-fixtures-v1\",\"observedAt\":\"2026-10-05T00:00:00.000Z\",\"demo\":true}},{\"productId\":\"fixture",
+      "finish": "stop",
+      "content": "{\n  \"version\": \"advisor-evidence-v1\",\n  \"mode\": \"recommend\",\n  \"status\": \"selected\",\n  \"products\": [\n    {\n      \"productId\": \"fixture-product-001\",\n      \"variantId\": \"fixture-variant-001-a\",\n      \"factRef\": {\n        \"sourceId\": \"fixture-catalog\",\n        \"version\": \"p01-fixtures-v1\",\n        \"observedAt\": \"2026-10-05T00:00:00.000Z\",\n        \"demo\": true\n      },\n      \"quoteRef\": {\n        \"sourceId\": \"fixture-catalog\",\n        \"version\": \"p01-fixtures-v1\",\n        \"observedAt\": \"2026-10-05T00:00:00.000Z\",\n        \"demo\": true\n      }\n    }\n  ],\n  \"policy\": {\n    \"version\": \"support-evidence-v1\",\n    \"status\": \"insufficient\",\n    \"claims\": []\n  }\n}",
+      "toolCalls": []
+    }
+  ]
+}

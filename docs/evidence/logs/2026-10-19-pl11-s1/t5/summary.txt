@@ -1,0 +1,4 @@
+JOB db-tools exit=0
+JOB db-install exit=0
+JOB db-run exit=0
+OVERALL exit=0

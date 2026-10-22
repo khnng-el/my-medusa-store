@@ -1,0 +1,98 @@
+tion ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+PASS integration-tests/ai-pipeline/telemetry.spec.ts (16.542 s)
+    ✓ records auth/input denial without dispatching any model (916 ms)
+    ✓ actually exports cross-service spans and commit to owned Langfuse (1596 ms)
+    ✓ commits scoped policy citations, source text and history; replay bypasses Python (526 ms)
+    ✓ commits combined Product/Support/Advisor with real commerce and policy evidence (360 ms)
+    ✓ attests empty retrieval and commits no-source without fabricated citation (322 ms)
+    ✓ rejects a forged version at Python grounding without changing session (338 ms)
+    ✓ fails provider authentication safely and preserves uncommitted state (404 ms)
+    ✓ uses the same model/retry budget for an HTTP 429 recovery (344 ms)
+    ✓ denies callback generation/IDs/text tampering and revokes the lease (380 ms)
+    ✓ rejects a policy update after retrieval and before commit (302 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        16.626 s
+Ran all test suites within paths "integration-tests/ai-pipeline/telemetry.spec.ts".
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+

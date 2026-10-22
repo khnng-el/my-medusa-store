@@ -1,0 +1,30 @@
+### B0 last known-good backup bK2 (additive migration present, known-good running)
+47 {'ai_py_knowledge_demo_staging': 12, 'pl10s2_probe': 5}
+### B0b writes AFTER the backup on known-good (will be outside the restored state: RPO)
+   turns: {'product': (200, None), 'policy': (200, None), 'combined': (200, None), 'clarify': (200, None)}
+conversations now: 51
+  "migrationsSinceKnownGoodBackup": {},
+  "decision": "known-good-may-run-verify-empirically"
+}
+### B1 stop app, migrate with BREAKING candidate
+ Container pl10s2src1459-backend-1 Stopped 
+migrate exit=0
+state_legacy
+### B2 run the candidate app: deploy verification
+ Container pl10s2src1459-ai-service-1 Started 
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true,"vectorRuntime":true},"providerValidation":"not_probed"}
+   turn-check failed: Expecting value: line 1 column 1 (char 0)
+### B3 rollback decision, then (empirically) known-good on the broken schema
+{
+  "migrationsSinceKnownGoodBackup": {
+    "Migration20261020000002": "breaking"
+  },
+  "decision": "restore-backup-into-new-database-then-run-known-good"
+}
+exit=3
+ Container pl10s2src1459-ai-service-1 Started 
+backend image: pl10s2/backend:staging
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true,"vectorRuntime":true},"providerValidation":"not_probed"}
+   turn-check failed: Expecting value: line 1 column 1 (char 0)

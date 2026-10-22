@@ -1,0 +1,14 @@
+   ▲ Next.js 15.5.21
+   - Local:        http://127.0.0.1:56356
+   - Network:      http://127.0.0.1:56356
+
+ ✓ Starting...
+ ✓ Ready in 2.3s
+ ✓ Compiled /middleware in 189ms (158 modules)
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 1682ms (1133 modules)
+ ✓ Compiled in 273ms (235 modules)
+ GET /vn/assistant 404 in 1968ms
+ ✓ Compiled in 18ms (221 modules)
+ GET /vn/assistant 404 in 62ms
+[?25h

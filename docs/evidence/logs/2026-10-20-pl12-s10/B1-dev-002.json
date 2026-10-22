@@ -1,0 +1,118 @@
+{
+  "config": "B1",
+  "caseId": "dev-002",
+  "message": "Tôi muốn quần jeans xanh denim, hãy xem giá.",
+  "turns": [
+    {
+      "index": 1,
+      "errorCode": "invalid_output",
+      "usage": {
+        "inputTokens": 12433,
+        "outputTokens": 480,
+        "modelCalls": 3,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 10953,
+        "costUsd": null
+      },
+      "hard": null,
+      "trace": [
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "product"
+        },
+        {
+          "stage": "handoff",
+          "status": "error",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "product",
+          "code": "invalid_output",
+          "sender": "product",
+          "traceId": "dev-002-turn-1",
+          "taskId": "cc4300fe-fa83-494d-96a2-52c0d52cd76e",
+          "parentTaskId": "660073cb-6bbc-44e5-bfbe-6d867db1d457",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "error",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "validation",
+          "status": "error",
+          "durationMs": 0,
+          "agent": "product",
+          "configurationId": "B1",
+          "code": "invalid_output"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "systemHead": "Bạn là Coordinator của trợ lý mua sắm tiếng Việt.\n",
+      "nMessages": 3,
+      "tools": [],
+      "lastRole": "user",
+      "last": "{\"message\":\"Tôi muốn quần jeans xanh denim, hãy xem giá.\",\"userHistory\":[]}",
+      "finish": "stop",
+      "content": "{\"branch\":\"product\",\"conditionsUpdate\":{\"terms\":[\"quần jeans\"],\"attributes\":{\"color\":[\"xanh denim\"]}},\"resetConditions\":false,\"quantity\":null,\"policyQuery\":null,\"clarification\":null}",
+      "toolCalls": []
+    },
+    {
+      "systemHead": "Bạn là Product specialist. Chỉ lấy dữ kiện, không ",
+      "nMessages": 2,
+      "tools": [
+        "catalog_search",
+        "catalog_get",
+        "commerce_quote"
+      ],
+      "lastRole": "system",
+      "last": "{\"trustedQuery\":{\"terms\":[\"quần jeans\"],\"attributes\":{\"color\":[\"xanh denim\"]},\"maxBudget\":null,\"productIds\":[],\"limit\":5},\"trustedQuantity\":1,\"trustedSalesContext\":{\"regionId\":\"fixture-region\",\"salesChannelId\":\"fixture-channel\",\"currency\":\"USD\"},\"toolRounds\":2}",
+      "finish": "tool_calls",
+      "content": "",
+      "toolCalls": [
+        {
+          "id": "call_de69e1a08cae43b590cc9aa0",
+          "name": "catalog_search",
+          "arguments": {
+            "terms": [
+              "quần jeans"
+            ],
+            "attributes": {
+              "color": [
+                "xanh denim"
+              ]
+            },
+            "maxBudget": null,
+            "productIds": [],
+            "limit": 5
+          }
+        }
+      ]
+    },
+    {
+      "systemHead": "Bạn là Product specialist. Chỉ lấy dữ kiện, không ",
+      "nMessages": 4,
+      "tools": [
+        "catalog_search",
+        "catalog_get",
+        "commerce_quote"
+      ],
+      "lastRole": "tool",
+      "last": "[]",
+      "finish": "stop",
+      "content": "```json\n{\"done\":true}\n```\n\nNo candidate. Search `quần jeans` + color `xanh denim` trả rỗng. Không có variant ID để quote.",
+      "toolCalls": []
+    }
+  ]
+}

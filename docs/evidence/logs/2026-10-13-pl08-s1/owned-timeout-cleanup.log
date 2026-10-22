@@ -1,0 +1,10 @@
+{
+  "reason": "owned early browser180s timeout before afterAll",
+  "exactOwnedDatabasesRemoved": [
+    "medusa_ai_test_p04_20261013040710_52f65098",
+    "medusa_ai_test_p04_20261013040710_52f65098-template"
+  ],
+  "activeConnectionsWereZero": true,
+  "developmentDatabaseTouched": false,
+  "processSignals": 0
+}

@@ -1,0 +1,4 @@
+backend unit: 41 suites / 487 tests passed (was 462 at PL09 checkpoint; +25 for readiness, shared admission, client ip, gate, staging guard)
+backend tsc --noEmit: ok; medusa lint: No lint issues found
+python: 418 passed; ruff: all checks passed; mypy strict: no issues in 47 source files
+(Python production source changed only in production.py readiness path; Python tests updated for the new path.)

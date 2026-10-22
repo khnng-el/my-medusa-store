@@ -1,0 +1,2 @@
+src/medusa_ai/provider.py:107: error: Argument 1 to "AiError" has incompatible type "str"; expected "Literal['invalid_input', 'currency_mismatch', 'budget_exceeded', 'timeout', 'auth', 'rate_limit', 'network', 'upstream', 'invalid_response', 'truncated', 'invalid_tool', 'invalid_output', 'configuration']"  [arg-type]
+Found 1 error in 1 file (checked 24 source files)

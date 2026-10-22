@@ -1,0 +1,6 @@
+{
+  "method": "bounded-Langfuse-key-and-JWT-shape-scan",
+  "matches": [],
+  "scope": "supplements-strict-payload-schema-not-universal-secret-detection",
+  "actualEnvNotRead": true
+}

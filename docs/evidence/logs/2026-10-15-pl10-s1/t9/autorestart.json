@@ -1,0 +1,42 @@
+{
+  "ai-service": {
+    "restart_count_before_after": [
+      1,
+      1
+    ],
+    "seconds_to_working_turn": 0.3,
+    "state": "running restarts=1 health=healthy"
+  },
+  "backend": {
+    "restart_count_before_after": [
+      0,
+      0
+    ],
+    "seconds_to_working_turn": 0.2,
+    "state": "running restarts=0 health=healthy"
+  },
+  "redis": {
+    "restart_count_before_after": [
+      0,
+      1
+    ],
+    "seconds_to_working_turn": 0.2,
+    "state": "running restarts=1 health=starting"
+  },
+  "qdrant": {
+    "restart_count_before_after": [
+      0,
+      0
+    ],
+    "seconds_to_working_turn": 0.3,
+    "state": "running restarts=0 health=healthy"
+  },
+  "postgres": {
+    "restart_count_before_after": [
+      0,
+      0
+    ],
+    "seconds_to_working_turn": 0.2,
+    "state": "running restarts=0 health=healthy"
+  }
+}

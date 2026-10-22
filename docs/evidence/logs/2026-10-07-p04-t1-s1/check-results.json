@@ -1,0 +1,76 @@
+{
+  "date": "2026-10-07",
+  "phase": "P04-T1-S1",
+  "checks": [
+    {
+      "check": "baseline-unit",
+      "exitCode": 0,
+      "suites": 15,
+      "tests": 175,
+      "rawLog": null,
+      "evidence": "Tool output before changes, not retained as a raw file"
+    },
+    {
+      "check": "initial-red",
+      "exitCode": 1,
+      "failedTests": 28,
+      "rawLog": null,
+      "evidence": "Tool output before implementation, missing helper/CLI"
+    },
+    {
+      "check": "service-env-red",
+      "exitCode": 1,
+      "passedTests": 27,
+      "failedTests": 1,
+      "log": "service-env-red.log"
+    },
+    {
+      "check": "unit-final",
+      "exitCode": 0,
+      "suites": 16,
+      "tests": 203,
+      "log": "unit-final.log"
+    },
+    {
+      "check": "foundation-final",
+      "exitCode": 0,
+      "suites": 1,
+      "tests": 4,
+      "database": "medusa_ai_test_p04_20261007030002_4ff341a3",
+      "log": "foundation-final.log"
+    },
+    {
+      "check": "lint-final",
+      "exitCode": 0,
+      "log": "lint-final.log"
+    },
+    {
+      "check": "typecheck-final",
+      "exitCode": 0,
+      "log": "typecheck-final.log"
+    },
+    {
+      "check": "node-check-safety",
+      "exitCode": 0,
+      "evidence": "Tool output after PGSERVICE fix"
+    },
+    {
+      "check": "node-check-runner",
+      "exitCode": 0,
+      "evidence": "Tool output, runner unchanged since syntax check"
+    },
+    {
+      "check": "dev-counts",
+      "exitCode": 0,
+      "expectedCount": 0,
+      "tables": 7,
+      "log": "dev-counts.log"
+    },
+    {
+      "check": "test-db-cleanup",
+      "exitCode": 0,
+      "remainingDatabases": 0,
+      "log": "test-db-cleanup.log"
+    }
+  ]
+}

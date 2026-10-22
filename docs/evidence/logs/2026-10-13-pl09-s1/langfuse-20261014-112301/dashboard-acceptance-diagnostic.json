@@ -1,0 +1,14 @@
+{
+  "failure": "raw OTLP attribute allowlist",
+  "span": "python.turn",
+  "traceId": "79cff60a6fb0dfb533357287e8aa78ea",
+  "differences": [
+    {
+      "key": "langfuse.observation.metadata.durationMs",
+      "actualType": "str",
+      "expectedType": "float",
+      "actualPresent": true,
+      "expectedPresent": true
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "level": "scripted-provider-real-graph-metadata-and-browser-privacy-audit",
+  "files": [
+    {
+      "file": "public-turn/public-turn-traces-medusa_ai_test_p04_20261013043142_ecc42dd1.jsonl",
+      "records": 17,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "python-checkpoint/checkpoint-provider-traces.jsonl",
+      "records": 35,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "python-checkpoint/policy-graph-traces.jsonl",
+      "records": 12,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "python-memory-runtime/memory-runtime-provider-traces.jsonl",
+      "records": 18,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "python-memory-runtime/policy-graph-traces.jsonl",
+      "records": 5,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "turn-reservation-runtime/reservation-traces-medusa_ai_test_p04_20261013043414_bbf357ad.jsonl",
+      "records": 8,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "ui-traces-medusa_ai_test_p04_20261013040710_52f65098.jsonl",
+      "records": 4,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "ui-traces-medusa_ai_test_p04_20261013041104_155c6ae9.jsonl",
+      "records": 6,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "ui-traces-medusa_ai_test_p04_20261013041318_116ed81b.jsonl",
+      "records": 10,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "ui-traces-medusa_ai_test_p04_20261013041756_90aaf72e.jsonl",
+      "records": 13,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "ui-traces-medusa_ai_test_p04_20261013042038_1c33299e.jsonl",
+      "records": 14,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "ui-traces-medusa_ai_test_p04_20261013042202_81133e02.jsonl",
+      "records": 14,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "ui-traces-medusa_ai_test_p04_20261013042434_d49de39a.jsonl",
+      "records": 14,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "ui-traces-medusa_ai_test_p04_20261013042820_2c90e8ca.jsonl",
+      "records": 14,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "ui-traces-medusa_ai_test_p04_20261013042959_8916a765.jsonl",
+      "records": 14,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "ui-traces-medusa_ai_test_p04_20261013043346_ea0cc22d.jsonl",
+      "records": 14,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "ui-traces-medusa_ai_test_p04_20261013043627_5a08c8ae.jsonl",
+      "records": 14,
+      "metadataAllowlist": true
+    },
+    {
+      "file": "ui-traces-medusa_ai_test_p04_20261013043914_9750e4cb.jsonl",
+      "records": 14,
+      "metadataAllowlist": true
+    }
+  ],
+  "records": 240,
+  "noRawUserSourceAuthMemoryPayloadInTraces": true,
+  "browserArtifacts": [
+    {
+      "file": "browser-cases.jsonl",
+      "records": 110,
+      "redFailuresRetained": true
+    },
+    {
+      "file": "browser-privacy-diagnostic.jsonl",
+      "records": 9,
+      "redFailuresRetained": true
+    },
+    {
+      "file": "browser-privacy.jsonl",
+      "records": 10,
+      "redFailuresRetained": true
+    }
+  ],
+  "latestPrivacyDomRscStorageNineCategoriesPassed": true,
+  "redactedDebugDiagnosticsRetained": true,
+  "logArtifactCredentialPatternScanFiles": 222,
+  "networkTracesVideoDisabled": true,
+  "modelLiveQualityVerified": false
+}

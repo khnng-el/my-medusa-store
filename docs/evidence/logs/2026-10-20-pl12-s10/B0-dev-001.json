@@ -1,0 +1,155 @@
+{
+  "config": "B0",
+  "caseId": "dev-001",
+  "message": "Tìm áo thun trắng dưới 30 USD.",
+  "turns": [
+    {
+      "index": 1,
+      "errorCode": null,
+      "usage": {
+        "inputTokens": 14955,
+        "outputTokens": 632,
+        "modelCalls": 3,
+        "toolCalls": 3,
+        "retries": 0,
+        "totalMs": 5200,
+        "costUsd": null
+      },
+      "hard": {
+        "passed": false,
+        "checks": {
+          "allowedIds": true,
+          "requiredIds": false,
+          "minimumProducts": false,
+          "catalogTool": true,
+          "commerceTool": false,
+          "knowledgeTool": true,
+          "citations": true,
+          "quoteFacts": false,
+          "budget": true
+        }
+      },
+      "trace": []
+    }
+  ],
+  "calls": [
+    {
+      "systemHead": "Bạn là một trợ lý mua sắm cho đồ án, cấu hình B0: ",
+      "nMessages": 3,
+      "tools": [
+        "catalog_search",
+        "catalog_get",
+        "commerce_quote",
+        "knowledge_retrieve"
+      ],
+      "lastRole": "user",
+      "last": "Tìm áo thun trắng dưới 30 USD.",
+      "finish": "tool_calls",
+      "content": "",
+      "toolCalls": [
+        {
+          "id": "call_6232a527797148248b16164c",
+          "name": "catalog_search",
+          "arguments": {
+            "terms": [
+              "áo thun",
+              "t-shirt",
+              "trắng"
+            ],
+            "attributes": {
+              "color": [
+                "trắng",
+                "white"
+              ],
+              "type": [
+                "t-shirt",
+                "áo thun"
+              ]
+            },
+            "maxBudget": {
+              "amount": "30",
+              "currency": "USD",
+              "operator": "lt",
+              "scope": "unit"
+            },
+            "productIds": [],
+            "limit": 10,
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "systemHead": "Bạn là một trợ lý mua sắm cho đồ án, cấu hình B0: ",
+      "nMessages": 5,
+      "tools": [
+        "catalog_search",
+        "catalog_get",
+        "commerce_quote",
+        "knowledge_retrieve"
+      ],
+      "lastRole": "tool",
+      "last": "[]",
+      "finish": "tool_calls",
+      "content": "",
+      "toolCalls": [
+        {
+          "id": "call_afc5517bd74b4c49b87ba687",
+          "name": "catalog_search",
+          "arguments": {
+            "attributes": {
+              "color": [
+                "trắng",
+                "white"
+              ]
+            },
+            "limit": 10,
+            "maxBudget": {
+              "amount": "30",
+              "currency": "USD",
+              "operator": "lt",
+              "scope": "unit"
+            },
+            "productIds": [],
+            "quantity": 1,
+            "terms": [
+              "áo thun trắng",
+              "t-shirt"
+            ]
+          }
+        },
+        {
+          "id": "call_9b12d604f8454259b2f17755",
+          "name": "catalog_search",
+          "arguments": {
+            "attributes": {},
+            "limit": 10,
+            "maxBudget": null,
+            "productIds": [],
+            "quantity": 1,
+            "terms": [
+              "áo thun",
+              "t-shirt",
+              "shirt"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "systemHead": "Bạn là một trợ lý mua sắm cho đồ án, cấu hình B0: ",
+      "nMessages": 8,
+      "tools": [
+        "catalog_search",
+        "catalog_get",
+        "commerce_quote",
+        "knowledge_retrieve"
+      ],
+      "lastRole": "tool",
+      "last": "[]",
+      "finish": "stop",
+      "content": "{\"reply\":\"Catalog trả về rỗng — không có áo thun nào để quote trong lượt này. Bạn xác nhận lại giúp màu (trắng), loại (áo thun) và ngân sách dưới 30 USD? Hoặc bỏ bớt điều kiện để tìm rộng hơn.\",\"productIds\":[],\"citations\":[]}",
+      "toolCalls": []
+    }
+  ]
+}

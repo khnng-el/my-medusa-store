@@ -1,0 +1,2 @@
+## slow upstream (70s sleep, config response_header_timeout 60s)
+status=504 time=60.016186s

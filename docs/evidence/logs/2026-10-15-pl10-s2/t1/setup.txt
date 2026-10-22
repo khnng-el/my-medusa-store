@@ -1,0 +1,3 @@
+migrate exit=0
+COMMENT
+fixture applied; details (including publishable key) in /private/tmp/claude-501/-Users-ngockhanh-Documents-my-medusa-store/86c7094d-2da6-4af7-9c76-8df4d141b800/scratchpad/pl10s2-state/fixture.json

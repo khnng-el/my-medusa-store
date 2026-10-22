@@ -1,0 +1,34 @@
+.........FF...............                                               [100%]
+=================================== FAILURES ===================================
+_ test_missing_service_token_fails_closed[\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00] _
+
+token = '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+
+    @pytest.mark.parametrize("token", [None, "", "short", " " * 40, "\x00" * 40, "\x1b" * 40])
+    def test_missing_service_token_fails_closed(token):
+        c = client(lambda: make_runtime("clarify"), service_token=token)
+>       assert c.get("/readyz").status_code == 503
+E       AssertionError: assert 200 == 503
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = get('/readyz')
+E        +      where get = <starlette.testclient.TestClient object at 0x10831f0b0>.get
+
+tests/test_api.py:42: AssertionError
+_ test_missing_service_token_fails_closed[\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b] _
+
+token = '\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b'
+
+    @pytest.mark.parametrize("token", [None, "", "short", " " * 40, "\x00" * 40, "\x1b" * 40])
+    def test_missing_service_token_fails_closed(token):
+        c = client(lambda: make_runtime("clarify"), service_token=token)
+>       assert c.get("/readyz").status_code == 503
+E       AssertionError: assert 200 == 503
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = get('/readyz')
+E        +      where get = <starlette.testclient.TestClient object at 0x10832d1f0>.get
+
+tests/test_api.py:42: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_api.py::test_missing_service_token_fails_closed[\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00]
+FAILED tests/test_api.py::test_missing_service_token_fails_closed[\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b\x1b]
+2 failed, 24 passed in 0.43s

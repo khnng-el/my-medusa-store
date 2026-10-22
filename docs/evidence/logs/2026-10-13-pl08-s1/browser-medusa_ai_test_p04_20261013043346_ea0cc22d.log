@@ -1,0 +1,43 @@
+
+Running 10 tests using 1 worker
+
+  ✓   1 e2e/ai-chat.spec.ts:42:5 › assistant starts without a catalog seed in dev (928ms)
+  ✓   2 e2e/ai-chat.spec.ts:47:5 › search, follow-up, comparison, policy and current cards with escaped sources (6.4s)
+  ✓   3 e2e/ai-chat.spec.ts:71:5 › reload and delete keep a single durable history and clear pending storage (3.8s)
+  ✓   4 e2e/ai-chat.spec.ts:83:5 › lost action response recovers same request after reload without another model call (3.6s)
+  ✓   5 e2e/ai-chat.spec.ts:106:5 › slow, empty, failed retry and raw HTML remain controlled (9.8s)
+  ✘   6 e2e/ai-chat.spec.ts:136:5 › lost initial action response offers reload before another session creation (6.6s)
+  ✓   7 e2e/ai-chat.spec.ts:149:5 › customer opt-in/edit/disable/delete, reload and CAS conflict (7.6s)
+  ✓   8 e2e/ai-chat.spec.ts:182:5 › customer identity change and server expiry require explicit new session (6.6s)
+  ✓   9 e2e/ai-chat.spec.ts:199:5 › DOM, action/RSC responses and storage contain no private credentials or memory subject (3.6s)
+  ✓  10 e2e/ai-chat.spec.ts:264:5 › foreign and absent Origin cannot create sessions through server actions (2.2s)
+
+
+  1) e2e/ai-chat.spec.ts:136:5 › lost initial action response offers reload before another session creation 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: getByRole('button', { name: 'Bắt đầu trò chuyện' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('button', { name: 'Bắt đầu trò chuyện' })[22m
+
+
+      145 |   await page.unroute(path)
+      146 |   await page.getByRole("button", { name: "Tải lại trang" }).click()
+    > 147 |   await expect(page.getByRole("button", { name: "Bắt đầu trò chuyện" })).toBeVisible()
+          |                                                                          ^
+      148 | })
+      149 | test("customer opt-in/edit/disable/delete, reload and CAS conflict", async ({ page, context }) => {
+      150 |   await login(context)
+        at /private/tmp/medusa-pl08-s1-next-ayvqYv/e2e/ai-chat.spec.ts:147:74
+
+    Error Context: ../../../Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-13-pl08-s1/browser-artifacts/ai-chat-lost-initial-actio-ada75-re-another-session-creation/error-context.md
+
+  1 failed
+    e2e/ai-chat.spec.ts:136:5 › lost initial action response offers reload before another session creation 
+  9 passed (1.6m)

@@ -1,0 +1,396 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/public-turn.unit.spec.ts src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/public-turn.unit.spec.ts
+  ● public Python turn boundary › accepts only three client fields and trims message before replay comparison
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at Object.contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:14:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 0
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 1
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 2
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 3
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 4
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 5
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 6
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 7
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 8
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 9
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 10
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 11
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 12
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 13
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 14
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 15
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 16
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › maps safe errors without raw details 17
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:44:12)
+
+  ● public Python turn boundary › projects a committed result without internal state, execution receipt or credentials
+
+    Cannot find module '../public-turn/contracts' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       5 | import { AiError } from "../errors"
+       6 |
+    >  7 | const contracts = () => require("../public-turn/contracts")
+         |                         ^
+       8 | const admission = () => require("../public-turn/admission")
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:7:25)
+      at Object.contracts (src/lib/ai/__tests__/public-turn.unit.spec.ts:51:12)
+
+  ● public Python turn boundary › limits a trusted principal and global requests without unbounded key allocation
+
+    Cannot find module '../public-turn/admission' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       6 |
+       7 | const contracts = () => require("../public-turn/contracts")
+    >  8 | const admission = () => require("../public-turn/admission")
+         |                         ^
+       9 | const reader = () => require("../public-turn/body")
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+      11 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:8:25)
+      at Object.admission (src/lib/ai/__tests__/public-turn.unit.spec.ts:57:26)
+
+  ● public Python turn boundary › decodes bounded streamed JSON and rejects malformed UTF-8, media, encoding and oversized bytes
+
+    Cannot find module '../public-turn/body' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       7 | const contracts = () => require("../public-turn/contracts")
+       8 | const admission = () => require("../public-turn/admission")
+    >  9 | const reader = () => require("../public-turn/body")
+         |                      ^
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+      11 |
+      12 | describe("public Python turn boundary", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:9:22)
+      at reader (src/lib/ai/__tests__/public-turn.unit.spec.ts:74:23)
+      at Object.read (src/lib/ai/__tests__/public-turn.unit.spec.ts:78:18)
+
+  ● public Python turn boundary › stops a slow body and frees stream listeners after timeout
+
+    Cannot find module '../public-turn/body' from 'src/lib/ai/__tests__/public-turn.unit.spec.ts'
+
+       7 | const contracts = () => require("../public-turn/contracts")
+       8 | const admission = () => require("../public-turn/admission")
+    >  9 | const reader = () => require("../public-turn/body")
+         |                      ^
+      10 | const body = { requestId: "request_one", expectedRevision: 0, message: "  tìm áo  " }
+      11 |
+      12 | describe("public Python turn boundary", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/public-turn.unit.spec.ts:9:22)
+      at Object.reader (src/lib/ai/__tests__/public-turn.unit.spec.ts:93:23)
+
+FAIL src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+  ● pipeline integration runner safety › selects only a registered foundation suite with a bounded default
+
+    AI_TEST_MODE_INVALID
+
+      21 |   const args = rawArgs[0] === "--" ? rawArgs.slice(1) : rawArgs
+      22 |   const mode = args[0] ?? "foundation"
+    > 23 |   if (args.length > 1 || !Object.hasOwn(SUITES, mode)) { throw new Error("AI_TEST_MODE_INVALID") }
+         |                                                                ^
+      24 |   return SUITES[mode]
+      25 | }
+      26 |
+
+      at selectPipelineSuite (integration-tests/ai-pipeline-safety.cjs:23:64)
+      at Object.selectPipelineSuite (src/lib/ai/__tests__/pipeline-runner.unit.spec.ts:31:12)
+
+Test Suites: 2 failed, 2 total
+Tests:       24 failed, 29 passed, 53 total
+Snapshots:   0 total
+Time:        1.311 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

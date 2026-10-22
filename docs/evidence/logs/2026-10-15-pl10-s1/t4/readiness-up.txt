@@ -1,0 +1,11 @@
+== backend ready (in netns):
+200 {"status":"ready","checks":{"database":true}}
+== python readyz:
+503 b'{"status":"not_ready"}'
+== gateway:
+/health 200
+/store/ai/sessions 401
+/internal/ai/v1/ready 404
+/app 404
+/admin/users 404
+http-plain 400

@@ -1,0 +1,11 @@
+[32minfo[39m:    Linting project...
+
+/Users/ngockhanh/Documents/my-medusa-store/apps/backend/src/lib/ai/evaluation-protocol/check.ts
+  85:37  warning  Throw `MedusaError` instead of a generic `Error`. Use `new MedusaError(MedusaError.Types.X, "...")` so the error maps to the correct HTTP status  @medusajs/use-medusa-error-not-generic-error
+  86:38  warning  Throw `MedusaError` instead of a generic `Error`. Use `new MedusaError(MedusaError.Types.X, "...")` so the error maps to the correct HTTP status  @medusajs/use-medusa-error-not-generic-error
+
+/Users/ngockhanh/Documents/my-medusa-store/apps/backend/src/lib/ai/evaluation-review/sample.ts
+  10:70  warning  Throw `MedusaError` instead of a generic `Error`. Use `new MedusaError(MedusaError.Types.X, "...")` so the error maps to the correct HTTP status  @medusajs/use-medusa-error-not-generic-error
+
+✖ 3 problems (0 errors, 3 warnings)
+[33mwarn[39m:    Lint produced 3 warning(s).

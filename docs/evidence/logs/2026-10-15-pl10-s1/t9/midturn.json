@@ -1,0 +1,71 @@
+{
+  "client_view_of_killed_turn": {
+    "status": 502,
+    "code": null
+  },
+  "rows_for_request_after_kill": "dispatching|2",
+  "backend_working_again_after_s": 8.5,
+  "retries_of_same_request": [
+    {
+      "status": 409,
+      "code": "TURN_IN_FLIGHT",
+      "replayed": null
+    },
+    {
+      "status": 409,
+      "code": "TURN_IN_FLIGHT",
+      "replayed": null
+    },
+    {
+      "status": 410,
+      "code": "TURN_EXPIRED",
+      "replayed": null
+    },
+    {
+      "status": 410,
+      "code": "TURN_EXPIRED",
+      "replayed": null
+    },
+    {
+      "status": 410,
+      "code": "TURN_EXPIRED",
+      "replayed": null
+    },
+    {
+      "status": 410,
+      "code": "TURN_EXPIRED",
+      "replayed": null
+    },
+    {
+      "status": 410,
+      "code": "TURN_EXPIRED",
+      "replayed": null
+    },
+    {
+      "status": 410,
+      "code": "TURN_EXPIRED",
+      "replayed": null
+    },
+    {
+      "status": 410,
+      "code": "TURN_EXPIRED",
+      "replayed": null
+    },
+    {
+      "status": 410,
+      "code": "TURN_EXPIRED",
+      "replayed": null
+    },
+    {
+      "status": 410,
+      "code": "TURN_EXPIRED",
+      "replayed": null
+    },
+    {
+      "status": 410,
+      "code": "TURN_EXPIRED",
+      "replayed": null
+    }
+  ],
+  "rows_for_request_final": "ambiguous|1\ndispatching|1"
+}

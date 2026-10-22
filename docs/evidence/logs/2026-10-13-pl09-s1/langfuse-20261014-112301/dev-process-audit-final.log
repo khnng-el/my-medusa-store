@@ -1,0 +1,24 @@
+{
+  "catalogCounts": {
+    "product": 0,
+    "product_variant": 0,
+    "region": 0,
+    "inventory_item": 0,
+    "stock_location": 0,
+    "product_category": 0,
+    "product_collection": 0
+  },
+  "roleReadOnly": "ngockhanh:on",
+  "residualTestDBs": [],
+  "auditedOwnedPythonPids": 17,
+  "residualPythonPids": [],
+  "newResourcesCreated": true,
+  "dockerAudit": "see-docker-final-audit.json",
+  "versions": {
+    "python": "Python 3.12.14",
+    "node": "v24.19.0",
+    "pnpm": "10.11.1",
+    "uv": "uv 0.12.5 (Homebrew 2026-08-14 aarch64-apple-darwin)",
+    "packageManager": "pnpm@10.11.1"
+  }
+}

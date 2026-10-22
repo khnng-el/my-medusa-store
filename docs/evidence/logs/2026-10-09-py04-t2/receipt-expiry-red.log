@@ -1,0 +1,65 @@
+.........F..                                                             [100%]
+=================================== FAILURES ===================================
+____________ test_receipt_expiry_maps_to_safe_ai_error_after_close _____________
+
+    async def test_receipt_expiry_maps_to_safe_ai_error_after_close():
+        execution = implementation()
+        from medusa_ai.errors import AiError
+        from medusa_ai.graph import run_chat
+        store = MemoryExecutionStore()
+        issuer, envelope = execution_envelope()
+        async def fresh():
+            pass
+        native = await execution.NativeExecution.create(store, issuer, envelope, fresh)
+        runtime = make_runtime("clarify", execution=native, budget=native.budget)
+        result = await run_chat(request_data(), runtime)
+        await native.aclose()
+        issuer.authority._clock = lambda: envelope.proof.expires_at
+        with pytest.raises(AiError, match="auth"):
+>           await native.response(result)
+
+tests/test_checkpoint_execution.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/medusa_ai/checkpoints/execution.py:168: in response
+    receipt = self.issuer.receipt(self.envelope, self.run.run_id, self.run.thread_id,
+src/medusa_ai/checkpoints/wire.py:120: in receipt
+    self.verify_execution(execution)
+src/medusa_ai/checkpoints/wire.py:110: in verify_execution
+    return self._verify(ExecutionEnvelope.model_validate(envelope))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/medusa_ai/checkpoints/wire.py:104: in _verify
+    self.authority.verify(envelope.proof.as_proof())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <medusa_ai.checkpoints.authority.AuthorityIssuer object at 0x111968bf0>
+proof = AuthorityProof(binding=ExecutionBinding(session_id='session', owner_digest='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..._id='B1', prompt_version='prompt_v1', runtime_version='runtime_v1'), issued_at=1791530804318, expires_at=1791530824318)
+now_ms = None
+
+    def verify(self, proof: AuthorityProof, *, now_ms: int | None = None) -> ExecutionBinding:
+        try:
+            if type(proof) is not AuthorityProof:
+                raise ValueError("Proof type")
+            binding = ExecutionBinding.model_validate(proof.binding)
+            now = self._clock() if now_ms is None else now_ms
+            if (
+                type(proof.issued_at) is not int
+                or type(proof.expires_at) is not int
+                or not 0 < proof.expires_at - proof.issued_at <= 20000
+                or proof.issued_at > now
+                or proof.expires_at <= now
+                or proof.expires_at > binding.session_expires_at
+                or not isinstance(proof.signature, str)
+                or not hmac.compare_digest(
+                    self._sign(binding, proof.issued_at, proof.expires_at), proof.signature
+                )
+            ):
+                raise ValueError("Proof invalid")
+            return binding
+        except (ValueError, TypeError, ValidationError):
+>           raise CheckpointError("unauthorized") from None
+E           medusa_ai.checkpoints.contracts.CheckpointError: unauthorized
+
+src/medusa_ai/checkpoints/authority.py:92: CheckpointError
+=========================== short test summary info ============================
+FAILED tests/test_checkpoint_execution.py::test_receipt_expiry_maps_to_safe_ai_error_after_close
+1 failed, 11 passed in 0.28s

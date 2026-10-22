@@ -1,0 +1,15 @@
+{
+  "reference": "clickhouse/clickhouse-server:25.3.6.56-alpine",
+  "exactImageId": "sha256:157423fca52f596b62a1bf301b037b9f74bfca38089aa57d1bd36c9025f7ecef",
+  "containerReferencesBefore": [],
+  "repair": "remove only proven truncated unreferenced PL09 ClickHouse image and re-pull identical pinned tag; no prune/volume change",
+  "removeExit": 0,
+  "repullExit": 0,
+  "elapsedSeconds": 10.2050205419946,
+  "after": {
+    "id": "sha256:157423fca52f596b62a1bf301b037b9f74bfca38089aa57d1bd36c9025f7ecef",
+    "digests": [
+      "clickhouse/clickhouse-server@sha256:157423fca52f596b62a1bf301b037b9f74bfca38089aa57d1bd36c9025f7ecef"
+    ]
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "auditedAtUtc": "2026-10-09T07:45:26.616718+00:00",
+  "auditMode": "read-only-no-drops-no-process-signals",
+  "databaseIdentity": {
+    "role": "ngockhanh",
+    "serverVersion": "17.11 (Homebrew)",
+    "readOnly": "on"
+  },
+  "developmentDatabase": "medusa_ai_dev_20261005_clean",
+  "catalogCounts": {
+    "product": 0,
+    "product_variant": 0,
+    "region": 0,
+    "inventory_item": 0,
+    "stock_location": 0,
+    "product_category": 0,
+    "product_collection": 0
+  },
+  "ownedCheckpointDatabases": [
+    "medusa_ai_checkpoint_test_20261009070322_cc1e8904",
+    "medusa_ai_checkpoint_test_20261009071328_2e32757f",
+    "medusa_ai_checkpoint_test_20261009071529_9a9c5d12",
+    "medusa_ai_checkpoint_test_20261009071846_b30ec847",
+    "medusa_ai_checkpoint_test_20261009072049_d76dfbee",
+    "medusa_ai_checkpoint_test_20261009072139_c119acec",
+    "medusa_ai_checkpoint_test_20261009072140_f4782efa",
+    "medusa_ai_checkpoint_test_20261009072454_74c7db2f",
+    "medusa_ai_checkpoint_test_20261009072648_292d5b4e",
+    "medusa_ai_checkpoint_test_20261009072915_98d6876c",
+    "medusa_ai_checkpoint_test_20261009072917_e3654e77",
+    "medusa_ai_checkpoint_test_20261009072921_43467b79",
+    "medusa_ai_checkpoint_test_20261009073922_9c9be7dd",
+    "medusa_ai_checkpoint_test_20261009073928_15a1f013"
+  ],
+  "ownedMedusaDatabases": [
+    "medusa_ai_test_p04_20261009071326_0ace44c0",
+    "medusa_ai_test_p04_20261009071527_3f4fb634",
+    "medusa_ai_test_p04_20261009071844_c387736a",
+    "medusa_ai_test_p04_20261009072136_27d884cb",
+    "medusa_ai_test_p04_20261009072452_9e8ec4bc",
+    "medusa_ai_test_p04_20261009072914_9b655be9",
+    "medusa_ai_test_p04_20261009073401_57506264",
+    "medusa_ai_test_p04_20261009073701_7372fa59"
+  ],
+  "ownedTemplateDatabases": [
+    "medusa_ai_test_p04_20261009071326_0ace44c0-template",
+    "medusa_ai_test_p04_20261009071527_3f4fb634-template",
+    "medusa_ai_test_p04_20261009071844_c387736a-template",
+    "medusa_ai_test_p04_20261009072136_27d884cb-template",
+    "medusa_ai_test_p04_20261009072452_9e8ec4bc-template",
+    "medusa_ai_test_p04_20261009072914_9b655be9-template",
+    "medusa_ai_test_p04_20261009073401_57506264-template",
+    "medusa_ai_test_p04_20261009073701_7372fa59-template"
+  ],
+  "residualOwnedDatabases": [],
+  "readOnlySameDayTestNamespace": [],
+  "ownedPidsAudited": [
+    48760,
+    58953,
+    59176,
+    59347,
+    61158,
+    61316,
+    61577,
+    64344,
+    64496,
+    64733,
+    64804,
+    66604,
+    67315,
+    67468,
+    67607,
+    67859,
+    67915,
+    70934,
+    71253,
+    71468,
+    71630,
+    73748,
+    76249,
+    76369,
+    76425,
+    76431,
+    76432,
+    76567,
+    76674,
+    76929,
+    77001,
+    82142,
+    85409,
+    87687,
+    87729,
+    87737,
+    87738,
+    88051
+  ],
+  "aliveTestProcesses": [],
+  "recordedPidCurrentlyUnrelated": [],
+  "reportedCleanupFlags": [
+    {
+      "file": "checkpoint-db-results.json",
+      "flags": {
+        "created": true,
+        "cleaned": true
+      }
+    },
+    {
+      "file": "checkpoint-service-medusa_ai_checkpoint_test_20261009071529_9a9c5d12.json",
+      "flags": {
+        "checkpointCleaned": true,
+        "processStopped": true
+      }
+    },
+    {
+      "file": "checkpoint-service-medusa_ai_checkpoint_test_20261009071846_b30ec847.json",
+      "flags": {
+        "checkpointCleaned": true,
+        "processStopped": true
+      }
+    },
+    {
+      "file": "checkpoint-service-medusa_ai_checkpoint_test_20261009072139_c119acec.json",
+      "flags": {
+        "checkpointCleaned": true,
+        "processStopped": true
+      }
+    },
+    {
+      "file": "checkpoint-service-medusa_ai_checkpoint_test_20261009072454_74c7db2f.json",
+      "flags": {
+        "checkpointCleaned": true,
+        "processStopped": true
+      }
+    },
+    {
+      "file": "checkpoint-service-medusa_ai_checkpoint_test_20261009072915_98d6876c.json",
+      "flags": {
+        "checkpointCleaned": true,
+        "processStopped": true
+      }
+    },
+    {
+      "file": "checkpoint-service-results-medusa_ai_checkpoint_test_20261009071328_2e32757f.json",
+      "flags": {
+        "checkpointCleaned": true,
+        "processStopped": true
+      }
+    },
+    {
+      "file": "checkpoint-service-results.json",
+      "flags": {
+        "checkpointCleaned": true,
+        "processStopped": true
+      }
+    },
+    {
+      "file": "medusa_ai_checkpoint_test_20261009072917_e3654e77.json",
+      "flags": {
+        "created": true,
+        "cleaned": true
+      }
+    },
+    {
+      "file": "medusa_ai_checkpoint_test_20261009073922_9c9be7dd.json",
+      "flags": {
+        "created": true,
+        "cleaned": true
+      }
+    },
+    {
+      "file": "regression-py02/two-process-results.json",
+      "flags": {
+        "processStopped": true
+      }
+    },
+    {
+      "file": "regression-py03-s1/policy-service-results.json",
+      "flags": {
+        "processStopped": true
+      }
+    },
+    {
+      "file": "resume-postgres-medusa_ai_checkpoint_test_20261009072049_d76dfbee.json",
+      "flags": {
+        "created": true,
+        "cleaned": true
+      }
+    },
+    {
+      "file": "resume-postgres-medusa_ai_checkpoint_test_20261009072140_f4782efa.json",
+      "flags": {
+        "created": true,
+        "cleaned": true
+      }
+    },
+    {
+      "file": "resume-postgres-medusa_ai_checkpoint_test_20261009072648_292d5b4e.json",
+      "flags": {
+        "created": true,
+        "cleaned": true
+      }
+    },
+    {
+      "file": "resume-postgres-medusa_ai_checkpoint_test_20261009072921_43467b79.json",
+      "flags": {
+        "created": true,
+        "cleaned": true
+      }
+    },
+    {
+      "file": "resume-postgres-medusa_ai_checkpoint_test_20261009073928_15a1f013.json",
+      "flags": {
+        "created": true,
+        "cleaned": true
+      }
+    },
+    {
+      "file": "resume-postgres-results-medusa_ai_checkpoint_test_20261009070322_cc1e8904.json",
+      "flags": {
+        "created": true,
+        "cleaned": true
+      }
+    },
+    {
+      "file": "resume-postgres-results.json",
+      "flags": {
+        "created": true,
+        "cleaned": true
+      }
+    }
+  ],
+  "regressionChildPidNotReported": [
+    "regression-py02/two-process-results.json",
+    "regression-py03-s1/policy-service-results.json"
+  ],
+  "regressionProcessAuditMethod": "reported stopped flag plus current known test-server signature scan",
+  "dockerResourcesCreated": 0,
+  "persistentServicesStarted": 0
+}

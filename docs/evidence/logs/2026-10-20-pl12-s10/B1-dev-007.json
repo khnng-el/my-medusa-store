@@ -1,0 +1,104 @@
+{
+  "config": "B1",
+  "caseId": "dev-007",
+  "message": "Báo tổng giá và tồn kho cho 2 đôi tất thể thao trắng, chưa gồm shipping.",
+  "turns": [
+    {
+      "index": 1,
+      "errorCode": "invalid_input",
+      "usage": {
+        "inputTokens": 8106,
+        "outputTokens": 492,
+        "modelCalls": 2,
+        "toolCalls": 0,
+        "retries": 0,
+        "totalMs": 4587,
+        "costUsd": null
+      },
+      "hard": null,
+      "trace": [
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "product"
+        },
+        {
+          "stage": "handoff",
+          "status": "error",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v4",
+          "configurationId": "B1",
+          "branch": "product",
+          "code": "invalid_input",
+          "sender": "product",
+          "traceId": "dev-007-turn-1",
+          "taskId": "f4b4c0ee-42be-494c-8c84-0ae036cb6ff8",
+          "parentTaskId": "ddaa9883-c631-4163-8553-d7385f2c90a4",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "error",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "validation",
+          "status": "error",
+          "durationMs": 0,
+          "agent": "product",
+          "configurationId": "B1",
+          "code": "invalid_input"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "systemHead": "Bạn là Coordinator của trợ lý mua sắm tiếng Việt.\n",
+      "nMessages": 3,
+      "tools": [],
+      "lastRole": "user",
+      "last": "{\"message\":\"Báo tổng giá và tồn kho cho 2 đôi tất thể thao trắng, chưa gồm shipping.\",\"userHistory\":[]}",
+      "finish": "stop",
+      "content": "{\"branch\":\"product\",\"conditionsUpdate\":{\"terms\":[\"tất thể thao\"],\"attributes\":{\"color\":[\"trắng\"]}},\"resetConditions\":false,\"quantity\":2,\"policyQuery\":null,\"clarification\":null}",
+      "toolCalls": []
+    },
+    {
+      "systemHead": "Bạn là Product specialist. Chỉ lấy dữ kiện, không ",
+      "nMessages": 2,
+      "tools": [
+        "catalog_search",
+        "catalog_get",
+        "commerce_quote"
+      ],
+      "lastRole": "system",
+      "last": "{\"trustedQuery\":{\"terms\":[\"tất thể thao\"],\"attributes\":{\"color\":[\"trắng\"]},\"maxBudget\":null,\"quantity\":2,\"productIds\":[],\"limit\":5},\"trustedQuantity\":2,\"trustedSalesContext\":{\"regionId\":\"fixture-region\",\"salesChannelId\":\"fixture-channel\",\"currency\":\"USD\"},\"toolRounds\":2}",
+      "finish": "tool_calls",
+      "content": "",
+      "toolCalls": [
+        {
+          "id": "call_51b123a1b4ca409495cffbf8",
+          "name": "catalog_search",
+          "arguments": {
+            "terms": [
+              "tất thể thao"
+            ],
+            "attributes": {
+              "color": [
+                "trắng"
+              ]
+            },
+            "maxBudget": null,
+            "productIds": [],
+            "limit": 5
+          }
+        }
+      ]
+    }
+  ]
+}

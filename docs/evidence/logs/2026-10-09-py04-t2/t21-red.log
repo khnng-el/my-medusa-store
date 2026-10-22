@@ -1,0 +1,437 @@
+FFFFFFFFFFFFFFF                                                          [100%]
+=================================== FAILURES ===================================
+_________________ test_seal_binds_intent_lease_trace_and_scope _________________
+
+    def test_seal_binds_intent_lease_trace_and_scope():
+>       issuer, envelope = sealed()
+                           ^^^^^^^^
+
+tests/test_checkpoint_wire.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_checkpoint_wire.py:24: in sealed
+    wire = module("wire")
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'wire'
+
+    def module(name):
+        path = f"medusa_ai.checkpoints.{name}"
+>       assert importlib.util.find_spec(path) is not None, f"Missing T2 {name} implementation"
+E       AssertionError: Missing T2 wire implementation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x103b879c0>('medusa_ai.checkpoints.wire')
+E        +    where <function find_spec at 0x103b879c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_wire.py:19: AssertionError
+_ test_outer_seal_prevents_budget_reset_and_authority_replay[intent-changed0] __
+
+field = 'intent'
+changed = {'requestKey': 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff', 'inputDigest': 'dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd'}
+
+    @pytest.mark.parametrize("field,changed", [
+        ("intent", {"requestKey": "f" * 64, "inputDigest": "d" * 64}),
+        ("leaseId", "other"), ("traceId", "other"), ("policyGeneration", "pysnap_" + "f" * 64),
+    ])
+    def test_outer_seal_prevents_budget_reset_and_authority_replay(field, changed):
+>       issuer, envelope = sealed()
+                           ^^^^^^^^
+
+tests/test_checkpoint_wire.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_checkpoint_wire.py:24: in sealed
+    wire = module("wire")
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'wire'
+
+    def module(name):
+        path = f"medusa_ai.checkpoints.{name}"
+>       assert importlib.util.find_spec(path) is not None, f"Missing T2 {name} implementation"
+E       AssertionError: Missing T2 wire implementation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x103b879c0>('medusa_ai.checkpoints.wire')
+E        +    where <function find_spec at 0x103b879c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_wire.py:19: AssertionError
+__ test_outer_seal_prevents_budget_reset_and_authority_replay[leaseId-other] ___
+
+field = 'leaseId', changed = 'other'
+
+    @pytest.mark.parametrize("field,changed", [
+        ("intent", {"requestKey": "f" * 64, "inputDigest": "d" * 64}),
+        ("leaseId", "other"), ("traceId", "other"), ("policyGeneration", "pysnap_" + "f" * 64),
+    ])
+    def test_outer_seal_prevents_budget_reset_and_authority_replay(field, changed):
+>       issuer, envelope = sealed()
+                           ^^^^^^^^
+
+tests/test_checkpoint_wire.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_checkpoint_wire.py:24: in sealed
+    wire = module("wire")
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'wire'
+
+    def module(name):
+        path = f"medusa_ai.checkpoints.{name}"
+>       assert importlib.util.find_spec(path) is not None, f"Missing T2 {name} implementation"
+E       AssertionError: Missing T2 wire implementation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x103b879c0>('medusa_ai.checkpoints.wire')
+E        +    where <function find_spec at 0x103b879c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_wire.py:19: AssertionError
+__ test_outer_seal_prevents_budget_reset_and_authority_replay[traceId-other] ___
+
+field = 'traceId', changed = 'other'
+
+    @pytest.mark.parametrize("field,changed", [
+        ("intent", {"requestKey": "f" * 64, "inputDigest": "d" * 64}),
+        ("leaseId", "other"), ("traceId", "other"), ("policyGeneration", "pysnap_" + "f" * 64),
+    ])
+    def test_outer_seal_prevents_budget_reset_and_authority_replay(field, changed):
+>       issuer, envelope = sealed()
+                           ^^^^^^^^
+
+tests/test_checkpoint_wire.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_checkpoint_wire.py:24: in sealed
+    wire = module("wire")
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'wire'
+
+    def module(name):
+        path = f"medusa_ai.checkpoints.{name}"
+>       assert importlib.util.find_spec(path) is not None, f"Missing T2 {name} implementation"
+E       AssertionError: Missing T2 wire implementation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x103b879c0>('medusa_ai.checkpoints.wire')
+E        +    where <function find_spec at 0x103b879c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_wire.py:19: AssertionError
+_ test_outer_seal_prevents_budget_reset_and_authority_replay[policyGeneration-pysnap_ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff] _
+
+field = 'policyGeneration'
+changed = 'pysnap_ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
+
+    @pytest.mark.parametrize("field,changed", [
+        ("intent", {"requestKey": "f" * 64, "inputDigest": "d" * 64}),
+        ("leaseId", "other"), ("traceId", "other"), ("policyGeneration", "pysnap_" + "f" * 64),
+    ])
+    def test_outer_seal_prevents_budget_reset_and_authority_replay(field, changed):
+>       issuer, envelope = sealed()
+                           ^^^^^^^^
+
+tests/test_checkpoint_wire.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_checkpoint_wire.py:24: in sealed
+    wire = module("wire")
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'wire'
+
+    def module(name):
+        path = f"medusa_ai.checkpoints.{name}"
+>       assert importlib.util.find_spec(path) is not None, f"Missing T2 {name} implementation"
+E       AssertionError: Missing T2 wire implementation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x103b879c0>('medusa_ai.checkpoints.wire')
+E        +    where <function find_spec at 0x103b879c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_wire.py:19: AssertionError
+____________ test_delete_permission_is_separate_and_cannot_execute _____________
+
+    def test_delete_permission_is_separate_and_cannot_execute():
+>       issuer, execution = sealed()
+                            ^^^^^^^^
+
+tests/test_checkpoint_wire.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_checkpoint_wire.py:24: in sealed
+    wire = module("wire")
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'wire'
+
+    def module(name):
+        path = f"medusa_ai.checkpoints.{name}"
+>       assert importlib.util.find_spec(path) is not None, f"Missing T2 {name} implementation"
+E       AssertionError: Missing T2 wire implementation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x103b879c0>('medusa_ai.checkpoints.wire')
+E        +    where <function find_spec at 0x103b879c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_wire.py:19: AssertionError
+___________ test_native_projection_roundtrip_has_no_runnable_config ____________
+
+    def test_native_projection_roundtrip_has_no_runnable_config():
+>       native = module("native")
+                 ^^^^^^^^^^^^^^^^
+
+tests/test_checkpoint_wire.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'native'
+
+    def module(name):
+        path = f"medusa_ai.checkpoints.{name}"
+>       assert importlib.util.find_spec(path) is not None, f"Missing T2 {name} implementation"
+E       AssertionError: Missing T2 native implementation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x103b879c0>('medusa_ai.checkpoints.native')
+E        +    where <function find_spec at 0x103b879c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_wire.py:19: AssertionError
+_ test_native_projection_rejects_raw_state_and_control_payload[request-value0] _
+
+channel = 'request', value = {'message': 'private'}
+
+    @pytest.mark.parametrize("channel,value", [
+        ("request", {"message": "private"}), ("answer", "private"),
+        ("branch:to:support", {"capability": "private"}), ("branch", "unknown"),
+        ("__start__", {"version": "checkpoint-progress-v1", "next_step": "coordinator", "key": "private"}),
+    ])
+    def test_native_projection_rejects_raw_state_and_control_payload(channel, value):
+        raw = cursor()
+        raw["channel_values"][channel] = value
+        with pytest.raises(ValidationError):
+>           module("native").NativeCursor.model_validate(raw)
+            ^^^^^^^^^^^^^^^^
+
+tests/test_checkpoint_wire.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'native'
+
+    def module(name):
+        path = f"medusa_ai.checkpoints.{name}"
+>       assert importlib.util.find_spec(path) is not None, f"Missing T2 {name} implementation"
+E       AssertionError: Missing T2 native implementation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x103b879c0>('medusa_ai.checkpoints.native')
+E        +    where <function find_spec at 0x103b879c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_wire.py:19: AssertionError
+_ test_native_projection_rejects_raw_state_and_control_payload[answer-private] _
+
+channel = 'answer', value = 'private'
+
+    @pytest.mark.parametrize("channel,value", [
+        ("request", {"message": "private"}), ("answer", "private"),
+        ("branch:to:support", {"capability": "private"}), ("branch", "unknown"),
+        ("__start__", {"version": "checkpoint-progress-v1", "next_step": "coordinator", "key": "private"}),
+    ])
+    def test_native_projection_rejects_raw_state_and_control_payload(channel, value):
+        raw = cursor()
+        raw["channel_values"][channel] = value
+        with pytest.raises(ValidationError):
+>           module("native").NativeCursor.model_validate(raw)
+            ^^^^^^^^^^^^^^^^
+
+tests/test_checkpoint_wire.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'native'
+
+    def module(name):
+        path = f"medusa_ai.checkpoints.{name}"
+>       assert importlib.util.find_spec(path) is not None, f"Missing T2 {name} implementation"
+E       AssertionError: Missing T2 native implementation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x103b879c0>('medusa_ai.checkpoints.native')
+E        +    where <function find_spec at 0x103b879c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_wire.py:19: AssertionError
+_ test_native_projection_rejects_raw_state_and_control_payload[branch:to:support-value2] _
+
+channel = 'branch:to:support', value = {'capability': 'private'}
+
+    @pytest.mark.parametrize("channel,value", [
+        ("request", {"message": "private"}), ("answer", "private"),
+        ("branch:to:support", {"capability": "private"}), ("branch", "unknown"),
+        ("__start__", {"version": "checkpoint-progress-v1", "next_step": "coordinator", "key": "private"}),
+    ])
+    def test_native_projection_rejects_raw_state_and_control_payload(channel, value):
+        raw = cursor()
+        raw["channel_values"][channel] = value
+        with pytest.raises(ValidationError):
+>           module("native").NativeCursor.model_validate(raw)
+            ^^^^^^^^^^^^^^^^
+
+tests/test_checkpoint_wire.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'native'
+
+    def module(name):
+        path = f"medusa_ai.checkpoints.{name}"
+>       assert importlib.util.find_spec(path) is not None, f"Missing T2 {name} implementation"
+E       AssertionError: Missing T2 native implementation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x103b879c0>('medusa_ai.checkpoints.native')
+E        +    where <function find_spec at 0x103b879c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_wire.py:19: AssertionError
+_ test_native_projection_rejects_raw_state_and_control_payload[branch-unknown] _
+
+channel = 'branch', value = 'unknown'
+
+    @pytest.mark.parametrize("channel,value", [
+        ("request", {"message": "private"}), ("answer", "private"),
+        ("branch:to:support", {"capability": "private"}), ("branch", "unknown"),
+        ("__start__", {"version": "checkpoint-progress-v1", "next_step": "coordinator", "key": "private"}),
+    ])
+    def test_native_projection_rejects_raw_state_and_control_payload(channel, value):
+        raw = cursor()
+        raw["channel_values"][channel] = value
+        with pytest.raises(ValidationError):
+>           module("native").NativeCursor.model_validate(raw)
+            ^^^^^^^^^^^^^^^^
+
+tests/test_checkpoint_wire.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'native'
+
+    def module(name):
+        path = f"medusa_ai.checkpoints.{name}"
+>       assert importlib.util.find_spec(path) is not None, f"Missing T2 {name} implementation"
+E       AssertionError: Missing T2 native implementation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x103b879c0>('medusa_ai.checkpoints.native')
+E        +    where <function find_spec at 0x103b879c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_wire.py:19: AssertionError
+_ test_native_projection_rejects_raw_state_and_control_payload[__start__-value4] _
+
+channel = '__start__'
+value = {'version': 'checkpoint-progress-v1', 'next_step': 'coordinator', 'key': 'private'}
+
+    @pytest.mark.parametrize("channel,value", [
+        ("request", {"message": "private"}), ("answer", "private"),
+        ("branch:to:support", {"capability": "private"}), ("branch", "unknown"),
+        ("__start__", {"version": "checkpoint-progress-v1", "next_step": "coordinator", "key": "private"}),
+    ])
+    def test_native_projection_rejects_raw_state_and_control_payload(channel, value):
+        raw = cursor()
+        raw["channel_values"][channel] = value
+        with pytest.raises(ValidationError):
+>           module("native").NativeCursor.model_validate(raw)
+            ^^^^^^^^^^^^^^^^
+
+tests/test_checkpoint_wire.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'native'
+
+    def module(name):
+        path = f"medusa_ai.checkpoints.{name}"
+>       assert importlib.util.find_spec(path) is not None, f"Missing T2 {name} implementation"
+E       AssertionError: Missing T2 native implementation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x103b879c0>('medusa_ai.checkpoints.native')
+E        +    where <function find_spec at 0x103b879c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_wire.py:19: AssertionError
+_________________ test_native_metadata_and_versions_are_closed _________________
+
+    def test_native_metadata_and_versions_are_closed():
+>       native = module("native")
+                 ^^^^^^^^^^^^^^^^
+
+tests/test_checkpoint_wire.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'native'
+
+    def module(name):
+        path = f"medusa_ai.checkpoints.{name}"
+>       assert importlib.util.find_spec(path) is not None, f"Missing T2 {name} implementation"
+E       AssertionError: Missing T2 native implementation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x103b879c0>('medusa_ai.checkpoints.native')
+E        +    where <function find_spec at 0x103b879c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_wire.py:19: AssertionError
+_________ test_runtime_fingerprint_tracks_source_and_runtime_versions __________
+
+tmp_path = PosixPath('/private/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/pytest-of-ngockhanh/pytest-42/test_runtime_fingerprint_track0')
+
+    def test_runtime_fingerprint_tracks_source_and_runtime_versions(tmp_path):
+>       version = module("fingerprint")
+                  ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoint_wire.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'fingerprint'
+
+    def module(name):
+        path = f"medusa_ai.checkpoints.{name}"
+>       assert importlib.util.find_spec(path) is not None, f"Missing T2 {name} implementation"
+E       AssertionError: Missing T2 fingerprint implementation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x103b879c0>('medusa_ai.checkpoints.fingerprint')
+E        +    where <function find_spec at 0x103b879c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_wire.py:19: AssertionError
+______ test_checkpoint_configuration_explicit_default_off_and_fail_closed ______
+
+    def test_checkpoint_configuration_explicit_default_off_and_fail_closed():
+>       config = module("config")
+                 ^^^^^^^^^^^^^^^^
+
+tests/test_checkpoint_wire.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'config'
+
+    def module(name):
+        path = f"medusa_ai.checkpoints.{name}"
+>       assert importlib.util.find_spec(path) is not None, f"Missing T2 {name} implementation"
+E       AssertionError: Missing T2 config implementation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x103b879c0>('medusa_ai.checkpoints.config')
+E        +    where <function find_spec at 0x103b879c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoint_wire.py:19: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_checkpoint_wire.py::test_seal_binds_intent_lease_trace_and_scope
+FAILED tests/test_checkpoint_wire.py::test_outer_seal_prevents_budget_reset_and_authority_replay[intent-changed0]
+FAILED tests/test_checkpoint_wire.py::test_outer_seal_prevents_budget_reset_and_authority_replay[leaseId-other]
+FAILED tests/test_checkpoint_wire.py::test_outer_seal_prevents_budget_reset_and_authority_replay[traceId-other]
+FAILED tests/test_checkpoint_wire.py::test_outer_seal_prevents_budget_reset_and_authority_replay[policyGeneration-pysnap_ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff]
+FAILED tests/test_checkpoint_wire.py::test_delete_permission_is_separate_and_cannot_execute
+FAILED tests/test_checkpoint_wire.py::test_native_projection_roundtrip_has_no_runnable_config
+FAILED tests/test_checkpoint_wire.py::test_native_projection_rejects_raw_state_and_control_payload[request-value0]
+FAILED tests/test_checkpoint_wire.py::test_native_projection_rejects_raw_state_and_control_payload[answer-private]
+FAILED tests/test_checkpoint_wire.py::test_native_projection_rejects_raw_state_and_control_payload[branch:to:support-value2]
+FAILED tests/test_checkpoint_wire.py::test_native_projection_rejects_raw_state_and_control_payload[branch-unknown]
+FAILED tests/test_checkpoint_wire.py::test_native_projection_rejects_raw_state_and_control_payload[__start__-value4]
+FAILED tests/test_checkpoint_wire.py::test_native_metadata_and_versions_are_closed
+FAILED tests/test_checkpoint_wire.py::test_runtime_fingerprint_tracks_source_and_runtime_versions
+FAILED tests/test_checkpoint_wire.py::test_checkpoint_configuration_explicit_default_off_and_fail_closed
+15 failed in 0.32s

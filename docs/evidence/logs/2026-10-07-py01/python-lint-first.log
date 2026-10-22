@@ -1,0 +1,323 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> src/medusa_ai/agents/advisor.py:1:1
+  |
+1 | / import json
+2 | |
+3 | | from ..contracts import AdvisorEvidence, AssistantAnswer, ChatRequest, CoordinatorPlan, PolicyPassage, ProductEvidence
+4 | | from ..errors import AiError
+5 | | from ..grounding import parse, prepare_advisor, render_advisor
+6 | | from ..ports import ModelRequest
+7 | | from ..prompts import PROMPTS, PROMPT_VERSIONS
+8 | | from ..runtime import RunContext, call_model, require_final
+  | |___________________________________________________________^
+help: Organize imports
+   |
+2  |
+   - from ..contracts import AdvisorEvidence, AssistantAnswer, ChatRequest, CoordinatorPlan, PolicyPassage, ProductEvidence
+3  + from ..contracts import (
+4  +     AdvisorEvidence,
+5  +     AssistantAnswer,
+6  +     ChatRequest,
+7  +     CoordinatorPlan,
+8  +     PolicyPassage,
+9  +     ProductEvidence,
+10 + )
+11 | from ..errors import AiError
+12 | from ..grounding import parse, prepare_advisor, render_advisor
+13 | from ..ports import ModelRequest
+   - from ..prompts import PROMPTS, PROMPT_VERSIONS
+14 + from ..prompts import PROMPT_VERSIONS, PROMPTS
+15 | from ..runtime import RunContext, call_model, require_final
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> src/medusa_ai/agents/coordinator.py:1:1
+  |
+1 | / import json
+2 | |
+3 | | from ..contracts import ChatRequest, CoordinatorOutput, CoordinatorPlan, ProductQuery
+4 | | from ..errors import AiError
+5 | | from ..grounding import parse
+6 | | from ..ports import ModelRequest
+7 | | from ..prompts import PROMPTS, PROMPT_VERSIONS
+8 | | from ..runtime import RunContext, call_model, require_final
+  | |___________________________________________________________^
+help: Organize imports
+  |
+6 | from ..ports import ModelRequest
+  - from ..prompts import PROMPTS, PROMPT_VERSIONS
+7 + from ..prompts import PROMPT_VERSIONS, PROMPTS
+8 | from ..runtime import RunContext, call_model, require_final
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/medusa_ai/agents/product.py:1:1
+   |
+ 1 | / import json
+ 2 | | import time
+ 3 | | from typing import Any
+ 4 | |
+ 5 | | from pydantic import TypeAdapter, ValidationError
+ 6 | |
+ 7 | | from ..contracts import CatalogGet, ChatRequest, CommerceQuote, CoordinatorPlan, ProductEvidence, ProductFact, ProductQuery, Variant…
+ 8 | | from ..errors import AiError
+ 9 | | from ..grounding import parse, prepare_advisor
+10 | | from ..ports import ModelRequest
+11 | | from ..prompts import PROMPTS, PROMPT_VERSIONS
+12 | | from ..runtime import RunContext, call_model, parse_json
+   | |________________________________________________________^
+13 |
+14 |   TOOLS = [{"name": name, "description": description, "parameters": model.model_json_schema(by_alias=True)} for name, description, mod…
+   |
+help: Organize imports
+   |
+6  |
+   - from ..contracts import CatalogGet, ChatRequest, CommerceQuote, CoordinatorPlan, ProductEvidence, ProductFact, ProductQuery, VariantQuote
+7  + from ..contracts import (
+8  +     CatalogGet,
+9  +     ChatRequest,
+10 +     CommerceQuote,
+11 +     CoordinatorPlan,
+12 +     ProductEvidence,
+13 +     ProductFact,
+14 +     ProductQuery,
+15 +     VariantQuote,
+16 + )
+17 | from ..errors import AiError
+18 | from ..grounding import parse, prepare_advisor
+19 | from ..ports import ModelRequest
+   - from ..prompts import PROMPTS, PROMPT_VERSIONS
+20 + from ..prompts import PROMPT_VERSIONS, PROMPTS
+21 | from ..runtime import RunContext, call_model, parse_json
+   |
+
+F401 [*] `pydantic.ValidationError` imported but unused
+ --> src/medusa_ai/agents/product.py:5:35
+  |
+3 | from typing import Any
+4 |
+5 | from pydantic import TypeAdapter, ValidationError
+  |                                   ^^^^^^^^^^^^^^^
+6 |
+7 | from ..contracts import CatalogGet, ChatRequest, CommerceQuote, CoordinatorPlan, ProductEvidence, ProductFact, ProductQuery, VariantQuo…
+  |
+help: Remove unused import: `pydantic.ValidationError`
+  |
+4 |
+  - from pydantic import TypeAdapter, ValidationError
+5 + from pydantic import TypeAdapter
+6 |
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/medusa_ai/agents/support.py:1:1
+   |
+ 1 | / import json
+ 2 | | import time
+ 3 | |
+ 4 | | from ..contracts import AssistantAnswer, ChatRequest, KnowledgeRetrieve, PolicyPassage, SupportEvidence
+ 5 | | from ..errors import AiError
+ 6 | | from ..grounding import assert_passages, parse, render_support
+ 7 | | from ..ports import ModelRequest
+ 8 | | from ..prompts import PROMPTS, PROMPT_VERSIONS
+ 9 | | from ..runtime import RunContext, call_model, parse_json, require_final
+   | |_______________________________________________________________________^
+10 |
+11 |   TOOL = {"name": "knowledge_retrieve", "description": "Retrieve policy sources; scope fixed by server.", "parameters": KnowledgeRetri…
+   |
+help: Organize imports
+   |
+3  |
+   - from ..contracts import AssistantAnswer, ChatRequest, KnowledgeRetrieve, PolicyPassage, SupportEvidence
+4  + from ..contracts import (
+5  +     AssistantAnswer,
+6  +     ChatRequest,
+7  +     KnowledgeRetrieve,
+8  +     PolicyPassage,
+9  +     SupportEvidence,
+10 + )
+11 | from ..errors import AiError
+12 | from ..grounding import assert_passages, parse, render_support
+13 | from ..ports import ModelRequest
+   - from ..prompts import PROMPTS, PROMPT_VERSIONS
+14 + from ..prompts import PROMPT_VERSIONS, PROMPTS
+15 | from ..runtime import RunContext, call_model, parse_json, require_final
+   |
+
+UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+  --> src/medusa_ai/api.py:43:67
+   |
+41 |             return failure("configuration", 503)
+42 |         authorization = request.headers.get("authorization", "")
+43 |         if not hmac.compare_digest(authorization.encode("utf-8"), f"Bearer {service_token}".encode("utf-8")):
+   |                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+44 |             return failure("auth", 401)
+45 |         if runtime_factory is None:
+   |
+help: Remove unnecessary `encoding` argument
+   |
+42 |         authorization = request.headers.get("authorization", "")
+   -         if not hmac.compare_digest(authorization.encode("utf-8"), f"Bearer {service_token}".encode("utf-8")):
+43 +         if not hmac.compare_digest(authorization.encode("utf-8"), f"Bearer {service_token}".encode()):
+44 |             return failure("auth", 401)
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/medusa_ai/graph.py:1:1
+   |
+ 1 | / import asyncio
+ 2 | | from typing import Any, TypedDict
+ 3 | |
+ 4 | | from langgraph.graph import END, START, StateGraph
+ 5 | | from langgraph.graph.state import CompiledStateGraph
+ 6 | | from langgraph.runtime import Runtime
+ 7 | |
+ 8 | | from .agents.advisor import advise
+ 9 | | from .agents.coordinator import coordinate
+10 | | from .agents.product import product_task
+11 | | from .agents.support import answer_policy, retrieve_policy
+12 | | from .contracts import AssistantAnswer, ChatRequest, ChatResult, CoordinatorPlan, PolicyPassage, ProductEvidence
+13 | | from .errors import AiError
+14 | | from .grounding import parse
+15 | | from .prompts import PROMPT_VERSIONS
+16 | | from .runtime import RunContext
+   | |_______________________________^
+help: Organize imports
+   |
+11 | from .agents.support import answer_policy, retrieve_policy
+   - from .contracts import AssistantAnswer, ChatRequest, ChatResult, CoordinatorPlan, PolicyPassage, ProductEvidence
+12 + from .contracts import (
+13 +     AssistantAnswer,
+14 +     ChatRequest,
+15 +     ChatResult,
+16 +     CoordinatorPlan,
+17 +     PolicyPassage,
+18 +     ProductEvidence,
+19 + )
+20 | from .errors import AiError
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/medusa_ai/grounding.py:1:1
+   |
+ 1 | / import unicodedata
+ 2 | | from dataclasses import dataclass
+ 3 | | from typing import Any
+ 4 | |
+ 5 | | from pydantic import BaseModel, TypeAdapter, ValidationError
+ 6 | |
+ 7 | | from .contracts import (
+ 8 | |     AdvisorEvidence, AssistantAnswer, Budget, PolicyPassage, ProductEvidence, ProductFact,
+ 9 | |     ProductQuery, SalesContext, SupportEvidence, VariantQuote,
+10 | | )
+11 | | from .errors import AiError, ErrorCode
+12 | | from .money import within_budget
+   | |________________________________^
+help: Organize imports
+   |
+7  | from .contracts import (
+   -     AdvisorEvidence, AssistantAnswer, Budget, PolicyPassage, ProductEvidence, ProductFact,
+   -     ProductQuery, SalesContext, SupportEvidence, VariantQuote,
+8  +     AdvisorEvidence,
+9  +     AssistantAnswer,
+10 +     Budget,
+11 +     PolicyPassage,
+12 +     ProductEvidence,
+13 +     ProductFact,
+14 +     ProductQuery,
+15 +     SalesContext,
+16 +     SupportEvidence,
+17 +     VariantQuote,
+18 | )
+   |
+
+F401 [*] `.contracts.Budget` imported but unused
+  --> src/medusa_ai/grounding.py:8:39
+   |
+ 7 | from .contracts import (
+ 8 |     AdvisorEvidence, AssistantAnswer, Budget, PolicyPassage, ProductEvidence, ProductFact,
+   |                                       ^^^^^^
+ 9 |     ProductQuery, SalesContext, SupportEvidence, VariantQuote,
+10 | )
+   |
+help: Remove unused import: `.contracts.Budget`
+  |
+7 | from .contracts import (
+  -     AdvisorEvidence, AssistantAnswer, Budget, PolicyPassage, ProductEvidence, ProductFact,
+8 +     AdvisorEvidence, AssistantAnswer, PolicyPassage, ProductEvidence, ProductFact,
+9 |     ProductQuery, SalesContext, SupportEvidence, VariantQuote,
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> tests/test_api.py:1:1
+  |
+1 | / import json
+2 | |
+3 | | import pytest
+4 | | from fastapi.testclient import TestClient
+5 | |
+6 | | from test_graph import make_runtime, request_data
+  | |_________________________________________________^
+7 |
+8 |   TOKEN = "local-unit-test-service-token-32-chars"
+  |
+help: Organize imports
+  |
+4 | from fastapi.testclient import TestClient
+  -
+5 | from test_graph import make_runtime, request_data
+  |
+
+F401 [*] `json` imported but unused
+ --> tests/test_api.py:1:8
+  |
+1 | import json
+  |        ^^^^
+2 |
+3 | import pytest
+  |
+help: Remove unused import: `json`
+  |
+  - import json
+1 |
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> tests/test_graph.py:1:1
+  |
+1 | / import asyncio
+2 | | import copy
+3 | | import json
+4 | |
+5 | | import pytest
+6 | |
+7 | | from test_grounding import base_case
+  | |____________________________________^
+help: Organize imports
+  |
+5 | import pytest
+  -
+6 | from test_grounding import base_case
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_graph.py:35:5
+   |
+34 |   def make_runtime(branch="product", steps=None, facts=None, quotes=None, passages=None, **kwargs):
+35 | /     from medusa_ai.testing import DemoTools, ScriptedProvider, demo_steps
+36 | |     from medusa_ai.runtime import RunContext
+   | |____________________________________________^
+37 |
+38 |       ev, _, _, _ = base_case()
+   |
+help: Organize imports
+   |
+34 | def make_runtime(branch="product", steps=None, facts=None, quotes=None, passages=None, **kwargs):
+35 +     from medusa_ai.runtime import RunContext
+36 |     from medusa_ai.testing import DemoTools, ScriptedProvider, demo_steps
+   -     from medusa_ai.runtime import RunContext
+37 |
+   |
+
+Found 13 errors.
+[*] 13 fixable with the `--fix` option.

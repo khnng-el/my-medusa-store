@@ -1,0 +1,139 @@
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+______ test_handoff_rejects_foreign_correlation_and_edge[traceId-foreign] ______
+
+field = 'traceId', value = 'foreign'
+
+    @pytest.mark.parametrize("field,value", [("traceId", "foreign"), ("parentTaskId", "foreign"),
+        ("budgetRef", "foreign"), ("semanticVersion", "wrong"), ("sender", "advisor"), ("status", "empty")])
+    def test_handoff_rejects_foreign_correlation_and_edge(field, value):
+>       from medusa_ai.handoff import receive_handoff
+E       ModuleNotFoundError: No module named 'medusa_ai.handoff'
+
+tests/test_handoff.py:24: ModuleNotFoundError
+___ test_handoff_rejects_foreign_correlation_and_edge[parentTaskId-foreign] ____
+
+field = 'parentTaskId', value = 'foreign'
+
+    @pytest.mark.parametrize("field,value", [("traceId", "foreign"), ("parentTaskId", "foreign"),
+        ("budgetRef", "foreign"), ("semanticVersion", "wrong"), ("sender", "advisor"), ("status", "empty")])
+    def test_handoff_rejects_foreign_correlation_and_edge(field, value):
+>       from medusa_ai.handoff import receive_handoff
+E       ModuleNotFoundError: No module named 'medusa_ai.handoff'
+
+tests/test_handoff.py:24: ModuleNotFoundError
+_____ test_handoff_rejects_foreign_correlation_and_edge[budgetRef-foreign] _____
+
+field = 'budgetRef', value = 'foreign'
+
+    @pytest.mark.parametrize("field,value", [("traceId", "foreign"), ("parentTaskId", "foreign"),
+        ("budgetRef", "foreign"), ("semanticVersion", "wrong"), ("sender", "advisor"), ("status", "empty")])
+    def test_handoff_rejects_foreign_correlation_and_edge(field, value):
+>       from medusa_ai.handoff import receive_handoff
+E       ModuleNotFoundError: No module named 'medusa_ai.handoff'
+
+tests/test_handoff.py:24: ModuleNotFoundError
+___ test_handoff_rejects_foreign_correlation_and_edge[semanticVersion-wrong] ___
+
+field = 'semanticVersion', value = 'wrong'
+
+    @pytest.mark.parametrize("field,value", [("traceId", "foreign"), ("parentTaskId", "foreign"),
+        ("budgetRef", "foreign"), ("semanticVersion", "wrong"), ("sender", "advisor"), ("status", "empty")])
+    def test_handoff_rejects_foreign_correlation_and_edge(field, value):
+>       from medusa_ai.handoff import receive_handoff
+E       ModuleNotFoundError: No module named 'medusa_ai.handoff'
+
+tests/test_handoff.py:24: ModuleNotFoundError
+______ test_handoff_rejects_foreign_correlation_and_edge[sender-advisor] _______
+
+field = 'sender', value = 'advisor'
+
+    @pytest.mark.parametrize("field,value", [("traceId", "foreign"), ("parentTaskId", "foreign"),
+        ("budgetRef", "foreign"), ("semanticVersion", "wrong"), ("sender", "advisor"), ("status", "empty")])
+    def test_handoff_rejects_foreign_correlation_and_edge(field, value):
+>       from medusa_ai.handoff import receive_handoff
+E       ModuleNotFoundError: No module named 'medusa_ai.handoff'
+
+tests/test_handoff.py:24: ModuleNotFoundError
+_______ test_handoff_rejects_foreign_correlation_and_edge[status-empty] ________
+
+field = 'status', value = 'empty'
+
+    @pytest.mark.parametrize("field,value", [("traceId", "foreign"), ("parentTaskId", "foreign"),
+        ("budgetRef", "foreign"), ("semanticVersion", "wrong"), ("sender", "advisor"), ("status", "empty")])
+    def test_handoff_rejects_foreign_correlation_and_edge(field, value):
+>       from medusa_ai.handoff import receive_handoff
+E       ModuleNotFoundError: No module named 'medusa_ai.handoff'
+
+tests/test_handoff.py:24: ModuleNotFoundError
+_________________ test_handoff_rejects_sales_or_plan_mutation __________________
+
+    def test_handoff_rejects_sales_or_plan_mutation():
+>       from medusa_ai.handoff import receive_handoff
+E       ModuleNotFoundError: No module named 'medusa_ai.handoff'
+
+tests/test_handoff.py:33: ModuleNotFoundError
+________ test_graph_handoff_parent_is_correlated_and_versions_explicit _________
+
+    def test_graph_handoff_parent_is_correlated_and_versions_explicit():
+        from medusa_ai.graph import run_chat
+        async def execute():
+            context = make_runtime("product")
+            await run_chat(request_data(), context)
+            events = [e for e in context.trace if e["stage"] == "handoff"]
+            assert events[0]["parentTaskId"] is None
+            assert events[1]["parentTaskId"] == events[0]["taskId"]
+            assert events[1]["taskId"] != events[0]["taskId"]
+            assert events[1]["handoffVersion"] == "ai-handoff-v1"
+            assert events[1]["semanticVersion"] == "commerce-semantics-v2"
+        import asyncio
+>       asyncio.run(execute())
+
+tests/test_handoff.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/private/tmp/medusa-ai-python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/private/tmp/medusa-ai-python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/private/tmp/medusa-ai-python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def execute():
+        context = make_runtime("product")
+        await run_chat(request_data(), context)
+        events = [e for e in context.trace if e["stage"] == "handoff"]
+        assert events[0]["parentTaskId"] is None
+>       assert events[1]["parentTaskId"] == events[0]["taskId"]
+E       AssertionError: assert None == '2c6c4820-74fb-4846-aef2-d2f48d82a595'
+
+tests/test_handoff.py:55: AssertionError
+________ test_handoff_quote_must_have_parent_fact_and_matching_quantity ________
+
+    def test_handoff_quote_must_have_parent_fact_and_matching_quantity():
+>       from medusa_ai.handoff import create_handoff
+E       ModuleNotFoundError: No module named 'medusa_ai.handoff'
+
+tests/test_handoff.py:64: ModuleNotFoundError
+________ test_handoff_rejects_conflicting_versions_and_duplicate_facts _________
+
+    def test_handoff_rejects_conflicting_versions_and_duplicate_facts():
+>       from medusa_ai.handoff import create_handoff
+E       ModuleNotFoundError: No module named 'medusa_ai.handoff'
+
+tests/test_handoff.py:75: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_handoff.py::test_handoff_rejects_foreign_correlation_and_edge[traceId-foreign]
+FAILED tests/test_handoff.py::test_handoff_rejects_foreign_correlation_and_edge[parentTaskId-foreign]
+FAILED tests/test_handoff.py::test_handoff_rejects_foreign_correlation_and_edge[budgetRef-foreign]
+FAILED tests/test_handoff.py::test_handoff_rejects_foreign_correlation_and_edge[semanticVersion-wrong]
+FAILED tests/test_handoff.py::test_handoff_rejects_foreign_correlation_and_edge[sender-advisor]
+FAILED tests/test_handoff.py::test_handoff_rejects_foreign_correlation_and_edge[status-empty]
+FAILED tests/test_handoff.py::test_handoff_rejects_sales_or_plan_mutation - M...
+FAILED tests/test_handoff.py::test_graph_handoff_parent_is_correlated_and_versions_explicit
+FAILED tests/test_handoff.py::test_handoff_quote_must_have_parent_fact_and_matching_quantity
+FAILED tests/test_handoff.py::test_handoff_rejects_conflicting_versions_and_duplicate_facts
+10 failed in 0.23s

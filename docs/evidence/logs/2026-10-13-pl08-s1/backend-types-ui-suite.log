@@ -1,0 +1,3 @@
+integration-tests/ai-pipeline/storefront-ui.spec.ts(129,47): error TS2322: Type 'string' is not assignable to type 'string[]'.
+integration-tests/ai-pipeline/storefront-ui.spec.ts(131,49): error TS2551: Property 'updatePrices' does not exist on type 'IPricingModuleService'. Did you mean 'updatePriceSets'?
+integration-tests/ai-pipeline/storefront-ui.spec.ts(135,59): error TS2551: Property 'updatePrices' does not exist on type 'IPricingModuleService'. Did you mean 'updatePriceSets'?

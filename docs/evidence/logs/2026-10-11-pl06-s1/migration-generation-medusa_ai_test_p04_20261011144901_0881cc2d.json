@@ -1,0 +1,36 @@
+{
+  "database": "medusa_ai_test_p04_20261011144901_0881cc2d",
+  "temporaryProject": "/private/tmp/medusa-pl06-s1-1as9qkvh",
+  "dotenv": "SDK config disabled by preload; temp config has no loadEnv",
+  "before": {
+    ".snapshot-medusa_ai_test_p03_20261006070707_1acd3b1b.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+    ".snapshot-medusa_ai_test_p03_20261006070616_b6ae97c2.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+    ".snapshot-medusa_ai_test_p03_20261006065442_9b9e7a32.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+    ".snapshot-medusa_ai_test_p03_20261006084624_4899891f.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+    ".snapshot-medusa_ai_test_p03_20261006070749_011fe90f.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+    ".snapshot-medusa_ai_test_p03_20261006070525_8fc3f914.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+    ".snapshot-medusa_ai_test_p03_20261006065341_87d6b007.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+    ".snapshot-medusa_ai_test_p03_20261007101031_841e377e.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+    "Migration20261009132538.ts": "85dbe248642edb14ef328f6d354cce72546fa72e842bfc2f8b140eafb358292f",
+    ".snapshot-ai-conversation.json": "9eba28900a660387e0b833b09b0a84360390cf0dcf6787ddb984ec9ea1fed88b",
+    "Migration20261006065239.ts": "daf9c3cd97864d334a41347cddb5e319c30f3baae1696fdb35067ee738ebcd87",
+    ".snapshot-medusa_ai_test_p03_20261006070311_4a884c24.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f"
+  },
+  "newMigrations": [],
+  "command": [
+    "rtk",
+    "proxy",
+    "corepack",
+    "pnpm",
+    "--dir",
+    "/private/tmp/medusa-pl06-s1-1as9qkvh",
+    "exec",
+    "medusa",
+    "db:generate",
+    "ai_conversation"
+  ],
+  "exitCode": 0,
+  "generatedSqlArtifact": "Migration20261011144903-generated.txt",
+  "remainingTestDatabases": "0",
+  "temporaryProjectRemoved": true
+}

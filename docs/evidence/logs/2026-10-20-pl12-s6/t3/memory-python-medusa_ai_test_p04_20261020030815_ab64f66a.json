@@ -1,0 +1,620 @@
+{
+  "level": "Medusa-PGtest-real-HTTP-customer-auth-Uvicorn-provider-HTTP-double",
+  "dbName": "medusa_ai_test_p04_20261020030815_ab64f66a",
+  "processStopped": true,
+  "cases": [
+    {
+      "caseId": "mem-dev-001",
+      "family": "mem-opt-in",
+      "asks": [
+        {
+          "expected": {
+            "colors": [
+              "white"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "white"
+            ]
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-002",
+      "family": "mem-opt-in",
+      "asks": [
+        {
+          "expected": {
+            "sizes": [
+              "M"
+            ],
+            "categories": [
+              "t-shirt"
+            ]
+          },
+          "visible": {
+            "sizes": [
+              "M"
+            ],
+            "categories": [
+              "t-shirt"
+            ]
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-003",
+      "family": "mem-opt-in",
+      "asks": [
+        {
+          "expected": {
+            "budget": {
+              "amount": "30.00",
+              "currency": "USD"
+            }
+          },
+          "visible": {
+            "budget": {
+              "amount": "30.00",
+              "currency": "USD"
+            }
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-004",
+      "family": "mem-default-off",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-005",
+      "family": "mem-default-off",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        },
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-006",
+      "family": "mem-withdraw",
+      "asks": [
+        {
+          "expected": {
+            "colors": [
+              "white"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "white"
+            ]
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        },
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-007",
+      "family": "mem-withdraw",
+      "asks": [
+        {
+          "expected": {
+            "sizes": [
+              "L"
+            ]
+          },
+          "visible": {
+            "sizes": [
+              "L"
+            ]
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        },
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        },
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-008",
+      "family": "mem-delete",
+      "asks": [
+        {
+          "expected": {
+            "colors": [
+              "white"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "white"
+            ]
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        },
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-009",
+      "family": "mem-delete",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-010",
+      "family": "mem-expiry",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-011",
+      "family": "mem-expiry",
+      "asks": [
+        {
+          "expected": {
+            "sizes": [
+              "M"
+            ]
+          },
+          "visible": {
+            "sizes": [
+              "M"
+            ]
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        },
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-012",
+      "family": "mem-expiry",
+      "asks": [
+        {
+          "expected": {
+            "sizes": [
+              "M"
+            ]
+          },
+          "visible": {
+            "sizes": [
+              "M"
+            ]
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        },
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-013",
+      "family": "mem-owner-isolation",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        },
+        {
+          "expected": {
+            "colors": [
+              "white"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "white"
+            ]
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-014",
+      "family": "mem-owner-isolation",
+      "asks": [
+        {
+          "expected": {
+            "colors": [
+              "black"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "black"
+            ]
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        },
+        {
+          "expected": {
+            "colors": [
+              "white"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "white"
+            ]
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-015",
+      "family": "mem-guest",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-016",
+      "family": "mem-guest",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-017",
+      "family": "mem-replace",
+      "asks": [
+        {
+          "expected": {
+            "sizes": [
+              "L"
+            ],
+            "colors": [
+              "black"
+            ]
+          },
+          "visible": {
+            "sizes": [
+              "L"
+            ],
+            "colors": [
+              "black"
+            ]
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-018",
+      "family": "mem-replace",
+      "asks": [
+        {
+          "expected": {
+            "budget": {
+              "amount": "25.00",
+              "currency": "USD"
+            }
+          },
+          "visible": {
+            "budget": {
+              "amount": "25.00",
+              "currency": "USD"
+            }
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-019",
+      "family": "mem-replace",
+      "asks": [
+        {
+          "expected": {
+            "colors": [
+              "red"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "red"
+            ]
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-020",
+      "family": "mem-channel-scope",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        },
+        {
+          "expected": {
+            "colors": [
+              "white"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "white"
+            ]
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-021",
+      "family": "mem-channel-scope",
+      "asks": [
+        {
+          "expected": {
+            "colors": [
+              "white"
+            ]
+          },
+          "visible": {
+            "colors": [
+              "white"
+            ]
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        },
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-022",
+      "family": "mem-re-enable",
+      "asks": [
+        {
+          "expected": null,
+          "visible": null,
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        },
+        {
+          "expected": {
+            "sizes": [
+              "S"
+            ]
+          },
+          "visible": {
+            "sizes": [
+              "S"
+            ]
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    },
+    {
+      "caseId": "mem-dev-023",
+      "family": "mem-re-enable",
+      "asks": [
+        {
+          "expected": {
+            "sizes": [
+              "L"
+            ]
+          },
+          "visible": {
+            "sizes": [
+              "L"
+            ]
+          },
+          "advisorCalls": 1,
+          "nonAdvisorHintPresent": false,
+          "identityExcluded": true,
+          "passed": true,
+          "failures": []
+        }
+      ]
+    }
+  ]
+}

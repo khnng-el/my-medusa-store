@@ -1,0 +1,11 @@
+integration-tests/ai-pipeline/python-memory.spec.ts(161,12): error TS2532: Object is possibly 'undefined'.
+integration-tests/ai-pipeline/python-memory.spec.ts(161,12): error TS2531: Object is possibly 'null'.
+integration-tests/ai-pipeline/python-memory.spec.ts(193,76): error TS18048: 'memory' is possibly 'undefined'.
+integration-tests/ai-pipeline/python-memory.spec.ts(193,76): error TS18047: 'memory.snapshot' is possibly 'null'.
+integration-tests/ai-pipeline/python-memory.spec.ts(194,91): error TS18048: 'memory' is possibly 'undefined'.
+integration-tests/ai-pipeline/python-memory.spec.ts(194,91): error TS18047: 'memory.snapshot' is possibly 'null'.
+integration-tests/ai-pipeline/python-memory.spec.ts(195,50): error TS18048: 'memory' is possibly 'undefined'.
+integration-tests/ai-pipeline/python-memory.spec.ts(195,50): error TS18047: 'memory.snapshot' is possibly 'null'.
+integration-tests/ai-pipeline/python-memory.spec.ts(210,59): error TS18048: 'memory' is possibly 'undefined'.
+integration-tests/ai-pipeline/python-memory.spec.ts(210,59): error TS18047: 'memory.snapshot' is possibly 'null'.
+src/modules/ai-conversation/preference-service.ts(35,103): error TS2353: Object literal may only specify known properties, and 'deleted_at' does not exist in type 'RegExp | ObjectQuery<PreferenceRow> | NonNullable<EntityProps<PreferenceRow> & OperatorMap<PreferenceRow>> | FilterQuery<...>[]'.

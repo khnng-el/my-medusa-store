@@ -1,0 +1,52 @@
+{
+  "mode": "read-only-no-dev-writes",
+  "checkedAtUnix": 1791879891.931645,
+  "database": "medusa_ai_dev_20261005_clean",
+  "roleReadOnly": "ngockhanh:on",
+  "catalogCounts": {
+    "product": 0,
+    "product_variant": 0,
+    "region": 0,
+    "inventory_item": 0,
+    "stock_location": 0,
+    "product_category": 0,
+    "product_collection": 0
+  },
+  "residualSameDayTestDBs": [],
+  "auditedOwnedPythonPids": [
+    9129,
+    83554,
+    86710,
+    90254,
+    91447,
+    91605,
+    91737,
+    91823,
+    92238,
+    92711,
+    92969,
+    93019,
+    93041,
+    93048,
+    93883
+  ],
+  "residualOwnedPythonPids": [],
+  "terminatedOwnedPullPids": [
+    62033,
+    62054,
+    62112
+  ],
+  "residualExactPullPids": [],
+  "residualTelemetryServerSignatures": [],
+  "failedCheckOwnedFixtureRemoved": true,
+  "generatedCredentialStates": [],
+  "temporaryPackageCopies": [],
+  "docker": {
+    "project": "medusa-pl09-s1-2494e9ae",
+    "status": "pending-daemon-unavailable",
+    "imageCache": "may-remain-no-shared-prune",
+    "failedReadOnlyOperation": "daemon-timeout"
+  },
+  "composeUp": "not-reached-during-pull",
+  "hostFreeBytes": 2780381184
+}

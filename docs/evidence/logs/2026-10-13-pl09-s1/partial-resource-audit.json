@@ -1,0 +1,27 @@
+{
+  "mode": "read-only-no-dev-writes",
+  "catalogCounts": {
+    "product": 0,
+    "product_variant": 0,
+    "region": 0,
+    "inventory_item": 0,
+    "stock_location": 0,
+    "product_category": 0,
+    "product_collection": 0
+  },
+  "residualSameDayTestDBs": [],
+  "ownedLangfuseProject": "medusa-pl09-s1-2494e9ae",
+  "terminatedOwnedPullPids": [
+    62033,
+    62054,
+    62112
+  ],
+  "residualExactPullPids": [],
+  "unrelatedReusedPids": [],
+  "generatedCredentialStateRemoved": true,
+  "temporaryPackageCopies": [],
+  "dockerFinalAudit": "pending-daemon-unavailable",
+  "downloadedImageCache": "may-remain-no-shared-prune",
+  "composeUp": "not-reached-during-pull",
+  "hostFreeBytes": 1729839104
+}

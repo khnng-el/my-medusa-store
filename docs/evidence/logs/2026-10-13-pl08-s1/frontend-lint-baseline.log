@@ -1,0 +1,16 @@
+
+Oops! Something went wrong! :(
+
+ESLint: 9.39.5
+
+Error: You are using an outdated version of the 'jiti' library. Please update to the latest version of 'jiti' to ensure compatibility and access to the latest features.
+    at loadTypeScriptConfigFileWithJiti (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/eslint@9.39.5_jiti@1.21.7/node_modules/eslint/lib/config/config-loader.js:152:9)
+    at async loadConfigFile (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/eslint@9.39.5_jiti@1.21.7/node_modules/eslint/lib/config/config-loader.js:266:11)
+    at async ConfigLoader.calculateConfigArray (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/eslint@9.39.5_jiti@1.21.7/node_modules/eslint/lib/config/config-loader.js:589:23)
+    at async #calculateConfigArray (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/eslint@9.39.5_jiti@1.21.7/node_modules/eslint/lib/config/config-loader.js:743:23)
+    at async directoryFilter (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/eslint@9.39.5_jiti@1.21.7/node_modules/eslint/lib/eslint/eslint-helpers.js:309:5)
+    at async NodeHfs.<anonymous> (file:///Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@humanfs+core@0.19.2/node_modules/@humanfs/core/src/hfs.js:586:29)
+    at async NodeHfs.walk (file:///Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@humanfs+core@0.19.2/node_modules/@humanfs/core/src/hfs.js:614:3)
+    at async globSearch (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/eslint@9.39.5_jiti@1.21.7/node_modules/eslint/lib/eslint/eslint-helpers.js:364:20)
+    at async Promise.allSettled (index 0)
+    at async globMultiSearch (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/eslint@9.39.5_jiti@1.21.7/node_modules/eslint/lib/eslint/eslint-helpers.js:455:18)

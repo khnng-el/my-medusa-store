@@ -1,0 +1,35 @@
+[rtk] /!\ No hook installed — run `rtk init -g` for automatic token savings
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/turn-reservation.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/turn-reservation.unit.spec.ts
+  ● durable turn boundaries › caps a reissued lease to the original deadline and session expiry
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "expiresAt": 1500,
+    +   "expiresAt": 21000,
+        "issuedAt": 1000,
+      }
+
+      34 |     const registry = new LeaseRegistry(() => 1000)
+      35 |     const authority = registry.issue(session, { capability: "test" }, "trace1", null, undefined, undefined, 1500)
+    > 36 |     expect(authority).toMatchObject({ issuedAt: 1000, expiresAt: 1500 })
+         |                       ^
+      37 |     registry.revoke(authority.leaseId)
+      38 |     expect(registry.issue({ ...session, expiresAt: new Date(1200) }, { capability: "test" }, "trace2",
+      39 |       null, undefined, undefined, 1500).expiresAt).toBe(1200)
+
+      at Object.toMatchObject (src/lib/ai/__tests__/turn-reservation.unit.spec.ts:36:23)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 2 passed, 3 total
+Snapshots:   0 total
+Time:        0.697 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

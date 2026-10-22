@@ -1,0 +1,21 @@
+{
+  "label": "backend-lint-final",
+  "command": [
+    "rtk",
+    "proxy",
+    "env",
+    "NODE_ENV=test",
+    "TEST_TYPE=unit",
+    "AI_TEST_NO_DOTENV=1",
+    "DB_TEMP_NAME=medusa_ai_test_p04_20261014000000_00000000",
+    "NODE_OPTIONS=--require=./integration-tests/ai-test-no-dotenv.cjs",
+    "XDG_CONFIG_HOME=/private/tmp/medusa-pl09-s1-config",
+    "MEDUSA_DISABLE_TELEMETRY=true",
+    "corepack",
+    "pnpm",
+    "run",
+    "lint"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 2.113621416996466
+}

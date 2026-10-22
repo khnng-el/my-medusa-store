@@ -1,0 +1,50 @@
+PASS src/lib/ai/__tests__/knowledge-cli.unit.spec.ts
+PASS src/lib/ai/__tests__/orchestrator-b2.unit.spec.ts
+PASS src/lib/ai/__tests__/orchestrator.unit.spec.ts
+PASS src/lib/ai/__tests__/public-security.unit.spec.ts
+PASS src/lib/ai/__tests__/provider.unit.spec.ts
+PASS src/lib/ai/__tests__/medusa-mapping.unit.spec.ts
+PASS src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+PASS src/lib/ai/__tests__/product-agent.unit.spec.ts
+PASS src/lib/ai/__tests__/shared-admission.unit.spec.ts
+PASS src/lib/ai/__tests__/budget.unit.spec.ts
+PASS src/lib/ai/__tests__/support-acceptance.unit.spec.ts
+PASS src/lib/ai/__tests__/public-turn.unit.spec.ts
+PASS src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts
+PASS src/lib/ai/__tests__/python-vector.unit.spec.ts
+PASS src/lib/ai/__tests__/commerce-semantics.unit.spec.ts
+PASS src/lib/ai/__tests__/advisor-acceptance.unit.spec.ts
+PASS src/lib/ai/__tests__/support.unit.spec.ts
+PASS src/lib/ai/__tests__/baseline.unit.spec.ts
+PASS src/lib/ai/__tests__/pipeline-contracts.unit.spec.ts
+PASS src/lib/ai/__tests__/retrieval-startup.unit.spec.ts
+PASS src/lib/ai/__tests__/evaluation.unit.spec.ts
+PASS src/lib/ai/__tests__/staging-guard.unit.spec.ts
+PASS src/lib/ai/__tests__/e5-local.unit.spec.ts
+PASS src/lib/ai/__tests__/routing.unit.spec.ts
+PASS src/lib/ai/__tests__/evaluation-review.unit.spec.ts
+PASS src/lib/ai/__tests__/evaluation-runner.unit.spec.ts
+PASS src/lib/ai/__tests__/fixture-adapters.unit.spec.ts
+PASS src/lib/ai/__tests__/python-client.unit.spec.ts
+PASS src/lib/ai/__tests__/medusa-reader.unit.spec.ts
+PASS src/lib/ai/__tests__/advisor.unit.spec.ts
+PASS src/lib/ai/__tests__/retrieval.unit.spec.ts
+PASS src/lib/ai/__tests__/turn-reservation.unit.spec.ts
+PASS src/lib/ai/__tests__/knowledge-lifecycle.unit.spec.ts
+PASS src/lib/ai/__tests__/python-policy.unit.spec.ts
+PASS src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts
+PASS src/lib/ai/__tests__/shopping-memory.unit.spec.ts
+PASS src/lib/ai/__tests__/python-bridge.unit.spec.ts
+PASS src/lib/ai/__tests__/python-checkpoint.unit.spec.ts
+PASS src/lib/ai/__tests__/evaluation-protocol.unit.spec.ts
+PASS src/lib/ai/__tests__/readiness.unit.spec.ts
+PASS src/lib/ai/__tests__/contracts.unit.spec.ts
+PASS src/lib/ai/__tests__/observability.unit.spec.ts
+PASS src/lib/ai/__tests__/knowledge-runner.unit.spec.ts
+PASS src/lib/ai/__tests__/presentation.unit.spec.ts
+
+Test Suites: 44 passed, 44 total
+Tests:       521 passed, 521 total
+Snapshots:   0 total
+Time:        16.809 s, estimated 17 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

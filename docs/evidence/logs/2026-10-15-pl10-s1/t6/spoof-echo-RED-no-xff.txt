@@ -1,0 +1,16 @@
+## spoof
+{
+    "peer": "172.22.0.3",
+    "headers": {
+        "host": "localhost:18443",
+        "user-agent": "curl/8.7.1",
+        "accept": "*/*",
+        "forwarded": "for=9.9.9.9",
+        "via": "2.0 Caddy",
+        "x-forwarded-host": "localhost:18443",
+        "x-forwarded-proto": "https",
+        "accept-encoding": "gzip"
+    }
+}
+## docker host seen by caddy:
+default via 172.22.0.1 dev eth0 

@@ -1,0 +1,64 @@
+{
+  "baseline": {
+    "status": 200,
+    "code": null,
+    "replayed": false,
+    "products": 1,
+    "requestId": "req_d1792038492"
+  },
+  "ai-service": {
+    "during_outage_turn": {
+      "status": 409,
+      "code": "SESSION_REVISION_CONFLICT"
+    },
+    "seconds_to_working_turn_after_start": 2.3,
+    "state_after": "running restarts=0 health=starting"
+  },
+  "backend": {
+    "during_outage_turn": {
+      "status": 502,
+      "code": null
+    },
+    "seconds_to_working_turn_after_start": null,
+    "last_turn_before_sidecar_restart": {
+      "status": 502,
+      "code": "network",
+      "replayed": null,
+      "products": 0,
+      "requestId": "req_d1792038529"
+    },
+    "seconds_after_sidecar_restart": 2.3,
+    "state_after": "running restarts=0 health=healthy"
+  },
+  "redis": {
+    "during_outage_turn": {
+      "status": 503,
+      "code": "configuration"
+    },
+    "seconds_to_working_turn_after_start": 0.5,
+    "state_after": "running restarts=0 health=starting"
+  },
+  "qdrant": {
+    "during_outage_turn": {
+      "status": 409,
+      "code": "SESSION_REVISION_CONFLICT"
+    },
+    "seconds_to_working_turn_after_start": 0.2,
+    "state_after": "running restarts=0 health=starting"
+  },
+  "postgres": {
+    "during_outage_turn": {
+      "status": "error:TimeoutError",
+      "code": null
+    },
+    "seconds_to_working_turn_after_start": 4.5,
+    "state_after": "running restarts=0 health=starting"
+  },
+  "old_session_still_usable_after_all_restarts": {
+    "status": 409,
+    "code": "SESSION_REVISION_CONFLICT",
+    "replayed": null,
+    "products": 0,
+    "requestId": "req_after_restarts_old_session"
+  }
+}

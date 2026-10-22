@@ -1,0 +1,12 @@
+# Overlay for staging/demo runs that must not call a live provider. Replies are scripted (see the harness header).
+# docker compose -p "$PL10_PROJECT" --env-file <state>/staging.env -f compose.yaml -f compose.scripted.yaml up -d
+services:
+  ai-service:
+    command: ["sh", "/staging/sidecar.sh", "uvicorn", "scripted_provider_app:app", "--host", "127.0.0.1", "--port", "9100", "--workers", "1"]
+    environment:
+      PYTHONPATH: /staging
+    volumes:
+      - ./scripted_provider_app.py:/staging/scripted_provider_app.py:ro
+  gateway:
+    environment:
+      PL10_PROVIDER_MODE: scripted

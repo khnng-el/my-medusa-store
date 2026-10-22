@@ -1,0 +1,18 @@
+{
+  "label": "langfuse-stop-health-failed",
+  "command": [
+    "rtk",
+    "proxy",
+    "uv",
+    "run",
+    "--project",
+    "apps/ai-service",
+    "--frozen",
+    "--offline",
+    "python",
+    "docs/evidence/logs/2026-10-13-pl09-s1/langfuse-20261014-112000/owned_langfuse.py",
+    "stop"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 1.6882519999926444
+}

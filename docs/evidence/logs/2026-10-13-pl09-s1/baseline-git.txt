@@ -1,0 +1,50 @@
+ M .gitignore
+ M apps/backend/.env.template
+ M apps/backend/jest.config.js
+ M apps/backend/medusa-config.ts
+ M apps/backend/package.json
+ M apps/storefront/.env.template
+ M apps/storefront/next.config.js
+ M apps/storefront/package.json
+ M apps/storefront/src/modules/layout/templates/nav/index.tsx
+ M pnpm-lock.yaml
+?? ROADMAP.md
+?? ai-evals/
+?? apps/ai-service/
+?? apps/backend/integration-tests/ai-knowledge-runner.cjs
+?? apps/backend/integration-tests/ai-knowledge-safety.cjs
+?? apps/backend/integration-tests/ai-module-runner.cjs
+?? apps/backend/integration-tests/ai-pipeline-runner.cjs
+?? apps/backend/integration-tests/ai-pipeline-safety.cjs
+?? apps/backend/integration-tests/ai-pipeline/
+?? apps/backend/integration-tests/ai-preference-reload.ts
+?? apps/backend/integration-tests/ai-session-reload.ts
+?? apps/backend/integration-tests/ai-test-no-dotenv.cjs
+?? apps/backend/integration-tests/ai-turn-reload.ts
+?? apps/backend/integration-tests/http/
+?? apps/backend/src/api/internal/
+?? apps/backend/src/api/middlewares.ts
+?? apps/backend/src/api/store/ai/
+?? apps/backend/src/jobs/ai-conversation-cleanup.ts
+?? apps/backend/src/jobs/ai-preference-cleanup.ts
+?? apps/backend/src/lib/
+?? apps/backend/src/modules/ai-conversation/
+?? apps/backend/src/scripts/
+?? apps/backend/src/workflows/ai-memory-authority.ts
+?? apps/backend/src/workflows/ai-preference.ts
+?? apps/backend/src/workflows/ai-presentation.ts
+?? apps/backend/src/workflows/ai-python-authority.ts
+?? apps/backend/src/workflows/ai-python-tools.ts
+?? apps/backend/src/workflows/ai-python-turn.ts
+?? apps/backend/src/workflows/ai-session-delete.ts
+?? apps/backend/src/workflows/ai-session.ts
+?? apps/storefront/e2e/
+?? apps/storefront/playwright.config.ts
+?? apps/storefront/scripts/
+?? apps/storefront/src/app/[countryCode]/(assistant)/
+?? apps/storefront/src/lib/ai-ui/
+?? apps/storefront/src/lib/data/ai-chat.ts
+?? apps/storefront/src/modules/chat/
+?? apps/storefront/tests/
+?? compose.knowledge.yaml
+?? docs/

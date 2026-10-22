@@ -1,0 +1,22 @@
+ts-node cannot be loaded and used, if you are running in production don't forget to set your NODE_ENV to production
+TypeError: The "path" argument must be of type string. Received undefined
+    at Object.isAbsolute (node:path:1323:5)
+    at configLoader (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/tsconfig-paths@3.15.0/node_modules/tsconfig-paths/src/config-loader.ts:52:34)
+    at Object.register (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/tsconfig-paths@3.15.0/node_modules/tsconfig-paths/src/register.ts:53:42)
+    at Object.<anonymous> (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+cli@2.19.0_@types+node@20.19.43/node_modules/@medusajs/cli/cli.js:5:29)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object.<anonymous> (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5) {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+[32minfo[39m:    Linting project...
+
+/Users/ngockhanh/Documents/my-medusa-store/apps/backend/src/workflows/ai-presentation.ts
+  12:37  warning  Step id `ai-read-presentation` should match the enclosing variable name or filename (expected `read-presentation`)  @medusajs/step-id-kebab-case
+
+✖ 1 problem (0 errors, 1 warning)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+[33mwarn[39m:    Lint produced 1 warning(s).

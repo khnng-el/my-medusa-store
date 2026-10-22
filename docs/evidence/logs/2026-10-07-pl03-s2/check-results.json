@@ -1,0 +1,343 @@
+{
+  "phase": "PL-03-S2",
+  "date": "2026-10-07",
+  "checks": [
+    {
+      "log": "baseline-unit.log",
+      "exitCode": 0,
+      "level": "unit/mock",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 275,
+      "failed": 0
+    },
+    {
+      "log": "e5-red.log",
+      "exitCode": 1,
+      "level": "unit RED/missing modules; one empty-row harness timeout",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 0,
+      "failed": 17
+    },
+    {
+      "log": "e5-green.log",
+      "exitCode": 1,
+      "level": "unit/harness empty table row failure",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 16,
+      "failed": 1
+    },
+    {
+      "log": "e5-green-second.log",
+      "exitCode": 0,
+      "level": "unit/mock",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "log": "lifecycle-red.log",
+      "exitCode": 1,
+      "level": "unit RED/missing lock,GC/reconcile/read bound",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 1,
+      "failed": 9
+    },
+    {
+      "log": "lifecycle-green.log",
+      "exitCode": 0,
+      "level": "unit/mock",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 59,
+      "failed": 0
+    },
+    {
+      "log": "cli-red.log",
+      "exitCode": 1,
+      "level": "initial RED with nonspecific exception assertions",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 8,
+      "failed": 3
+    },
+    {
+      "log": "cli-runner-red.log",
+      "exitCode": 1,
+      "level": "CLI/runner RED with specific AiError assertions",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 28,
+      "failed": 13
+    },
+    {
+      "log": "cli-green.log",
+      "exitCode": 0,
+      "level": "unit/script contract",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 41,
+      "failed": 0
+    },
+    {
+      "log": "unit-first.log",
+      "exitCode": 0,
+      "level": "unit/mock before last owner test",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 314,
+      "failed": 0
+    },
+    {
+      "log": "unit-final.log",
+      "exitCode": 0,
+      "level": "unit/mock",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 315,
+      "failed": 0
+    },
+    {
+      "log": "qdrant-first.log",
+      "exitCode": 1,
+      "level": "real Qdrant/test double: bad time-filter field",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 15,
+      "failed": 2
+    },
+    {
+      "log": "qdrant-second.log",
+      "exitCode": 0,
+      "level": "real Qdrant/test double",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "log": "qdrant-final.log",
+      "exitCode": 0,
+      "level": "real Qdrant/test double",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 18,
+      "failed": 0
+    },
+    {
+      "log": "typecheck-first.log",
+      "exitCode": 0,
+      "level": "types",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "typecheck-second.log",
+      "exitCode": 2,
+      "level": "types: missing union narrowing",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "typecheck-third.log",
+      "exitCode": 0,
+      "level": "types",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "typecheck-final.log",
+      "exitCode": 0,
+      "level": "types",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "lint-first.log",
+      "exitCode": 0,
+      "level": "lint",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "lint-final.log",
+      "exitCode": 0,
+      "level": "lint",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "build-final.log",
+      "exitCode": 1,
+      "level": "build blocked by sandbox socket EPERM",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "build-local.log",
+      "exitCode": 0,
+      "level": "backend/Admin build local approved",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "model-prepare.log",
+      "exitCode": 0,
+      "level": "public artifact download/SHA verification",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "embedding-pilot.log",
+      "exitCode": 0,
+      "level": "real-local semantic pilot",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "semantic-first.log",
+      "exitCode": 0,
+      "level": "real E5/Qdrant/CLI/fault/restart phases",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "semantic-final.log",
+      "exitCode": 0,
+      "level": "real E5/Qdrant/CLI/fault/restart phases final",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "preview-final.log",
+      "exitCode": 0,
+      "level": "dry-run no network/model/writes",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "dev-counts.log",
+      "exitCode": 0,
+      "level": "read-only dev7table audit",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "db-cleanup.log",
+      "exitCode": 0,
+      "level": "read-only test DB/template audit",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "qdrant-cleanup.log",
+      "exitCode": 0,
+      "level": "Docker owned resource audit",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "syntax.json",
+      "exitCode": 0,
+      "level": "4 CJS syntax checks"
+    },
+    {
+      "log": "docs-qa.json",
+      "exitCode": 0,
+      "level": "links/whitespace/hash self-review"
+    },
+    {
+      "log": "source-swap-red.log",
+      "exitCode": 1,
+      "level": "real Qdrant source-swap regression RED",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 18,
+      "failed": 1
+    },
+    {
+      "log": "qdrant-acceptance.log",
+      "exitCode": 0,
+      "level": "real Qdrant/test-double final acceptance",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 19,
+      "failed": 0
+    },
+    {
+      "log": "unit-acceptance.log",
+      "exitCode": 0,
+      "level": "unit/mock final acceptance",
+      "exitEvidence": "recorded tool result during this batch",
+      "passed": 315,
+      "failed": 0
+    },
+    {
+      "log": "typecheck-acceptance.log",
+      "exitCode": 0,
+      "level": "types final acceptance",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "lint-acceptance.log",
+      "exitCode": 0,
+      "level": "lint final acceptance",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "build-acceptance.log",
+      "exitCode": 0,
+      "level": "backend/Admin build final acceptance",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "semantic-acceptance.log",
+      "exitCode": 0,
+      "level": "real-local E5/CLI/Qdrant fault/restart final acceptance",
+      "exitEvidence": "recorded tool result during this batch"
+    },
+    {
+      "log": "git-diff-check.log",
+      "exitCode": 0,
+      "level": "tracked whitespace check",
+      "exitEvidence": "recorded tool result during this batch"
+    }
+  ],
+  "pnpmPrefix": "rtk env XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli corepack pnpm",
+  "workingDirectory": "apps/backend",
+  "expectedREDFailures": [
+    "e5-red.log",
+    "lifecycle-red.log",
+    "cli-runner-red.log",
+    "source-swap-red.log"
+  ],
+  "resolvedUnexpectedFailures": [
+    "e5-green.log: Jest row unpacking",
+    "qdrant-first.log: Qdrant FieldCondition.range",
+    "typecheck-second.log: union narrowing",
+    "build-final.log: sandbox listen permission; approved same command build-local.log passes"
+  ],
+  "evidenceBoundaries": {
+    "realEmbedding": true,
+    "realQdrant": true,
+    "llmAPI": false,
+    "semanticQualityBenchmark": false,
+    "liveSupportOrChatUI": false,
+    "containerRestartSameOwnedBindStorage": true,
+    "containerRecreationOrBackupRestore": false,
+    "persistentDemoComposeStarted": false,
+    "multiHostCAS": false,
+    "automaticOrphanOrStaleLockRecovery": false
+  },
+  "warnings": [
+    "Jest experimental VM/forceExit",
+    "Medusa fakeRedis/localeventbus/restore connection warnings",
+    "pnpm native/transitive deprecation and existing peer warnings"
+  ],
+  "notRerun": [
+    "P03 HTTP",
+    "module-process",
+    "storefront"
+  ],
+  "cleanup": {
+    "testDatabases": [
+      "medusa_ai_test_p04_20261007045621_9609a212",
+      "medusa_ai_test_p04_20261007045621_86429eff",
+      "medusa_ai_test_p04_20261007045625_547a0ace"
+    ],
+    "remainingDatabasesAndTemplates": 0,
+    "ownedKnowledgeContainersRemaining": 0,
+    "ownedBindStorageRemoved": [
+      "/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/ai-knowledge-owned-storage-2VoFSW",
+      "/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/ai-knowledge-owned-storage-y85fo3",
+      "/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/ai-knowledge-owned-storage-FbIjDf"
+    ],
+    "writerLocksRemaining": 0,
+    "cacheRetained": true,
+    "dev7CountsZero": true,
+    "dockerAuditExit": 0,
+    "dbAuditExit": 0,
+    "manualResourceDeletion": false
+  },
+  "next": "PL-04 awaiting user continuation",
+  "finalSourceAccepted": [
+    "unit-acceptance.log",
+    "qdrant-acceptance.log",
+    "semantic-acceptance.log",
+    "typecheck-acceptance.log",
+    "lint-acceptance.log",
+    "build-acceptance.log"
+  ]
+}

@@ -1,0 +1,40 @@
+## owned resources remaining (expect 0)
+containers: 0 / name pl10: 0
+networks: 0
+volumes: 0
+images: 0
+## inventory vs T0 baseline
+head: illegal line count -- 0
+volumes+networks not in baseline:
+(end)
+## ports
+8443 listeners: 0
+6379 listeners: 0
+6333 listeners: 0
+9000 listeners: 0
+9100 listeners: 0
+## processes
+       0
+## disk
+/dev/disk3s5   228Gi   172Gi    17Gi    92%    1.8M  175M    1%   /System/Volumes/Data
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          16        6         9.398GB   3.574GB (38%)
+Containers      9         0         6.713MB   6.713MB (100%)
+Local Volumes   8         5         951.5MB   692.4MB (72%)
+Build Cache     0         0         0B        0B
+axllent/mailpit:latest
+cgr.dev/chainguard/minio:latest
+clickhouse/clickhouse-server:25.3.6.56-alpine
+docker:29-cli
+hello-world:latest
+langfuse/langfuse-worker:3.137.0
+langfuse/langfuse:3.137.0
+mailhog/mailhog:latest
+opensearchproject/opensearch:2.17.1
+postgres:16-alpine
+postgres:17.6-alpine
+qdrant/qdrant:latest
+qdrant/qdrant:v1.16.3
+redis:7.2.10-alpine
+yhct-backend:local
+yhct-web:local

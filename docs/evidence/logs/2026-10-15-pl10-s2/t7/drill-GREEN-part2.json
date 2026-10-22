@@ -1,0 +1,163 @@
+{
+  "corrupt": {
+    "restore": {
+      "exit": 1,
+      "message": "pg_restore failed (single transaction, target database left empty): pg_restore: error: could not read from input file: end of file"
+    },
+    "target": {
+      "tables": "0",
+      "marker": "(none)",
+      "qdrantCollections": "(none)"
+    }
+  },
+  "killed-server": {
+    "sawRestoreInFlight": true,
+    "clientExit": 1,
+    "clientMessage": "target psql failed: Error response from daemon: Container pl10s2drld160425-postgres-1 is paused, unpause the container before exec",
+    "stateAfterCrash": {
+      "tables": "0",
+      "marker": "pl10:pl10s2drld160425:restoring",
+      "qdrantCollections": "(none)"
+    },
+    "retry": {
+      "exit": 0,
+      "message": "}"
+    },
+    "stateAfterRetry": {
+      "tables": "146",
+      "marker": "pl10:pl10s2drld160425",
+      "qdrantCollections": "ai_py_knowledge_demo_staging,pl10s2_probe"
+    }
+  },
+  "killed-client": {
+    "sawRestoreInFlight": true,
+    "stateAfterClientKill": {
+      "tables": "146",
+      "marker": "pl10:pl10s2drle160425:restoring",
+      "qdrantCollections": "(none)"
+    },
+    "retryWithoutReset": {
+      "exit": 1,
+      "message": "restore refused: target database is not empty (146 tables) (a previous restore was interrupted); reset the owned target first with reset-target.py"
+    },
+    "resetWithoutYes": {
+      "exit": 1,
+      "message": "reset refused: pass --yes (this DROPS the target database)"
+    },
+    "resetOtherProject": {
+      "exit": 1,
+      "message": "reset refused: postgres is not owned by pl10s2drle160425x"
+    },
+    "reset": {
+      "exit": 0,
+      "result": "{\"reset\": \"pl10s2drle160425\", \"qdrantCollectionsDeleted\": \"0\"}",
+      "stateAfterReset": {
+        "tables": "0",
+        "marker": "(none)",
+        "qdrantCollections": "(none)"
+      }
+    },
+    "retryAfterReset": {
+      "exit": 0,
+      "message": "}"
+    },
+    "stateAfterRetry": {
+      "tables": "146",
+      "marker": "pl10:pl10s2drle160425",
+      "qdrantCollections": "pl10s2_probe,ai_py_knowledge_demo_staging"
+    }
+  },
+  "disk": {
+    "targetFree": "tmpfs                    49152     46648      2504  95% /var/lib/postgresql/data",
+    "restore": {
+      "exit": 1,
+      "message": "restore refused: not enough free space on the target (postgres has 2404352 bytes, needs about 39232757; qdrant has 211594735616, needs about 17824768)"
+    },
+    "target": {
+      "tables": "0",
+      "marker": "(none)",
+      "qdrantCollections": "(none)"
+    },
+    "bypassPreflight": {
+      "exit": 1,
+      "message": "pg_restore failed (single transaction, target database left empty): );"
+    },
+    "targetAfterBypass": {
+      "tables": "0",
+      "marker": "(none)",
+      "qdrantCollections": "(none)"
+    }
+  },
+  "version-postgres16": {
+    "restore": {
+      "exit": 1,
+      "message": "restore refused: postgres major version differs from the backup"
+    },
+    "target": {
+      "tables": "0",
+      "marker": "(none)",
+      "qdrantCollections": "(none)"
+    }
+  },
+  "version-qdrant-latest": {
+    "restore": {
+      "exit": 1,
+      "message": "restore refused: qdrant version differs from the backup"
+    },
+    "target": {
+      "tables": "0",
+      "marker": "(none)",
+      "qdrantCollections": "(none)"
+    }
+  },
+  "backup-faults": {
+    "sourceReady": {
+      "tables": "146",
+      "marker": "pl10:pl10s2drls160425",
+      "qdrantCollections": "pl10s2_probe,ai_py_knowledge_demo_staging"
+    },
+    "qdrantDown": {
+      "exit": 1,
+      "message": "  File \"/app/.venv/lib/python3.12/site-",
+      "outputDirExists": false
+    },
+    "postgresDown": {
+      "exit": 1,
+      "message": "backup failed, partial output removed: command failed: docker exec: Error response from daemon: container 63499c6d98ca87942c1d7f9af4d2d468aecbc8a1609b51abcb2a55f245c7ac3c is not ru",
+      "outputDirExists": false
+    },
+    "killedBackup": {
+      "filesLeft": [
+        "postgres-medusa_staging.dump"
+      ],
+      "restoreOfThatDir": {
+        "exit": 1,
+        "message": "restore refused: backup directory incomplete"
+      },
+      "targetAfter": {
+        "tables": "0",
+        "marker": "(none)",
+        "qdrantCollections": "(none)"
+      }
+    },
+    "control": {
+      "exit": 0,
+      "files": [
+        "SHA256SUMS",
+        "manifest.json",
+        "postgres-medusa_staging.dump",
+        "qdrant-ai_py_knowledge_demo_staging.snapshot",
+        "qdrant-pl10s2_probe.snapshot"
+      ],
+      "restore": {
+        "exit": 0,
+        "message": "}"
+      },
+      "target": {
+        "tables": "146",
+        "marker": "pl10:pl10s2drlu160425",
+        "qdrantCollections": "ai_py_knowledge_demo_staging,pl10s2_probe"
+      }
+    }
+  }
+}

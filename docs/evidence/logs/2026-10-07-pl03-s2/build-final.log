@@ -1,0 +1,33 @@
+
+> @dtc/backend@0.0.1 build /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> medusa build
+
+[32minfo[39m:    redisUrl not found. A fake redis instance will be used.
+[32minfo[39m:    Generating types...
+[32minfo[39m:    No link to load from /Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+draft-order@2.19.0_@medusajs+admin-sdk@2.19.0_@medusajs+cli@2.19.0_@types+nod_ab547186112aa2cacb92323532778ff2/node_modules/@medusajs/draft-order/.medusa/server/src/links. skipped.
+[32minfo[39m:    Types generated successfully
+[32minfo[39m:    Linting project...
+[32minfo[39m:    Starting build...
+[32minfo[39m:    Compiling backend source...
+[32minfo[39m:    Removing existing ".medusa/server" folder
+[32minfo[39m:    Compiling frontend source...
+[31merror[39m:   Unable to compile frontend source
+[31merror[39m:   listen EPERM: operation not permitted 0.0.0.0
+Error: listen EPERM: operation not permitted 0.0.0.0
+    at Server.setupListenHandle [as _listen2] (node:net:2145:21)
+    at listenInCluster (node:net:2224:12)
+    at Server.listen (node:net:2344:7)
+    at /Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/get-port@5.1.1/node_modules/get-port/index.js:27:9
+    at new Promise (<anonymous>)
+    at getAvailablePort (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/get-port@5.1.1/node_modules/get-port/index.js:23:37)
+    at Module.module.exports (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/get-port@5.1.1/node_modules/get-port/index.js:64:30)
+    at getViteConfig (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+admin-bundler@2.19.0_@sinclair+typebox@0.34.52_@types+node@20.19.43_@types+re_af81c011d8478b81be4901ecf0d686d6/node_modules/@medusajs/admin-bundler/dist/index.js:1312:96)
+    at async Module.build (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+admin-bundler@2.19.0_@sinclair+typebox@0.34.52_@types+node@20.19.43_@types+re_af81c011d8478b81be4901ecf0d686d6/node_modules/@medusajs/admin-bundler/dist/index.js:1441:22)
+    at async Compiler.buildAppFrontend (/Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+framework@2.19.0_@medusajs+cli@2.19.0_@types+node@20.19.43__@types+node@20.19_3ba540672d3d2ee73d35c97b594ddb35/node_modules/@medusajs/framework/src/build-tools/compiler.ts:401:7) {
+  code: 'EPERM',
+  errno: -1,
+  syscall: 'listen',
+  address: '0.0.0.0'
+}
+[32minfo[39m:    Backend build completed successfully (4.41s)
+ ELIFECYCLE  Command failed with exit code 1.

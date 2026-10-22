@@ -1,0 +1,28 @@
+
+> @dtc/backend@0.0.1 ai:test:pipeline /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> node integration-tests/ai-pipeline-runner.cjs python-bridge
+
+Dedicated pipeline test database: medusa_ai_test_p04_20261007092913_2fb0016d; suite: integration-tests/ai-pipeline/python-bridge.spec.ts
+FAIL integration-tests/ai-pipeline/python-bridge.spec.ts
+  ● Test suite failed to run
+
+    Cannot find module '../../src/workflows/ai-python-turn' from 'integration-tests/ai-pipeline/python-bridge.spec.ts'
+
+      13 | import { toolLeases } from "../../src/lib/ai/python-bridge/lease"
+      14 | import { callPython } from "../../src/lib/ai/python-bridge/client"
+    > 15 | import AiConversationModuleService from "../../src/modules/ai-conversation/service"
+         |                       ^
+      16 | import { AI_CONVERSATION_MODULE } from "../../src/modules/ai-conversation"
+      17 |
+      18 | const { assertPipelineEnvironment } = require("../ai-pipeline-safety.cjs")
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (integration-tests/ai-pipeline/python-bridge.spec.ts:15:23)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        1.162 s
+Ran all test suites within paths "integration-tests/ai-pipeline/python-bridge.spec.ts".
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

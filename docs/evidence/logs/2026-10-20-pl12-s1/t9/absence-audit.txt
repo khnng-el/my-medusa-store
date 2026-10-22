@@ -1,0 +1,3 @@
+docker: images=16 containers=9 volumes=8 networks=7 owned=0
+test dbs: 0
+secret scan: 2918 files, 2 findings

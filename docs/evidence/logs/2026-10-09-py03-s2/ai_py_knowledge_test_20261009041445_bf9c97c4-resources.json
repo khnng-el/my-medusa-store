@@ -1,0 +1,49 @@
+{
+  "namespace": "ai_py_knowledge_test_20261009041445_bf9c97c4",
+  "image": "qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46",
+  "label": "medusa.ai.python-knowledge-test",
+  "cases": [
+    {
+      "case": "real-ingest-retrieve-unchanged",
+      "generation": "pyidx_b985b82b058c95b30e6a2a719410314cce58dbd62fb12212a3c2a490e3ad950d"
+    },
+    {
+      "case": "cross-process-lock",
+      "contended": true
+    },
+    {
+      "case": "update-freshness",
+      "old": "pyidx_b985b82b058c95b30e6a2a719410314cce58dbd62fb12212a3c2a490e3ad950d",
+      "new": "pyidx_782fadcecebbfdd53b306708e7c20162640fb9600b7f4223b858825096890e46"
+    },
+    {
+      "case": "restart-delete-history-gc",
+      "deleted": 1,
+      "activePreserved": true
+    },
+    {
+      "case": "query-503-fresh-fallback",
+      "passages": 1
+    },
+    {
+      "case": "total-outage",
+      "staleReturned": false
+    },
+    {
+      "case": "semantic-dev",
+      "queries": 36,
+      "bm25": {
+        "positive": 24,
+        "negative": 12,
+        "recallAt3": 0.7916666666666666,
+        "mrrAt3": 0.7708333333333334,
+        "noAnswerAccuracy": 1.0
+      },
+      "default": "bm25"
+    }
+  ],
+  "cleaned": true,
+  "containerId": "3a93112a0255ec72a784087ae7d58224c13f32c3824bc4801c53381792314027",
+  "url": "http://127.0.0.1:61635",
+  "status": "passed"
+}

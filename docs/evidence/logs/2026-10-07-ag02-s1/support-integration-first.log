@@ -1,0 +1,122 @@
+
+> @dtc/backend@0.0.1 ai:test:pipeline /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> node integration-tests/ai-pipeline-runner.cjs -- support
+
+Owned Qdrant test resource: {"namespace":"ai_knowledge_test_20261007065942_643b9048","id":"8519506cdb12cf638fa44046c8f83a51419a2440c4645c65aa30bfe3dd8a7e33","url":"http://127.0.0.1:57957","image":"qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46","version":"1.16.3"}
+  console.log
+    AI_SUPPORT_ACCEPTANCE {"id":"policy-v1","level":"scripted-support-real-qdrant-test-double-vectors","result":{"reply":"Thông tin từ nguồn chính sách demo:\nChính sách demo đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.","productIds":[],"citations":[{"passageId":"passage_48e5251b80ff8609c79edaedae1684b7","sourceId":"support-policy","version":"v1"}]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":7,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":1,"agent":"support","promptVersion":"support-v2","configurationId":"B1","supportStatus":"supported","claimCount":1}],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":2,"toolCalls":1,"retries":0,"totalMs":9,"costUsd":null},"llmCalls":0}
+
+      at log (integration-tests/ai-pipeline/support.spec.ts:31:11)
+
+  console.log
+    AI_SUPPORT_ACCEPTANCE {"id":"policy-v2","level":"scripted-support-real-qdrant-test-double-vectors","result":{"reply":"Thông tin từ nguồn chính sách demo:\nChính sách demo đổi trả trong 30 ngày, hàng chưa dùng và còn nhãn.","productIds":[],"citations":[{"passageId":"passage_48e5251b80ff8609c79edaedae1684b7","sourceId":"support-policy","version":"v2"}]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":6,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":0,"agent":"support","promptVersion":"support-v2","configurationId":"B1","supportStatus":"supported","claimCount":1}],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":2,"toolCalls":1,"retries":0,"totalMs":27,"costUsd":null},"llmCalls":0}
+
+      at log (integration-tests/ai-pipeline/support.spec.ts:31:11)
+
+  console.log
+    AI_SUPPORT_ACCEPTANCE {"id":"stale-citation-rejected","level":"scripted-support-real-qdrant-test-double-vectors","errorCode":"invalid_output","trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":6,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"validation","status":"error","durationMs":0,"agent":"support","promptVersion":"support-v2","configurationId":"B1","code":"invalid_output"}],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":2,"toolCalls":1,"retries":0,"totalMs":29,"costUsd":null},"llmCalls":0}
+
+      at log (integration-tests/ai-pipeline/support.spec.ts:31:11)
+
+  console.log
+    AI_SUPPORT_ACCEPTANCE {"id":"deleted-no-source","level":"scripted-support-real-qdrant-test-double-vectors","result":{"reply":"Chưa có nguồn chính sách demo phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau.","productIds":[],"citations":[]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":2,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":0,"agent":"support","promptVersion":"support-v2","configurationId":"B1","supportStatus":"no-source","claimCount":0}],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":1,"toolCalls":1,"retries":0,"totalMs":23,"costUsd":null},"llmCalls":0}
+
+      at log (integration-tests/ai-pipeline/support.spec.ts:31:11)
+
+  console.log
+    AI_SUPPORT_ACCEPTANCE {"id":"query-fault-fallback","level":"scripted-support-real-qdrant-test-double-vectors","result":{"reply":"Thông tin từ nguồn chính sách demo:\nChính sách demo đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.","productIds":[],"citations":[{"passageId":"passage_48e5251b80ff8609c79edaedae1684b7","sourceId":"support-policy","version":"v1"}]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":14,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":0,"agent":"support","promptVersion":"support-v2","configurationId":"B1","supportStatus":"supported","claimCount":1}],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":2,"toolCalls":1,"retries":0,"totalMs":14,"costUsd":null},"llmCalls":0}
+
+      at log (integration-tests/ai-pipeline/support.spec.ts:31:11)
+
+  console.log
+    AI_SUPPORT_ACCEPTANCE {"id":"stale-fallback-rejected","level":"scripted-support-real-qdrant-test-double-vectors","errorCode":"upstream","trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"tool","status":"error","durationMs":9,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1","code":"upstream"}],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":1,"toolCalls":1,"retries":0,"totalMs":35,"costUsd":null},"llmCalls":0}
+
+      at log (integration-tests/ai-pipeline/support.spec.ts:31:11)
+
+  console.log
+    AI_SUPPORT_ACCEPTANCE {"id":"manifest-outage","level":"scripted-support-real-qdrant-test-double-vectors","errorCode":"upstream","trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"tool","status":"error","durationMs":1,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1","code":"upstream"}],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":1,"toolCalls":1,"retries":0,"totalMs":1,"costUsd":null},"llmCalls":0}
+
+      at log (integration-tests/ai-pipeline/support.spec.ts:31:11)
+
+  console.log
+    AI_SUPPORT_ACCEPTANCE {"id":"corrupt-source","level":"scripted-support-real-qdrant-test-double-vectors","errorCode":"invalid_output","trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"tool","status":"error","durationMs":6,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1","code":"invalid_output"}],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":1,"toolCalls":1,"retries":0,"totalMs":6,"costUsd":null},"llmCalls":0}
+
+      at log (integration-tests/ai-pipeline/support.spec.ts:31:11)
+
+  console.log
+    AI_SUPPORT_ACCEPTANCE {"id":"wrong-scope","level":"scripted-support-real-qdrant-test-double-vectors","errorCode":"configuration","trace":[],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":0,"toolCalls":0,"retries":0,"totalMs":0,"costUsd":null},"llmCalls":0}
+
+      at log (integration-tests/ai-pipeline/support.spec.ts:31:11)
+
+  console.log
+    AI_SUPPORT_ACCEPTANCE {"id":"pinned-scope","level":"scripted-support-real-qdrant-test-double-vectors","trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":7,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":0,"agent":"support","promptVersion":"support-v2","configurationId":"B1","supportStatus":"supported","claimCount":1}],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":2,"toolCalls":1,"retries":0,"totalMs":7,"costUsd":null},"llmCalls":0}
+
+      at log (integration-tests/ai-pipeline/support.spec.ts:31:11)
+
+  console.log
+    AI_SUPPORT_ACCEPTANCE {"id":"injection-tool-denied","level":"scripted-support-real-qdrant-test-double-vectors","errorCode":"invalid_tool","trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":6,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"}],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":2,"toolCalls":1,"retries":0,"totalMs":6,"costUsd":null},"llmCalls":0}
+
+      at log (integration-tests/ai-pipeline/support.spec.ts:31:11)
+
+  console.log
+    AI_SUPPORT_ACCEPTANCE {"id":"partial","level":"scripted-support-real-qdrant-test-double-vectors","result":{"reply":"Thông tin từ nguồn chính sách demo:\nChính sách demo đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.\n\nNguồn hiện có chỉ hỗ trợ một phần câu hỏi; phần còn lại chưa có đủ dữ liệu để xác minh.","productIds":[],"citations":[{"passageId":"passage_48e5251b80ff8609c79edaedae1684b7","sourceId":"support-policy","version":"v1"}]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":7,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":0,"agent":"support","promptVersion":"support-v2","configurationId":"B1","supportStatus":"partial","claimCount":1}],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":2,"toolCalls":1,"retries":0,"totalMs":8,"costUsd":null},"llmCalls":0}
+
+      at log (integration-tests/ai-pipeline/support.spec.ts:31:11)
+
+  console.log
+    AI_SUPPORT_ACCEPTANCE {"id":"insufficient-with-sources","level":"scripted-support-real-qdrant-test-double-vectors","result":{"reply":"Chưa có đủ nguồn chính sách phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau.","productIds":[],"citations":[]},"trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":11,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"support","promptVersion":"support-v2","configurationId":"B1"},{"stage":"validation","status":"ok","durationMs":0,"agent":"support","promptVersion":"support-v2","configurationId":"B1","supportStatus":"insufficient","claimCount":0}],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":2,"toolCalls":1,"retries":0,"totalMs":11,"costUsd":null},"llmCalls":0}
+
+      at log (integration-tests/ai-pipeline/support.spec.ts:31:11)
+
+  console.log
+    AI_SUPPORT_ACCEPTANCE {"id":"combined-source-error","level":"scripted-support-real-qdrant-test-double-vectors","errorCode":"invalid_output","trace":[{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1"},{"stage":"routing","status":"ok","durationMs":0,"agent":"coordinator","promptVersion":"coordinator-v2","configurationId":"B1","branch":"combined"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"product","promptVersion":"product-v2","configurationId":"B1","branch":"combined","sender":"coordinator","traceId":"support-acceptance","taskId":"7f53a3e6-f718-4c3d-b194-d987dd1b4c0a","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"tool","status":"ok","durationMs":0,"tool":"catalog_search","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"model","status":"ok","durationMs":0,"model":"scripted-offline","agent":"product","promptVersion":"product-v2","configurationId":"B1"},{"stage":"handoff","status":"ok","durationMs":0,"agent":"advisor","promptVersion":"advisor-v3","configurationId":"B1","branch":"combined","sender":"product","traceId":"support-acceptance","taskId":"5c267c04-1b31-42db-8fa9-aba9a698dab8","parentTaskId":"7f53a3e6-f718-4c3d-b194-d987dd1b4c0a","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"empty","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"handoff","status":"ok","durationMs":0,"agent":"support","promptVersion":"support-v2","configurationId":"B1","branch":"combined","sender":"coordinator","traceId":"support-acceptance","taskId":"bf1e39dc-7203-4ba2-814d-528d41607e53","parentTaskId":null,"handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"ok","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"tool","status":"error","durationMs":90,"tool":"knowledge_retrieve","agent":"support","promptVersion":"support-v2","configurationId":"B1","code":"invalid_output"},{"stage":"handoff","status":"error","durationMs":0,"agent":"advisor","promptVersion":"advisor-v3","configurationId":"B1","branch":"combined","code":"invalid_output","sender":"support","traceId":"support-acceptance","taskId":"2f3d64a2-4f22-4c87-90ef-90c2bad72227","parentTaskId":"bf1e39dc-7203-4ba2-814d-528d41607e53","handoffVersion":"ai-handoff-v1","semanticVersion":"commerce-semantics-v2","handoffStatus":"error","factCount":0,"quoteCount":0,"passageCount":0},{"stage":"validation","status":"error","durationMs":0,"agent":"support","configurationId":"B1","code":"invalid_output"}],"usage":{"inputTokens":null,"outputTokens":null,"modelCalls":3,"toolCalls":2,"retries":0,"totalMs":92,"costUsd":null},"llmCalls":0}
+
+      at log (integration-tests/ai-pipeline/support.spec.ts:31:11)
+
+FAIL integration-tests/ai-pipeline/support.spec.ts
+  Support real-Qdrant source acceptance
+    ✓ renders exact active source and correlated Coordinator/Support citations (106 ms)
+    ✓ uses the new v2 text and citation after update (51 ms)
+    ✓ rejects an old citation even when model copies current source text (46 ms)
+    ✓ does not call a final model or resurrect evidence after deletion (43 ms)
+    ✓ can use fresh BM25 fallback with exact source claims after query-only error (35 ms)
+    ✓ does not answer from a stale fallback snapshot after update (63 ms)
+    ✓ does not turn a manifest outage into a successful no-source answer (22 ms)
+    ✓ does not pass a corrupted payload to the final model (25 ms)
+    ✓ rejects wrong trusted scope before any model call (17 ms)
+    ✓ keeps public scope immutable and isolated from constructor input mutation (26 ms)
+    ✓ denies execution requested by injected text instead of expanding tools (26 ms)
+    ✓ keeps partial and insufficient answers explicit (41 ms)
+    ✕ forwards only policy evidence through combined handoff with existing budgets (24 ms)
+    ✓ does not dispatch Advisor after conflicting policy source versions (162 ms)
+
+  ● Support real-Qdrant source acceptance › forwards only policy evidence through combined handoff with existing budgets
+
+    AI request failed: invalid_input
+
+       9 | export class AiError extends MedusaError {
+      10 |   constructor(public readonly code: AiErrorCode) {
+    > 11 |     super(MedusaError.Types.INVALID_DATA, `AI request failed: ${code}`)
+         |     ^
+      12 |   }
+      13 | }
+      14 |
+
+      at new AiError (src/lib/ai/errors.ts:11:5)
+      at quoteCommerce (src/lib/ai/tools/commerce.ts:20:58)
+      at src/lib/ai/agents/product.ts:66:45
+      at work (src/lib/ai/provider.ts:143:32)
+      at runProductTask (src/lib/ai/agents/product.ts:55:44)
+      at src/lib/ai/orchestrator.ts:61:12
+      at branchEvidence (src/lib/ai/orchestrator.ts:31:52)
+      at runMultiAgent (src/lib/ai/orchestrator.ts:60:23)
+      at Object.<anonymous> (integration-tests/ai-pipeline/support.spec.ts:152:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 13 passed, 14 total
+Snapshots:   0 total
+Time:        1.368 s
+Ran all test suites within paths "integration-tests/ai-pipeline/support.spec.ts".
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+Owned Qdrant test resource cleaned: ai_knowledge_test_20261007065942_643b9048
+ ELIFECYCLE  Command failed with exit code 1.

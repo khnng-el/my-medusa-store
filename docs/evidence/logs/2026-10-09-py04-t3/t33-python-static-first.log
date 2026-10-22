@@ -1,0 +1,68 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> tests/test_memory.py:1:1
+  |
+1 | / import copy
+2 | | import importlib.util
+3 | | import json
+4 | |
+5 | | import pytest
+6 | | from pydantic import ValidationError
+7 | | from test_graph import make_runtime, request_data
+  | |_________________________________________________^
+help: Organize imports
+  |
+8 |
+  -
+9 | NOW = 1791531000000
+  |
+
+B017 Do not assert blind exception: `Exception`
+  --> tests/test_memory.py:41:10
+   |
+39 |     envelope = h.MemoryEnvelope.model_validate({"version": "shopping-memory-v1", "snapshot": snapshot_data()})
+40 |     envelope.assert_current(NOW)
+41 |     with pytest.raises(Exception):
+   |          ^^^^^^^^^^^^^^^^^^^^^^^^
+42 |         envelope.assert_current(NOW + 86400000)
+43 |     for patch in [{"enabled": False}, {"preferences": None}, {"expiresAt": NOW + 31 * 86400000},
+   |
+
+B017 Do not assert blind exception: `Exception`
+  --> tests/test_memory.py:49:10
+   |
+47 |     assert h.MemoryEnvelope.model_validate({"version": "shopping-memory-v1", "snapshot": None}).hint() is None
+48 |     assert h.memory_mode({}) == "off"
+49 |     with pytest.raises(Exception):
+   |          ^^^^^^^^^^^^^^^^^^^^^^^^
+50 |         h.memory_mode({"AI_PYTHON_MEMORY_MODE": "anything"})
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_memory.py:54:5
+   |
+53 |   async def test_advisor_only_hint_preserves_current_conditions_and_excludes_identity():
+54 | /     import time
+55 | |     from medusa_ai.graph import run_chat
+   | |________________________________________^
+56 |
+57 |       h = helper()
+   |
+help: Organize imports
+   |
+54 |     import time
+55 +
+56 |     from medusa_ai.graph import run_chat
+   |
+
+B017 Do not assert blind exception: `Exception`
+  --> tests/test_memory_bridge.py:33:10
+   |
+31 |     raw = with_memory()
+32 |     assert BridgeRequest.model_validate(raw).memory.wire() == raw['memory']
+33 |     with pytest.raises(Exception):
+   |          ^^^^^^^^^^^^^^^^^^^^^^^^
+34 |         BridgeRequest.model_validate({**raw, 'memory': {**raw['memory'], 'customerId': 'forged'}})
+   |
+
+Found 5 errors.
+[*] 2 fixable with the `--fix` option.

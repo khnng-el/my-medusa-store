@@ -1,0 +1,104 @@
+li@2.19.0_@types+nod_ab547186112aa2cacb92323532778ff2/node_modules/@medusajs/draft-order/.medusa/server/src/subscribers. skipped.","timestamp":"2026-10-09 11:14:54"}
+{"level":"info","message":"No job to load from /Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+draft-order@2.19.0_@medusajs+admin-sdk@2.19.0_@medusajs+cli@2.19.0_@types+nod_ab547186112aa2cacb92323532778ff2/node_modules/@medusajs/draft-order/.medusa/server/src/jobs. skipped.","timestamp":"2026-10-09 11:14:54"}
+{"level":"info","message":"No job to load from /Users/ngockhanh/Documents/my-medusa-store/node_modules/.pnpm/@medusajs+medusa@2.19.0_55fd7992ca4da9f7822a18399b6ccf4a/node_modules/@medusajs/medusa/dist/jobs. skipped.","timestamp":"2026-10-09 11:14:54"}
+(node:85984) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+  console.log
+    Connection Error: Connection ended unexpectedly
+
+      at Logger._log (../../node_modules/.pnpm/knex@3.2.10_pg@8.20.0/node_modules/knex/lib/logger.js:42:13)
+
+PASS integration-tests/ai-pipeline/python-policy.spec.ts (13.26 s)
+    ✓ commits scoped policy citations, source text and history; replay bypasses Python (568 ms)
+    ✓ commits combined Product/Support/Advisor with real commerce and policy evidence (984 ms)
+    ✓ attests empty retrieval and commits no-source without fabricated citation (885 ms)
+    ✓ rejects a forged version at Python grounding without changing session (590 ms)
+    ✓ fails provider authentication safely and preserves uncommitted state (406 ms)
+    ✓ uses the same model/retry budget for an HTTP 429 recovery (585 ms)
+    ✓ denies callback generation/IDs/text tampering and revokes the lease (338 ms)
+    ✓ rejects a policy update after retrieval and before commit (482 ms)
+    ✓ denies a turn while its scope writer lock is held (340 ms)
+    ✓ denies vector attestation with missing index generation (389 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        13.299 s
+Ran all test suites within paths "integration-tests/ai-pipeline/python-policy.spec.ts".
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+
+{"namespace": "ai_py_knowledge_test_20261009041445_bf9c97c4", "image": "qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46", "label": "medusa.ai.python-knowledge-test", "cases": [{"case": "real-ingest-retrieve-unchanged", "generation": "pyidx_b985b82b058c95b30e6a2a719410314cce58dbd62fb12212a3c2a490e3ad950d"}, {"case": "cross-process-lock", "contended": true}, {"case": "update-freshness", "old": "pyidx_b985b82b058c95b30e6a2a719410314cce58dbd62fb12212a3c2a490e3ad950d", "new": "pyidx_782fadcecebbfdd53b306708e7c20162640fb9600b7f4223b858825096890e46"}, {"case": "restart-delete-history-gc", "deleted": 1, "activePreserved": true}, {"case": "query-503-fresh-fallback", "passages": 1}, {"case": "total-outage", "staleReturned": false}, {"case": "semantic-dev", "queries": 36, "bm25": {"positive": 24, "negative": 12, "recallAt3": 0.7916666666666666, "mrrAt3": 0.7708333333333334, "noAnswerAccuracy": 1.0}, "default": "bm25"}], "cleaned": true, "containerId": "3a93112a0255ec72a784087ae7d58224c13f32c3824bc4801c53381792314027", "url": "http://127.0.0.1:61635", "status": "passed"}

@@ -1,0 +1,30 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/medusa-mapping.unit.spec.ts src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+
+PASS src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+FAIL src/lib/ai/__tests__/medusa-mapping.unit.spec.ts
+  ● Medusa adapter mappings › rejects malformed explicit attributes instead of guessing/coercing them
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "AI request failed: invalid_output"
+
+    Received function did not throw
+
+      68 |   it("rejects malformed explicit attributes instead of guessing/coercing them", () => {
+      69 |     expect(() => mapping().variantAttributes({ ...product, metadata: { ai_attributes: { size: 42 } } }, product.variants[0]))
+    > 70 |       .toThrow("AI request failed: invalid_output")
+         |        ^
+      71 |   })
+      72 | })
+      73 |
+
+      at Object.toThrow (src/lib/ai/__tests__/medusa-mapping.unit.spec.ts:70:8)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 46 passed, 47 total
+Snapshots:   0 total
+Time:        0.945 s, estimated 1 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

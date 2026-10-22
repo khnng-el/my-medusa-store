@@ -1,0 +1,6 @@
+{
+  "action": "restart Docker Desktop only; preserve data/volumes",
+  "authorization": "user ok after explicit restart question",
+  "freeGiB": 17.29,
+  "PL10PL11": false
+}

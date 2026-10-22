@@ -1,0 +1,2 @@
+PUT /collections/pl10s2_probe 200
+PUT /collections/pl10s2_probe/points?wait=true 200

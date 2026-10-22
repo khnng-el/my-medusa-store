@@ -1,0 +1,27 @@
+{
+  "reviewType": "scoped visual self-review",
+  "reviewedAt": "2026-10-13",
+  "images": [
+    {
+      "name": "chat-desktop.png",
+      "width": 1440,
+      "height": 2262,
+      "sha256": "3d5cb7e032b4425f7a4a1506af65776ff7fe7b9e3f6b711546329e02f4b9edda",
+      "findings": "Vietnamese labels readable; chat/preferences responsive; HTML source shown as inert text; no private credential displayed"
+    },
+    {
+      "name": "chat-mobile.png",
+      "width": 390,
+      "height": 3190,
+      "sha256": "663cf03f45965a25196da75f502b1103c1000b21d8b760118f91d9c16d8bfcd1",
+      "findings": "Vietnamese labels readable; chat/preferences responsive; HTML source shown as inert text; no private credential displayed"
+    },
+    {
+      "name": "preferences-desktop.png",
+      "width": 1440,
+      "height": 1263,
+      "sha256": "9f8d6abbe7ead8a553cf7780d2fbbe64815fb75dd7e5723d18c42e3e69852598",
+      "findings": "Vietnamese labels readable; chat/preferences responsive; HTML source shown as inert text; no private credential displayed"
+    }
+  ]
+}

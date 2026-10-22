@@ -1,0 +1,18 @@
+## spoof
+{
+    "peer": "172.22.0.3",
+    "headers": {
+        "host": "localhost:18443",
+        "user-agent": "curl/8.7.1",
+        "accept": "*/*",
+        "via": "2.0 Caddy",
+        "x-forwarded-for": "172.22.0.1",
+        "x-forwarded-host": "localhost:18443",
+        "x-forwarded-proto": "https",
+        "accept-encoding": "gzip"
+    }
+}
+## no spoof header
+172.22.0.1
+## from docker gateway IP (host side) is:
+172.22.0.1

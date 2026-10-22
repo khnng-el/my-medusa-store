@@ -1,0 +1,13 @@
+ Image langfuse/langfuse:3.137.0 Pulling 
+ Image clickhouse/clickhouse-server:25.3.6.56-alpine Pulling 
+ Image redis:7.2.10-alpine Pulling 
+ Image langfuse/langfuse-worker:3.137.0 Pulling 
+ Image postgres:17.6-alpine Pulling 
+ Image minio/minio:RELEASE.2025-04-22T22-12-26Z Pulling 
+ Image minio/minio:RELEASE.2025-04-22T22-12-26Z Error pull access denied for minio/minio, repository does not exist or may require 'docker login'
+ Image postgres:17.6-alpine Interrupted 
+ Image langfuse/langfuse:3.137.0 Interrupted 
+ Image clickhouse/clickhouse-server:25.3.6.56-alpine Interrupted 
+ Image langfuse/langfuse-worker:3.137.0 Interrupted 
+ Image redis:7.2.10-alpine Interrupted 
+Error response from daemon: pull access denied for minio/minio, repository does not exist or may require 'docker login'

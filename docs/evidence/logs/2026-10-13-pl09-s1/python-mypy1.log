@@ -1,0 +1,12 @@
+src/medusa_ai/observability.py:112: error: Argument 1 to "isfinite" has incompatible type "Any | None"; expected "SupportsFloat | SupportsIndex"  [arg-type]
+src/medusa_ai/observability.py:112: error: Unsupported operand types for <= ("int" and "None")  [operator]
+src/medusa_ai/observability.py:112: note: Right operand is of type "Any | None"
+src/medusa_ai/observability.py:112: error: Unsupported operand types for >= ("int" and "None")  [operator]
+src/medusa_ai/observability.py:112: note: Left operand is of type "Any | None"
+src/medusa_ai/observability.py:258: error: No overload variant of "get" of "dict" matches argument types "str", "str"  [call-overload]
+src/medusa_ai/observability.py:258: note: Possible overload variants:
+src/medusa_ai/observability.py:258: note:     def get(self, Literal['coordinator', 'product', 'support', 'advisor'], None = ..., /) -> str | None
+src/medusa_ai/observability.py:258: note:     def get(self, Literal['coordinator', 'product', 'support', 'advisor'], str, /) -> str
+src/medusa_ai/observability.py:258: note:     def [_T] get(self, Literal['coordinator', 'product', 'support', 'advisor'], _T, /) -> str | _T
+src/medusa_ai/api.py:137: error: Argument 1 to "loads" has incompatible type "bytes | memoryview[int]"; expected "str | bytes | bytearray"  [arg-type]
+Found 5 errors in 2 files (checked 47 source files)

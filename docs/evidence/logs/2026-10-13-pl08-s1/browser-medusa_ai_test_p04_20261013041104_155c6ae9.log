@@ -1,0 +1,118 @@
+
+Running 9 tests using 1 worker
+
+  ✓  1 e2e/ai-chat.spec.ts:27:5 › assistant starts without a catalog seed in dev (678ms)
+  ✘  2 e2e/ai-chat.spec.ts:32:5 › search, follow-up, comparison, policy and current cards with escaped sources (6.6s)
+  ✓  3 e2e/ai-chat.spec.ts:52:5 › reload and delete keep a single durable history and clear pending storage (1.9s)
+  ✓  4 e2e/ai-chat.spec.ts:64:5 › lost action response recovers same request after reload without another model call (1.6s)
+  ✘  5 e2e/ai-chat.spec.ts:87:5 › slow, empty, failed retry and raw HTML remain controlled (8.9s)
+  ✘  6 e2e/ai-chat.spec.ts:108:5 › customer opt-in/edit/disable/delete, reload and CAS conflict (1.8s)
+  ✓  7 e2e/ai-chat.spec.ts:141:5 › customer identity change and server expiry require explicit new session (1.4s)
+  ✘  8 e2e/ai-chat.spec.ts:158:5 › DOM, action/RSC responses and storage contain no private credentials or memory subject (1.3s)
+  ✓  9 e2e/ai-chat.spec.ts:176:5 › foreign and absent Origin cannot create sessions through server actions (800ms)
+
+
+  1) e2e/ai-chat.spec.ts:32:5 › search, follow-up, comparison, policy and current cards with escaped sources 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByTestId('product-card')
+    Expected: [32m1[39m
+    Received: [31m0[39m
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toHaveCount" with timeout 5000ms[22m
+    [2m  - waiting for getByTestId('product-card')[22m
+    [2m    9 × locator resolved to 0 elements[22m
+    [2m      - unexpected value "0"[22m
+
+
+      33 |   await open(page)
+      34 |   await send(page, "tìm áo cotton size M", 1)
+    > 35 |   await expect(page.getByTestId("product-card")).toHaveCount(1)
+         |                                                  ^
+      36 |   await expect(page.getByLabel("Dữ liệu đã đọc lại từ Medusa").getByText("Tổng cho 2: 500000 VND", { exact: true })).toBeVisible()
+      37 |   await send(page, "tiếp theo với nhu cầu cũ", 2)
+      38 |   await expect(page.getByTestId("product-card")).toHaveCount(1)
+        at /private/tmp/medusa-pl08-s1-next-yza2FH/e2e/ai-chat.spec.ts:35:50
+
+    Error Context: ../../../Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-13-pl08-s1/browser-artifacts/ai-chat-search-follow-up-c-ff8f6--cards-with-escaped-sources/error-context.md
+
+  2) e2e/ai-chat.spec.ts:87:5 › slow, empty, failed retry and raw HTML remain controlled ───────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: getByText('Không có sản phẩm để hiển thị cho lượt này.')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByText('Không có sản phẩm để hiển thị cho lượt này.')[22m
+
+
+      93 |   await expect(page.getByText("Lượt 1/60", { exact: false })).toBeVisible({ timeout: 20000 })
+      94 |   await send(page, "không tìm thấy", 2)
+    > 95 |   await expect(page.getByText("Không có sản phẩm để hiển thị cho lượt này.")).toBeVisible()
+         |                                                                               ^
+      96 |   await send(page, "kiểm tra html", 3)
+      97 |   await expect(page.getByLabel("Lịch sử trò chuyện").getByText('<img src=x onerror="window.uiInjected=1"> javascript:alert(1) https://evil.test', { exact: true })).toBeVisible()
+      98 |   await expect(page.getByLabel("Lịch sử trò chuyện").locator("img,script,a")).toHaveCount(0)
+        at /private/tmp/medusa-pl08-s1-next-yza2FH/e2e/ai-chat.spec.ts:95:79
+
+    Error Context: ../../../Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-13-pl08-s1/browser-artifacts/ai-chat-slow-empty-failed--28cb6--raw-HTML-remain-controlled/error-context.md
+
+  3) e2e/ai-chat.spec.ts:108:5 › customer opt-in/edit/disable/delete, reload and CAS conflict ──────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('alert')
+    Expected substring: [32m"MEMORY_CONFLICT"[39m
+    Error: strict mode violation: getByRole('alert') resolved to 2 elements:
+        1) <p role="alert" class="text-sm text-red-800 mt-3">Sở thích đã thay đổi ở tab khác. Tải lại trước kh…</p> aka getByText('Sở thích đã thay đổi ở tab kh')
+        2) <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div> aka locator('[id="__next-route-announcer__"]')
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('alert')[22m
+    [2m    2 × locator resolved to <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div>[22m
+    [2m      - unexpected value ""[22m
+
+
+      123 |   await other.getByRole("checkbox", { name: "Đỏ", exact: true }).check()
+      124 |   await other.getByRole("button", { name: "Lưu thay đổi" }).click()
+    > 125 |   await expect(other.getByRole("alert")).toContainText("MEMORY_CONFLICT")
+          |                                          ^
+      126 |   await other.getByRole("button", { name: "Tải lại sở thích" }).click()
+      127 |   await expect(other.getByRole("checkbox", { name: "Xanh dương", exact: true })).toBeChecked()
+      128 |   await page.screenshot({ path: `${config.output}/preferences-desktop.png`, fullPage: true })
+        at /private/tmp/medusa-pl08-s1-next-yza2FH/e2e/ai-chat.spec.ts:125:42
+
+    Error Context: ../../../Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-13-pl08-s1/browser-artifacts/ai-chat-customer-opt-in-ed-683ad-ete-reload-and-CAS-conflict/error-context.md
+
+  4) e2e/ai-chat.spec.ts:158:5 › DOM, action/RSC responses and storage contain no private credentials or memory subject 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mfalse[39m
+    Received: [31mtrue[39m
+
+      168 |     local: Object.entries(localStorage), session: Object.entries(sessionStorage), cookies: document.cookie }))
+      169 |   const raw = JSON.stringify({ data, bodies })
+    > 170 |   for (const denied of [config.owner, config.cookieKey, config.controlToken, "aipref_", "x-ai-session-capability", "shopping-memory-v1", "_ai_ui_session", "Bearer "]) expect(raw.includes(denied)).toBe(false)
+          |                                                                                                                                                                                                     ^
+      171 |   const cookie = (await context.cookies()).find(c => c.name === "_ai_ui_session")!
+      172 |   expect(cookie.httpOnly).toBe(true)
+      173 |   expect(cookie.sameSite).toBe("Strict")
+        at /private/tmp/medusa-pl08-s1-next-yza2FH/e2e/ai-chat.spec.ts:170:197
+
+    Error Context: ../../../Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-13-pl08-s1/browser-artifacts/ai-chat-DOM-action-RSC-res-e65f4-edentials-or-memory-subject/error-context.md
+
+  4 failed
+    e2e/ai-chat.spec.ts:32:5 › search, follow-up, comparison, policy and current cards with escaped sources 
+    e2e/ai-chat.spec.ts:87:5 › slow, empty, failed retry and raw HTML remain controlled ────────────
+    e2e/ai-chat.spec.ts:108:5 › customer opt-in/edit/disable/delete, reload and CAS conflict ───────
+    e2e/ai-chat.spec.ts:158:5 › DOM, action/RSC responses and storage contain no private credentials or memory subject 
+  5 passed (28.3s)

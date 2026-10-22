@@ -1,0 +1,2 @@
+Python 3.12.14
+d3d2dff441105fa962f58962678a4c0f20aad6d1ef3401d84d8125536df05684  apps/ai-service/uv.lock

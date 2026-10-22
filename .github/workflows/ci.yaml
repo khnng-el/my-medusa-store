@@ -1,0 +1,127 @@
+# CI for the AI pipeline. Configuration only: steps are scripts/ci/*.sh, the same ones the local
+# reproduction (scripts/ci/local-ci.sh) runs. No secrets, no provider keys, no dev database.
+# No dependency cache on purpose: a pnpm-store cache was measured (docs/evidence/2026-10-20-PL-11-S3.md) and saved no wall time.
+# Provider-live, Docker/Qdrant/E5 and browser e2e are intentionally not part of this workflow
+# (see docs/implementation/ci-runbook.md).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22"
+  PYTHON_VERSION: "3.12.14"
+
+jobs:
+  node:
+    name: Node static, unit, docs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+      - name: Install (frozen lockfile)
+        run: scripts/ci/install.sh node
+      - name: Static (types + lint)
+        run: scripts/ci/static.sh
+      - name: Unit
+        run: scripts/ci/unit.sh
+      - name: Docs links and credential-shape scan
+        run: scripts/ci/docs.sh
+
+  python:
+    name: Python pytest, ruff, mypy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install (uv sync --frozen)
+        run: scripts/ci/install.sh python
+      - name: Checks
+        run: scripts/ci/python.sh
+
+  db:
+    name: DB pipeline suites (Postgres service)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        # Same image digest as infra/staging. Role equals the runner OS user, as the safe runner requires.
+        image: postgres:17.6-alpine@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94
+        env:
+          POSTGRES_USER: runner
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U runner"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+      - name: Install (frozen lockfile)
+        run: scripts/ci/install.sh node
+      - name: Postgres-only pipeline suites
+        run: scripts/ci/db.sh
+
+  db-python:
+    name: DB and Python pipeline suites (Postgres service, real Python service)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17.6-alpine@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94
+        env:
+          POSTGRES_USER: runner
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U runner"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          package-manager-cache: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install Node (frozen lockfile)
+        run: scripts/ci/install.sh node
+      - name: Install Python (uv sync --frozen)
+        run: scripts/ci/install.sh python
+      - name: Pipeline suites that start the Python service
+        run: scripts/ci/db-python.sh

@@ -1,0 +1,12 @@
+# PL10-S2 T3 receipt (15/10/2026)
+
+Source stack pl10s2src1459 (gateway 8443) and target stack pl10s2tgt151324 (gateway 8444, subnet 10.250.11, new secrets/tokens, own volumes) both running; state outside the repo.
+
+- New scripts: infra/staging/restore.py, verify-restore.py, qdrant_restore.py, make-state.py; backup.py now also checksums the sales-channel link tables; ready.sh takes a port.
+- RED (restore-RED-refusals.txt): restore refused when the target is the source project, when the target project does not exist/is not owned, when the target DB carries another namespace's marker, and when the dump was tampered (checksum mismatch). Target database stayed empty (0 tables, no marker) after all four.
+- GREEN (restore-and-verify.txt): pg_restore in one transaction (--exit-on-error), marker `pl10:<target>` set, Qdrant snapshot uploaded; verify-restore: marker, 180 migrations, schema hash, 12 table counts + md5 (incl. api_key and link tables), Qdrant 5 points checksum/vector config, Qdrant version - all OK. A second restore onto the populated target is refused (146 tables).
+- Runtime on target (target-runtime.txt, target-turns.json): readiness ok without running any migration; 4 branch turns 200 via https://localhost:8444 using the source's publishable key (restored api_key + links), replay on retry true. A session and capability created on the source BEFORE the backup keeps working on the target: replay of its committed request -> 200 replayed true (old-session-replay.txt), new turn revision 2, wrong capability 401. Capability hash is plain sha256 stored in the DB, so rotating server secrets does not invalidate sessions.
+- Independence: after target turns the source count is unchanged (25 vs 29 conversations); a turn on the same session on source and on target each reach revision 2 separately.
+- My test slip (kept): first replay probe used a different message with the same requestId -> 409 SESSION_REQUEST_CONFLICT (correct behaviour); rerun with the original body -> replayed.
+- Resource: two stacks use ~1.2 GB RAM of 8 GB; disk after both stacks about 14 GiB free.
+- Gaps: restore tested only for an empty target on the same host/Docker; policy file was copied from source config (not part of the backup, it is authority config); Qdrant collection is the probe (real knowledge index in T4); no retention/expiry semantic check beyond md5 equality of session rows; Redis counters start empty on target by design.

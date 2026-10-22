@@ -1,0 +1,27 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+  ● pipeline integration runner safety › overrides inherited development credentials and schema with the isolated test target
+
+    expect(received).toBeUndefined()
+
+    Received: ""
+
+      40 |       PGHOST: "localhost", PGUSER: username, PGPASSWORD: "", PGDATABASE: db, PGOPTIONS: "",
+      41 |       DEEPSEEK_API_KEY: "" })
+    > 42 |     expect(env.PGSERVICE).toBeUndefined()
+         |                           ^
+      43 |     expect(env.PGSERVICEFILE).toBeUndefined()
+      44 |     expect(assertPipelineEnvironment(env, username)).toBe(db)
+      45 |   })
+
+      at Object.toBeUndefined (src/lib/ai/__tests__/pipeline-runner.unit.spec.ts:42:27)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 27 passed, 28 total
+Snapshots:   0 total
+Time:        0.281 s, estimated 1 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

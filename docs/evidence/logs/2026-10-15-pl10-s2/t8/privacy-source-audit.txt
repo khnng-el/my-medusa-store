@@ -1,0 +1,19 @@
+## privacy/credential-shape scan: PL10-S2 evidence, infra, new specs
+pattern pk_[0-9a-f]{40,} -> files: 0
+pattern [0-9a-f]{48} -> files: 0
+pattern sk-[A-Za-z0-9]{20,} -> files: 0
+pattern eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,} -> files: 0
+pattern Bearer [A-Za-z0-9._-]{30,} -> files: 0
+pattern x-ai-session-capability: [A-Za-z0-9_-]{43} -> files: 0
+43-char base64url candidates:
+infra/staging/fault-drill.py:old_session_still_usable_after_all_restarts
+text artifacts scanned: 111
+## off-limits
+migrations touched: 0
+non-template .env changed/new: 0
+tracked-file diffs by this task: 
+pnpm-lock/package.json unchanged by S2 (ioredis was S1)
+dirty/untracked count: 53 (53 at S2 start; infra/ and docs/ are untracked directories)
+## S2 files
+admission-check.cjs apply-fixture.sh backup.py build-candidate.sh compose.scripted.yaml compose.vector.yaml compose.yaml drill-target.py fault-drill.py gateway gateway-check.py http-check.py ingest.sh make-state.py mark-db.sh policy-query.py qdrant_restore.py qdrant_snapshot.py ready.sh release_manifest.py reset-target.py restore-drill.py restore.py rollback-check.py scripted_provider_app.py sidecar.sh staging.env.template tcp_forward.py turn-check.py verify-restore.py 
+backend source touched in S2: staging-guard.ts + its unit spec only

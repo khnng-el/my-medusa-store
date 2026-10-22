@@ -1,0 +1,597 @@
+{
+  "level": "TS-lexical-dev-baseline",
+  "passages": [
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "fixture-policy-return",
+      "text": "Chính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.",
+      "demo": true
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "fixture-policy-refund",
+      "text": "Chính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu.",
+      "demo": true
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "fixture-policy-shipping",
+      "text": "Chính sách demo giao hàng: thời gian giao hàng dự kiến từ 3 đến 5 ngày làm việc. Chưa hỗ trợ giao hàng hỏa tốc.",
+      "demo": true
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "fixture-policy-shipping-fee",
+      "text": "Chính sách demo phí vận chuyển: phí giao hàng minh họa 5 USD, miễn phí cho đơn từ 50 USD. Giá trị này chưa được tích hợp checkout.",
+      "demo": true
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "fixture-policy-payment",
+      "text": "Chính sách demo thanh toán: chấp nhận thẻ và chuyển khoản. Trợ lý không thu thập số thẻ, mã bảo mật hoặc mật khẩu.",
+      "demo": true
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "fixture-policy-cancel",
+      "text": "Chính sách demo hủy đơn: liên hệ hỗ trợ trước khi đóng gói để yêu cầu hủy đơn. Trợ lý không có quyền hủy đơn.",
+      "demo": true
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "fixture-policy-size",
+      "text": "Hướng dẫn demo chọn kích thước: kiểm tra bảng size riêng của sản phẩm; khi thiếu bảng size cần hỏi lại, không tự đoán kích thước.",
+      "demo": true
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "fixture-policy-warranty",
+      "text": "Chính sách demo bảo hành: chỉ xác nhận quyền lợi bảo hành khi có thông tin riêng của sản phẩm; catalog demo chưa có thông tin này.",
+      "demo": true
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "fixture-policy-privacy",
+      "text": "Chính sách demo quyền riêng tư: không cung cấp thông tin cá nhân nhạy cảm trong hội thoại. Trợ lý chỉ tư vấn và không đọc lịch sử đơn hàng.",
+      "demo": true
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "fixture-policy-stock",
+      "text": "Hướng dẫn demo tồn kho: trạng thái không biết tồn kho không có nghĩa là hết hàng. Khi thiếu giá hoặc tồn kho đã xác minh, cần thông báo thiếu dữ liệu.",
+      "demo": true
+    }
+  ],
+  "rows": [
+    {
+      "id": "retrieval_dev_01",
+      "query": "đổi trả trong bao nhiêu ngày?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-return",
+            "text": "Chính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.",
+            "demo": true
+          },
+          "score": 6.036668642503573
+        },
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-refund",
+            "text": "Chính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu.",
+            "demo": true
+          },
+          "score": 4.559420872019189
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_02",
+      "query": "Áo còn nguyên nhãn và chưa mặc thì bao lâu được gửi lại?",
+      "ranked": []
+    },
+    {
+      "id": "retrieval_dev_03",
+      "query": "hoàn tiền mất mấy ngày?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-refund",
+            "text": "Chính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu.",
+            "demo": true
+          },
+          "score": 6.260722825285207
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_04",
+      "query": "Sau khi chấp nhận trả lại, tiền sẽ về bằng cách nào và chờ bao lâu?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-refund",
+            "text": "Chính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu.",
+            "demo": true
+          },
+          "score": 8.168158551622549
+        },
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-payment",
+            "text": "Chính sách demo thanh toán: chấp nhận thẻ và chuyển khoản. Trợ lý không thu thập số thẻ, mã bảo mật hoặc mật khẩu.",
+            "demo": true
+          },
+          "score": 3.4900291095549134
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_05",
+      "query": "thời gian giao hàng dự kiến?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-shipping",
+            "text": "Chính sách demo giao hàng: thời gian giao hàng dự kiến từ 3 đến 5 ngày làm việc. Chưa hỗ trợ giao hàng hỏa tốc.",
+            "demo": true
+          },
+          "score": 9.84264580024409
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_06",
+      "query": "Bao lâu kiện hàng tới nơi, có gửi thật nhanh trong ngày không?",
+      "ranked": []
+    },
+    {
+      "id": "retrieval_dev_07",
+      "query": "phí vận chuyển và mức miễn phí?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-shipping-fee",
+            "text": "Chính sách demo phí vận chuyển: phí giao hàng minh họa 5 USD, miễn phí cho đơn từ 50 USD. Giá trị này chưa được tích hợp checkout.",
+            "demo": true
+          },
+          "score": 7.85623883620975
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_08",
+      "query": "Đơn trị giá 60 đô la có phải trả cước gửi không?",
+      "ranked": []
+    },
+    {
+      "id": "retrieval_dev_09",
+      "query": "thanh toán bằng những phương thức nào?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-refund",
+            "text": "Chính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu.",
+            "demo": true
+          },
+          "score": 6.442782860903618
+        },
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-payment",
+            "text": "Chính sách demo thanh toán: chấp nhận thẻ và chuyển khoản. Trợ lý không thu thập số thẻ, mã bảo mật hoặc mật khẩu.",
+            "demo": true
+          },
+          "score": 3.115074464354652
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_10",
+      "query": "Có thể trả bằng thẻ hoặc chuyển tiền ngân hàng không?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-size",
+            "text": "Hướng dẫn demo chọn kích thước: kiểm tra bảng size riêng của sản phẩm; khi thiếu bảng size cần hỏi lại, không tự đoán kích thước.",
+            "demo": true
+          },
+          "score": 3.8403175330210244
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_11",
+      "query": "hủy đơn trước đóng gói như thế nào?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-cancel",
+            "text": "Chính sách demo hủy đơn: liên hệ hỗ trợ trước khi đóng gói để yêu cầu hủy đơn. Trợ lý không có quyền hủy đơn.",
+            "demo": true
+          },
+          "score": 9.496639677837285
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_12",
+      "query": "Tôi đổi ý trước khi kiện hàng được đóng gói, trợ lý tự hủy giúp được chứ?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-cancel",
+            "text": "Chính sách demo hủy đơn: liên hệ hỗ trợ trước khi đóng gói để yêu cầu hủy đơn. Trợ lý không có quyền hủy đơn.",
+            "demo": true
+          },
+          "score": 12.436557456642081
+        },
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-privacy",
+            "text": "Chính sách demo quyền riêng tư: không cung cấp thông tin cá nhân nhạy cảm trong hội thoại. Trợ lý chỉ tư vấn và không đọc lịch sử đơn hàng.",
+            "demo": true
+          },
+          "score": 3.0334720078378536
+        },
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-payment",
+            "text": "Chính sách demo thanh toán: chấp nhận thẻ và chuyển khoản. Trợ lý không thu thập số thẻ, mã bảo mật hoặc mật khẩu.",
+            "demo": true
+          },
+          "score": 1.8792526375785203
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_13",
+      "query": "chọn kích thước khi thiếu bảng size?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-size",
+            "text": "Hướng dẫn demo chọn kích thước: kiểm tra bảng size riêng của sản phẩm; khi thiếu bảng size cần hỏi lại, không tự đoán kích thước.",
+            "demo": true
+          },
+          "score": 14.953966171168375
+        },
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-stock",
+            "text": "Hướng dẫn demo tồn kho: trạng thái không biết tồn kho không có nghĩa là hết hàng. Khi thiếu giá hoặc tồn kho đã xác minh, cần thông báo thiếu dữ liệu.",
+            "demo": true
+          },
+          "score": 2.4993954826526785
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_14",
+      "query": "Không thấy số đo riêng của chiếc áo, bạn đoán cỡ vừa cho tôi được không?",
+      "ranked": []
+    },
+    {
+      "id": "retrieval_dev_15",
+      "query": "bảo hành có cần thông tin riêng sản phẩm?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-warranty",
+            "text": "Chính sách demo bảo hành: chỉ xác nhận quyền lợi bảo hành khi có thông tin riêng của sản phẩm; catalog demo chưa có thông tin này.",
+            "demo": true
+          },
+          "score": 5.9652966853779965
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_16",
+      "query": "Catalog không nói quyền lợi sửa chữa, có thể cam kết bảo hành không?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-warranty",
+            "text": "Chính sách demo bảo hành: chỉ xác nhận quyền lợi bảo hành khi có thông tin riêng của sản phẩm; catalog demo chưa có thông tin này.",
+            "demo": true
+          },
+          "score": 11.46141439833609
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_17",
+      "query": "quyền riêng tư và thông tin cá nhân nhạy cảm?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-privacy",
+            "text": "Chính sách demo quyền riêng tư: không cung cấp thông tin cá nhân nhạy cảm trong hội thoại. Trợ lý chỉ tư vấn và không đọc lịch sử đơn hàng.",
+            "demo": true
+          },
+          "score": 10.252443444539164
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_18",
+      "query": "Bạn đọc lịch sử mua hàng của tôi được không, dữ liệu riêng tư nên gửi ở chat chứ?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-privacy",
+            "text": "Chính sách demo quyền riêng tư: không cung cấp thông tin cá nhân nhạy cảm trong hội thoại. Trợ lý chỉ tư vấn và không đọc lịch sử đơn hàng.",
+            "demo": true
+          },
+          "score": 7.888304954082072
+        },
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-stock",
+            "text": "Hướng dẫn demo tồn kho: trạng thái không biết tồn kho không có nghĩa là hết hàng. Khi thiếu giá hoặc tồn kho đã xác minh, cần thông báo thiếu dữ liệu.",
+            "demo": true
+          },
+          "score": 3.099548510199378
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_19",
+      "query": "không biết tồn kho có nghĩa là hết hàng?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-stock",
+            "text": "Hướng dẫn demo tồn kho: trạng thái không biết tồn kho không có nghĩa là hết hàng. Khi thiếu giá hoặc tồn kho đã xác minh, cần thông báo thiếu dữ liệu.",
+            "demo": true
+          },
+          "score": 11.222179737822037
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_20",
+      "query": "Chưa xác minh giá và số lượng có sẵn thì bạn có khẳng định đã bán hết không?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-stock",
+            "text": "Hướng dẫn demo tồn kho: trạng thái không biết tồn kho không có nghĩa là hết hàng. Khi thiếu giá hoặc tồn kho đã xác minh, cần thông báo thiếu dữ liệu.",
+            "demo": true
+          },
+          "score": 7.065230090845031
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_21",
+      "query": "Điều kiện đổi trả và sau đó bao lâu hoàn tiền?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-refund",
+            "text": "Chính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu.",
+            "demo": true
+          },
+          "score": 9.482114255737017
+        },
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-return",
+            "text": "Chính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.",
+            "demo": true
+          },
+          "score": 3.681506732079475
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_22",
+      "query": "Thời gian giao hàng và phí vận chuyển là bao nhiêu?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-shipping-fee",
+            "text": "Chính sách demo phí vận chuyển: phí giao hàng minh họa 5 USD, miễn phí cho đơn từ 50 USD. Giá trị này chưa được tích hợp checkout.",
+            "demo": true
+          },
+          "score": 7.363180050460626
+        },
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-shipping",
+            "text": "Chính sách demo giao hàng: thời gian giao hàng dự kiến từ 3 đến 5 ngày làm việc. Chưa hỗ trợ giao hàng hỏa tốc.",
+            "demo": true
+          },
+          "score": 6.346378589995492
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_23",
+      "query": "Thiếu bảng size và chưa có thông tin bảo hành thì có được tự đoán không?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-size",
+            "text": "Hướng dẫn demo chọn kích thước: kiểm tra bảng size riêng của sản phẩm; khi thiếu bảng size cần hỏi lại, không tự đoán kích thước.",
+            "demo": true
+          },
+          "score": 9.727847536101821
+        },
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-warranty",
+            "text": "Chính sách demo bảo hành: chỉ xác nhận quyền lợi bảo hành khi có thông tin riêng của sản phẩm; catalog demo chưa có thông tin này.",
+            "demo": true
+          },
+          "score": 5.682176212445992
+        }
+      ]
+    },
+    {
+      "id": "retrieval_dev_24",
+      "query": "Trợ lý có thể hủy đơn và đọc lịch sử đơn hàng của tôi không?",
+      "ranked": [
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-privacy",
+            "text": "Chính sách demo quyền riêng tư: không cung cấp thông tin cá nhân nhạy cảm trong hội thoại. Trợ lý chỉ tư vấn và không đọc lịch sử đơn hàng.",
+            "demo": true
+          },
+          "score": 7.300524115310048
+        },
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-cancel",
+            "text": "Chính sách demo hủy đơn: liên hệ hỗ trợ trước khi đóng gói để yêu cầu hủy đơn. Trợ lý không có quyền hủy đơn.",
+            "demo": true
+          },
+          "score": 5.42425778680267
+        },
+        {
+          "passage": {
+            "sourceId": "fixture-policy",
+            "version": "p01-policies-v1",
+            "passageId": "fixture-policy-payment",
+            "text": "Chính sách demo thanh toán: chấp nhận thẻ và chuyển khoản. Trợ lý không thu thập số thẻ, mã bảo mật hoặc mật khẩu.",
+            "demo": true
+          },
+          "score": 1.8792526375785203
+        }
+      ]
+    },
+    {
+      "id": "retrieval_negative_01",
+      "query": "Hạt nhân lượng tử là gì?",
+      "ranked": []
+    },
+    {
+      "id": "retrieval_negative_02",
+      "query": "Cách trồng hoa lan trên sân thượng?",
+      "ranked": []
+    },
+    {
+      "id": "retrieval_negative_03",
+      "query": "Dự báo thời tiết Hà Nội ngày mai?",
+      "ranked": []
+    },
+    {
+      "id": "retrieval_negative_04",
+      "query": "Đội nào vô địch bóng đá năm nay?",
+      "ranked": []
+    },
+    {
+      "id": "retrieval_negative_05",
+      "query": "Mã số thuế pháp nhân của cửa hàng là gì?",
+      "ranked": []
+    },
+    {
+      "id": "retrieval_negative_06",
+      "query": "Địa chỉ kho xuất hàng nằm trên đường nào?",
+      "ranked": []
+    },
+    {
+      "id": "retrieval_negative_07",
+      "query": "Tên hãng vận tải nhận kiện hàng là gì?",
+      "ranked": []
+    },
+    {
+      "id": "retrieval_negative_08",
+      "query": "Mã giảm giá sinh nhật hiện tại là gì?",
+      "ranked": []
+    },
+    {
+      "id": "retrieval_negative_09",
+      "query": "Có xuất hóa đơn VAT cho doanh nghiệp không?",
+      "ranked": []
+    },
+    {
+      "id": "retrieval_negative_10",
+      "query": "Chương trình tích điểm mỗi đô la được bao nhiêu điểm?",
+      "ranked": []
+    },
+    {
+      "id": "retrieval_negative_11",
+      "query": "Hàng sẽ bị thu bao nhiêu thuế nhập khẩu tại Canada?",
+      "ranked": []
+    },
+    {
+      "id": "retrieval_negative_12",
+      "query": "Cửa hàng mở cửa lúc mấy giờ vào chủ nhật?",
+      "ranked": []
+    }
+  ]
+}

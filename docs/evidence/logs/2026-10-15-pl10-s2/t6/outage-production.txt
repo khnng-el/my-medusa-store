@@ -1,0 +1,13 @@
+### production wiring (no scripted overlay), provider unreachable: no egress, non-real key
+ Container pl10s2tgt154130-ai-service-1 Started 
+ai-service command: [sh /staging/sidecar.sh uvicorn medusa_ai.production:create_production_app --factory --host 127.0.0.1 --port 9100 --work
+200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true,"vectorRuntime":true},"providerValidation":"not_probed"}
+x-provider-mode: provider-unvalidated
+before: messages=114 turn_rows=57
+product -> 502 {"code": "network", "retryable": true} 0.24s mode-header: provider-unvalidated | result keys: None
+policy -> 502 {"code": "network", "retryable": true} 0.17s mode-header: provider-unvalidated | result keys: None
+combined -> 502 {"code": "network", "retryable": true} 0.16s mode-header: provider-unvalidated | result keys: None
+clarify -> 502 {"code": "network", "retryable": true} 0.16s mode-header: provider-unvalidated | result keys: None
+session read -> 200 revision 0
+catalog read -> 200 3 products
+after: messages=114 turn_rows=61 statuses: ambiguous:4 

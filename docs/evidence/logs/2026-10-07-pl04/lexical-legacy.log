@@ -1,0 +1,5 @@
+
+> @dtc/backend@0.0.1 ai:retrieval /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> ts-node --project tsconfig.json --transpile-only ../../ai-evals/scripts/retrieval.ts
+
+{"runId":"p03-retrieval-20261007055931701","turns":12,"families":2,"recallAt3":1,"mrrAt3":1,"modelCalls":0,"outputDir":"/Users/ngockhanh/Documents/my-medusa-store/ai-evals/runs/p03-retrieval-20261007055931701"}

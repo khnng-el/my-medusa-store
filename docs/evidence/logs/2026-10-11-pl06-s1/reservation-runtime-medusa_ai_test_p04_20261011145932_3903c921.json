@@ -1,0 +1,29 @@
+{
+  "level": "real-Medusa-PG-Uvicorn-scripted-model-fault-tests",
+  "dbName": "medusa_ai_test_p04_20261011145932_3903c921",
+  "ownedPythonPid": 43028,
+  "processStopped": true,
+  "cases": [
+    {
+      "case": "durable-commit-replay-no-new-provider"
+    },
+    {
+      "case": "concurrent-requests-one-delivery-one-charge"
+    },
+    {
+      "case": "stateless-result-lost-no-redispatch"
+    },
+    {
+      "case": "quota-before-upstream"
+    },
+    {
+      "case": "original-reservation-deadline-no-renew"
+    },
+    {
+      "case": "context-drift-without-revision-denied"
+    },
+    {
+      "case": "callback-stale-durable-fence-denied"
+    }
+  ]
+}

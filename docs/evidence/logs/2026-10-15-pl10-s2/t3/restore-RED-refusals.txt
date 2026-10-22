@@ -1,0 +1,10 @@
+### RED 1: target = source project
+restore refused: target is the source project
+### RED 2: target project that does not exist / is not owned
+restore refused: target postgres is not owned by the target project
+### RED 3: target DB marker of another namespace
+restore refused: target database marker belongs to another namespace
+### RED 4: backup file tampered (copy with one flipped byte)
+restore refused: checksum mismatch for postgres-medusa_staging.dump
+### target untouched after all RED cases: tables=0
+(no marker)

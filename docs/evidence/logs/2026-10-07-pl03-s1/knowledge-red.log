@@ -1,0 +1,682 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts
+  ● versioned knowledge snapshot and embeddings › keeps IDs/hash stable regardless of document input order
+
+    Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'
+
+      4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+      5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+    > 6 | const manifest = () => require("../knowledge/manifest")
+        |                        ^
+      7 | const embeddings = () => require("../embeddings/provider")
+      8 | const storeModule = () => require("../knowledge/qdrant-store")
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at Object.manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:13:19)
+
+  ● versioned knowledge snapshot and embeddings › changes generation for changed source content/version/demo
+
+    Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'
+
+      4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+      5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+    > 6 | const manifest = () => require("../knowledge/manifest")
+        |                        ^
+      7 | const embeddings = () => require("../embeddings/provider")
+      8 | const storeModule = () => require("../knowledge/qdrant-store")
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:22:12)
+
+  ● versioned knowledge snapshot and embeddings › changes generation for changed source content/version/demo
+
+    Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'
+
+      4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+      5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+    > 6 | const manifest = () => require("../knowledge/manifest")
+        |                        ^
+      7 | const embeddings = () => require("../embeddings/provider")
+      8 | const storeModule = () => require("../knowledge/qdrant-store")
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:22:12)
+
+  ● versioned knowledge snapshot and embeddings › changes generation for changed source content/version/demo
+
+    Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'
+
+      4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+      5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+    > 6 | const manifest = () => require("../knowledge/manifest")
+        |                        ^
+      7 | const embeddings = () => require("../embeddings/provider")
+      8 | const storeModule = () => require("../knowledge/qdrant-store")
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:22:12)
+
+  ● versioned knowledge snapshot and embeddings › includes model and trusted scope in the generation identity
+
+    Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'
+
+      4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+      5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+    > 6 | const manifest = () => require("../knowledge/manifest")
+        |                        ^
+      7 | const embeddings = () => require("../embeddings/provider")
+      8 | const storeModule = () => require("../knowledge/qdrant-store")
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at Object.manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:26:21)
+
+  ● versioned knowledge snapshot and embeddings › chunks Unicode without breaking surrogate pairs and keeps the passage limit
+
+    Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'
+
+      4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+      5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+    > 6 | const manifest = () => require("../knowledge/manifest")
+        |                        ^
+      7 | const embeddings = () => require("../embeddings/provider")
+      8 | const storeModule = () => require("../knowledge/qdrant-store")
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at Object.manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:31:22)
+
+  ● versioned knowledge snapshot and embeddings › rejects malformed, duplicated or excessive source documents
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+          4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+          5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+        > 6 | const manifest = () => require("../knowledge/manifest")
+            |                        ^
+          7 | const embeddings = () => require("../embeddings/provider")
+          8 | const storeModule = () => require("../knowledge/qdrant-store")
+          9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:40:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:40:64)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:40:64)
+
+  ● versioned knowledge snapshot and embeddings › rejects malformed, duplicated or excessive source documents
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+          4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+          5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+        > 6 | const manifest = () => require("../knowledge/manifest")
+            |                        ^
+          7 | const embeddings = () => require("../embeddings/provider")
+          8 | const storeModule = () => require("../knowledge/qdrant-store")
+          9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:40:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:40:64)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:40:64)
+
+  ● versioned knowledge snapshot and embeddings › rejects malformed, duplicated or excessive source documents
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+          4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+          5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+        > 6 | const manifest = () => require("../knowledge/manifest")
+            |                        ^
+          7 | const embeddings = () => require("../embeddings/provider")
+          8 | const storeModule = () => require("../knowledge/qdrant-store")
+          9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:40:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:40:64)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:40:64)
+
+  ● versioned knowledge snapshot and embeddings › rejects malformed, duplicated or excessive source documents
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+          4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+          5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+        > 6 | const manifest = () => require("../knowledge/manifest")
+            |                        ^
+          7 | const embeddings = () => require("../embeddings/provider")
+          8 | const storeModule = () => require("../knowledge/qdrant-store")
+          9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:40:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:40:64)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:40:64)
+
+  ● versioned knowledge snapshot and embeddings › rejects malformed, duplicated or excessive source documents
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+          4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+          5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+        > 6 | const manifest = () => require("../knowledge/manifest")
+            |                        ^
+          7 | const embeddings = () => require("../embeddings/provider")
+          8 | const storeModule = () => require("../knowledge/qdrant-store")
+          9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:40:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:40:64)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:40:64)
+
+  ● versioned knowledge snapshot and embeddings › represents an empty scoped snapshot explicitly for logical deletion
+
+    Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'
+
+      4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+      5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+    > 6 | const manifest = () => require("../knowledge/manifest")
+        |                        ^
+      7 | const embeddings = () => require("../embeddings/provider")
+      8 | const storeModule = () => require("../knowledge/qdrant-store")
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at Object.manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:43:22)
+
+  ● versioned knowledge snapshot and embeddings › rejects invalid dimension/count/nonfinite/zero vectors
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../embeddings/provider' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+           5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+           6 | const manifest = () => require("../knowledge/manifest")
+        >  7 | const embeddings = () => require("../embeddings/provider")
+             |                          ^
+           8 | const storeModule = () => require("../knowledge/qdrant-store")
+           9 |
+          10 | describe("versioned knowledge snapshot and embeddings", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:7:26)
+      at embeddings (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:50:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:50:70)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:50:70)
+
+  ● versioned knowledge snapshot and embeddings › rejects invalid dimension/count/nonfinite/zero vectors
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../embeddings/provider' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+           5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+           6 | const manifest = () => require("../knowledge/manifest")
+        >  7 | const embeddings = () => require("../embeddings/provider")
+             |                          ^
+           8 | const storeModule = () => require("../knowledge/qdrant-store")
+           9 |
+          10 | describe("versioned knowledge snapshot and embeddings", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:7:26)
+      at embeddings (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:50:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:50:70)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:50:70)
+
+  ● versioned knowledge snapshot and embeddings › rejects invalid dimension/count/nonfinite/zero vectors
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../embeddings/provider' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+           5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+           6 | const manifest = () => require("../knowledge/manifest")
+        >  7 | const embeddings = () => require("../embeddings/provider")
+             |                          ^
+           8 | const storeModule = () => require("../knowledge/qdrant-store")
+           9 |
+          10 | describe("versioned knowledge snapshot and embeddings", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:7:26)
+      at embeddings (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:50:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:50:70)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:50:70)
+
+  ● versioned knowledge snapshot and embeddings › rejects invalid dimension/count/nonfinite/zero vectors
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../embeddings/provider' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+           5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+           6 | const manifest = () => require("../knowledge/manifest")
+        >  7 | const embeddings = () => require("../embeddings/provider")
+             |                          ^
+           8 | const storeModule = () => require("../knowledge/qdrant-store")
+           9 |
+          10 | describe("versioned knowledge snapshot and embeddings", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:7:26)
+      at embeddings (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:50:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:50:70)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:50:70)
+
+  ● versioned knowledge snapshot and embeddings › rejects invalid dimension/count/nonfinite/zero vectors
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../embeddings/provider' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+           5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+           6 | const manifest = () => require("../knowledge/manifest")
+        >  7 | const embeddings = () => require("../embeddings/provider")
+             |                          ^
+           8 | const storeModule = () => require("../knowledge/qdrant-store")
+           9 |
+          10 | describe("versioned knowledge snapshot and embeddings", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:7:26)
+      at embeddings (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:50:18)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:50:70)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:50:70)
+
+  ● versioned knowledge snapshot and embeddings › keeps valid vectors without inventing semantic evidence
+
+    Cannot find module '../embeddings/provider' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'
+
+       5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+       6 | const manifest = () => require("../knowledge/manifest")
+    >  7 | const embeddings = () => require("../embeddings/provider")
+         |                          ^
+       8 | const storeModule = () => require("../knowledge/qdrant-store")
+       9 |
+      10 | describe("versioned knowledge snapshot and embeddings", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:7:26)
+      at Object.embeddings (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:53:12)
+
+  ● knowledge apply activation boundary › defaults to dry-run with no store or embedding calls
+
+    Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'
+
+      4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+      5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+    > 6 | const manifest = () => require("../knowledge/manifest")
+        |                        ^
+      7 | const embeddings = () => require("../embeddings/provider")
+      8 | const storeModule = () => require("../knowledge/qdrant-store")
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:59:18)
+      at Object.setup (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:71:18)
+
+  ● knowledge apply activation boundary › does not activate a failed embedding batch
+
+    Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'
+
+      4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+      5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+    > 6 | const manifest = () => require("../knowledge/manifest")
+        |                        ^
+      7 | const embeddings = () => require("../embeddings/provider")
+      8 | const storeModule = () => require("../knowledge/qdrant-store")
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:59:18)
+      at Object.setup (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:77:18)
+
+  ● knowledge apply activation boundary › does not activate a failed staging write
+
+    Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'
+
+      4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+      5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+    > 6 | const manifest = () => require("../knowledge/manifest")
+        |                        ^
+      7 | const embeddings = () => require("../embeddings/provider")
+      8 | const storeModule = () => require("../knowledge/qdrant-store")
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:59:18)
+      at Object.setup (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:84:18)
+
+  ● knowledge apply activation boundary › rejects same-version edits instead of changing versioned source silently
+
+    Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'
+
+      4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+      5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+    > 6 | const manifest = () => require("../knowledge/manifest")
+        |                        ^
+      7 | const embeddings = () => require("../embeddings/provider")
+      8 | const storeModule = () => require("../knowledge/qdrant-store")
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:59:18)
+      at Object.setup (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:91:18)
+
+  ● knowledge apply activation boundary › does not activate when staged count is incomplete
+
+    Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'
+
+      4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+      5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+    > 6 | const manifest = () => require("../knowledge/manifest")
+        |                        ^
+      7 | const embeddings = () => require("../embeddings/provider")
+      8 | const storeModule = () => require("../knowledge/qdrant-store")
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:59:18)
+      at Object.setup (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:96:18)
+
+  ● knowledge apply activation boundary › activates only after valid vectors and complete stage
+
+    Cannot find module '../knowledge/manifest' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'
+
+      4 | const model = { id: "fixture-sha256-v1", dimension: 3, maxChars: 1200, kind: "test-double" }
+      5 | const doc = { sourceId: "policy", documentId: "return", version: "v1", text: "Chính sách demo đổi trả trong 14 ngày.", demo: true }
+    > 6 | const manifest = () => require("../knowledge/manifest")
+        |                        ^
+      7 | const embeddings = () => require("../embeddings/provider")
+      8 | const storeModule = () => require("../knowledge/qdrant-store")
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:6:24)
+      at manifest (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:59:18)
+      at Object.setup (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:102:18)
+
+  ● Qdrant local target and sanitized transport › rejects an unsafe target before network activity
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/qdrant-store' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+           6 | const manifest = () => require("../knowledge/manifest")
+           7 | const embeddings = () => require("../embeddings/provider")
+        >  8 | const storeModule = () => require("../knowledge/qdrant-store")
+             |                           ^
+           9 |
+          10 | describe("versioned knowledge snapshot and embeddings", () => {
+          11 |   it("keeps IDs/hash stable regardless of document input order", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:8:27)
+      at storeModule (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:23)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:75)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:75)
+
+  ● Qdrant local target and sanitized transport › rejects an unsafe target before network activity
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/qdrant-store' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+           6 | const manifest = () => require("../knowledge/manifest")
+           7 | const embeddings = () => require("../embeddings/provider")
+        >  8 | const storeModule = () => require("../knowledge/qdrant-store")
+             |                           ^
+           9 |
+          10 | describe("versioned knowledge snapshot and embeddings", () => {
+          11 |   it("keeps IDs/hash stable regardless of document input order", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:8:27)
+      at storeModule (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:23)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:75)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:75)
+
+  ● Qdrant local target and sanitized transport › rejects an unsafe target before network activity
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/qdrant-store' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+           6 | const manifest = () => require("../knowledge/manifest")
+           7 | const embeddings = () => require("../embeddings/provider")
+        >  8 | const storeModule = () => require("../knowledge/qdrant-store")
+             |                           ^
+           9 |
+          10 | describe("versioned knowledge snapshot and embeddings", () => {
+          11 |   it("keeps IDs/hash stable regardless of document input order", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:8:27)
+      at storeModule (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:23)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:75)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:75)
+
+  ● Qdrant local target and sanitized transport › rejects an unsafe target before network activity
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/qdrant-store' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+           6 | const manifest = () => require("../knowledge/manifest")
+           7 | const embeddings = () => require("../embeddings/provider")
+        >  8 | const storeModule = () => require("../knowledge/qdrant-store")
+             |                           ^
+           9 |
+          10 | describe("versioned knowledge snapshot and embeddings", () => {
+          11 |   it("keeps IDs/hash stable regardless of document input order", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:8:27)
+      at storeModule (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:23)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:75)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:75)
+
+  ● Qdrant local target and sanitized transport › rejects an unsafe target before network activity
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/qdrant-store' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+           6 | const manifest = () => require("../knowledge/manifest")
+           7 | const embeddings = () => require("../embeddings/provider")
+        >  8 | const storeModule = () => require("../knowledge/qdrant-store")
+             |                           ^
+           9 |
+          10 | describe("versioned knowledge snapshot and embeddings", () => {
+          11 |   it("keeps IDs/hash stable regardless of document input order", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:8:27)
+      at storeModule (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:23)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:75)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:75)
+
+  ● Qdrant local target and sanitized transport › rejects an unsafe target before network activity
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/qdrant-store' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+           6 | const manifest = () => require("../knowledge/manifest")
+           7 | const embeddings = () => require("../embeddings/provider")
+        >  8 | const storeModule = () => require("../knowledge/qdrant-store")
+             |                           ^
+           9 |
+          10 | describe("versioned knowledge snapshot and embeddings", () => {
+          11 |   it("keeps IDs/hash stable regardless of document input order", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:8:27)
+      at storeModule (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:23)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:75)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:75)
+
+  ● Qdrant local target and sanitized transport › rejects an unsafe target before network activity
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: AiError
+    Received constructor: ModuleNotFoundError
+
+    Received message: "Cannot find module '../knowledge/qdrant-store' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'"
+
+           6 | const manifest = () => require("../knowledge/manifest")
+           7 | const embeddings = () => require("../embeddings/provider")
+        >  8 | const storeModule = () => require("../knowledge/qdrant-store")
+             |                           ^
+           9 |
+          10 | describe("versioned knowledge snapshot and embeddings", () => {
+          11 |   it("keeps IDs/hash stable regardless of document input order", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:8:27)
+      at storeModule (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:23)
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:75)
+      at toThrow (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:117:75)
+
+  ● Qdrant local target and sanitized transport › does not expose raw network exceptions
+
+    Cannot find module '../knowledge/qdrant-store' from 'src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts'
+
+       6 | const manifest = () => require("../knowledge/manifest")
+       7 | const embeddings = () => require("../embeddings/provider")
+    >  8 | const storeModule = () => require("../knowledge/qdrant-store")
+         |                           ^
+       9 |
+      10 | describe("versioned knowledge snapshot and embeddings", () => {
+      11 |   it("keeps IDs/hash stable regardless of document input order", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:8:27)
+      at Object.storeModule (src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts:120:24)
+
+Test Suites: 1 failed, 1 total
+Tests:       32 failed, 32 total
+Snapshots:   0 total
+Time:        0.759 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

@@ -1,0 +1,23 @@
+
+> @dtc/backend@0.0.1 ai:index:knowledge /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> ts-node --project tsconfig.json --transpile-only src/scripts/ai-index-knowledge.ts
+
+{
+  "mode": "dry-run",
+  "writes": 0,
+  "modelCalls": 0,
+  "documents": 10,
+  "passages": 10,
+  "generation": "gen_3f3d43faac8fb2ce395f535434452888b76c73a44bb93b04c84401a1f112144b",
+  "scope": {
+    "salesChannelId": "sc_demo",
+    "locale": "vi"
+  },
+  "embedding": {
+    "id": "e5small_761b726dd34fb83930e26aab4e9ac3899aa1fa78_q8_tjs381_mean_l2_prefix512_v1",
+    "dimension": 384,
+    "maxChars": 1200,
+    "kind": "semantic"
+  },
+  "semanticEvidence": false
+}

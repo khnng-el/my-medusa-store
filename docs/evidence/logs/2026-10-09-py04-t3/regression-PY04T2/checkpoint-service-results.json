@@ -1,0 +1,146 @@
+{
+  "level": "Medusa-PGtest-own-checkpoint-PG-Uvicorn-provider-HTTP-double",
+  "dbName": "medusa_ai_test_p04_20261009134539_c17f6c4a",
+  "checkpointDb": "medusa_ai_checkpoint_test_20261009134542_7b55d272",
+  "checkpointCleaned": true,
+  "runtimeVersion": "py_rt_d497bce06e7f914d18fcbc849a22ec6265cd415834f34f7f61cc4e6ffaf8f13f",
+  "ownedProcessIds": [
+    86774,
+    87064,
+    87167
+  ],
+  "processStopped": true,
+  "cases": [
+    {
+      "case": "native-production-readiness",
+      "result": {
+        "status": "ready",
+        "checks": {
+          "configuration": true,
+          "policySnapshot": true,
+          "medusaHealth": true,
+          "checkpointStorage": true
+        },
+        "providerValidation": "not_probed"
+      }
+    },
+    {
+      "case": "native-clarify-commit-replay",
+      "usage": {
+        "inputTokens": 3,
+        "outputTokens": 5,
+        "modelCalls": 1,
+        "toolCalls": 0,
+        "retries": 0,
+        "totalMs": 194.5788330049254,
+        "costUsd": null
+      }
+    },
+    {
+      "case": "native-product-commit-replay",
+      "usage": {
+        "inputTokens": 12,
+        "outputTokens": 20,
+        "modelCalls": 4,
+        "toolCalls": 2,
+        "retries": 0,
+        "totalMs": 552.8104999975767,
+        "costUsd": null
+      }
+    },
+    {
+      "case": "native-Đổi trả?-commit-replay",
+      "usage": {
+        "inputTokens": 9,
+        "outputTokens": 15,
+        "modelCalls": 3,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 299.8295829966082,
+        "costUsd": null
+      }
+    },
+    {
+      "case": "native-combined-commit-replay",
+      "usage": {
+        "inputTokens": 12,
+        "outputTokens": 20,
+        "modelCalls": 4,
+        "toolCalls": 3,
+        "retries": 0,
+        "totalMs": 485.76920900086407,
+        "costUsd": null
+      }
+    },
+    {
+      "case": "SIGKILL-block-support-same-run-thread-start-deadline-receipt-delta",
+      "before": "4e679b1d-44e2-4f12-9d10-16d403a05827,688d10ae-6cd9-48a4-a0b0-9f2d4ccd29c0,1791553555504,1791553575504,{\"retries\": 0, \"toolCalls\": 0, \"modelCalls\": 2}",
+      "after": "4e679b1d-44e2-4f12-9d10-16d403a05827,688d10ae-6cd9-48a4-a0b0-9f2d4ccd29c0,1791553555504,1791553575504,{\"retries\": 0, \"toolCalls\": 1, \"modelCalls\": 4}",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 4,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 3085.7230000037816,
+        "costUsd": null
+      }
+    },
+    {
+      "case": "SIGKILL-block-attest-same-run-thread-start-deadline-receipt-delta",
+      "before": "c4572eb8-db30-4dec-9a85-003b77a64057,9d0dafee-6960-42c0-9d96-d094158bba5e,1791553559197,1791553579197,{\"retries\": 0, \"toolCalls\": 1, \"modelCalls\": 2}",
+      "after": "c4572eb8-db30-4dec-9a85-003b77a64057,9d0dafee-6960-42c0-9d96-d094158bba5e,1791553559197,1791553579197,{\"retries\": 0, \"toolCalls\": 2, \"modelCalls\": 4}",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 4,
+        "toolCalls": 2,
+        "retries": 0,
+        "totalMs": 4429.166542002349,
+        "costUsd": null
+      }
+    },
+    {
+      "case": "control-auth-seal-sequence-zero"
+    },
+    {
+      "case": "fresh-revision-denied"
+    },
+    {
+      "case": "fresh-expiry-denied"
+    },
+    {
+      "case": "fresh-capability-denied"
+    },
+    {
+      "case": "fresh-channel-denied"
+    },
+    {
+      "case": "fresh-sales-denied"
+    },
+    {
+      "case": "fresh-configuration-denied"
+    },
+    {
+      "case": "fresh-policy-denied"
+    },
+    {
+      "case": "fresh-delete-denied"
+    },
+    {
+      "case": "input-runtime-schema-original-deadline-denied-no-reset"
+    },
+    {
+      "case": "atomic-delete-authority"
+    },
+    {
+      "case": "scoped-deletion-cascade-authoritative-refusal"
+    },
+    {
+      "case": "cleanup-pending-cannot-resume"
+    },
+    {
+      "case": "native-forged-stale-policy-denied"
+    }
+  ]
+}

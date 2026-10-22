@@ -1,0 +1,44 @@
+### restore
+{
+  "restoredAtUtc": "2026-10-15T08:14:30Z",
+  "backupCreatedAtUtc": "2026-10-15T08:13:19Z",
+  "sourceProject": "pl10s2src1459",
+  "targetProject": "pl10s2tgt151324",
+  "postgresSeconds": 0.9,
+  "qdrant": {
+    "qdrantVersion": "1.16.3",
+    "collections": {
+      "pl10s2_probe": {
+        "pointsCount": 5,
+        "pointsChecksum": "55c6c398c3af47fae27379251ecd0f5a3c78a2d8cbca8589815bc0e2258ae3b5",
+        "vectors": {
+          "size": 4,
+          "distance": "Cosine"
+        }
+      }
+    }
+  }
+}
+exit=0
+### verify
+verified: True
+  marker OK 
+  marker_is_not_source OK 
+  migrations OK 180
+  schema_hash OK 
+  table:ai_conversation OK {'rows': 25, 'restored': 25}
+  table:ai_message OK {'rows': 50, 'restored': 50}
+  table:ai_preference OK {'rows': 0, 'restored': 0}
+  table:ai_turn_execution OK {'rows': 25, 'restored': 25}
+  table:api_key OK {'rows': 2, 'restored': 2}
+  table:mikro_orm_migrations OK {'rows': 180, 'restored': 180}
+  table:product OK {'rows': 3, 'restored': 3}
+  table:product_sales_channel OK {'rows': 3, 'restored': 3}
+  table:product_variant OK {'rows': 6, 'restored': 6}
+  table:publishable_api_key_sales_channel OK {'rows': 2, 'restored': 2}
+  table:region OK {'rows': 1, 'restored': 1}
+  table:sales_channel OK {'rows': 2, 'restored': 2}
+  qdrant:pl10s2_probe OK {'points': 5, 'restored': 5}
+  qdrant_version OK 
+### second restore onto the now-populated target
+restore refused: target database is not empty (146 tables)

@@ -1,0 +1,11 @@
+NEG fake-secret-shape: blocked (ok)
+NEG dotenv-in-tree: blocked (ok)
+NEG broken-docs-link: blocked (ok)
+NEG lockfile-drift: blocked (ok)
+NEG probe-sanity(network on): lookup works (ok)
+NEG lookup-when-offline: blocked (ok)
+NEG runner-rejects-dev-db: blocked (ok)
+NEG runner-rejects-remote-host: blocked (ok)
+NEG runner-rejects-existing-db: blocked (ok)
+NEG runner-rejects-unknown-mode: blocked (ok)
+NEGATIVE OVERALL fail=0

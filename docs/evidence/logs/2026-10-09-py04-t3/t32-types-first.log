@@ -1,0 +1,41 @@
+src/modules/ai-conversation/preference-service.ts(35,103): error TS2353: Object literal may only specify known properties, and 'deleted_at' does not exist in type 'RegExp | ObjectQuery<PreferenceRow> | NonNullable<EntityProps<PreferenceRow> & OperatorMap<PreferenceRow>> | FilterQuery<...>[]'.
+src/modules/ai-conversation/service.ts(26,32): error TS2345: Argument of type 'this' is not assignable to parameter of type 'PreferenceCrud'.
+  Type 'AiConversationModuleService' is not assignable to type 'PreferenceCrud'.
+    Types of property 'createAiPreferences' are incompatible.
+      Type '{ (data: { id?: string | undefined; revision?: number | undefined; expires_at?: Date | null | undefined; sales_channel_id?: string | undefined; enabled?: boolean | undefined; preferences?: NoInfer<Record<...>> | ... 1 more ... | undefined; provenance?: NoInfer<Record<...>> | ... 1 more ... | undefined; }, ...rest: a...' is not assignable to type '(value: PreferenceRow, context: Context<SqlEntityManager<AbstractSqlDriver<AbstractSqlConnection, AbstractSqlPlatform>>>) => Promise<...>'.
+        Types of parameters 'data' and 'value' are incompatible.
+          Type 'PreferenceRow' is not assignable to type '{ id?: string | undefined; revision?: number | undefined; expires_at?: Date | null | undefined; sales_channel_id?: string | undefined; enabled?: boolean | undefined; preferences?: NoInfer<Record<...>> | ... 1 more ... | undefined; provenance?: NoInfer<Record<...>> | ... 1 more ... | undefined; }'.
+            Types of property 'preferences' are incompatible.
+              Type 'unknown' is not assignable to type 'NoInfer<Record<string, unknown>> | null | undefined'.
+src/modules/ai-conversation/service.ts(34,54): error TS2345: Argument of type 'this' is not assignable to parameter of type 'PreferenceCrud'.
+  Type 'AiConversationModuleService' is not assignable to type 'PreferenceCrud'.
+    Types of property 'createAiPreferences' are incompatible.
+      Type '{ (data: { id?: string | undefined; revision?: number | undefined; expires_at?: Date | null | undefined; sales_channel_id?: string | undefined; enabled?: boolean | undefined; preferences?: NoInfer<Record<...>> | ... 1 more ... | undefined; provenance?: NoInfer<Record<...>> | ... 1 more ... | undefined; }, ...rest: a...' is not assignable to type '(value: PreferenceRow, context: Context<SqlEntityManager<AbstractSqlDriver<AbstractSqlConnection, AbstractSqlPlatform>>>) => Promise<...>'.
+        Types of parameters 'data' and 'value' are incompatible.
+          Type 'PreferenceRow' is not assignable to type '{ id?: string | undefined; revision?: number | undefined; expires_at?: Date | null | undefined; sales_channel_id?: string | undefined; enabled?: boolean | undefined; preferences?: NoInfer<Record<...>> | ... 1 more ... | undefined; provenance?: NoInfer<Record<...>> | ... 1 more ... | undefined; }'.
+            Types of property 'preferences' are incompatible.
+              Type 'unknown' is not assignable to type 'NoInfer<Record<string, unknown>> | null | undefined'.
+src/modules/ai-conversation/service.ts(42,32): error TS2345: Argument of type 'this' is not assignable to parameter of type 'PreferenceCrud'.
+  Type 'AiConversationModuleService' is not assignable to type 'PreferenceCrud'.
+    Types of property 'createAiPreferences' are incompatible.
+      Type '{ (data: { id?: string | undefined; revision?: number | undefined; expires_at?: Date | null | undefined; sales_channel_id?: string | undefined; enabled?: boolean | undefined; preferences?: NoInfer<Record<...>> | ... 1 more ... | undefined; provenance?: NoInfer<Record<...>> | ... 1 more ... | undefined; }, ...rest: a...' is not assignable to type '(value: PreferenceRow, context: Context<SqlEntityManager<AbstractSqlDriver<AbstractSqlConnection, AbstractSqlPlatform>>>) => Promise<...>'.
+        Types of parameters 'data' and 'value' are incompatible.
+          Type 'PreferenceRow' is not assignable to type '{ id?: string | undefined; revision?: number | undefined; expires_at?: Date | null | undefined; sales_channel_id?: string | undefined; enabled?: boolean | undefined; preferences?: NoInfer<Record<...>> | ... 1 more ... | undefined; provenance?: NoInfer<Record<...>> | ... 1 more ... | undefined; }'.
+            Types of property 'preferences' are incompatible.
+              Type 'unknown' is not assignable to type 'NoInfer<Record<string, unknown>> | null | undefined'.
+src/modules/ai-conversation/service.ts(50,54): error TS2345: Argument of type 'this' is not assignable to parameter of type 'PreferenceCrud'.
+  Type 'AiConversationModuleService' is not assignable to type 'PreferenceCrud'.
+    Types of property 'createAiPreferences' are incompatible.
+      Type '{ (data: { id?: string | undefined; revision?: number | undefined; expires_at?: Date | null | undefined; sales_channel_id?: string | undefined; enabled?: boolean | undefined; preferences?: NoInfer<Record<...>> | ... 1 more ... | undefined; provenance?: NoInfer<Record<...>> | ... 1 more ... | undefined; }, ...rest: a...' is not assignable to type '(value: PreferenceRow, context: Context<SqlEntityManager<AbstractSqlDriver<AbstractSqlConnection, AbstractSqlPlatform>>>) => Promise<...>'.
+        Types of parameters 'data' and 'value' are incompatible.
+          Type 'PreferenceRow' is not assignable to type '{ id?: string | undefined; revision?: number | undefined; expires_at?: Date | null | undefined; sales_channel_id?: string | undefined; enabled?: boolean | undefined; preferences?: NoInfer<Record<...>> | ... 1 more ... | undefined; provenance?: NoInfer<Record<...>> | ... 1 more ... | undefined; }'.
+            Types of property 'preferences' are incompatible.
+              Type 'unknown' is not assignable to type 'NoInfer<Record<string, unknown>> | null | undefined'.
+src/modules/ai-conversation/service.ts(65,46): error TS2345: Argument of type 'this' is not assignable to parameter of type 'PreferenceCrud'.
+  Type 'AiConversationModuleService' is not assignable to type 'PreferenceCrud'.
+    Types of property 'createAiPreferences' are incompatible.
+      Type '{ (data: { id?: string | undefined; revision?: number | undefined; expires_at?: Date | null | undefined; sales_channel_id?: string | undefined; enabled?: boolean | undefined; preferences?: NoInfer<Record<...>> | ... 1 more ... | undefined; provenance?: NoInfer<Record<...>> | ... 1 more ... | undefined; }, ...rest: a...' is not assignable to type '(value: PreferenceRow, context: Context<SqlEntityManager<AbstractSqlDriver<AbstractSqlConnection, AbstractSqlPlatform>>>) => Promise<...>'.
+        Types of parameters 'data' and 'value' are incompatible.
+          Type 'PreferenceRow' is not assignable to type '{ id?: string | undefined; revision?: number | undefined; expires_at?: Date | null | undefined; sales_channel_id?: string | undefined; enabled?: boolean | undefined; preferences?: NoInfer<Record<...>> | ... 1 more ... | undefined; provenance?: NoInfer<Record<...>> | ... 1 more ... | undefined; }'.
+            Types of property 'preferences' are incompatible.
+              Type 'unknown' is not assignable to type 'NoInfer<Record<string, unknown>> | null | undefined'.

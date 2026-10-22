@@ -1,0 +1,16 @@
+{
+  "database": "medusa_ai_checkpoint_test_20261011150354_78161f61",
+  "ownedRunnerPid": 49477,
+  "created": true,
+  "cleaned": true,
+  "level": "real-owned-PostgreSQL",
+  "tests": [
+    "upgrade-v1-to-v2-idempotent-readiness",
+    "one-owner-no-unfenced-charge",
+    "expired-owner-takeover-monotonic-fence-original-budget",
+    "native-cursor-latest-only-cumulative-cap",
+    "deadline-delete-cascade-tombstone"
+  ],
+  "catalogSeeded": false,
+  "providerCalls": 0
+}

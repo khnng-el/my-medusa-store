@@ -1,0 +1,315 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/e5-local.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/e5-local.unit.spec.ts (5.747 s)
+  ● local E5 preprocessing and output contract › applies query and passage prefixes before tokenization and inference
+
+    Cannot find module '../embeddings/e5-local' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+      4 | import { AiError } from "../errors"
+      5 |
+    > 6 | const local = () => require("../embeddings/e5-local")
+        |                     ^
+      7 | const cache = () => require("../embeddings/e5-cache")
+      8 | const vector = () => [1, ...Array(383).fill(0)]
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:6:21)
+      at Object.local [as make] (src/lib/ai/__tests__/e5-local.unit.spec.ts:18:29)
+      at Object.make (src/lib/ai/__tests__/e5-local.unit.spec.ts:27:16)
+
+  ● local E5 preprocessing and output contract › rejects token overflow including prefix/special tokens before inference
+
+    Cannot find module '../embeddings/e5-local' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+      4 | import { AiError } from "../errors"
+      5 |
+    > 6 | const local = () => require("../embeddings/e5-local")
+        |                     ^
+      7 | const cache = () => require("../embeddings/e5-cache")
+      8 | const vector = () => [1, ...Array(383).fill(0)]
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:6:21)
+      at Object.local [as make] (src/lib/ai/__tests__/e5-local.unit.spec.ts:18:29)
+      at Object.make (src/lib/ai/__tests__/e5-local.unit.spec.ts:35:23)
+
+  ● local E5 preprocessing and output contract › accepts exactly 512 token IDs
+
+    Cannot find module '../embeddings/e5-local' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+      4 | import { AiError } from "../errors"
+      5 |
+    > 6 | const local = () => require("../embeddings/e5-local")
+        |                     ^
+      7 | const cache = () => require("../embeddings/e5-cache")
+      8 | const vector = () => [1, ...Array(383).fill(0)]
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:6:21)
+      at Object.local [as make] (src/lib/ai/__tests__/e5-local.unit.spec.ts:18:29)
+      at Object.make (src/lib/ai/__tests__/e5-local.unit.spec.ts:41:23)
+
+  ● local E5 preprocessing and output contract › rejects invalid or excessive input before runtime
+
+    Cannot find module '../embeddings/e5-local' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+      4 | import { AiError } from "../errors"
+      5 |
+    > 6 | const local = () => require("../embeddings/e5-local")
+        |                     ^
+      7 | const cache = () => require("../embeddings/e5-cache")
+      8 | const vector = () => [1, ...Array(383).fill(0)]
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:6:21)
+      at Object.local [as make] (src/lib/ai/__tests__/e5-local.unit.spec.ts:18:29)
+      at make (src/lib/ai/__tests__/e5-local.unit.spec.ts:45:23)
+
+  ● local E5 preprocessing and output contract › rejects invalid or excessive input before runtime
+
+    thrown: "Exceeded timeout of 5000 ms for a test while waiting for `done()` to be called.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      41 |     expect(await test.make().embed(["Đoạn demo."], "document")).toEqual([vector()])
+      42 |   })
+    > 43 |   it.each([[], [""], [" "], Array(51).fill("demo"), ["x".repeat(1201)]])("rejects invalid or excessive input before runtime", async (texts) => {
+         |                                                                        ^
+      44 |     const test = setup()
+      45 |     await expect(test.make().embed(texts, "query")).rejects.toMatchObject({ code: "invalid_input" })
+      46 |     expect(test.inputs).toEqual([])
+
+      at ../../node_modules/.pnpm/jest-each@29.7.0/node_modules/jest-each/build/bind.js:47:15
+          at Array.forEach (<anonymous>)
+      at src/lib/ai/__tests__/e5-local.unit.spec.ts:43:72
+      at Object.describe (src/lib/ai/__tests__/e5-local.unit.spec.ts:10:1)
+
+  ● local E5 preprocessing and output contract › rejects invalid or excessive input before runtime
+
+    Cannot find module '../embeddings/e5-local' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+      4 | import { AiError } from "../errors"
+      5 |
+    > 6 | const local = () => require("../embeddings/e5-local")
+        |                     ^
+      7 | const cache = () => require("../embeddings/e5-cache")
+      8 | const vector = () => [1, ...Array(383).fill(0)]
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:6:21)
+      at Object.local [as make] (src/lib/ai/__tests__/e5-local.unit.spec.ts:18:29)
+      at make (src/lib/ai/__tests__/e5-local.unit.spec.ts:45:23)
+
+  ● local E5 preprocessing and output contract › rejects invalid or excessive input before runtime
+
+    Cannot find module '../embeddings/e5-local' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+      4 | import { AiError } from "../errors"
+      5 |
+    > 6 | const local = () => require("../embeddings/e5-local")
+        |                     ^
+      7 | const cache = () => require("../embeddings/e5-cache")
+      8 | const vector = () => [1, ...Array(383).fill(0)]
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:6:21)
+      at Object.local [as make] (src/lib/ai/__tests__/e5-local.unit.spec.ts:18:29)
+      at make (src/lib/ai/__tests__/e5-local.unit.spec.ts:45:23)
+
+  ● local E5 preprocessing and output contract › rejects invalid or excessive input before runtime
+
+    Cannot find module '../embeddings/e5-local' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+      4 | import { AiError } from "../errors"
+      5 |
+    > 6 | const local = () => require("../embeddings/e5-local")
+        |                     ^
+      7 | const cache = () => require("../embeddings/e5-cache")
+      8 | const vector = () => [1, ...Array(383).fill(0)]
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:6:21)
+      at Object.local [as make] (src/lib/ai/__tests__/e5-local.unit.spec.ts:18:29)
+      at make (src/lib/ai/__tests__/e5-local.unit.spec.ts:45:23)
+
+  ● local E5 preprocessing and output contract › rejects invalid or excessive input before runtime
+
+    Cannot find module '../embeddings/e5-local' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+      4 | import { AiError } from "../errors"
+      5 |
+    > 6 | const local = () => require("../embeddings/e5-local")
+        |                     ^
+      7 | const cache = () => require("../embeddings/e5-cache")
+      8 | const vector = () => [1, ...Array(383).fill(0)]
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:6:21)
+      at Object.local [as make] (src/lib/ai/__tests__/e5-local.unit.spec.ts:18:29)
+      at make (src/lib/ai/__tests__/e5-local.unit.spec.ts:45:23)
+
+  ● local E5 preprocessing and output contract › rejects an unsupported kind before runtime
+
+    Cannot find module '../embeddings/e5-local' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+      4 | import { AiError } from "../errors"
+      5 |
+    > 6 | const local = () => require("../embeddings/e5-local")
+        |                     ^
+      7 | const cache = () => require("../embeddings/e5-cache")
+      8 | const vector = () => [1, ...Array(383).fill(0)]
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:6:21)
+      at Object.local [as make] (src/lib/ai/__tests__/e5-local.unit.spec.ts:18:29)
+      at Object.make (src/lib/ai/__tests__/e5-local.unit.spec.ts:50:23)
+
+  ● local E5 preprocessing and output contract › rejects wrong dimension, nonfinite, zero or unnormalized output
+
+    Cannot find module '../embeddings/e5-local' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+      4 | import { AiError } from "../errors"
+      5 |
+    > 6 | const local = () => require("../embeddings/e5-local")
+        |                     ^
+      7 | const cache = () => require("../embeddings/e5-cache")
+      8 | const vector = () => [1, ...Array(383).fill(0)]
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:6:21)
+      at Object.local [as make] (src/lib/ai/__tests__/e5-local.unit.spec.ts:18:29)
+      at make (src/lib/ai/__tests__/e5-local.unit.spec.ts:56:23)
+
+  ● local E5 preprocessing and output contract › rejects wrong dimension, nonfinite, zero or unnormalized output
+
+    Cannot find module '../embeddings/e5-local' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+      4 | import { AiError } from "../errors"
+      5 |
+    > 6 | const local = () => require("../embeddings/e5-local")
+        |                     ^
+      7 | const cache = () => require("../embeddings/e5-cache")
+      8 | const vector = () => [1, ...Array(383).fill(0)]
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:6:21)
+      at Object.local [as make] (src/lib/ai/__tests__/e5-local.unit.spec.ts:18:29)
+      at make (src/lib/ai/__tests__/e5-local.unit.spec.ts:56:23)
+
+  ● local E5 preprocessing and output contract › rejects wrong dimension, nonfinite, zero or unnormalized output
+
+    Cannot find module '../embeddings/e5-local' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+      4 | import { AiError } from "../errors"
+      5 |
+    > 6 | const local = () => require("../embeddings/e5-local")
+        |                     ^
+      7 | const cache = () => require("../embeddings/e5-cache")
+      8 | const vector = () => [1, ...Array(383).fill(0)]
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:6:21)
+      at Object.local [as make] (src/lib/ai/__tests__/e5-local.unit.spec.ts:18:29)
+      at make (src/lib/ai/__tests__/e5-local.unit.spec.ts:56:23)
+
+  ● local E5 preprocessing and output contract › rejects wrong dimension, nonfinite, zero or unnormalized output
+
+    Cannot find module '../embeddings/e5-local' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+      4 | import { AiError } from "../errors"
+      5 |
+    > 6 | const local = () => require("../embeddings/e5-local")
+        |                     ^
+      7 | const cache = () => require("../embeddings/e5-cache")
+      8 | const vector = () => [1, ...Array(383).fill(0)]
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:6:21)
+      at Object.local [as make] (src/lib/ai/__tests__/e5-local.unit.spec.ts:18:29)
+      at make (src/lib/ai/__tests__/e5-local.unit.spec.ts:56:23)
+
+  ● local E5 preprocessing and output contract › sanitizes runtime exceptions
+
+    Cannot find module '../embeddings/e5-local' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+      4 | import { AiError } from "../errors"
+      5 |
+    > 6 | const local = () => require("../embeddings/e5-local")
+        |                     ^
+      7 | const cache = () => require("../embeddings/e5-cache")
+      8 | const vector = () => [1, ...Array(383).fill(0)]
+      9 |
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:6:21)
+      at Object.local [as make] (src/lib/ai/__tests__/e5-local.unit.spec.ts:18:29)
+      at Object.make (src/lib/ai/__tests__/e5-local.unit.spec.ts:61:23)
+
+  ● pinned E5 cache integrity › fails closed on missing model before loading a runtime
+
+    Cannot find module '../embeddings/e5-cache' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+       5 |
+       6 | const local = () => require("../embeddings/e5-local")
+    >  7 | const cache = () => require("../embeddings/e5-cache")
+         |                     ^
+       8 | const vector = () => [1, ...Array(383).fill(0)]
+       9 |
+      10 | describe("local E5 preprocessing and output contract", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:7:21)
+      at Object.cache (src/lib/ai/__tests__/e5-local.unit.spec.ts:70:18)
+
+  ● pinned E5 cache integrity › rejects modified configuration before model loading
+
+    Cannot find module '../embeddings/e5-cache' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+       5 |
+       6 | const local = () => require("../embeddings/e5-local")
+    >  7 | const cache = () => require("../embeddings/e5-cache")
+         |                     ^
+       8 | const vector = () => [1, ...Array(383).fill(0)]
+       9 |
+      10 | describe("local E5 preprocessing and output contract", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:7:21)
+      at Object.cache (src/lib/ai/__tests__/e5-local.unit.spec.ts:74:18)
+
+  ● pinned E5 cache integrity › rejects an invalid download and never promotes partial files
+
+    Cannot find module '../embeddings/e5-cache' from 'src/lib/ai/__tests__/e5-local.unit.spec.ts'
+
+       5 |
+       6 | const local = () => require("../embeddings/e5-local")
+    >  7 | const cache = () => require("../embeddings/e5-cache")
+         |                     ^
+       8 | const vector = () => [1, ...Array(383).fill(0)]
+       9 |
+      10 | describe("local E5 preprocessing and output contract", () => {
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at require (src/lib/ai/__tests__/e5-local.unit.spec.ts:7:21)
+      at Object.cache (src/lib/ai/__tests__/e5-local.unit.spec.ts:78:18)
+
+Test Suites: 1 failed, 1 total
+Tests:       17 failed, 17 total
+Snapshots:   0 total
+Time:        5.792 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

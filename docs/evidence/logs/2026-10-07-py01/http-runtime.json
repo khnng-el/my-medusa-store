@@ -1,0 +1,32 @@
+{
+  "level": "owned-loopback-uvicorn-unconfigured-http",
+  "port": 60820,
+  "checks": [
+    {
+      "path": "/healthz",
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "medusa-ai-python"
+      }
+    },
+    {
+      "path": "/readyz",
+      "status": 503,
+      "body": {
+        "status": "not_ready"
+      }
+    },
+    {
+      "path": "/internal/v1/chat",
+      "status": 503,
+      "body": {
+        "errorCode": "configuration"
+      }
+    }
+  ],
+  "processStopped": true,
+  "modelCalls": 0,
+  "devDatabaseWrites": 0,
+  "actualEnvFilesRead": false
+}

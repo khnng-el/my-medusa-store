@@ -1,0 +1,35 @@
+{
+  "level": "Medusa-PGtest-Uvicorn-provider-HTTP-double",
+  "dbName": "medusa_ai_test_p04_20261013073948_93728d9f",
+  "ownedPythonPid": 83554,
+  "processStopped": true,
+  "cases": [
+    {
+      "case": "production-readiness"
+    },
+    {
+      "case": "policy-scoped-commit-replay"
+    },
+    {
+      "case": "combined-commerce-policy"
+    },
+    {
+      "case": "no-source"
+    },
+    {
+      "case": "forged-citation"
+    },
+    {
+      "case": "provider-auth-failure"
+    },
+    {
+      "case": "provider-429-shared-budget"
+    },
+    {
+      "case": "callback-tampering"
+    },
+    {
+      "case": "policy-stale-before-commit"
+    }
+  ]
+}

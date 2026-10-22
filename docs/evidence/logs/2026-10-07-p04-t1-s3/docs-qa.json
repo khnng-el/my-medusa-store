@@ -1,0 +1,9 @@
+{
+  "docs": 12,
+  "relativeLinks": 184,
+  "missingLinks": [],
+  "trailingWhitespace": [],
+  "sourceHashesMatch": true,
+  "gitDiffCheckExitCode": 0,
+  "selfReview": "S3 spec/DoD, independent amount expectations, errors, handoff correlation and evidence levels reviewed; demo script and live quality pending"
+}

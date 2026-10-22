@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "toolchain": {
+    "node": "22",
+    "pnpm": "10.11.1",
+    "python": "3.12.14",
+    "uv": "0.12.5"
+  },
+  "minimums": {
+    "backendUnit": 599,
+    "storefrontUnit": 8,
+    "pytest": 439
+  },
+  "jobs": [
+    {
+      "id": "install-node",
+      "cmd": "scripts/ci/install.sh node",
+      "cwd": ".",
+      "safety": [
+        "network"
+      ],
+      "ci": true
+    },
+    {
+      "id": "install-python",
+      "cmd": "scripts/ci/install.sh python",
+      "cwd": ".",
+      "safety": [
+        "network"
+      ],
+      "ci": true
+    },
+    {
+      "id": "static",
+      "cmd": "scripts/ci/static.sh",
+      "cwd": ".",
+      "safety": [
+        "offline",
+        "no-db"
+      ],
+      "ci": true
+    },
+    {
+      "id": "unit",
+      "cmd": "scripts/ci/unit.sh",
+      "cwd": ".",
+      "safety": [
+        "offline",
+        "no-db"
+      ],
+      "ci": true
+    },
+    {
+      "id": "python",
+      "cmd": "scripts/ci/python.sh",
+      "cwd": ".",
+      "safety": [
+        "offline",
+        "no-db"
+      ],
+      "ci": true
+    },
+    {
+      "id": "review-smoke",
+      "cmd": "scripts/ci/review-smoke.sh (called by unit.sh)",
+      "cwd": ".",
+      "safety": [
+        "offline",
+        "no-db",
+        "temp-dir-only"
+      ],
+      "ci": true
+    },
+    {
+      "id": "docs",
+      "cmd": "scripts/ci/docs.sh",
+      "cwd": ".",
+      "safety": [
+        "offline",
+        "no-db"
+      ],
+      "ci": true
+    },
+    {
+      "id": "db-python",
+      "cmd": "scripts/ci/db-python.sh",
+      "cwd": ".",
+      "safety": [
+        "postgres-service",
+        "python-process",
+        "loopback-provider-double",
+        "fresh-db"
+      ],
+      "modes": [
+        "python-bridge",
+        "python-policy",
+        "python-memory",
+        "turn-reservation",
+        "public-turn",
+        "python-checkpoint",
+        "python-memory-runtime",
+        "turn-reservation-runtime",
+        "memory-python",
+        "python-b2",
+        "python-b2-native"
+      ],
+      "ci": true
+    },
+    {
+      "id": "db",
+      "cmd": "scripts/ci/db.sh",
+      "cwd": ".",
+      "safety": [
+        "postgres-service",
+        "fresh-db"
+      ],
+      "modes": [
+        "foundation",
+        "adapters",
+        "product",
+        "advisor",
+        "memory-cases"
+      ],
+      "ci": true
+    },
+    {
+      "id": "db-python-excluded",
+      "cmd": "pnpm run ai:test:pipeline -- storefront-ui|telemetry",
+      "safety": [
+        "browser",
+        "docker",
+        "langfuse"
+      ],
+      "ci": false,
+      "reason": "Playwright browser (storefront-ui) and Docker/Langfuse (telemetry); run locally"
+    },
+    {
+      "id": "knowledge-vector",
+      "cmd": "pnpm run ai:test:pipeline -- knowledge|support|retrieval|knowledge-semantic",
+      "safety": [
+        "docker",
+        "qdrant",
+        "model-download"
+      ],
+      "ci": false,
+      "reason": "Docker/Qdrant/E5 model download"
+    },
+    {
+      "id": "browser-e2e",
+      "cmd": "pnpm run ai:test:e2e",
+      "cwd": "apps/storefront",
+      "safety": [
+        "browser",
+        "postgres",
+        "python-process"
+      ],
+      "ci": false,
+      "reason": "Playwright; manual"
+    },
+    {
+      "id": "provider-live",
+      "cmd": "(manual)",
+      "safety": [
+        "secret",
+        "network",
+        "budget"
+      ],
+      "ci": false,
+      "reason": "manual opt-in with its own credential and budget"
+    }
+  ]
+}

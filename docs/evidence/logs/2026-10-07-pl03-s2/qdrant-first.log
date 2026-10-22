@@ -1,0 +1,81 @@
+
+> @dtc/backend@0.0.1 ai:test:pipeline /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> node integration-tests/ai-pipeline-runner.cjs -- knowledge
+
+Owned Qdrant test resource: {"namespace":"ai_knowledge_test_20261007044920_1256fcca","id":"74e51cf74cabff4308e322ec45c3b14badf36822d8b29fe0e2af1da0af016e0d","url":"http://127.0.0.1:55695","image":"qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46","version":"1.16.3"}
+  console.log
+    AI_KNOWLEDGE_ACCEPTANCE {"caseId":"policy_corpus","level":"real-qdrant-test-double-embedding","documents":10,"passageCount":10}
+
+      at Object.log (integration-tests/ai-pipeline/knowledge.spec.ts:29:13)
+
+  console.log
+    AI_KNOWLEDGE_ACCEPTANCE {"caseId":"ingest_read","level":"real-qdrant-test-double-embedding","manifest":{"generation":"gen_8e4f00ae2fc62080280f21e77af261fcd983b6f8f3be3f44312fbc25eb649ac8","chunker":"chars600-v1","scope":{"salesChannelId":"sc_ingest","locale":"vi"},"embedding":{"id":"fixture-sha256-v1","dimension":384,"maxChars":1200,"kind":"test-double"},"passageCount":1,"documents":[{"sourceId":"fixture-policy","documentId":"returns","version":"v1","demo":true,"contentHash":"39f19986b0e8c7a095d64d550adfaae6376d16d7ca9af983e031076c8d232b8f"}],"passages":[{"sourceId":"fixture-policy","version":"v1","passageId":"passage_2af0eb2992b318738cddb3517c2a79a3","demo":true,"documentId":"returns","chunkIndex":0,"contentHash":"39f19986b0e8c7a095d64d550adfaae6376d16d7ca9af983e031076c8d232b8f"}]}}
+
+      at Object.log (integration-tests/ai-pipeline/knowledge.spec.ts:39:13)
+
+FAIL integration-tests/ai-pipeline/knowledge.spec.ts
+  real Qdrant ingestion with nonsemantic embedding double
+    ✓ indexes all ten existing marked policy fixtures and returns their source version (250 ms)
+    ✓ ingests, verifies count and reads active manifest/passages from a new adapter (45 ms)
+    ✓ applies the same snapshot idempotently (51 ms)
+    ✓ replaces versions and hides old generation documents after activation (87 ms)
+    ✓ isolates channel scopes even when content and source IDs coincide (81 ms)
+    ✓ logically deletes removed documents and supports empty active snapshots (243 ms)
+    ✓ leaves active snapshot intact when embeddings have the wrong dimension (67 ms)
+    ✓ does not activate after an injected stage transport failure (55 ms)
+    ✓ rejects payload text changed without matching active manifest content (39 ms)
+    ✓ rejects source versions changed outside the active manifest (36 ms)
+    ✓ rejects mismatched model metadata on retrieval (22 ms)
+    ✓ rejects collection vector dimension mismatch before staging (20 ms)
+    ✓ bounds query and limit before network access (1 ms)
+    ✓ reconciles a lost response after a real activation commit (60 ms)
+    ✕ physically collects expired retired passages but preserves active, recent and foreign scope (63 ms)
+    ✕ retains unretired staging orphans and the last active snapshot after partial write failure (44 ms)
+    ✓ rejects concurrent same-scope writers before a second index can stage (23 ms)
+
+  ● real Qdrant ingestion with nonsemantic embedding double › physically collects expired retired passages but preserves active, recent and foreign scope
+
+    AI request failed: upstream
+
+       9 | export class AiError extends MedusaError {
+      10 |   constructor(public readonly code: AiErrorCode) {
+    > 11 |     super(MedusaError.Types.INVALID_DATA, `AI request failed: ${code}`)
+         |     ^
+      12 |   }
+      13 | }
+      14 |
+
+      at new AiError (src/lib/ai/errors.ts:11:5)
+      at QdrantStore.request (src/lib/ai/knowledge/qdrant-store.ts:49:15)
+      at QdrantStore.countFilter (src/lib/ai/knowledge/qdrant-store.ts:100:20)
+      at src/lib/ai/knowledge/qdrant-store.ts:128:24
+      at withWriterLock (src/lib/ai/knowledge/writer-lock.ts:21:12)
+      at Object.<anonymous> (integration-tests/ai-pipeline/knowledge.spec.ts:142:13)
+
+  ● real Qdrant ingestion with nonsemantic embedding double › retains unretired staging orphans and the last active snapshot after partial write failure
+
+    AI request failed: upstream
+
+       9 | export class AiError extends MedusaError {
+      10 |   constructor(public readonly code: AiErrorCode) {
+    > 11 |     super(MedusaError.Types.INVALID_DATA, `AI request failed: ${code}`)
+         |     ^
+      12 |   }
+      13 | }
+      14 |
+
+      at new AiError (src/lib/ai/errors.ts:11:5)
+      at QdrantStore.request (src/lib/ai/knowledge/qdrant-store.ts:49:15)
+      at QdrantStore.countFilter (src/lib/ai/knowledge/qdrant-store.ts:100:20)
+      at src/lib/ai/knowledge/qdrant-store.ts:128:24
+      at withWriterLock (src/lib/ai/knowledge/writer-lock.ts:21:12)
+      at Object.<anonymous> (integration-tests/ai-pipeline/knowledge.spec.ts:169:13)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 15 passed, 17 total
+Snapshots:   0 total
+Time:        1.795 s, estimated 2 s
+Ran all test suites within paths "integration-tests/ai-pipeline/knowledge.spec.ts".
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+Owned Qdrant test resource cleaned: ai_knowledge_test_20261007044920_1256fcca
+ ELIFECYCLE  Command failed with exit code 1.

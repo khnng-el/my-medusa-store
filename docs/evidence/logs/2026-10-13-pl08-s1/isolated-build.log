@@ -1,0 +1,18 @@
+   ▲ Next.js 15.5.21
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 10.0s
+   Skipping validation of types
+   Skipping linting
+   Collecting page data ...
+[TypeError: fetch failed] {
+  [cause]: Error: bad port
+      at <unknown> (.next/server/chunks/623.js:11:14673)
+      at $ (.next/server/chunks/623.js:22:29133)
+      at <unknown> (.next/server/chunks/623.js:22:31662)
+}
+
+> Build error occurred
+[Error: Failed to collect page data for /[countryCode]/collections/[handle]] {
+  type: 'Error'
+}

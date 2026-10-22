@@ -1,0 +1,24 @@
+
+> @dtc/storefront@1.0.3 ai:test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/storefront
+> node --experimental-strip-types --test tests/ai-ui.test.mjs
+
+(node:80999) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ngockhanh/Documents/my-medusa-store/apps/storefront/src/lib/ai-ui/session.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ngockhanh/Documents/my-medusa-store/apps/storefront/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ encrypted cookie survives reload but binds identity and sales (8.326417ms)
+✔ cookie fails closed on tamper, key rotation, expiry and oversized input (0.758167ms)
+✔ exact Origin rejects absent, foreign and configured credentials (0.206625ms)
+✔ session projection never serializes capability or graph authority (1.443375ms)
+✔ preference projection only returns allowlisted values and lifecycle (0.815458ms)
+✔ reload preserves the exact retry body and rejects other-session or extra fields (0.270208ms)
+✔ turn output validates public references and never returns internal fields (0.382ms)
+✔ presentation projection drops private extras and rejects invented prices/links (1.266375ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 168.405042

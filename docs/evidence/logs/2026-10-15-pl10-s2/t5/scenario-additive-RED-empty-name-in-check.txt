@@ -1,0 +1,34 @@
+### A0 known-good backup before migrating (bK1)
+37 {'ai_py_knowledge_demo_staging': 12, 'pl10s2_probe': 5}
+### A1 compatibility check before migrating (nothing new yet)
+{
+  "migrationsSinceKnownGoodBackup": {
+    "": "unclassified"
+  },
+  "decision": "restore-backup-into-new-database-then-run-known-good"
+}
+### A2 stop the app, migrate with the ADDITIVE candidate image
+ Container pl10s2src1459-backend-1 Stopped 
+migrate exit=0
+Migration20261020000001
+rehearsal_note
+### A3 run the candidate app
+ Container pl10s2src1459-ai-service-1 Started 
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true,"vectorRuntime":true},"providerValidation":"not_probed"}
+   turns: {'product': 200, 'policy': 200, 'combined': 200, 'clarify': 200}
+### A4 rollback decision and run KNOWN-GOOD on the migrated database
+{
+  "migrationsSinceKnownGoodBackup": {
+    "": "unclassified",
+    "Migration20261020000001": "additive"
+  },
+  "decision": "restore-backup-into-new-database-then-run-known-good"
+}
+ Container pl10s2src1459-ai-service-1 Started 
+backend image: pl10s2/backend:staging
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 200 {"status":"ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":true,"vectorRuntime":true},"providerValidation":"not_probed"}
+   turns: {'product': 200, 'policy': 200, 'combined': 200, 'clarify': 200}
+    200 ['policy@v2'] Thông tin từ nguồn chính sách demo: / Đổi trả trong 
+    200 [] Chưa có nguồn chính sách demo phù hợp để xác minh 

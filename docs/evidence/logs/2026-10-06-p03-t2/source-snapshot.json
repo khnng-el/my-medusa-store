@@ -1,0 +1,18 @@
+{
+  "apps/backend/src/modules/ai-conversation/contracts.ts": "2fa165d82cb28f7c066051067c19f87090a2ed7582ceeb289bf6dfb803a1636c",
+  "apps/backend/src/modules/ai-conversation/index.ts": "392f323437e726123e6ab3b93b76728ed84c90a1d37495d8a3be91cd898c3b27",
+  "apps/backend/src/modules/ai-conversation/service.ts": "8b810f861ab02cf6b366e1b767ca7f6158813814e3aea38bf1811c352b394985",
+  "apps/backend/src/modules/ai-conversation/migrations/.snapshot-medusa_ai_test_p03_20261006065442_9b9e7a32.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+  "apps/backend/src/modules/ai-conversation/migrations/.snapshot-medusa_ai_test_p03_20261006065341_87d6b007.json": "c2fcfd8e289cd4d1e3f5dc00cfc96c1ed6e42407e245f3f8a442e06f12779b7f",
+  "apps/backend/src/modules/ai-conversation/migrations/.snapshot-ai-conversation.json": "6602c34a1fef7f35bbe6430409f879351657c713d1c71320d4e26dda2fa7fa73",
+  "apps/backend/src/modules/ai-conversation/migrations/Migration20261006065239.ts": "daf9c3cd97864d334a41347cddb5e319c30f3baae1696fdb35067ee738ebcd87",
+  "apps/backend/src/modules/ai-conversation/models/message.ts": "add58ecbf863f492048e81992ff795e6be6b2b3bae0e50f03b20fc0726890181",
+  "apps/backend/src/modules/ai-conversation/models/conversation.ts": "64d8c57e8081d5014fa6a898a1752b7ec1a951b71e2a23eb5c9121eaf79e0492",
+  "apps/backend/src/modules/ai-conversation/__tests__/service.spec.ts": "46ad893a6fe27f7588f42e53f03c6e8a95c592b29105cf4158a1710d18f73369",
+  "apps/backend/medusa-config.ts": "e6280bee52be408dd810551c741be41c1f823f57c2ca9691583c8a05dd80de08",
+  "apps/backend/src/jobs/ai-conversation-cleanup.ts": "f7b01c4ce5c60e368730769f84dc2982109e0ad849bf4841e308a5165ac3c69d",
+  "apps/backend/integration-tests/ai-module-runner.cjs": "dcdc60a7db0a154ee7ca6ae8a1d7fc9e4b47778c77567c4e91d0b56ac6cd0e18",
+  "apps/backend/jest.config.js": "9fb8999be39a7c0bf41981d8a1732ca11c81fce8e8a33a30d884c25d353e17e9",
+  "apps/backend/package.json": "8644675670c8e93fd4790d74d32bf15e9becbc2b7d893cd08c03482815f49088",
+  "pnpm-lock.yaml": "f99f523a361c8e6a8bf93a9d6a30068aff82c945a5513f78b45cb6c28e746d95"
+}

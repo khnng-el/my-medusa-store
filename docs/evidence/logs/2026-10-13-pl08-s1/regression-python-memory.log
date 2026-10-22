@@ -1,0 +1,22 @@
+Dedicated pipeline test database: medusa_ai_test_p04_20261013043055_b71a6b73; suite: integration-tests/ai-pipeline/python-memory.spec.ts
+FAIL integration-tests/ai-pipeline/python-memory.spec.ts
+  ● Test suite failed to run
+
+    AI_TEST_EVIDENCE_REQUIRED
+
+      20 |   const root = resolve("../../docs/evidence/logs", phase)
+      21 |   return resolve(output) === root || resolve(output).startsWith(root + "/")
+    > 22 | })) { throw new Error("AI_TEST_EVIDENCE_REQUIRED") }
+         |             ^
+      23 | jest.setTimeout(120000)
+      24 |
+      25 | medusaIntegrationTestRunner({ dbName, inApp: true, testSuite: ({ api, getContainer }) => {
+
+      at Object.<anonymous> (integration-tests/ai-pipeline/python-memory.spec.ts:22:13)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        1.685 s, estimated 14 s
+Ran all test suites within paths "integration-tests/ai-pipeline/python-memory.spec.ts".
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

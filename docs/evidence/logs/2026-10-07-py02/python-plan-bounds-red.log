@@ -1,0 +1,17 @@
+..........F                                                              [100%]
+=================================== FAILURES ===================================
+_____________ test_handoff_rejects_oversized_trusted_policy_query ______________
+
+    def test_handoff_rejects_oversized_trusted_policy_query():
+        from medusa_ai.handoff import create_handoff
+        _, _, request, context = boundary()
+        invalid_plan = CoordinatorPlan(branch="policy", conditions=None, quantity=1,
+                                       policy_query="x" * 501, clarification=None)
+>       with pytest.raises(AiError, match="invalid_output"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE AiError
+
+tests/test_handoff.py:146: Failed
+=========================== short test summary info ============================
+FAILED tests/test_handoff.py::test_handoff_rejects_oversized_trusted_policy_query
+1 failed, 10 passed in 0.20s

@@ -1,0 +1,26 @@
+..............F...F..                                                    [100%]
+=================================== FAILURES ===================================
+_ test_runtime_fingerprint_freezes_semantic_settings_without_credential_hashes _
+
+    def test_runtime_fingerprint_freezes_semantic_settings_without_credential_hashes():
+        version = module("fingerprint")
+>       baseline = version.runtime_fingerprint({"AI_MODEL": "deepseek-flash", "AI_PYTHON_RETRIEVAL_MODE": "bm25"})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: runtime_fingerprint() takes 0 positional arguments but 1 was given
+
+tests/test_checkpoint_wire.py:117: TypeError
+____ test_api_denies_native_envelope_when_runtime_is_accidentally_stateless ____
+
+    def test_api_denies_native_envelope_when_runtime_is_accidentally_stateless():
+        _, _, raw = payload()
+        with TestClient(create_app(TOKEN, bridge_runtime_factory=lambda _: make_runtime("clarify"))) as client:
+            result = client.post("/internal/v1/medusa-chat", json=raw, headers=HEADERS)
+>           assert result.status_code == 503
+E           assert 200 == 503
+E            +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_checkpoint_api.py:51: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_checkpoint_wire.py::test_runtime_fingerprint_freezes_semantic_settings_without_credential_hashes
+FAILED tests/test_checkpoint_api.py::test_api_denies_native_envelope_when_runtime_is_accidentally_stateless
+2 failed, 19 passed in 0.41s

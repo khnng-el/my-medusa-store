@@ -1,0 +1,18 @@
+### rollback-check after fix: current DB (additive migration applied) vs bK1 and the additive candidate
+{
+  "migrationsSinceKnownGoodBackup": {
+    "Migration20261020000001": "additive"
+  },
+  "decision": "known-good-may-run-verify-empirically"
+}
+exit=0
+### same DB against the BREAKING candidate manifest (unknown migration is not classified there)
+{
+  "migrationsSinceKnownGoodBackup": {
+    "Migration20261020000001": "unclassified"
+  },
+  "decision": "restore-backup-into-new-database-then-run-known-good"
+}
+exit=3
+### against bK1 vs itself-equivalent baseline: a DB with no new migration
+baseline migrations: 180

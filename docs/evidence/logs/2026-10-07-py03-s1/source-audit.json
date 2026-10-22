@@ -1,0 +1,52 @@
+{
+  "baselineFiles": 138,
+  "unchangedBaseline": 128,
+  "changedBaseline": [
+    "apps/ai-service/src/medusa_ai/api.py",
+    "apps/ai-service/src/medusa_ai/medusa_tools.py",
+    "apps/ai-service/tests/test_bridge.py",
+    "apps/backend/src/lib/ai/__tests__/pipeline-runner.unit.spec.ts",
+    "apps/backend/src/lib/ai/python-bridge/lease.ts",
+    "apps/backend/src/lib/ai/python-bridge/contracts.ts",
+    "apps/backend/src/lib/ai/python-bridge/client.ts",
+    "apps/backend/src/workflows/ai-python-turn.ts",
+    "apps/backend/src/workflows/ai-python-tools.ts",
+    "apps/backend/integration-tests/ai-pipeline/python-bridge.spec.ts"
+  ],
+  "missing": [],
+  "dependencyFilesUnchanged": true,
+  "pythonSourceHashes": {
+    "apps/ai-service/src/medusa_ai/policy_snapshot.py": "e32b8377eae65b863d8e42444cf5094ab1b70ddc008f5e0375226fc199635021",
+    "apps/ai-service/src/medusa_ai/provider.py": "450ce0481681c2001d786cd635d698fd208406e6af81cbc3cf8c9c0afa187f26",
+    "apps/ai-service/src/medusa_ai/handoff.py": "163cb3c2184a09a84fcd8668eb825d7b2784f8687a1c4b37e8b757a6d3b19c75",
+    "apps/ai-service/src/medusa_ai/graph.py": "bdd6927bb5f5a157e781c78b22298a9aa5ba5d8e16f7596e14f65eeb931814c4",
+    "apps/ai-service/src/medusa_ai/ports.py": "c06f0abad05da49b4e553a6e8def806d6af9bf684a7920af27bed0ea01eb6f20",
+    "apps/ai-service/src/medusa_ai/__init__.py": "78130ebec4eebebdada40a2b3a0ca516cf72356a450d3411a61efc31c13502c2",
+    "apps/ai-service/src/medusa_ai/money.py": "ef189b31360f8353d87f9d86ca4432fa9d28cf103f1b6bd4c3b654ee2407b1da",
+    "apps/ai-service/src/medusa_ai/runtime.py": "474674642d8261a18bae0a52a1f2eabed8b5096b54838bd926579f1308d2269c",
+    "apps/ai-service/src/medusa_ai/prompts.py": "f169ab7313e5b2bfac4cf682a45ec228042b52cc0b36bd9391ba24b1b7f8b106",
+    "apps/ai-service/src/medusa_ai/bridge_contracts.py": "e9e9ecd7d3c5f678b5c0a557c74563625d7e182a78df873129d079ef0c212f68",
+    "apps/ai-service/src/medusa_ai/api.py": "66de8253c9e7a1b79db2f6dc717685d9db752dcd679a4676df9b2475dc467f8d",
+    "apps/ai-service/src/medusa_ai/retrieval.py": "d0c8144306f5a0d57739df656d86f0fece869b110d9c5f4e7c917aad72fdb8af",
+    "apps/ai-service/src/medusa_ai/medusa_tools.py": "178d9205fe6447a88a108bc33f95015f1c8865ef3d4059377e127f4cbb89f4a7",
+    "apps/ai-service/src/medusa_ai/contracts.py": "3e539d4b2db13c8066545b130387144c7f96455f696e37aef4e2992ac4af98a8",
+    "apps/ai-service/src/medusa_ai/errors.py": "bef37a021522235baaeb27e90afc8c759db43a06266a1aaffee3e3a2d63636f1",
+    "apps/ai-service/src/medusa_ai/grounding.py": "a2c64fdd31f810f0e88779ab59db86a6e2d066b91c0e94bd20f88a34b42c45b9",
+    "apps/ai-service/src/medusa_ai/testing.py": "a7d0482733838a5aa124e34824e89477ed7e0a4a768ef022bf61e3238f3482d9",
+    "apps/ai-service/src/medusa_ai/production.py": "8081c66344836b7a0fecd71e9d287aa201a88e1a429fffba61194fe08629a749",
+    "apps/ai-service/src/medusa_ai/smoke.py": "6cc078041791dc542e219336a49412149cf33cf342115ef8cda77ab3e31ff76b",
+    "apps/ai-service/src/medusa_ai/agents/coordinator.py": "a49358f35f629799098a2e6c805af9de488a6ec0eac058fd07ba3085a0b08cd6",
+    "apps/ai-service/src/medusa_ai/agents/support.py": "dd96324b2f3625d1a12ae6c0dfab2651bad7ba687d287908735c969c48979a84",
+    "apps/ai-service/src/medusa_ai/agents/advisor.py": "1d49c3990c867faa85158645ddb3ac72a885055b11ca4fa8a651367a61382cb0",
+    "apps/ai-service/src/medusa_ai/agents/__init__.py": "48175865359d992e4c2141984436755eb03ddee154c8da9f8136b09366c1ab1d",
+    "apps/ai-service/src/medusa_ai/agents/product.py": "68b1ad4ea93ed2700eb10afc3f047687b6edb22fa550128a6300dcb9cdbd5311"
+  },
+  "wheelSourcesMatch": 24,
+  "ownedPythonPidsAudited": [
+    7040,
+    11938,
+    12885
+  ],
+  "aliveOwnedPythonProcesses": [],
+  "elapsedWallSecondsSinceBaseline": 1112.2280552387238
+}

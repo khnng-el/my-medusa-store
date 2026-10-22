@@ -1,0 +1,11 @@
+{
+  "phase": "PL09-S1",
+  "status": "in_progress-dashboard-prerequisite-blocked",
+  "newTestExecution": false,
+  "newApplicationSourceChanges": false,
+  "imagePull": false,
+  "composeUp": false,
+  "actualEnvRead": false,
+  "requiredNextAction": "host>=10GiB and Docker daemon ready, then continue owned local dashboard gate",
+  "PL10PL11Executed": false
+}

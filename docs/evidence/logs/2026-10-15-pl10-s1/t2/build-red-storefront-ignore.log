@@ -1,0 +1,64 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.29kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 1.3s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#3 resolve docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+#4 DONE 1.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 230B done
+#5 DONE 0.0s
+
+#6 [build  1/11] FROM docker.io/library/node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+#6 resolve docker.io/library/node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392 done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 1.84MB 0.1s done
+#7 DONE 0.1s
+
+#8 [build  6/11] RUN mkdir -p apps/storefront
+#8 CACHED
+
+#9 [build  4/11] COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+#9 CACHED
+
+#10 [build  5/11] COPY apps/backend/package.json apps/backend/package.json
+#10 CACHED
+
+#11 [build  3/11] WORKDIR /repo
+#11 CACHED
+
+#12 [build  7/11] COPY apps/storefront/package.json apps/storefront/package.json
+#12 ERROR: failed to calculate checksum of ref hl5z1c88nudadzfdl34pmj2uz::qrr0hjs7etvh14zgrfrvdxjis: "/apps/storefront/package.json": not found
+
+#13 [build  2/11] RUN corepack enable && corepack prepare pnpm@10.11.1 --activate
+#13 CANCELED
+
+#14 [runtime 2/4] RUN useradd --system --uid 10002 --create-home --shell /usr/sbin/nologin medusa
+#14 0.125 useradd warning: medusa's uid 10002 is greater than SYS_UID_MAX 999
+#14 DONE 0.1s
+------
+ > [build  7/11] COPY apps/storefront/package.json apps/storefront/package.json:
+------
+Dockerfile:12
+--------------------
+  10 |     COPY apps/backend/package.json apps/backend/package.json
+  11 |     RUN mkdir -p apps/storefront
+  12 | >>> COPY apps/storefront/package.json apps/storefront/package.json
+  13 |     RUN pnpm install --frozen-lockfile --filter @dtc/backend...
+  14 |     COPY apps/backend apps/backend
+--------------------
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref hl5z1c88nudadzfdl34pmj2uz::qrr0hjs7etvh14zgrfrvdxjis: "/apps/storefront/package.json": not found
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/ti2h2raiol5y2ibm6b8m7xaom
+exit=1

@@ -1,0 +1,71 @@
+................FF                                                       [100%]
+=================================== FAILURES ===================================
+______ test_tools_send_no_capability_sales_or_url_and_parse_empty_result _______
+
+    async def test_tools_send_no_capability_sales_or_url_and_parse_empty_result():
+        import json
+    
+        from medusa_ai.bridge_contracts import BridgeRequest
+        from medusa_ai.medusa_tools import MedusaTools
+    
+        data = BridgeRequest.model_validate(envelope())
+        calls = []
+    
+        def responder(request):
+            calls.append(json.loads(request.content))
+            assert request.url.path == "/internal/ai/v1/tools"
+            assert request.headers["Authorization"] == f"Bearer {TOKEN}"
+            return httpx.Response(
+                200,
+                json={
+                    "version": "ai-tool-v1",
+                    "traceId": data.chat.trace_id,
+                    "sequence": len(calls),
+                    "items": [],
+                },
+            )
+    
+        tools = MedusaTools(
+            "http://127.0.0.1:9000", TOKEN, data, transport=httpx.MockTransport(responder)
+        )
+        try:
+            assert await tools.get_products(["p1"], data.chat.sales) == []
+            assert set(calls[0]) == {"version", "leaseId", "traceId", "sequence", "tool", "arguments"}
+>           assert calls[0]["arguments"] == {"productIds": ["p1"], "trustedQuery": {
+                "terms": [], "attributes": {}, "maxBudget": None, "productIds": ["p1"], "limit": 20}}
+E               AssertionError: assert {'productIds': ['p1']} == {'productIds'... ['p1'], ...}}
+E                 
+E                 Omitting 1 identical items, use -vv to show
+E                 Right contains 1 more item:
+E                 {'trustedQuery': {'attributes': {},
+E                                   'limit': 20,
+E                                   'maxBudget': None,
+E                                   'productIds': ['p1'],
+E                                   'terms': []}}
+E                 Use -v to get more diff
+
+tests/test_bridge.py:165: AssertionError
+_____ test_id_get_carries_trusted_quantity_separately_from_model_tool_args _____
+
+    async def test_id_get_carries_trusted_quantity_separately_from_model_tool_args():
+        from medusa_ai.bridge_contracts import BridgeRequest
+        from medusa_ai.contracts import ProductQuery
+        from medusa_ai.medusa_tools import MedusaTools
+        import json
+        data = BridgeRequest.model_validate(envelope())
+        def responder(request):
+            args = json.loads(request.content)["arguments"]
+            assert args["trustedQuery"]["quantity"] == 2
+            return httpx.Response(200, json={"version": "ai-tool-v1", "traceId": data.chat.trace_id, "sequence": 1, "items": []})
+        tools = MedusaTools("http://127.0.0.1:9000", TOKEN, data, transport=httpx.MockTransport(responder))
+        try:
+            query = ProductQuery(terms=[], attributes={}, max_budget=None, product_ids=["p1"], limit=5, quantity=2)
+>           assert await tools.get_products(["p1"], data.chat.sales, query) == []
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: MedusaTools.get_products() takes 3 positional arguments but 4 were given
+
+tests/test_bridge.py:184: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_bridge.py::test_tools_send_no_capability_sales_or_url_and_parse_empty_result
+FAILED tests/test_bridge.py::test_id_get_carries_trusted_quantity_separately_from_model_tool_args
+2 failed, 16 passed in 0.30s

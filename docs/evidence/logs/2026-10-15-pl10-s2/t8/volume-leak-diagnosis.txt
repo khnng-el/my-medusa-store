@@ -1,0 +1,36 @@
+## volumes not in the T0 baseline and not named pl10 (created date, dangling?)
+42396fa2e386f89a... 2026-10-15T09:01:52Z 
+1c73f4fd2d1c4cbe... 2026-10-15T09:01:55Z 
+f73fe6c6f701e8d5... 2026-10-15T09:01:58Z 
+9d2bf983b8d6777f... 2026-10-15T09:02:01Z 
+eaf3d6a7da3fcf23... 2026-10-15T09:02:06Z 
+f690897d1ec1a724... 2026-10-15T09:02:08Z 
+0dd6b9ed34539b14... 2026-10-15T09:02:29Z 
+b483a34b710e1a56... 2026-10-15T09:03:03Z 
+a3ce86522165ca72... 2026-10-15T09:03:06Z 
+e13b6839bd7292e3... 2026-10-15T09:04:06Z 
+ebbf45e450adc503... 2026-10-15T09:04:08Z 
+627823effdb349f5... 2026-10-15T09:04:11Z 
+591790c0f5c8e40c... 2026-10-15T09:04:14Z 
+9b5c4fd5a0787edd... 2026-10-15T09:04:25Z 
+9f637b2dae34791b... 2026-10-15T09:04:28Z 
+e1d7b57e0a093864... 2026-10-15T09:04:51Z 
+2e2237b040b04446... 2026-10-15T09:05:35Z 
+d1eff6f54a356f0a... 2026-10-15T09:05:38Z 
+80d7f77fa3f6d15e... 2026-10-15T09:05:41Z 
+8ee8f900831cc073... 2026-10-15T09:06:04Z 
+40ecd8f0e208537b... 2026-10-15T09:06:08Z 
+5ea792aa9549bfd8... 2026-10-15T09:07:08Z 
+d2f57bd4c9e4529c... 2026-10-15T09:07:31Z 
+6d2c8de84ce7307c... 2026-10-15T09:07:35Z 
+count: 24
+dangling total: 27
+baseline volumes (T0):
+ai-voicecopy_qdrant_storage
+ai-voicee_qdrant_storage
+aiteacher-smartconversation-poc_qdrant_storage
+so-hoa-tai-lieu-dong-y_opensearch_data
+so-hoa-tai-lieu-dong-y_pgdata
+so-hoa-tai-lieu-dong-y_uploads
+yhct-local-check_opensearch_data
+yhct-local-check_pgdata

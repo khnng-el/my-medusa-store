@@ -1,0 +1,5 @@
+src/medusa_ai/memory.py:45: error: Argument 1 to "unique" has incompatible type "list[Literal['XS', 'S', 'M', 'L', 'XL', 'XXL']] | list[Literal['black', 'white', 'blue', 'red', 'green', 'yellow', 'pink', 'purple', 'brown', 'gray', 'beige']] | list[Literal['shirt', 't-shirt', 'trousers', 'jeans', 'dress', 'skirt', 'jacket', 'shoes', 'accessories']]"; expected "list[str]"  [arg-type]
+src/medusa_ai/production.py:170: error: Argument 1 to "canonical" has incompatible type "dict[str, str | dict[str, Any] | None]"; expected "dict[str, object]"  [arg-type]
+src/medusa_ai/production.py:170: note: "dict" is invariant -- see https://mypy.readthedocs.io/en/stable/common_issues.html#variance
+src/medusa_ai/production.py:170: note: Consider using "Mapping" instead, which is covariant in the value type
+Found 2 errors in 2 files (checked 46 source files)

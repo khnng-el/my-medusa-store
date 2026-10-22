@@ -1,0 +1,187 @@
+{
+  "level": "Medusa-PGtest-own-checkpoint-PG-Uvicorn-provider-HTTP-double",
+  "dbName": "medusa_ai_test_p04_20261011154645_1bda3970",
+  "checkpointDb": "medusa_ai_checkpoint_test_20261011154646_5c86b14e",
+  "checkpointCleaned": true,
+  "runtimeVersion": "py_rt_d497bce06e7f914d18fcbc849a22ec6265cd415834f34f7f61cc4e6ffaf8f13f",
+  "ownedProcessIds": [
+    88318,
+    88606,
+    88784,
+    88917
+  ],
+  "processStopped": true,
+  "cases": [
+    {
+      "case": "native-production-readiness",
+      "result": {
+        "status": "ready",
+        "checks": {
+          "configuration": true,
+          "policySnapshot": true,
+          "medusaHealth": true,
+          "checkpointStorage": true
+        },
+        "providerValidation": "not_probed"
+      }
+    },
+    {
+      "case": "native-clarify-commit-replay",
+      "usage": {
+        "inputTokens": 3,
+        "outputTokens": 5,
+        "modelCalls": 1,
+        "toolCalls": 0,
+        "retries": 0,
+        "totalMs": 96.53554199030623,
+        "costUsd": null
+      }
+    },
+    {
+      "case": "native-product-commit-replay",
+      "usage": {
+        "inputTokens": 12,
+        "outputTokens": 20,
+        "modelCalls": 4,
+        "toolCalls": 2,
+        "retries": 0,
+        "totalMs": 257.4285000009695,
+        "costUsd": null
+      }
+    },
+    {
+      "case": "native-Đổi trả?-commit-replay",
+      "usage": {
+        "inputTokens": 9,
+        "outputTokens": 15,
+        "modelCalls": 3,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 187.30474999756552,
+        "costUsd": null
+      }
+    },
+    {
+      "case": "native-combined-commit-replay",
+      "usage": {
+        "inputTokens": 12,
+        "outputTokens": 20,
+        "modelCalls": 4,
+        "toolCalls": 3,
+        "retries": 0,
+        "totalMs": 272.62491699366365,
+        "costUsd": null
+      }
+    },
+    {
+      "case": "SIGKILL-block-support-same-run-thread-start-deadline-receipt-delta",
+      "before": "cab2d530-10c2-4422-a4e8-7e927757e3cb,0d7aae7f-0b5f-44c1-86a5-5827ba897fcb,1791733614408,1791733634407,{\"retries\": 0, \"toolCalls\": 0, \"modelCalls\": 2}",
+      "after": "cab2d530-10c2-4422-a4e8-7e927757e3cb,0d7aae7f-0b5f-44c1-86a5-5827ba897fcb,1791733614408,1791733634407,{\"retries\": 0, \"toolCalls\": 1, \"modelCalls\": 4}",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 4,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 2960.026333996211,
+        "costUsd": null
+      },
+      "medusa": {
+        "chargeCount": 1,
+        "dispatchCount": 2,
+        "fence": 2,
+        "originalStartedAt": 1791733614407,
+        "originalDeadlineAt": 1791733634407
+      }
+    },
+    {
+      "case": "SIGKILL-block-attest-same-run-thread-start-deadline-receipt-delta",
+      "before": "6e9c6efa-9caf-4ce1-b230-307b38b83e77,24691a44-b72f-4686-8305-9d84e80487a9,1791733618090,1791733638089,{\"retries\": 0, \"toolCalls\": 1, \"modelCalls\": 2}",
+      "after": "6e9c6efa-9caf-4ce1-b230-307b38b83e77,24691a44-b72f-4686-8305-9d84e80487a9,1791733618090,1791733638089,{\"retries\": 0, \"toolCalls\": 2, \"modelCalls\": 4}",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 4,
+        "toolCalls": 2,
+        "retries": 0,
+        "totalMs": 2968.3623330056434,
+        "costUsd": null
+      },
+      "medusa": {
+        "chargeCount": 1,
+        "dispatchCount": 2,
+        "fence": 2,
+        "originalStartedAt": 1791733618089,
+        "originalDeadlineAt": 1791733638089
+      }
+    },
+    {
+      "case": "public-native-signed-receipt-safe-projection-replay",
+      "usage": {
+        "inputTokens": 12,
+        "outputTokens": 20,
+        "modelCalls": 4,
+        "toolCalls": 3,
+        "retries": 0,
+        "totalMs": 271.7784999986179,
+        "costUsd": null
+      }
+    },
+    {
+      "case": "public-SIGKILL-native-original-budget-receipt-deadline",
+      "before": "35f3bdea-3a2a-4114-9d13-d15e0947d697,7d129aea-59b1-45f2-8d2a-37ed3f8a0222,1791733622071,1791733642070,{\"retries\": 0, \"toolCalls\": 0, \"modelCalls\": 2}",
+      "after": "35f3bdea-3a2a-4114-9d13-d15e0947d697,7d129aea-59b1-45f2-8d2a-37ed3f8a0222,1791733622071,1791733642070,{\"retries\": 0, \"toolCalls\": 1, \"modelCalls\": 4}",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 4,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 2826.5466669981834,
+        "costUsd": null
+      }
+    },
+    {
+      "case": "control-auth-seal-sequence-zero"
+    },
+    {
+      "case": "fresh-revision-denied"
+    },
+    {
+      "case": "fresh-expiry-denied"
+    },
+    {
+      "case": "fresh-capability-denied"
+    },
+    {
+      "case": "fresh-channel-denied"
+    },
+    {
+      "case": "fresh-sales-denied"
+    },
+    {
+      "case": "fresh-configuration-denied"
+    },
+    {
+      "case": "fresh-policy-denied"
+    },
+    {
+      "case": "fresh-delete-denied"
+    },
+    {
+      "case": "input-runtime-schema-original-deadline-denied-no-reset"
+    },
+    {
+      "case": "atomic-delete-authority"
+    },
+    {
+      "case": "scoped-deletion-cascade-authoritative-refusal"
+    },
+    {
+      "case": "cleanup-pending-cannot-resume"
+    },
+    {
+      "case": "native-forged-stale-policy-denied"
+    }
+  ]
+}

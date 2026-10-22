@@ -1,0 +1,22 @@
+{
+  "version": {
+    "exitCode": 0,
+    "output": "ClickHouse local version 25.3.6.56 (official build).",
+    "error": ""
+  },
+  "binary-size": {
+    "exitCode": 0,
+    "output": "499122176",
+    "error": ""
+  },
+  "image-metadata": {
+    "exitCode": 0,
+    "output": "{\"id\":\"sha256:157423fca52f596b62a1bf301b037b9f74bfca38089aa57d1bd36c9025f7ecef\",\"digests\":[\"clickhouse/clickhouse-server@sha256:157423fca52f596b62a1bf301b037b9f74bfca38089aa57d1bd36c9025f7ecef\"],\"size\":163966465,\"architecture\":\"arm64\"}",
+    "error": ""
+  },
+  "image-references": {
+    "exitCode": 0,
+    "output": "medusa-pl09-s1-3462cd36-clickhouse-1 Up 2 minutes (health: starting)",
+    "error": ""
+  }
+}

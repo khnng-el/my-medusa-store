@@ -1,0 +1,50 @@
+{
+  "baselineFiles": 274,
+  "changedBaseline": [
+    "apps/backend/src/api/middlewares.ts",
+    "apps/backend/src/lib/ai/__tests__/pipeline-runner.unit.spec.ts",
+    "apps/backend/integration-tests/ai-pipeline-safety.cjs",
+    "apps/backend/integration-tests/ai-pipeline/python-checkpoint.spec.ts",
+    "apps/backend/integration-tests/ai-pipeline/python-memory-runtime.spec.ts",
+    "apps/backend/integration-tests/ai-pipeline/python-memory.spec.ts"
+  ],
+  "missing": [],
+  "filesOutsideCapturedBaseline": [
+    "apps/backend/integration-tests/ai-pipeline/public-turn.spec.ts",
+    "apps/backend/src/api/store/ai/sessions/[id]/turns/route.ts",
+    "apps/backend/src/api/store/ai/turn-http.ts",
+    "apps/backend/src/lib/ai/__tests__/public-turn.unit.spec.ts",
+    "apps/backend/src/lib/ai/public-turn/admission.ts",
+    "apps/backend/src/lib/ai/public-turn/body.ts",
+    "apps/backend/src/lib/ai/public-turn/contracts.ts"
+  ],
+  "onlyAuthorizedBaselineChanges": true,
+  "rootBackendPythonDependenciesAndLockfilesUnchanged": true,
+  "existingMedusaModelsMigrationsAndSql001002Unchanged": true,
+  "pytestNetworkGuardUnchanged": true,
+  "allPythonSourceTestsScriptsUnchanged": true,
+  "packagedSourcesMatched": 49,
+  "cachesEnvAndSymlinksExcluded": true,
+  "fingerprints": {
+    "off": {
+      "source": "py_rt_d497bce06e7f914d18fcbc849a22ec6265cd415834f34f7f61cc4e6ffaf8f13f",
+      "wheel": "py_rt_d497bce06e7f914d18fcbc849a22ec6265cd415834f34f7f61cc4e6ffaf8f13f"
+    },
+    "medusa": {
+      "source": "py_rt_af35eef358ad918918fa16a86210d475fd7cf6f3b9bfc80189ce01b470cad527",
+      "wheel": "py_rt_af35eef358ad918918fa16a86210d475fd7cf6f3b9bfc80189ce01b470cad527"
+    }
+  },
+  "matchingSuccessfulServiceReports": [
+    "regression-PY04T2/checkpoint-service-results.json",
+    "regression-PY04T2/checkpoint-service-medusa_ai_checkpoint_test_20261011154646_5c86b14e.json",
+    "regression-PY04T3-runtime/memory-runtime-service-medusa_ai_checkpoint_test_20261011154645_33f4325f.json"
+  ],
+  "serviceRuntimeMatchesRelease": true,
+  "artifactHashes": {
+    "medusa_ai_service-0.1.0-py3-none-any.whl": "70ac7ac613be7df0c484054d560db5791221fa590cad9105206bf9378284cf4b",
+    "medusa_ai_service-0.1.0.tar.gz": "6921169f73bfb9debe35fa357518447dabbd68fbcdb6ba30b67b6a976e3bc7bf"
+  },
+  "branch": "feat/p00-foundation",
+  "head": "b08e6d9d3a8b75de2902e8a0cf4f9f179237b40c"
+}

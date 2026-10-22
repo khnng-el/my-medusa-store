@@ -1,0 +1,2 @@
+### failure shape of the broken schema as seen by a client (known-good app running)
+session create -> 500 b'{"code":"SESSION_INTERNAL_ERROR"}'

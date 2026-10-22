@@ -1,0 +1,27 @@
+
+> @dtc/backend@0.0.1 ai:test:pipeline /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> node integration-tests/ai-pipeline-runner.cjs -- python-checkpoint
+
+Dedicated pipeline test database: medusa_ai_test_p04_20261011150019_76d51da2; suite: integration-tests/ai-pipeline/python-checkpoint.spec.ts
+FAIL integration-tests/ai-pipeline/python-checkpoint.spec.ts
+  ● Test suite failed to run
+
+    AI_TEST_EVIDENCE_REQUIRED
+
+      21 |   const root = resolve("../../docs/evidence/logs", phase)
+      22 |   return resolve(output) === root || resolve(output).startsWith(root + "/")
+    > 23 | })) { throw new Error("AI_TEST_EVIDENCE_REQUIRED") }
+         |             ^
+      24 | const checkpointDb = `medusa_ai_checkpoint_test_${new Date().toISOString().replace(/\D/g, "").slice(0, 14)}_${randomBytes(4).toString("hex")}`
+      25 | if (!/^medusa_ai_checkpoint_test_\d{14}_[a-f0-9]{8}$/.test(checkpointDb)) { throw new Error("AI_TEST_TARGET_INVALID") }
+      26 | jest.setTimeout(120000)
+
+      at Object.<anonymous> (integration-tests/ai-pipeline/python-checkpoint.spec.ts:23:13)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        1.748 s, estimated 19 s
+Ran all test suites within paths "integration-tests/ai-pipeline/python-checkpoint.spec.ts".
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

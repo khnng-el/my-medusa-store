@@ -1,0 +1,126 @@
+Preparing pnpm@10.11.1 for immediate activation...
+::group::backend-unit
+
+> @dtc/backend@0.0.1 test:unit /work/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit
+
+PASS src/lib/ai/__tests__/advisor-acceptance.unit.spec.ts
+PASS src/lib/ai/__tests__/orchestrator.unit.spec.ts
+PASS src/lib/ai/__tests__/commerce-semantics.unit.spec.ts
+PASS src/lib/ai/__tests__/product-agent.unit.spec.ts
+PASS src/lib/ai/__tests__/knowledge-lifecycle.unit.spec.ts
+PASS src/lib/ai/__tests__/baseline.unit.spec.ts
+PASS src/lib/ai/__tests__/pipeline-runner.unit.spec.ts
+PASS src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts
+PASS src/lib/ai/__tests__/support-acceptance.unit.spec.ts
+PASS src/lib/ai/__tests__/observability.unit.spec.ts
+PASS src/lib/ai/__tests__/public-turn.unit.spec.ts
+PASS src/lib/ai/__tests__/shopping-memory.unit.spec.ts
+PASS src/lib/ai/__tests__/support.unit.spec.ts
+PASS src/lib/ai/__tests__/shared-admission.unit.spec.ts
+PASS src/lib/ai/__tests__/python-bridge.unit.spec.ts
+PASS src/lib/ai/__tests__/pipeline-contracts.unit.spec.ts
+PASS src/lib/ai/__tests__/python-policy.unit.spec.ts
+PASS src/lib/ai/__tests__/provider.unit.spec.ts
+PASS src/lib/ai/__tests__/fixture-adapters.unit.spec.ts
+PASS src/lib/ai/__tests__/medusa-reader.unit.spec.ts
+PASS src/lib/ai/__tests__/routing.unit.spec.ts
+PASS src/lib/ai/__tests__/retrieval-acceptance.unit.spec.ts
+PASS src/lib/ai/__tests__/e5-local.unit.spec.ts
+PASS src/lib/ai/__tests__/contracts.unit.spec.ts
+PASS src/lib/ai/__tests__/python-checkpoint.unit.spec.ts
+PASS src/lib/ai/__tests__/medusa-mapping.unit.spec.ts
+PASS src/lib/ai/__tests__/python-vector.unit.spec.ts
+PASS src/lib/ai/__tests__/advisor.unit.spec.ts
+PASS src/lib/ai/__tests__/retrieval.unit.spec.ts
+PASS src/lib/ai/__tests__/evaluation-runner.unit.spec.ts
+PASS src/lib/ai/__tests__/python-client.unit.spec.ts
+PASS src/lib/ai/__tests__/knowledge-cli.unit.spec.ts
+PASS src/lib/ai/__tests__/turn-reservation.unit.spec.ts
+PASS src/lib/ai/__tests__/presentation.unit.spec.ts
+PASS src/lib/ai/__tests__/public-security.unit.spec.ts
+PASS src/lib/ai/__tests__/evaluation.unit.spec.ts
+PASS src/lib/ai/__tests__/retrieval-startup.unit.spec.ts
+PASS src/lib/ai/__tests__/knowledge-runner.unit.spec.ts
+PASS src/lib/ai/__tests__/budget.unit.spec.ts
+PASS src/lib/ai/__tests__/staging-guard.unit.spec.ts
+PASS src/lib/ai/__tests__/readiness.unit.spec.ts
+
+Test Suites: 41 passed, 41 total
+Tests:       489 passed, 489 total
+Snapshots:   0 total
+Time:        16.284 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+::endgroup::
+STEP name=backend-unit exit=0 secs=16
+::group::storefront-unit
+
+> @dtc/storefront@1.0.3 ai:test:unit /work/apps/storefront
+> node --experimental-strip-types --test tests/ai-ui.test.mjs
+
+TAP version 13
+# (node:346) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///work/apps/storefront/src/lib/ai-ui/session.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /work/apps/storefront/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: encrypted cookie survives reload but binds identity and sales
+ok 1 - encrypted cookie survives reload but binds identity and sales
+  ---
+  duration_ms: 1.303584
+  type: 'test'
+  ...
+# Subtest: cookie fails closed on tamper, key rotation, expiry and oversized input
+ok 2 - cookie fails closed on tamper, key rotation, expiry and oversized input
+  ---
+  duration_ms: 0.216416
+  type: 'test'
+  ...
+# Subtest: exact Origin rejects absent, foreign and configured credentials
+ok 3 - exact Origin rejects absent, foreign and configured credentials
+  ---
+  duration_ms: 0.171042
+  type: 'test'
+  ...
+# Subtest: session projection never serializes capability or graph authority
+ok 4 - session projection never serializes capability or graph authority
+  ---
+  duration_ms: 0.71425
+  type: 'test'
+  ...
+# Subtest: preference projection only returns allowlisted values and lifecycle
+ok 5 - preference projection only returns allowlisted values and lifecycle
+  ---
+  duration_ms: 0.2835
+  type: 'test'
+  ...
+# Subtest: reload preserves the exact retry body and rejects other-session or extra fields
+ok 6 - reload preserves the exact retry body and rejects other-session or extra fields
+  ---
+  duration_ms: 0.104
+  type: 'test'
+  ...
+# Subtest: turn output validates public references and never returns internal fields
+ok 7 - turn output validates public references and never returns internal fields
+  ---
+  duration_ms: 0.159041
+  type: 'test'
+  ...
+# Subtest: presentation projection drops private extras and rejects invented prices/links
+ok 8 - presentation projection drops private extras and rejects invented prices/links
+  ---
+  duration_ms: 0.186209
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.665334
+::endgroup::
+STEP name=storefront-unit exit=0 secs=1
+COUNT backend unit passed: 489 (min 489) ok
+COUNT storefront unit passed: 8 (min 8) ok

@@ -1,0 +1,12 @@
+{
+  "checkedAtUnix": 1791945951.966502,
+  "freeGiB": 12.988,
+  "imagePullAttempted": false,
+  "composeUpAttempted": false,
+  "loopback13090Available": true,
+  "docker": {
+    "ready": false,
+    "timeoutSeconds": 15
+  },
+  "canStart": false
+}

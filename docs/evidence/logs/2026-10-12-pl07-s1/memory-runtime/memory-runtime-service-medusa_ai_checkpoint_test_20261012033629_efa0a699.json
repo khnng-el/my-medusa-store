@@ -1,0 +1,94 @@
+{
+  "level": "Medusa-PGtest-own-checkpoint-PG-Uvicorn-provider-HTTP-double",
+  "dbName": "medusa_ai_test_p04_20261012033627_10368771",
+  "checkpointDb": "medusa_ai_checkpoint_test_20261012033629_efa0a699",
+  "checkpointCleaned": true,
+  "runtimeVersion": "py_rt_af35eef358ad918918fa16a86210d475fd7cf6f3b9bfc80189ce01b470cad527",
+  "ownedProcessIds": [
+    5835,
+    6295,
+    6422,
+    6452,
+    6453
+  ],
+  "processStopped": true,
+  "cases": [
+    {
+      "case": "native-production-readiness",
+      "result": {
+        "status": "ready",
+        "checks": {
+          "configuration": true,
+          "policySnapshot": true,
+          "medusaHealth": true,
+          "checkpointStorage": true
+        },
+        "providerValidation": "not_probed"
+      }
+    },
+    {
+      "case": "native-advisor-only-current-input-priority-no-memory-checkpoint",
+      "usage": {
+        "inputTokens": 12,
+        "outputTokens": 20,
+        "modelCalls": 4,
+        "toolCalls": 2,
+        "retries": 0,
+        "totalMs": 391.65183300792705,
+        "costUsd": null
+      }
+    },
+    {
+      "case": "customer-disabled"
+    },
+    {
+      "case": "guest-with-authenticated-caller"
+    },
+    {
+      "case": "fresh-memory-changed-denied"
+    },
+    {
+      "case": "fresh-memory-withdrawn-denied"
+    },
+    {
+      "case": "fresh-memory-expired-denied"
+    },
+    {
+      "case": "fresh-memory-cross-customer-denied"
+    },
+    {
+      "case": "fresh-memory-cross-channel-denied"
+    },
+    {
+      "case": "tampered-memory-no-storage-no-model"
+    },
+    {
+      "case": "SIGKILL-memory-withdraw-false-no-budget-reset",
+      "before": "300f77a8-b6bf-49be-9088-d6ce1b3d43ba,def6150e-72cd-4bf8-9213-905b15daaf72,1791776203767,1791776223763,{\"retries\": 0, \"toolCalls\": 0, \"modelCalls\": 2}",
+      "medusa": {
+        "chargeCount": 1,
+        "dispatchCount": 2,
+        "fence": 2,
+        "originalStartedAt": 1791776203763,
+        "originalDeadlineAt": 1791776223763
+      }
+    },
+    {
+      "case": "SIGKILL-memory-withdraw-true-no-budget-reset",
+      "before": "894ca954-9a1c-4b6c-aeb1-0cd4ecb66a82,4155093f-e033-4463-b592-27a6ed99510f,1791776207133,1791776227131,{\"retries\": 0, \"toolCalls\": 0, \"modelCalls\": 2}",
+      "medusa": {
+        "chargeCount": 1,
+        "dispatchCount": 1,
+        "fence": 1,
+        "originalStartedAt": 1791776207131,
+        "originalDeadlineAt": 1791776227131
+      }
+    },
+    {
+      "case": "public-stateless-mid-turn-withdrawal-before-next-tool"
+    },
+    {
+      "case": "conversation-delete-pending-denies-preserves-account-memory"
+    }
+  ]
+}

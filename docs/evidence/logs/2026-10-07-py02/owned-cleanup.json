@@ -1,0 +1,17 @@
+{
+  "database": "medusa_ai_test_p03_20261007101031_841e377e",
+  "ownerVerified": true,
+  "activeConnections": 0,
+  "command": [
+    "dropdb",
+    "-h",
+    "localhost",
+    "-p",
+    "5432",
+    "-U",
+    "ngockhanh",
+    "medusa_ai_test_p03_20261007101031_841e377e"
+  ],
+  "exitCode": 0,
+  "developmentDatabaseTouched": false
+}

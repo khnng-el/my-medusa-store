@@ -1,0 +1,6 @@
+docker: images=16 containers=9 volumes=8 networks=7 owned=0
+test dbs: 0
+frozen file: 0
+reviews dir: 0
+stray processes: 0
+new raw runs this session: 1 (ai-evals/runs/pl12-b2-offline-20261019172956324/ )

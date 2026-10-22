@@ -1,0 +1,4 @@
+### preview v1
+{"mode": "dry-run", "generation": "pyidx_16488c7bbe04d6a850933fecd442cfe86d96f11d731783b9e52d2d756a77faad", "policyGeneration": "pysnap_50181013419b2bc3ca68e92fb2a6f20d15fd94afd8d49bc6937d454256724d56", "passageCount": 3}
+### apply v1
+{"mode": "apply", "generation": "pyidx_16488c7bbe04d6a850933fecd442cfe86d96f11d731783b9e52d2d756a77faad", "policyGeneration": "pysnap_50181013419b2bc3ca68e92fb2a6f20d15fd94afd8d49bc6937d454256724d56", "passageCount": 3, "unchanged": false}

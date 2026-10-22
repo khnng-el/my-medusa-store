@@ -1,0 +1,35 @@
+
+> @dtc/storefront@1.0.3 lint /Users/ngockhanh/Documents/my-medusa-store/apps/storefront
+> next lint
+
+`next lint` is deprecated and will be removed in Next.js 16.
+For new projects, use create-next-app to choose your preferred linter.
+For existing projects, migrate to the ESLint CLI:
+npx @next/codemod@canary next-lint-to-eslint-cli .
+
+
+./src/lib/data/cart.ts
+281:37  Error: 'code' is defined but never used. Allowed unused args must match /^_/u.  @typescript-eslint/no-unused-vars
+293:38  Error: 'code' is defined but never used. Allowed unused args must match /^_/u.  @typescript-eslint/no-unused-vars
+305:3  Error: 'codeToRemove' is defined but never used. Allowed unused args must match /^_/u.  @typescript-eslint/no-unused-vars
+306:3  Error: 'giftCards' is defined but never used. Allowed unused args must match /^_/u.  @typescript-eslint/no-unused-vars
+306:14  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+331:15  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+361:10  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+380:15  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/modules/checkout/components/shipping/index.tsx
+110:6  Warning: React Hook useEffect has missing dependencies: '_pickupMethods', '_shippingMethods', 'cart.id', and 'shippingMethodId'. Either include them or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/modules/checkout/components/shipping-address/index.tsx
+84:6  Warning: React Hook useEffect has a missing dependency: 'customer.email'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/modules/layout/components/language-select/index.tsx
+135:19  Error: Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free.  @typescript-eslint/ban-ts-comment
+169:21  Error: Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free.  @typescript-eslint/ban-ts-comment
+
+./src/modules/products/components/product-actions/index.tsx
+93:6  Warning: React Hook useEffect has missing dependencies: 'pathname', 'router', and 'searchParams'. Either include them or remove the dependency array.  react-hooks/exhaustive-deps
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+ ELIFECYCLE  Command failed with exit code 1.

@@ -1,0 +1,18 @@
+{
+  "method": "strict-OTLP-keys-fixed-enums-numeric-types-and-generated-hex-identifiers",
+  "capturedPayloadFiles": {
+    "telemetry-unavailable-final/medusa-otel-spans.jsonl": 27,
+    "telemetry-unavailable-final/python-otel-spans.jsonl": 86,
+    "telemetry-unavailable-instrumented/medusa-otel-spans.jsonl": 27,
+    "telemetry-unavailable-instrumented/python-otel-spans.jsonl": 82,
+    "telemetry-unavailable-release2/medusa-otel-spans.jsonl": 27,
+    "telemetry-unavailable-release2/python-otel-spans.jsonl": 86
+  },
+  "capturedSpans": 335,
+  "providerMetadataFiles": 4,
+  "providerMetadataRows": 72,
+  "arbitraryTextIdentityCredentialAndRawExceptionsExcludedBySchema": true,
+  "scope": "captured-OTLP-and-provider-metadata-not-universal-artifact-or-dashboard-proof",
+  "redFailureFixture": "python-error-allowlist-red.log contains intentional synthetic marker, not a real credential",
+  "dashboardProof": false
+}

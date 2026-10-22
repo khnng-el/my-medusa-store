@@ -1,0 +1,291 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFF                                            [100%]
+=================================== FAILURES ===================================
+________________ test_four_branches_real_langgraph[clarify-1-0] ________________
+
+branch = 'clarify', model_calls = 1, tool_calls = 0
+
+    @pytest.mark.parametrize("branch,model_calls,tool_calls", [("clarify", 1, 0), ("product", 4, 2), ("policy", 3, 1), ("combined", 4, 3)])
+    async def test_four_branches_real_langgraph(branch, model_calls, tool_calls):
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:47: ModuleNotFoundError
+________________ test_four_branches_real_langgraph[product-4-2] ________________
+
+branch = 'product', model_calls = 4, tool_calls = 2
+
+    @pytest.mark.parametrize("branch,model_calls,tool_calls", [("clarify", 1, 0), ("product", 4, 2), ("policy", 3, 1), ("combined", 4, 3)])
+    async def test_four_branches_real_langgraph(branch, model_calls, tool_calls):
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:47: ModuleNotFoundError
+________________ test_four_branches_real_langgraph[policy-3-1] _________________
+
+branch = 'policy', model_calls = 3, tool_calls = 1
+
+    @pytest.mark.parametrize("branch,model_calls,tool_calls", [("clarify", 1, 0), ("product", 4, 2), ("policy", 3, 1), ("combined", 4, 3)])
+    async def test_four_branches_real_langgraph(branch, model_calls, tool_calls):
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:47: ModuleNotFoundError
+_______________ test_four_branches_real_langgraph[combined-4-3] ________________
+
+branch = 'combined', model_calls = 4, tool_calls = 3
+
+    @pytest.mark.parametrize("branch,model_calls,tool_calls", [("clarify", 1, 0), ("product", 4, 2), ("policy", 3, 1), ("combined", 4, 3)])
+    async def test_four_branches_real_langgraph(branch, model_calls, tool_calls):
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:47: ModuleNotFoundError
+__________________ test_graph_is_acyclic_without_checkpointer __________________
+
+    async def test_graph_is_acyclic_without_checkpointer():
+>       from medusa_ai.graph import build_graph
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:65: ModuleNotFoundError
+_________________ test_no_policy_source_is_honest[policy-2-1] __________________
+
+branch = 'policy', models = 2, tools = 1
+
+    @pytest.mark.parametrize("branch,models,tools", [("policy", 2, 1), ("combined", 4, 3)])
+    async def test_no_policy_source_is_honest(branch, models, tools):
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:75: ModuleNotFoundError
+________________ test_no_policy_source_is_honest[combined-4-3] _________________
+
+branch = 'combined', models = 4, tools = 3
+
+    @pytest.mark.parametrize("branch,models,tools", [("policy", 2, 1), ("combined", 4, 3)])
+    async def test_no_policy_source_is_honest(branch, models, tools):
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:75: ModuleNotFoundError
+_______________________ test_no_catalog_source_no_match ________________________
+
+    async def test_no_catalog_source_no_match():
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:85: ModuleNotFoundError
+______________________ test_tool_permissions[coordinator] ______________________
+
+role = 'coordinator'
+
+    @pytest.mark.parametrize("role", ["coordinator", "advisor", "support"])
+    async def test_tool_permissions(role):
+        from medusa_ai.errors import AiError
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:95: ModuleNotFoundError
+________________________ test_tool_permissions[advisor] ________________________
+
+role = 'advisor'
+
+    @pytest.mark.parametrize("role", ["coordinator", "advisor", "support"])
+    async def test_tool_permissions(role):
+        from medusa_ai.errors import AiError
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:95: ModuleNotFoundError
+________________________ test_tool_permissions[support] ________________________
+
+role = 'support'
+
+    @pytest.mark.parametrize("role", ["coordinator", "advisor", "support"])
+    async def test_tool_permissions(role):
+        from medusa_ai.errors import AiError
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:95: ModuleNotFoundError
+__________________ test_product_cannot_override_trusted_query __________________
+
+    async def test_product_cannot_override_trusted_query():
+        from medusa_ai.errors import AiError
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:116: ModuleNotFoundError
+_____________ test_unknown_variant_is_denied_before_commerce_tool ______________
+
+    async def test_unknown_variant_is_denied_before_commerce_tool():
+        from medusa_ai.errors import AiError
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:126: ModuleNotFoundError
+_____________________ test_foreign_product_output_rejected _____________________
+
+    async def test_foreign_product_output_rejected():
+        from medusa_ai.errors import AiError
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:138: ModuleNotFoundError
+_________________ test_wrong_scope_denied_before_support_model _________________
+
+    async def test_wrong_scope_denied_before_support_model():
+        from medusa_ai.errors import AiError
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:151: ModuleNotFoundError
+___________________ test_currency_mismatch_routes_to_clarify ___________________
+
+    async def test_currency_mismatch_routes_to_clarify():
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:162: ModuleNotFoundError
+________ test_condition_merge_preserves_quantity_and_removes_attribute _________
+
+    async def test_condition_merge_preserves_quantity_and_removes_attribute():
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:172: ModuleNotFoundError
+______________________ test_policy_cannot_change_quantity ______________________
+
+    async def test_policy_cannot_change_quantity():
+        from medusa_ai.errors import AiError
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:186: ModuleNotFoundError
+__________________ test_retry_consumes_shared_attempt_budget ___________________
+
+    async def test_retry_consumes_shared_attempt_budget():
+        from medusa_ai.errors import AiError
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:194: ModuleNotFoundError
+_________________ test_retry_cannot_create_extra_model_budget __________________
+
+    async def test_retry_cannot_create_extra_model_budget():
+        from medusa_ai.errors import AiError
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:204: ModuleNotFoundError
+_____________________ test_deadline_cancels_slow_provider ______________________
+
+    async def test_deadline_cancels_slow_provider():
+        from medusa_ai.errors import AiError
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:215: ModuleNotFoundError
+______________ test_context_cannot_be_reused_for_another_request _______________
+
+    async def test_context_cannot_be_reused_for_another_request():
+        from medusa_ai.errors import AiError
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:229: ModuleNotFoundError
+______________ test_concurrent_contexts_do_not_mix_sales_or_state ______________
+
+    async def test_concurrent_contexts_do_not_mix_sales_or_state():
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:238: ModuleNotFoundError
+_________________________ test_trace_is_metadata_only __________________________
+
+    async def test_trace_is_metadata_only():
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:251: ModuleNotFoundError
+______________ test_user_state_snapshot_not_changed_during_model _______________
+
+    async def test_user_state_snapshot_not_changed_during_model():
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:261: ModuleNotFoundError
+_____________ test_malformed_model_json_is_safe[{"__proto__":{}}] ______________
+
+bad = '{"__proto__":{}}'
+
+    @pytest.mark.parametrize("bad", ["{\"__proto__\":{}}", "{\"constructor\":{}}", "NaN", "[]"])
+    async def test_malformed_model_json_is_safe(bad):
+        from medusa_ai.errors import AiError
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:275: ModuleNotFoundError
+____________ test_malformed_model_json_is_safe[{"constructor":{}}] _____________
+
+bad = '{"constructor":{}}'
+
+    @pytest.mark.parametrize("bad", ["{\"__proto__\":{}}", "{\"constructor\":{}}", "NaN", "[]"])
+    async def test_malformed_model_json_is_safe(bad):
+        from medusa_ai.errors import AiError
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:275: ModuleNotFoundError
+____________________ test_malformed_model_json_is_safe[NaN] ____________________
+
+bad = 'NaN'
+
+    @pytest.mark.parametrize("bad", ["{\"__proto__\":{}}", "{\"constructor\":{}}", "NaN", "[]"])
+    async def test_malformed_model_json_is_safe(bad):
+        from medusa_ai.errors import AiError
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:275: ModuleNotFoundError
+____________________ test_malformed_model_json_is_safe[[]] _____________________
+
+bad = '[]'
+
+    @pytest.mark.parametrize("bad", ["{\"__proto__\":{}}", "{\"constructor\":{}}", "NaN", "[]"])
+    async def test_malformed_model_json_is_safe(bad):
+        from medusa_ai.errors import AiError
+>       from medusa_ai.graph import run_chat
+E       ModuleNotFoundError: No module named 'medusa_ai.graph'
+
+tests/test_graph.py:275: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_graph.py::test_four_branches_real_langgraph[clarify-1-0] - ...
+FAILED tests/test_graph.py::test_four_branches_real_langgraph[product-4-2] - ...
+FAILED tests/test_graph.py::test_four_branches_real_langgraph[policy-3-1] - M...
+FAILED tests/test_graph.py::test_four_branches_real_langgraph[combined-4-3]
+FAILED tests/test_graph.py::test_graph_is_acyclic_without_checkpointer - Modu...
+FAILED tests/test_graph.py::test_no_policy_source_is_honest[policy-2-1] - Mod...
+FAILED tests/test_graph.py::test_no_policy_source_is_honest[combined-4-3] - M...
+FAILED tests/test_graph.py::test_no_catalog_source_no_match - ModuleNotFoundE...
+FAILED tests/test_graph.py::test_tool_permissions[coordinator] - ModuleNotFou...
+FAILED tests/test_graph.py::test_tool_permissions[advisor] - ModuleNotFoundEr...
+FAILED tests/test_graph.py::test_tool_permissions[support] - ModuleNotFoundEr...
+FAILED tests/test_graph.py::test_product_cannot_override_trusted_query - Modu...
+FAILED tests/test_graph.py::test_unknown_variant_is_denied_before_commerce_tool
+FAILED tests/test_graph.py::test_foreign_product_output_rejected - ModuleNotF...
+FAILED tests/test_graph.py::test_wrong_scope_denied_before_support_model - Mo...
+FAILED tests/test_graph.py::test_currency_mismatch_routes_to_clarify - Module...
+FAILED tests/test_graph.py::test_condition_merge_preserves_quantity_and_removes_attribute
+FAILED tests/test_graph.py::test_policy_cannot_change_quantity - ModuleNotFou...
+FAILED tests/test_graph.py::test_retry_consumes_shared_attempt_budget - Modul...
+FAILED tests/test_graph.py::test_retry_cannot_create_extra_model_budget - Mod...
+FAILED tests/test_graph.py::test_deadline_cancels_slow_provider - ModuleNotFo...
+FAILED tests/test_graph.py::test_context_cannot_be_reused_for_another_request
+FAILED tests/test_graph.py::test_concurrent_contexts_do_not_mix_sales_or_state
+FAILED tests/test_graph.py::test_trace_is_metadata_only - ModuleNotFoundError...
+FAILED tests/test_graph.py::test_user_state_snapshot_not_changed_during_model
+FAILED tests/test_graph.py::test_malformed_model_json_is_safe[{"__proto__":{}}]
+FAILED tests/test_graph.py::test_malformed_model_json_is_safe[{"constructor":{}}]
+FAILED tests/test_graph.py::test_malformed_model_json_is_safe[NaN] - ModuleNo...
+FAILED tests/test_graph.py::test_malformed_model_json_is_safe[[]] - ModuleNot...
+29 failed in 0.12s

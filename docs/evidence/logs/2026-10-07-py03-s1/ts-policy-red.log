@@ -1,0 +1,26 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- python-policy
+
+FAIL src/lib/ai/__tests__/python-policy.unit.spec.ts
+  ● Test suite failed to run
+
+    Cannot find module '../python-bridge/policy-snapshot' from 'src/lib/ai/__tests__/python-policy.unit.spec.ts'
+
+       6 | import { LeaseRegistry } from "../python-bridge/lease"
+       7 |
+    >  8 | const document = { sourceId: "policy", documentId: "returns", version: "v1", text: "Đổi trả trong 14 ngày.", demo: true }
+         |                         ^
+       9 | const registry = { version: "policy-snapshot-v1", scopes: [{ salesChannelId: "sc_test", locale: "vi", documents: [document] }] }
+      10 | const sales = { regionId: "reg_test", salesChannelId: "sc_test", currency: "VND" }
+      11 | const session = { id: "session", revision: 0, sales, configurationId: "B1" as const, promptVersion: "test",
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/lib/ai/__tests__/python-policy.unit.spec.ts:8:25)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.213 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

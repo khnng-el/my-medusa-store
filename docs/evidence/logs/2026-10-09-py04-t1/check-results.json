@@ -1,0 +1,456 @@
+[
+  {
+    "label": "schema-red",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "run",
+      "--frozen",
+      "--offline",
+      "pytest",
+      "-q",
+      "tests/test_checkpoints.py"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 0.9542985839980247
+  },
+  {
+    "label": "schema-green",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "run",
+      "--frozen",
+      "--offline",
+      "pytest",
+      "-q",
+      "tests/test_checkpoints.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.5420553340009064
+  },
+  {
+    "label": "storage-red",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "run",
+      "--frozen",
+      "--offline",
+      "python",
+      "scripts/checkpoint_integration.py",
+      "--evidence-dir",
+      "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-09-py04-t1"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 1.932998457999929
+  },
+  {
+    "label": "storage-green",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "run",
+      "--frozen",
+      "--offline",
+      "python",
+      "scripts/checkpoint_integration.py",
+      "--evidence-dir",
+      "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-09-py04-t1"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 0.6019677090007463
+  },
+  {
+    "label": "storage-green-fixture-fixed",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "run",
+      "--frozen",
+      "--offline",
+      "python",
+      "scripts/checkpoint_integration.py",
+      "--evidence-dir",
+      "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-09-py04-t1"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 5.33683362499869
+  },
+  {
+    "label": "stale-revision-red",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "run",
+      "--frozen",
+      "--offline",
+      "python",
+      "scripts/checkpoint_integration.py",
+      "--evidence-dir",
+      "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-09-py04-t1"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 0.9576292080018902
+  },
+  {
+    "label": "corrupt-ledger-red",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "run",
+      "--frozen",
+      "--offline",
+      "python",
+      "scripts/checkpoint_integration.py",
+      "--evidence-dir",
+      "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-09-py04-t1"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 3.4082847499994386
+  },
+  {
+    "label": "ruff",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "run",
+      "--frozen",
+      "--offline",
+      "ruff",
+      "check",
+      "src",
+      "tests/test_checkpoints.py",
+      "scripts/checkpoint_integration.py"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 0.2091109579996555
+  },
+  {
+    "label": "mypy",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "run",
+      "--frozen",
+      "--offline",
+      "mypy"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 0.9439520000014454
+  },
+  {
+    "label": "python-regression",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "run",
+      "--frozen",
+      "--offline",
+      "pytest",
+      "-q"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 2.059203083998
+  },
+  {
+    "label": "storage-green-final-guards",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "run",
+      "--frozen",
+      "--offline",
+      "python",
+      "scripts/checkpoint_integration.py",
+      "--evidence-dir",
+      "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-09-py04-t1"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 5.4189540409970505
+  },
+  {
+    "label": "ruff-final",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "run",
+      "--frozen",
+      "--offline",
+      "ruff",
+      "check",
+      "src",
+      "tests/test_checkpoints.py",
+      "scripts/checkpoint_integration.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.1759096670029976
+  },
+  {
+    "label": "mypy-final",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "run",
+      "--frozen",
+      "--offline",
+      "mypy"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.7672835830016993
+  },
+  {
+    "label": "python-regression-final",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "run",
+      "--frozen",
+      "--offline",
+      "pytest",
+      "-q"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 1.9809934589975455
+  },
+  {
+    "label": "ts-lint",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "lint"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 2.099630040996999
+  },
+  {
+    "label": "ts-types",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "exec",
+      "tsc",
+      "--noEmit"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 4.59704658299961
+  },
+  {
+    "label": "ts-unit",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 12.928899958998954
+  },
+  {
+    "label": "package",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "build",
+      "--offline",
+      "--out-dir",
+      "/private/tmp/medusa-py04-t1-artifacts-20261009"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.7488792080002895
+  },
+  {
+    "label": "package-source-audit",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "docs/evidence/logs/2026-10-09-py04-t1/source-audit.py"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 0.15958895799849415
+  },
+  {
+    "label": "dependency-freeze",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "sync",
+      "--frozen",
+      "--offline"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.11512870799924713
+  },
+  {
+    "label": "ruff-runner-final",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "env",
+      "UV_CACHE_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/uv",
+      "UV_PYTHON_INSTALL_DIR=/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.cache/python",
+      "uv",
+      "run",
+      "--frozen",
+      "--offline",
+      "ruff",
+      "check",
+      "src",
+      "tests/test_checkpoints.py",
+      "scripts/checkpoint_integration.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.057143875001202105
+  },
+  {
+    "label": "package-source-audit-final",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "docs/evidence/logs/2026-10-09-py04-t1/source-audit.py"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 0.1196566670005268
+  },
+  {
+    "label": "package-source-audit-release",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "docs/evidence/logs/2026-10-09-py04-t1/source-audit.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.15548020799906226
+  },
+  {
+    "label": "packaged-storage-green",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service",
+    "command": [
+      "rtk",
+      "env",
+      "PYTHONPATH=/private/tmp/medusa-py04-t1-artifacts-20261009/wheel-src",
+      "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/.venv/bin/python",
+      "scripts/checkpoint_integration.py",
+      "--package-root",
+      "/private/tmp/medusa-py04-t1-artifacts-20261009/wheel-src",
+      "--evidence-dir",
+      "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-09-py04-t1"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 5.79276525000023
+  },
+  {
+    "label": "db-resource-audit",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "docs/evidence/logs/2026-10-09-py04-t1/db-resource-audit.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.3630125420022523
+  },
+  {
+    "label": "docs-qa",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "docs/evidence/logs/2026-10-09-py04-t1/docs-qa.py"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 0.15730387499934295
+  },
+  {
+    "label": "docs-qa-release",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "docs/evidence/logs/2026-10-09-py04-t1/docs-qa.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.10022508299880428
+  },
+  {
+    "label": "docs-qa-final",
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "docs/evidence/logs/2026-10-09-py04-t1/docs-qa.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.13859187500202097
+  }
+]

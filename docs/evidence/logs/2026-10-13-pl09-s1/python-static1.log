@@ -1,0 +1,171 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/medusa_ai/api.py:1:1
+   |
+ 1 | / import asyncio
+ 2 | | import hmac
+ 3 | | import inspect
+ 4 | | import os
+ 5 | | import json
+ 6 | | import secrets
+ 7 | | from collections.abc import Awaitable, Callable
+ 8 | | from contextlib import AbstractAsyncContextManager
+ 9 | | from typing import Any
+10 | |
+11 | | from fastapi import FastAPI, Request
+12 | | from fastapi.responses import JSONResponse
+13 | |
+14 | | from .bridge_contracts import BridgeRequest, ReplayGuard
+15 | | from .checkpoints.contracts import CheckpointError
+16 | | from .checkpoints.execution import safe_error
+17 | | from .checkpoints.wire import DeletionEnvelope
+18 | | from .contracts import ChatRequest
+19 | | from .errors import AiError, ErrorCode
+20 | | from .graph import run_chat
+21 | | from .observability import Observability
+22 | | from .grounding import parse
+23 | | from .runtime import BudgetConfig, BudgetController, RunContext, parse_json
+   | |___________________________________________________________________________^
+24 |
+25 |   RuntimeFactory = Callable[[], RunContext]
+   |
+help: Organize imports
+   |
+3  | import inspect
+4  + import json
+5  | import os
+   - import json
+6  | import secrets
+--------------------------------------------------------------------------------
+20 | from .graph import run_chat
+21 + from .grounding import parse
+22 | from .observability import Observability
+   - from .grounding import parse
+23 | from .runtime import BudgetConfig, BudgetController, RunContext, parse_json
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/medusa_ai/production.py:3:1
+   |
+ 1 |   """Explicit production factory; env is process-injected, never loaded from a file."""
+ 2 |
+ 3 | / import asyncio
+ 4 | | import hashlib
+ 5 | | import math
+ 6 | | import os
+ 7 | | from collections.abc import AsyncIterator, Mapping
+ 8 | | from contextlib import asynccontextmanager
+ 9 | | from dataclasses import dataclass, field
+10 | | from pathlib import Path
+11 | | from typing import Any
+12 | |
+13 | | import httpx
+14 | | from fastapi import FastAPI
+15 | |
+16 | | from .api import create_app
+17 | | from .bridge_contracts import BridgeRequest
+18 | | from .checkpoints.authority import canonical
+19 | | from .checkpoints.config import CheckpointConfig
+20 | | from .checkpoints.contracts import CheckpointError
+21 | | from .checkpoints.execution import NativeExecution
+22 | | from .checkpoints.postgres import PostgresCheckpointStore
+23 | | from .checkpoints.wire import DeletionEnvelope, ExecutionIssuer
+24 | | from .contracts import SalesContext
+25 | | from .embeddings import MODEL_ID, E5Local
+26 | | from .errors import AiError
+27 | | from .knowledge.manifest import build_manifest
+28 | | from .knowledge.retrieval import VectorIndex
+29 | | from .knowledge.store import QdrantStore
+30 | | from .medusa_tools import MedusaTools, fixed_base_url
+31 | | from .memory import memory_mode
+32 | | from .policy_snapshot import PolicyRegistry, PolicySnapshot
+33 | | from .provider import MODELS, DeepSeekProvider
+34 | | from .retrieval import Bm25Index
+35 | | from .runtime import RunContext
+36 | | from .observability import Observability, TelemetryConfig
+   | |_________________________________________________________^
+help: Organize imports
+   |
+31 | from .memory import memory_mode
+32 + from .observability import Observability, TelemetryConfig
+33 | from .policy_snapshot import PolicyRegistry, PolicySnapshot
+34 | from .provider import MODELS, DeepSeekProvider
+35 | from .retrieval import Bm25Index
+36 | from .runtime import RunContext
+   - from .observability import Observability, TelemetryConfig
+37 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_observability.py:1:1
+   |
+ 1 | / import asyncio
+ 2 | | import json
+ 3 | | import time
+ 4 | |
+ 5 | | import httpx
+ 6 | | import pytest
+ 7 | |
+ 8 | | from medusa_ai.errors import AiError
+ 9 | | from medusa_ai.graph import run_chat
+10 | | from medusa_ai.observability import Observability, TelemetryConfig, error_group, trace_id
+11 | | from test_graph import make_runtime as demo_context, request_data as demo_request
+   | |_________________________________________________________________________________^
+help: Organize imports
+   |
+6  | import pytest
+7  + from test_graph import make_runtime as demo_context
+8  + from test_graph import request_data as demo_request
+9  |
+10 | from medusa_ai.errors import AiError
+11 | from medusa_ai.graph import run_chat
+12 | from medusa_ai.observability import Observability, TelemetryConfig, error_group, trace_id
+   - from test_graph import make_runtime as demo_context, request_data as demo_request
+13 |
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/test_observability.py:59:53
+   |
+57 |     payloads = []
+58 |     async def receive(request):
+59 |         payloads.append(json.loads(request.content)); return httpx.Response(200, json={})
+   |                                                     ^
+60 |     observer = Observability(TelemetryConfig('http://127.0.0.1:13090', 'test-public', 'test-secret'), transport=httpx.MockTransport(re…
+61 |     trace = observer.start('random-correlation')
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/test_observability.py:79:38
+   |
+77 |         return httpx.Response(200, json={})
+78 |     observer = Observability(TelemetryConfig('http://127.0.0.1:13090', 'p', 's', timeout=0.01, queue_size=1), transport=httpx.MockTran…
+79 |     context = demo_context('clarify');context.observability = observer
+   |                                      ^
+80 |     result = await run_chat(demo_request(), context)
+81 |     for _ in range(5): observer.start('another-id').finish()
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests/test_observability.py:81:22
+   |
+79 |     context = demo_context('clarify');context.observability = observer
+80 |     result = await run_chat(demo_request(), context)
+81 |     for _ in range(5): observer.start('another-id').finish()
+   |                      ^
+82 |     start = time.monotonic();await observer.aclose()
+83 |     assert time.monotonic() - start < .5
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/test_observability.py:82:29
+   |
+80 |     result = await run_chat(demo_request(), context)
+81 |     for _ in range(5): observer.start('another-id').finish()
+82 |     start = time.monotonic();await observer.aclose()
+   |                             ^
+83 |     assert time.monotonic() - start < .5
+84 |     assert result.usage.model_calls == 1
+   |
+
+Found 7 errors.
+[*] 3 fixable with the `--fix` option.

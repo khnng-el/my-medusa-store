@@ -1,0 +1,32 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 e2e/ai-chat.spec.ts:3:5 › assistant starts without a catalog seed in dev (5.8s)
+
+
+  1) e2e/ai-chat.spec.ts:3:5 › assistant starts without a catalog seed in dev ──────────────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: getByRole('heading', { name: 'Trợ lý mua sắm' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('heading', { name: 'Trợ lý mua sắm' })[22m
+
+
+      3 | test("assistant starts without a catalog seed in dev", async ({ page }) => {
+      4 |   await page.goto(`${config.origin}/vn/assistant`)
+    > 5 |   await expect(page.getByRole("heading", { name: "Trợ lý mua sắm" })).toBeVisible()
+        |                                                                       ^
+      6 | })
+      7 |
+        at /private/tmp/medusa-pl08-s1-next-AVglvD/e2e/ai-chat.spec.ts:5:71
+
+    Error Context: ../../../Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-13-pl08-s1/browser-artifacts/ai-chat-assistant-starts-without-a-catalog-seed-in-dev/error-context.md
+
+  1 failed
+    e2e/ai-chat.spec.ts:3:5 › assistant starts without a catalog seed in dev ───────────────────────

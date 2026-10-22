@@ -1,0 +1,41 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/shopping-memory.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/shopping-memory.unit.spec.ts
+  ● shopping memory contracts › binds a memory snapshot into the native input digest without changing the request budget identity
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "eb7aaf80bedeba4c8cd4791cdfd654ddaf642d6e310f05d16dfa59449e2085b9"
+
+      66 |     const enabled = h.issueExecution({ ...base, memory })
+      67 |     const revised = h.issueExecution({ ...base, memory: { ...memory, snapshot: { ...snapshot(), revision: 2 } } })
+    > 68 |     expect(off.intent.inputDigest).not.toBe(enabled.intent.inputDigest)
+         |                                        ^
+      69 |     expect(enabled.intent.inputDigest).not.toBe(revised.intent.inputDigest)
+      70 |     expect(off.intent.requestKey).toBe(enabled.intent.requestKey)
+      71 |     expect(enabled.intent.requestKey).toBe(revised.intent.requestKey)
+
+      at Object.toBe (src/lib/ai/__tests__/shopping-memory.unit.spec.ts:68:40)
+
+  ● shopping memory contracts › limits stateless authorization to lease, trace and memory digest
+
+    TypeError: Cannot read properties of undefined (reading 'parse')
+
+      76 |     const h = helper()
+      77 |     const wire = { version: "shopping-memory-check-v1", leaseId: "lease1", traceId: "trace1", memoryDigest: "a".repeat(64) }
+    > 78 |     expect(h.MemoryAuthoritySchema.parse(wire)).toEqual(wire)
+         |                                    ^
+      79 |     for (const extra of [{ customerId: "forged" }, { subject: "forged" }, { preferences }, { sequence: 1 }]) {
+      80 |       expect(h.MemoryAuthoritySchema.safeParse({ ...wire, ...extra }).success).toBe(false)
+      81 |     }
+
+      at Object.parse (src/lib/ai/__tests__/shopping-memory.unit.spec.ts:78:36)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 4 passed, 6 total
+Snapshots:   0 total
+Time:        0.968 s, estimated 2 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

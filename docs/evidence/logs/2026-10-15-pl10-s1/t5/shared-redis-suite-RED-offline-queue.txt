@@ -1,0 +1,15 @@
+### suite
+/app/src/lib/ai/public-turn/shared-admission.js:57
+            throw new AdmissionUnavailable();
+                  ^
+
+AdmissionUnavailable: admission unavailable
+    at SharedAdmission.run (/app/src/lib/ai/public-turn/shared-admission.js:57:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async SharedAdmission.admit (/app/src/lib/ai/public-turn/shared-admission.js:72:17)
+    at async suite (/app/admission-check.cjs:37:3)
+
+Node.js v22.23.3
+exit=1
+### probe (redis up)
+{"status":"unavailable","ms":5}

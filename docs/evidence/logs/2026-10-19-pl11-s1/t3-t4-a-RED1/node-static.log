@@ -1,0 +1,35 @@
+Preparing pnpm@10.11.1 for immediate activation...
+::group::backend-tsc
+::endgroup::
+STEP name=backend-tsc exit=0 secs=3
+::group::backend-lint
+
+> @dtc/backend@0.0.1 lint /work/apps/backend
+> medusa lint
+
+[32minfo[39m:    Linting project...
+[32minfo[39m:    No lint issues found.
+::endgroup::
+STEP name=backend-lint exit=0 secs=1
+::group::storefront-lint
+
+> @dtc/storefront@1.0.3 lint /work/apps/storefront
+> next lint
+
+`next lint` is deprecated and will be removed in Next.js 16.
+For new projects, use create-next-app to choose your preferred linter.
+For existing projects, migrate to the ESLint CLI:
+npx @next/codemod@canary next-lint-to-eslint-cli .
+
+[31m[1m[22m[39m
+[31m[1m🚫 Error: Missing required environment variables[22m[39m
+[31m[1m[22m[39m
+[33m  [1mNEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY[22m[39m
+[2m    Learn how to create a publishable key: https://docs.medusajs.com/v2/resources/storefront-development/publishable-api-keys[22m
+[2m[22m
+[33m[39m
+[33mPlease set these variables in your .env file or environment before starting the application.[39m
+[33m[39m
+ ELIFECYCLE  Command failed with exit code 1.
+::endgroup::
+STEP name=storefront-lint exit=1 secs=0

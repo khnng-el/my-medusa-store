@@ -1,0 +1,35 @@
+{
+  "version": "pl04-dev-v1",
+  "split": "dev",
+  "k": 3,
+  "thresholds": [
+    -1,
+    0.8,
+    0.82,
+    0.84,
+    0.86,
+    0.88,
+    0.9,
+    0.92,
+    0.94,
+    0.96,
+    0.99
+  ],
+  "positiveDedicated": 24,
+  "negativeDedicated": 12,
+  "includeLegacyDevPolicyTurns": true,
+  "selection": {
+    "noAnswerAccuracy": 1,
+    "minRecallAtK": 0.8,
+    "failures": 0,
+    "sort": [
+      "recall-desc",
+      "mrr-desc",
+      "threshold-asc"
+    ]
+  },
+  "latency": "one warm run; real unfiltered vector read reused for score replay; load/ingest/warmup separate",
+  "heldOutRead": false,
+  "llmCalls": 0,
+  "limits": "Synthetic corpus, family-correlated paraphrases; no production or answer-quality claim."
+}

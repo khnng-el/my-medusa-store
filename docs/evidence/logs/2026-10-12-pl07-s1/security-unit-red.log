@@ -1,0 +1,146 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/public-security.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/public-security.unit.spec.ts
+  ● public session trust boundary › refuses invalid Authorization without guest downgrade: Bearer invalid.jwt
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: 401
+
+    Number of calls: 0
+
+      11 |     const res = capture(), next = jest.fn()
+      12 |     sessionTransport({ query: {}, headers: { authorization }, publishable_key_context: { sales_channel_ids: ["sc1"] } } as any, res, next)
+    > 13 |     expect(res.status).toHaveBeenCalledWith(401)
+         |                        ^
+      14 |     expect(res.json).toHaveBeenCalledWith({ code: "SESSION_UNAUTHORIZED" })
+      15 |     expect(next).not.toHaveBeenCalled()
+      16 |   })
+
+      at toHaveBeenCalledWith (src/lib/ai/__tests__/public-security.unit.spec.ts:13:24)
+
+  ● public session trust boundary › refuses invalid Authorization without guest downgrade: Basic private-canary
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: 401
+
+    Number of calls: 0
+
+      11 |     const res = capture(), next = jest.fn()
+      12 |     sessionTransport({ query: {}, headers: { authorization }, publishable_key_context: { sales_channel_ids: ["sc1"] } } as any, res, next)
+    > 13 |     expect(res.status).toHaveBeenCalledWith(401)
+         |                        ^
+      14 |     expect(res.json).toHaveBeenCalledWith({ code: "SESSION_UNAUTHORIZED" })
+      15 |     expect(next).not.toHaveBeenCalled()
+      16 |   })
+
+      at toHaveBeenCalledWith (src/lib/ai/__tests__/public-security.unit.spec.ts:13:24)
+
+  ● public session trust boundary › hides unexpected session faults instead of propagating raw errors
+
+    expect(received).not.toThrow()
+
+    Error name:    "Error"
+    Error message: "private-canary-database"
+
+          24 |   it("hides unexpected session faults instead of propagating raw errors", () => {
+          25 |     const res = capture()
+        > 26 |     expect(() => respondSessionError(new Error("private-canary-database"), res)).not.toThrow()
+             |                                      ^
+          27 |     expect(res.status).toHaveBeenCalledWith(500)
+          28 |     expect(res.json).toHaveBeenCalledWith({ code: "SESSION_INTERNAL_ERROR" })
+          29 |   })
+
+      at src/lib/ai/__tests__/public-security.unit.spec.ts:26:38
+      at Object.<anonymous> (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/toThrowMatchers.js:74:11)
+      at Object.throwingMatcher [as toThrow] (../../node_modules/.pnpm/expect@29.7.0/node_modules/expect/build/index.js:320:21)
+      at Object.toThrow (src/lib/ai/__tests__/public-security.unit.spec.ts:26:86)
+      at Object.toThrow (src/lib/ai/__tests__/public-security.unit.spec.ts:26:86)
+
+  ● public session trust boundary › sanitizes owned public framework errors for /store/ai/sessions
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    - Expected
+    + Received
+
+      Object {
+    -   "code": "SESSION_INTERNAL_ERROR",
+    +   "code": "unknown_error",
+    +   "message": "An unknown error occurred.",
+    +   "type": "unknown_error",
+      },
+
+    Number of calls: 1
+
+      32 |     publicTurnFrameworkErrorHandler(new Error("private-canary-framework"), { path, method: "POST", publishable_key_context: {} } as any, res, jest.fn())
+      33 |     expect(res.status).toHaveBeenCalledWith(500)
+    > 34 |     expect(res.json).toHaveBeenCalledWith({ code: path.toLowerCase().includes("preferences") ? "MEMORY_INTERNAL_ERROR" : "SESSION_INTERNAL_ERROR" })
+         |                      ^
+      35 |     expect(res.setHeader).toHaveBeenCalledWith("Cache-Control", "no-store")
+      36 |   })
+      37 | })
+
+      at toHaveBeenCalledWith (src/lib/ai/__tests__/public-security.unit.spec.ts:34:22)
+
+  ● public session trust boundary › sanitizes owned public framework errors for /STORE/AI/SESSIONS/item/
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    - Expected
+    + Received
+
+      Object {
+    -   "code": "SESSION_INTERNAL_ERROR",
+    +   "code": "unknown_error",
+    +   "message": "An unknown error occurred.",
+    +   "type": "unknown_error",
+      },
+
+    Number of calls: 1
+
+      32 |     publicTurnFrameworkErrorHandler(new Error("private-canary-framework"), { path, method: "POST", publishable_key_context: {} } as any, res, jest.fn())
+      33 |     expect(res.status).toHaveBeenCalledWith(500)
+    > 34 |     expect(res.json).toHaveBeenCalledWith({ code: path.toLowerCase().includes("preferences") ? "MEMORY_INTERNAL_ERROR" : "SESSION_INTERNAL_ERROR" })
+         |                      ^
+      35 |     expect(res.setHeader).toHaveBeenCalledWith("Cache-Control", "no-store")
+      36 |   })
+      37 | })
+
+      at toHaveBeenCalledWith (src/lib/ai/__tests__/public-security.unit.spec.ts:34:22)
+
+  ● public session trust boundary › sanitizes owned public framework errors for /store/ai/preferences/channel/
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    - Expected
+    + Received
+
+      Object {
+    -   "code": "MEMORY_INTERNAL_ERROR",
+    +   "code": "unknown_error",
+    +   "message": "An unknown error occurred.",
+    +   "type": "unknown_error",
+      },
+
+    Number of calls: 1
+
+      32 |     publicTurnFrameworkErrorHandler(new Error("private-canary-framework"), { path, method: "POST", publishable_key_context: {} } as any, res, jest.fn())
+      33 |     expect(res.status).toHaveBeenCalledWith(500)
+    > 34 |     expect(res.json).toHaveBeenCalledWith({ code: path.toLowerCase().includes("preferences") ? "MEMORY_INTERNAL_ERROR" : "SESSION_INTERNAL_ERROR" })
+         |                      ^
+      35 |     expect(res.setHeader).toHaveBeenCalledWith("Cache-Control", "no-store")
+      36 |   })
+      37 | })
+
+      at toHaveBeenCalledWith (src/lib/ai/__tests__/public-security.unit.spec.ts:34:22)
+
+Test Suites: 1 failed, 1 total
+Tests:       6 failed, 1 passed, 7 total
+Snapshots:   0 total
+Time:        1.039 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

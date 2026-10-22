@@ -1,0 +1,28 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- python-bridge.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/python-bridge.unit.spec.ts
+  ● Python bridge authority › pins ID-only trusted query quantity rather than defaulting to one
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: undefined
+
+      79 |     const trustedQuery = { ...query, terms: [], productIds: ["p1"], quantity: 2 }
+      80 |     assertToolAuthority(lease, { tool: "catalog_get", arguments: { productIds: ["p1"], trustedQuery } })
+    > 81 |     expect(lease.query?.quantity).toBe(2)
+         |                                   ^
+      82 |     expect(() => assertToolAuthority(lease, { tool: "catalog_get", arguments: { productIds: ["foreign"], trustedQuery } })).toThrow("invalid_tool")
+      83 |   })
+      84 | })
+
+      at Object.toBe (src/lib/ai/__tests__/python-bridge.unit.spec.ts:81:35)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 8 passed, 9 total
+Snapshots:   0 total
+Time:        0.795 s, estimated 1 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

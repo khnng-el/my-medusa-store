@@ -1,0 +1,12 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_smoke_report_contains_four_graph_runs_and_explicit_evidence_level ____
+
+    async def test_smoke_report_contains_four_graph_runs_and_explicit_evidence_level():
+>       from medusa_ai.smoke import build_report
+E       ModuleNotFoundError: No module named 'medusa_ai.smoke'
+
+tests/test_graph.py:370: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_graph.py::test_smoke_report_contains_four_graph_runs_and_explicit_evidence_level
+1 failed, 30 deselected in 0.04s

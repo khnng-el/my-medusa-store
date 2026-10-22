@@ -1,0 +1,1072 @@
+{
+  "version": "p01-fixtures-v1",
+  "products": [
+    {
+      "productId": "fixture-product-001",
+      "title": "Áo thun trắng cotton",
+      "attributes": {
+        "category": "áo thun",
+        "color": "trắng",
+        "material": "cotton",
+        "size": "M"
+      },
+      "keywords": [
+        "áo thun",
+        "trắng",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-001-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "29.99",
+              "stock": 2,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        },
+        {
+          "variantId": "fixture-variant-001-b",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "31.00",
+              "stock": 5,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-002",
+      "title": "Áo thun đen basic",
+      "attributes": {
+        "category": "áo thun",
+        "color": "đen",
+        "material": "cotton",
+        "size": "M"
+      },
+      "keywords": [
+        "áo thun",
+        "đen",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-002-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "20.00",
+              "stock": 0,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-003",
+      "title": "Áo sơ mi xanh",
+      "attributes": {
+        "category": "áo sơ mi",
+        "color": "xanh",
+        "material": null,
+        "size": "M"
+      },
+      "keywords": [
+        "áo sơ mi",
+        "xanh",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-003-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "18.00",
+              "stock": null,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-004",
+      "title": "Áo khoác nhẹ be",
+      "attributes": {
+        "category": "áo khoác",
+        "color": "be",
+        "material": "polyester",
+        "size": "M"
+      },
+      "keywords": [
+        "áo khoác",
+        "be",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-004-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": null,
+              "stock": 8,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-005",
+      "title": "Túi đeo chéo nâu",
+      "attributes": {
+        "category": "túi",
+        "color": "nâu",
+        "material": "canvas",
+        "size": "M"
+      },
+      "keywords": [
+        "túi",
+        "nâu",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-005-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "35.00",
+              "stock": 10,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            },
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel-outlet",
+                "currency": "USD"
+              },
+              "amount": "15.00",
+              "stock": 3,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-006",
+      "title": "Giày đi bộ EU",
+      "attributes": {
+        "category": "giày",
+        "color": "xám",
+        "material": "mesh",
+        "size": "M"
+      },
+      "keywords": [
+        "giày",
+        "xám",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-006-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region-eu",
+                "salesChannelId": "fixture-channel",
+                "currency": "EUR"
+              },
+              "amount": "25.00",
+              "stock": 4,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-007",
+      "title": "Áo thun thể thao xanh",
+      "attributes": {
+        "category": "áo thun",
+        "color": "xanh",
+        "material": "polyester",
+        "size": "M"
+      },
+      "keywords": [
+        "áo thun",
+        "xanh",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-007-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "30.00",
+              "stock": 9,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-008",
+      "title": "Áo thun đỏ premium",
+      "attributes": {
+        "category": "áo thun",
+        "color": "đỏ",
+        "material": "cotton",
+        "size": "M"
+      },
+      "keywords": [
+        "áo thun",
+        "đỏ",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-008-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "30.01",
+              "stock": 7,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-009",
+      "title": "Quần jeans xanh",
+      "attributes": {
+        "category": "quần jeans",
+        "color": "xanh",
+        "material": "denim",
+        "size": "M"
+      },
+      "keywords": [
+        "quần jeans",
+        "xanh",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-009-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "45.00",
+              "stock": 5,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-010",
+      "title": "Quần kaki be",
+      "attributes": {
+        "category": "quần kaki",
+        "color": "be",
+        "material": "cotton",
+        "size": "M"
+      },
+      "keywords": [
+        "quần kaki",
+        "be",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-010-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "32.50",
+              "stock": 6,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-011",
+      "title": "Váy midi đen",
+      "attributes": {
+        "category": "váy",
+        "color": "đen",
+        "material": "viscose",
+        "size": "M"
+      },
+      "keywords": [
+        "váy",
+        "đen",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-011-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "42.00",
+              "stock": 3,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-012",
+      "title": "Chân váy xanh",
+      "attributes": {
+        "category": "chân váy",
+        "color": "xanh",
+        "material": "cotton",
+        "size": "M"
+      },
+      "keywords": [
+        "chân váy",
+        "xanh",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-012-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "22.00",
+              "stock": 8,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-013",
+      "title": "Mũ lưỡi trai trắng",
+      "attributes": {
+        "category": "mũ",
+        "color": "trắng",
+        "material": "cotton",
+        "size": "one-size"
+      },
+      "keywords": [
+        "mũ",
+        "trắng",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-013-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "12.00",
+              "stock": 20,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-014",
+      "title": "Khăn choàng xám",
+      "attributes": {
+        "category": "khăn",
+        "color": "xám",
+        "material": "len",
+        "size": "one-size"
+      },
+      "keywords": [
+        "khăn",
+        "xám",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-014-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "16.50",
+              "stock": 12,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-015",
+      "title": "Tất thể thao trắng",
+      "attributes": {
+        "category": "tất",
+        "color": "trắng",
+        "material": "cotton",
+        "size": "one-size"
+      },
+      "keywords": [
+        "tất",
+        "trắng",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-015-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "0.10",
+              "stock": 50,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-016",
+      "title": "Thắt lưng đen",
+      "attributes": {
+        "category": "thắt lưng",
+        "color": "đen",
+        "material": "da tổng hợp",
+        "size": "one-size"
+      },
+      "keywords": [
+        "thắt lưng",
+        "đen",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-016-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "19.99",
+              "stock": 14,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-017",
+      "title": "Balo đi học xanh",
+      "attributes": {
+        "category": "balo",
+        "color": "xanh",
+        "material": "nylon",
+        "size": "one-size"
+      },
+      "keywords": [
+        "balo",
+        "xanh",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-017-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "39.00",
+              "stock": 4,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-018",
+      "title": "Giày sneaker trắng",
+      "attributes": {
+        "category": "giày",
+        "color": "trắng",
+        "material": "canvas",
+        "size": "one-size"
+      },
+      "keywords": [
+        "giày",
+        "trắng",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-018-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "59.00",
+              "stock": 7,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-019",
+      "title": "Dép quai ngang đen",
+      "attributes": {
+        "category": "dép",
+        "color": "đen",
+        "material": "cao su",
+        "size": "one-size"
+      },
+      "keywords": [
+        "dép",
+        "đen",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-019-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "14.00",
+              "stock": 0,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-020",
+      "title": "Áo len xám",
+      "attributes": {
+        "category": "áo len",
+        "color": "xám",
+        "material": "len",
+        "size": "one-size"
+      },
+      "keywords": [
+        "áo len",
+        "xám",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-020-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "48.00",
+              "stock": null,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-021",
+      "title": "Áo hoodie đen",
+      "attributes": {
+        "category": "áo hoodie",
+        "color": "đen",
+        "material": "cotton",
+        "size": "one-size"
+      },
+      "keywords": [
+        "áo hoodie",
+        "đen",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-021-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "55.00",
+              "stock": 5,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-022",
+      "title": "Quần short xanh",
+      "attributes": {
+        "category": "quần short",
+        "color": "xanh",
+        "material": "cotton",
+        "size": "one-size"
+      },
+      "keywords": [
+        "quần short",
+        "xanh",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-022-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "21.00",
+              "stock": 10,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-023",
+      "title": "Đồng hồ dây nâu",
+      "attributes": {
+        "category": "đồng hồ",
+        "color": "nâu",
+        "material": null,
+        "size": "one-size"
+      },
+      "keywords": [
+        "đồng hồ",
+        "nâu",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-023-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "75.00",
+              "stock": 2,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "fixture-product-024",
+      "title": "Ví nhỏ đỏ",
+      "attributes": {
+        "category": "ví",
+        "color": "đỏ",
+        "material": "da tổng hợp",
+        "size": "one-size"
+      },
+      "keywords": [
+        "ví",
+        "đỏ",
+        "demo"
+      ],
+      "evidence": {
+        "sourceId": "fixture-catalog",
+        "version": "p01-fixtures-v1",
+        "observedAt": "2026-10-05T00:00:00.000Z",
+        "demo": true
+      },
+      "variants": [
+        {
+          "variantId": "fixture-variant-024-a",
+          "offers": [
+            {
+              "context": {
+                "regionId": "fixture-region",
+                "salesChannelId": "fixture-channel",
+                "currency": "USD"
+              },
+              "amount": "17.00",
+              "stock": 11,
+              "evidence": {
+                "sourceId": "fixture-catalog",
+                "version": "p01-fixtures-v1",
+                "observedAt": "2026-10-05T00:00:00.000Z",
+                "demo": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

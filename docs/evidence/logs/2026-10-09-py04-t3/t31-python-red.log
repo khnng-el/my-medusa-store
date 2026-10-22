@@ -1,0 +1,195 @@
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+______________ test_closed_preferences_reject_unsafe_data[patch0] ______________
+
+patch = {'email': 'test@example.test'}
+
+    @pytest.mark.parametrize("patch", [{"email": "test@example.test"}, {"colors": ["blue", "blue"]},
+        {"sizes": ["secret"]}, {"categories": ["medical"]}, {"budget": {"amount": "0", "currency": "VND"}},
+        {"budget": {"amount": 300000, "currency": "VND"}}])
+    def test_closed_preferences_reject_unsafe_data(patch):
+        with pytest.raises(ValidationError):
+>           helper().PreferenceValues.model_validate(patch)
+            ^^^^^^^^
+
+tests/test_memory.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def helper():
+>       assert importlib.util.find_spec("medusa_ai.memory") is not None, "Shopping memory module missing"
+E       AssertionError: Shopping memory module missing
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10181b9c0>('medusa_ai.memory')
+E        +    where <function find_spec at 0x10181b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_memory.py:14: AssertionError
+______________ test_closed_preferences_reject_unsafe_data[patch1] ______________
+
+patch = {'colors': ['blue', 'blue']}
+
+    @pytest.mark.parametrize("patch", [{"email": "test@example.test"}, {"colors": ["blue", "blue"]},
+        {"sizes": ["secret"]}, {"categories": ["medical"]}, {"budget": {"amount": "0", "currency": "VND"}},
+        {"budget": {"amount": 300000, "currency": "VND"}}])
+    def test_closed_preferences_reject_unsafe_data(patch):
+        with pytest.raises(ValidationError):
+>           helper().PreferenceValues.model_validate(patch)
+            ^^^^^^^^
+
+tests/test_memory.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def helper():
+>       assert importlib.util.find_spec("medusa_ai.memory") is not None, "Shopping memory module missing"
+E       AssertionError: Shopping memory module missing
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10181b9c0>('medusa_ai.memory')
+E        +    where <function find_spec at 0x10181b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_memory.py:14: AssertionError
+______________ test_closed_preferences_reject_unsafe_data[patch2] ______________
+
+patch = {'sizes': ['secret']}
+
+    @pytest.mark.parametrize("patch", [{"email": "test@example.test"}, {"colors": ["blue", "blue"]},
+        {"sizes": ["secret"]}, {"categories": ["medical"]}, {"budget": {"amount": "0", "currency": "VND"}},
+        {"budget": {"amount": 300000, "currency": "VND"}}])
+    def test_closed_preferences_reject_unsafe_data(patch):
+        with pytest.raises(ValidationError):
+>           helper().PreferenceValues.model_validate(patch)
+            ^^^^^^^^
+
+tests/test_memory.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def helper():
+>       assert importlib.util.find_spec("medusa_ai.memory") is not None, "Shopping memory module missing"
+E       AssertionError: Shopping memory module missing
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10181b9c0>('medusa_ai.memory')
+E        +    where <function find_spec at 0x10181b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_memory.py:14: AssertionError
+______________ test_closed_preferences_reject_unsafe_data[patch3] ______________
+
+patch = {'categories': ['medical']}
+
+    @pytest.mark.parametrize("patch", [{"email": "test@example.test"}, {"colors": ["blue", "blue"]},
+        {"sizes": ["secret"]}, {"categories": ["medical"]}, {"budget": {"amount": "0", "currency": "VND"}},
+        {"budget": {"amount": 300000, "currency": "VND"}}])
+    def test_closed_preferences_reject_unsafe_data(patch):
+        with pytest.raises(ValidationError):
+>           helper().PreferenceValues.model_validate(patch)
+            ^^^^^^^^
+
+tests/test_memory.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def helper():
+>       assert importlib.util.find_spec("medusa_ai.memory") is not None, "Shopping memory module missing"
+E       AssertionError: Shopping memory module missing
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10181b9c0>('medusa_ai.memory')
+E        +    where <function find_spec at 0x10181b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_memory.py:14: AssertionError
+______________ test_closed_preferences_reject_unsafe_data[patch4] ______________
+
+patch = {'budget': {'amount': '0', 'currency': 'VND'}}
+
+    @pytest.mark.parametrize("patch", [{"email": "test@example.test"}, {"colors": ["blue", "blue"]},
+        {"sizes": ["secret"]}, {"categories": ["medical"]}, {"budget": {"amount": "0", "currency": "VND"}},
+        {"budget": {"amount": 300000, "currency": "VND"}}])
+    def test_closed_preferences_reject_unsafe_data(patch):
+        with pytest.raises(ValidationError):
+>           helper().PreferenceValues.model_validate(patch)
+            ^^^^^^^^
+
+tests/test_memory.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def helper():
+>       assert importlib.util.find_spec("medusa_ai.memory") is not None, "Shopping memory module missing"
+E       AssertionError: Shopping memory module missing
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10181b9c0>('medusa_ai.memory')
+E        +    where <function find_spec at 0x10181b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_memory.py:14: AssertionError
+______________ test_closed_preferences_reject_unsafe_data[patch5] ______________
+
+patch = {'budget': {'amount': 300000, 'currency': 'VND'}}
+
+    @pytest.mark.parametrize("patch", [{"email": "test@example.test"}, {"colors": ["blue", "blue"]},
+        {"sizes": ["secret"]}, {"categories": ["medical"]}, {"budget": {"amount": "0", "currency": "VND"}},
+        {"budget": {"amount": 300000, "currency": "VND"}}])
+    def test_closed_preferences_reject_unsafe_data(patch):
+        with pytest.raises(ValidationError):
+>           helper().PreferenceValues.model_validate(patch)
+            ^^^^^^^^
+
+tests/test_memory.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def helper():
+>       assert importlib.util.find_spec("medusa_ai.memory") is not None, "Shopping memory module missing"
+E       AssertionError: Shopping memory module missing
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10181b9c0>('medusa_ai.memory')
+E        +    where <function find_spec at 0x10181b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_memory.py:14: AssertionError
+____________ test_snapshot_expiry_closed_schema_and_guest_boundary _____________
+
+    def test_snapshot_expiry_closed_schema_and_guest_boundary():
+>       h = helper()
+            ^^^^^^^^
+
+tests/test_memory.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def helper():
+>       assert importlib.util.find_spec("medusa_ai.memory") is not None, "Shopping memory module missing"
+E       AssertionError: Shopping memory module missing
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10181b9c0>('medusa_ai.memory')
+E        +    where <function find_spec at 0x10181b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_memory.py:14: AssertionError
+__ test_advisor_only_hint_preserves_current_conditions_and_excludes_identity ___
+
+    async def test_advisor_only_hint_preserves_current_conditions_and_excludes_identity():
+        import time
+        from medusa_ai.graph import run_chat
+    
+>       h = helper()
+            ^^^^^^^^
+
+tests/test_memory.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def helper():
+>       assert importlib.util.find_spec("medusa_ai.memory") is not None, "Shopping memory module missing"
+E       AssertionError: Shopping memory module missing
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10181b9c0>('medusa_ai.memory')
+E        +    where <function find_spec at 0x10181b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_memory.py:14: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_memory.py::test_closed_preferences_reject_unsafe_data[patch0]
+FAILED tests/test_memory.py::test_closed_preferences_reject_unsafe_data[patch1]
+FAILED tests/test_memory.py::test_closed_preferences_reject_unsafe_data[patch2]
+FAILED tests/test_memory.py::test_closed_preferences_reject_unsafe_data[patch3]
+FAILED tests/test_memory.py::test_closed_preferences_reject_unsafe_data[patch4]
+FAILED tests/test_memory.py::test_closed_preferences_reject_unsafe_data[patch5]
+FAILED tests/test_memory.py::test_snapshot_expiry_closed_schema_and_guest_boundary
+FAILED tests/test_memory.py::test_advisor_only_hint_preserves_current_conditions_and_excludes_identity
+8 failed in 0.26s

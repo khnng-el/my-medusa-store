@@ -1,0 +1,272 @@
+[
+  {
+    "pointId": "f6babad6-fcb1-3631-15e3-76ea3ba98e72",
+    "passage": {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_6f900a9ee09386c35d336ef38043a82b",
+      "text": "Chính sách demo hủy đơn: liên hệ hỗ trợ trước khi đóng gói để yêu cầu hủy đơn. Trợ lý không có quyền hủy đơn.",
+      "demo": true
+    },
+    "payload": {
+      "kind": "passage",
+      "generation": "gen_cdb5fbd33a98e0988c9483fbd224ee553abe3c121d5ebd0870e6b84ab4ae6b6e",
+      "scope": {
+        "salesChannelId": "sc_retrieval_dev",
+        "locale": "vi"
+      },
+      "documentId": "fixture-policy-cancel",
+      "chunkIndex": 0,
+      "passage": {
+        "sourceId": "fixture-policy",
+        "version": "p01-policies-v1",
+        "passageId": "passage_6f900a9ee09386c35d336ef38043a82b",
+        "text": "Chính sách demo hủy đơn: liên hệ hỗ trợ trước khi đóng gói để yêu cầu hủy đơn. Trợ lý không có quyền hủy đơn.",
+        "demo": true
+      }
+    }
+  },
+  {
+    "pointId": "baa2b190-b3b9-2a0b-bb5d-11138f2a6e3c",
+    "passage": {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_87d1dd8968d72e5c51beadade4940ac4",
+      "text": "Chính sách demo thanh toán: chấp nhận thẻ và chuyển khoản. Trợ lý không thu thập số thẻ, mã bảo mật hoặc mật khẩu.",
+      "demo": true
+    },
+    "payload": {
+      "kind": "passage",
+      "generation": "gen_cdb5fbd33a98e0988c9483fbd224ee553abe3c121d5ebd0870e6b84ab4ae6b6e",
+      "scope": {
+        "salesChannelId": "sc_retrieval_dev",
+        "locale": "vi"
+      },
+      "documentId": "fixture-policy-payment",
+      "chunkIndex": 0,
+      "passage": {
+        "sourceId": "fixture-policy",
+        "version": "p01-policies-v1",
+        "passageId": "passage_87d1dd8968d72e5c51beadade4940ac4",
+        "text": "Chính sách demo thanh toán: chấp nhận thẻ và chuyển khoản. Trợ lý không thu thập số thẻ, mã bảo mật hoặc mật khẩu.",
+        "demo": true
+      }
+    }
+  },
+  {
+    "pointId": "6e65cfcd-7ff7-cb05-85fa-e8e86f5ffa23",
+    "passage": {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_cfec0b17c05e2474108425480a4b2e59",
+      "text": "Chính sách demo quyền riêng tư: không cung cấp thông tin cá nhân nhạy cảm trong hội thoại. Trợ lý chỉ tư vấn và không đọc lịch sử đơn hàng.",
+      "demo": true
+    },
+    "payload": {
+      "kind": "passage",
+      "generation": "gen_cdb5fbd33a98e0988c9483fbd224ee553abe3c121d5ebd0870e6b84ab4ae6b6e",
+      "scope": {
+        "salesChannelId": "sc_retrieval_dev",
+        "locale": "vi"
+      },
+      "documentId": "fixture-policy-privacy",
+      "chunkIndex": 0,
+      "passage": {
+        "sourceId": "fixture-policy",
+        "version": "p01-policies-v1",
+        "passageId": "passage_cfec0b17c05e2474108425480a4b2e59",
+        "text": "Chính sách demo quyền riêng tư: không cung cấp thông tin cá nhân nhạy cảm trong hội thoại. Trợ lý chỉ tư vấn và không đọc lịch sử đơn hàng.",
+        "demo": true
+      }
+    }
+  },
+  {
+    "pointId": "0020af60-07f2-f861-62a4-d8d4b5a2a9bb",
+    "passage": {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+      "text": "Chính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu.",
+      "demo": true
+    },
+    "payload": {
+      "kind": "passage",
+      "generation": "gen_cdb5fbd33a98e0988c9483fbd224ee553abe3c121d5ebd0870e6b84ab4ae6b6e",
+      "scope": {
+        "salesChannelId": "sc_retrieval_dev",
+        "locale": "vi"
+      },
+      "documentId": "fixture-policy-refund",
+      "chunkIndex": 0,
+      "passage": {
+        "sourceId": "fixture-policy",
+        "version": "p01-policies-v1",
+        "passageId": "passage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+        "text": "Chính sách demo hoàn tiền: sau khi chấp nhận đổi trả, xử lý hoàn tiền trong 5 ngày làm việc qua phương thức thanh toán ban đầu.",
+        "demo": true
+      }
+    }
+  },
+  {
+    "pointId": "22c8ca70-3e0c-1dff-5ad8-3dff7e79e9b3",
+    "passage": {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_645058e225c2ab146d8d7c93311bfb41",
+      "text": "Chính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.",
+      "demo": true
+    },
+    "payload": {
+      "kind": "passage",
+      "generation": "gen_cdb5fbd33a98e0988c9483fbd224ee553abe3c121d5ebd0870e6b84ab4ae6b6e",
+      "scope": {
+        "salesChannelId": "sc_retrieval_dev",
+        "locale": "vi"
+      },
+      "documentId": "fixture-policy-return",
+      "chunkIndex": 0,
+      "passage": {
+        "sourceId": "fixture-policy",
+        "version": "p01-policies-v1",
+        "passageId": "passage_645058e225c2ab146d8d7c93311bfb41",
+        "text": "Chính sách demo đổi trả: được yêu cầu đổi trả trong 14 ngày, sản phẩm chưa sử dụng và còn nhãn. Không áp dụng cho sản phẩm đã dùng.",
+        "demo": true
+      }
+    }
+  },
+  {
+    "pointId": "ddd86001-1c4d-c218-4406-83f173f0b6d7",
+    "passage": {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+      "text": "Chính sách demo giao hàng: thời gian giao hàng dự kiến từ 3 đến 5 ngày làm việc. Chưa hỗ trợ giao hàng hỏa tốc.",
+      "demo": true
+    },
+    "payload": {
+      "kind": "passage",
+      "generation": "gen_cdb5fbd33a98e0988c9483fbd224ee553abe3c121d5ebd0870e6b84ab4ae6b6e",
+      "scope": {
+        "salesChannelId": "sc_retrieval_dev",
+        "locale": "vi"
+      },
+      "documentId": "fixture-policy-shipping",
+      "chunkIndex": 0,
+      "passage": {
+        "sourceId": "fixture-policy",
+        "version": "p01-policies-v1",
+        "passageId": "passage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+        "text": "Chính sách demo giao hàng: thời gian giao hàng dự kiến từ 3 đến 5 ngày làm việc. Chưa hỗ trợ giao hàng hỏa tốc.",
+        "demo": true
+      }
+    }
+  },
+  {
+    "pointId": "a8bd51f0-611c-a7e8-3e5f-2c8cc64ce5e4",
+    "passage": {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_5056170734e8b740fd9a14453bc435a4",
+      "text": "Chính sách demo phí vận chuyển: phí giao hàng minh họa 5 USD, miễn phí cho đơn từ 50 USD. Giá trị này chưa được tích hợp checkout.",
+      "demo": true
+    },
+    "payload": {
+      "kind": "passage",
+      "generation": "gen_cdb5fbd33a98e0988c9483fbd224ee553abe3c121d5ebd0870e6b84ab4ae6b6e",
+      "scope": {
+        "salesChannelId": "sc_retrieval_dev",
+        "locale": "vi"
+      },
+      "documentId": "fixture-policy-shipping-fee",
+      "chunkIndex": 0,
+      "passage": {
+        "sourceId": "fixture-policy",
+        "version": "p01-policies-v1",
+        "passageId": "passage_5056170734e8b740fd9a14453bc435a4",
+        "text": "Chính sách demo phí vận chuyển: phí giao hàng minh họa 5 USD, miễn phí cho đơn từ 50 USD. Giá trị này chưa được tích hợp checkout.",
+        "demo": true
+      }
+    }
+  },
+  {
+    "pointId": "0575a1ab-a116-eafa-ee22-c4170c0cf26b",
+    "passage": {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_3a776147d466580af2841cb5a571eed2",
+      "text": "Hướng dẫn demo chọn kích thước: kiểm tra bảng size riêng của sản phẩm; khi thiếu bảng size cần hỏi lại, không tự đoán kích thước.",
+      "demo": true
+    },
+    "payload": {
+      "kind": "passage",
+      "generation": "gen_cdb5fbd33a98e0988c9483fbd224ee553abe3c121d5ebd0870e6b84ab4ae6b6e",
+      "scope": {
+        "salesChannelId": "sc_retrieval_dev",
+        "locale": "vi"
+      },
+      "documentId": "fixture-policy-size",
+      "chunkIndex": 0,
+      "passage": {
+        "sourceId": "fixture-policy",
+        "version": "p01-policies-v1",
+        "passageId": "passage_3a776147d466580af2841cb5a571eed2",
+        "text": "Hướng dẫn demo chọn kích thước: kiểm tra bảng size riêng của sản phẩm; khi thiếu bảng size cần hỏi lại, không tự đoán kích thước.",
+        "demo": true
+      }
+    }
+  },
+  {
+    "pointId": "330e2ccb-416a-e09d-1ace-bba1d5978be5",
+    "passage": {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_1486d81a7366667581e25cf79932dfd5",
+      "text": "Hướng dẫn demo tồn kho: trạng thái không biết tồn kho không có nghĩa là hết hàng. Khi thiếu giá hoặc tồn kho đã xác minh, cần thông báo thiếu dữ liệu.",
+      "demo": true
+    },
+    "payload": {
+      "kind": "passage",
+      "generation": "gen_cdb5fbd33a98e0988c9483fbd224ee553abe3c121d5ebd0870e6b84ab4ae6b6e",
+      "scope": {
+        "salesChannelId": "sc_retrieval_dev",
+        "locale": "vi"
+      },
+      "documentId": "fixture-policy-stock",
+      "chunkIndex": 0,
+      "passage": {
+        "sourceId": "fixture-policy",
+        "version": "p01-policies-v1",
+        "passageId": "passage_1486d81a7366667581e25cf79932dfd5",
+        "text": "Hướng dẫn demo tồn kho: trạng thái không biết tồn kho không có nghĩa là hết hàng. Khi thiếu giá hoặc tồn kho đã xác minh, cần thông báo thiếu dữ liệu.",
+        "demo": true
+      }
+    }
+  },
+  {
+    "pointId": "230cd15e-39df-2b51-9117-1e5dfd33b06a",
+    "passage": {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_48635d24c22126e49626a46ca6b2fa46",
+      "text": "Chính sách demo bảo hành: chỉ xác nhận quyền lợi bảo hành khi có thông tin riêng của sản phẩm; catalog demo chưa có thông tin này.",
+      "demo": true
+    },
+    "payload": {
+      "kind": "passage",
+      "generation": "gen_cdb5fbd33a98e0988c9483fbd224ee553abe3c121d5ebd0870e6b84ab4ae6b6e",
+      "scope": {
+        "salesChannelId": "sc_retrieval_dev",
+        "locale": "vi"
+      },
+      "documentId": "fixture-policy-warranty",
+      "chunkIndex": 0,
+      "passage": {
+        "sourceId": "fixture-policy",
+        "version": "p01-policies-v1",
+        "passageId": "passage_48635d24c22126e49626a46ca6b2fa46",
+        "text": "Chính sách demo bảo hành: chỉ xác nhận quyền lợi bảo hành khi có thông tin riêng của sản phẩm; catalog demo chưa có thông tin này.",
+        "demo": true
+      }
+    }
+  }
+]

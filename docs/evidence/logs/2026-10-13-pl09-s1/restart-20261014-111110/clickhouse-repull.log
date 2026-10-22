@@ -1,0 +1,32 @@
+25.3.6.56-alpine: Pulling from clickhouse/clickhouse-server
+e6e2f947dea5: Pulling fs layer
+1c7d6f591555: Pulling fs layer
+7787d028091e: Pulling fs layer
+3969971854e9: Pulling fs layer
+692793fda152: Pulling fs layer
+d69d4d41cfe2: Pulling fs layer
+4a77fb31d4fe: Pulling fs layer
+1efee1da60b2: Pulling fs layer
+306060d73735: Pulling fs layer
+306060d73735: Download complete
+3969971854e9: Download complete
+e6e2f947dea5: Download complete
+d69d4d41cfe2: Download complete
+7787d028091e: Download complete
+4a77fb31d4fe: Download complete
+1efee1da60b2: Download complete
+d69d4d41cfe2: Pull complete
+4a77fb31d4fe: Pull complete
+1efee1da60b2: Pull complete
+1c7d6f591555: Download complete
+306060d73735: Pull complete
+3969971854e9: Pull complete
+7787d028091e: Pull complete
+1c7d6f591555: Pull complete
+40cc21fb360a: Download complete
+692793fda152: Download complete
+e6e2f947dea5: Pull complete
+692793fda152: Pull complete
+Digest: sha256:157423fca52f596b62a1bf301b037b9f74bfca38089aa57d1bd36c9025f7ecef
+Status: Downloaded newer image for clickhouse/clickhouse-server:25.3.6.56-alpine
+docker.io/clickhouse/clickhouse-server:25.3.6.56-alpine

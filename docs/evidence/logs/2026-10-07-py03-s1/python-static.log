@@ -1,0 +1,12 @@
+B012 `return` inside `finally` blocks cause exceptions to be silenced
+   --> src/medusa_ai/api.py:151:17
+    |
+149 |         finally:
+150 |             if not await close_runtime(runtime):
+151 |                 return failure("upstream", 502)
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+152 |
+153 |     return app
+    |
+
+Found 1 error.

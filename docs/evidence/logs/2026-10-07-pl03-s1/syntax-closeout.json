@@ -1,0 +1,22 @@
+[
+  {
+    "file": "apps/backend/integration-tests/ai-knowledge-safety.cjs",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "apps/backend/integration-tests/ai-knowledge-runner.cjs",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "apps/backend/integration-tests/ai-pipeline-safety.cjs",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "apps/backend/integration-tests/ai-pipeline-runner.cjs",
+    "exitCode": 0,
+    "output": ""
+  }
+]

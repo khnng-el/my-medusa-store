@@ -1,0 +1,422 @@
+[
+  {
+    "label": "unit-baseline",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 10.32630705833435,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "unit-red",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit",
+      "--",
+      "support-acceptance",
+      "pipeline-runner"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 1.878291130065918,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "unit-green-first",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit",
+      "--",
+      "support-acceptance"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 2.01547908782959,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "orchestrator-abstention-red",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit",
+      "--",
+      "support-acceptance"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 1.6642911434173584,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "unit-regression-first",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 11.877223014831543,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "support-integration-first",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:pipeline",
+      "--",
+      "support"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 2.8335940837860107,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "typecheck-first",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "exec",
+      "tsc",
+      "--noEmit"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 4.237370729446411,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "unit-green",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 10.985726833343506,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "support-acceptance-first",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:pipeline",
+      "--",
+      "support"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 5.42317795753479,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "support-acceptance-green",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:pipeline",
+      "--",
+      "support"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 5.460530996322632,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "policy-smoke-final",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:policy-smoke"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.9459080696105957,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "lint-final",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "lint"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 1.6233420372009277,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "eval-typecheck-final",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "exec",
+      "tsc",
+      "--project",
+      "../../ai-evals/tsconfig.json",
+      "--noEmit"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 2.083159923553467,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "typecheck-final",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "exec",
+      "tsc",
+      "--noEmit"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 4.222271919250488,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "knowledge-regression",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:pipeline",
+      "--",
+      "knowledge"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 3.5614140033721924,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "unit-final",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "test:unit"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 11.234412908554077,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "build-final",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "build"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 12.461833000183105,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "retrieval-regression",
+    "command": [
+      "rtk",
+      "env",
+      "XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli",
+      "corepack",
+      "pnpm",
+      "run",
+      "ai:test:pipeline",
+      "--",
+      "retrieval"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 9.238497018814087,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "resources-final",
+    "command": [
+      "rtk",
+      "proxy",
+      "docker",
+      "ps",
+      "-a",
+      "--filter",
+      "label=medusa.ai.knowledge-test",
+      "--format",
+      "{{.Names}}"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.025842905044555664,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "dev-audit",
+    "command": [
+      "rtk",
+      "proxy",
+      "psql",
+      "-X",
+      "-h",
+      "localhost",
+      "-p",
+      "5432",
+      "-U",
+      "ngockhanh",
+      "-d",
+      "medusa_ai_dev_20261005_clean",
+      "-At",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-c",
+      "SELECT json_build_object('product',(SELECT count(*) FROM product),'product_variant',(SELECT count(*) FROM product_variant),'region',(SELECT count(*) FROM region),'inventory_item',(SELECT count(*) FROM inventory_item),'stock_location',(SELECT count(*) FROM stock_location),'product_category',(SELECT count(*) FROM product_category),'product_collection',(SELECT count(*) FROM product_collection));"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.17828917503356934,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "pg-test-audit",
+    "command": [
+      "rtk",
+      "proxy",
+      "psql",
+      "-X",
+      "-h",
+      "localhost",
+      "-p",
+      "5432",
+      "-U",
+      "ngockhanh",
+      "-d",
+      "postgres",
+      "-At",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-c",
+      "SELECT count(*) FROM pg_database WHERE datname LIKE 'medusa_ai_test_p04_%';"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.025125741958618164,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "source-audit",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "/private/tmp/ag02-audit.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.06568598747253418,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "docs-qa-first",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "/private/tmp/ag02-docs-qa.py"
+    ],
+    "exitCode": 1,
+    "elapsedSeconds": 0.06840896606445312,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "tracked-whitespace",
+    "command": [
+      "rtk",
+      "proxy",
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.07165098190307617,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "docs-qa-final",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "/private/tmp/ag02-docs-qa.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.07085084915161133,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  },
+  {
+    "label": "docs-qa-final-links",
+    "command": [
+      "rtk",
+      "proxy",
+      "python3",
+      "/private/tmp/ag02-docs-qa.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 0.04772830009460449,
+    "cwd": "/Users/ngockhanh/Documents/my-medusa-store/apps/backend"
+  }
+]

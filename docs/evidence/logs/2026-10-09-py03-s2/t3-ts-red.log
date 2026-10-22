@@ -1,0 +1,59 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- python-vector
+
+FAIL src/lib/ai/__tests__/python-vector.unit.spec.ts
+  ● Python vector authority › matches Python manifest digest independently of JSON object order
+
+    Cannot find module '../python-bridge/vector-authority' from 'src/lib/ai/__tests__/python-vector.unit.spec.ts'
+
+       8 | describe("Python vector authority", () => {
+       9 |   it("matches Python manifest digest independently of JSON object order", () => {
+    > 10 |     const { buildPythonManifest } = require("../python-bridge/vector-authority")
+         |                                     ^
+      11 |     const manifest = buildPythonManifest(snapshot, "test_model_v1")
+      12 |     expect(manifest.generation).toBe("pyidx_" + "GOLDEN")
+      13 |     expect(manifest.passages).toEqual(snapshot.passages)
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/lib/ai/__tests__/python-vector.unit.spec.ts:10:37)
+
+  ● Python vector authority › uses the same lock key as Python, normalizes localhost and forbids TS namespaces
+
+    Cannot find module '../python-bridge/vector-authority' from 'src/lib/ai/__tests__/python-vector.unit.spec.ts'
+
+      15 |
+      16 |   it("uses the same lock key as Python, normalizes localhost and forbids TS namespaces", () => {
+    > 17 |     const { PythonVectorAuthority } = require("../python-bridge/vector-authority")
+         |                                       ^
+      18 |     const vector = new PythonVectorAuthority({ url: "http://localhost:6333", collection: "ai_py_knowledge_demo_main", lockRoot: "/private/tmp/locks" })
+      19 |     expect(vector.writerKey(snapshot.scope)).toBe('["python-knowledge-v1","http://127.0.0.1:6333","ai_py_knowledge_demo_main","channel","vi"]')
+      20 |     expect(() => new PythonVectorAuthority({ url: "http://127.0.0.1:6333", collection: "ai_knowledge_demo_main", lockRoot: "/private/tmp/locks" })).toThrow("configuration")
+
+      at Resolver._throwModNotFoundError (../../node_modules/.pnpm/jest-resolve@29.7.0/node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/lib/ai/__tests__/python-vector.unit.spec.ts:17:39)
+
+  ● Python vector authority › binds attestation to the lease index generation
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "invalid_tool"
+
+    Received function did not throw
+
+      29 |     Object.assign(lease, { vectorAuthority: { mode: "vector", indexGeneration: "pyidx_" + "a".repeat(64), policyGeneration: snapshot.generation, modelId: "test_model_v1" } })
+      30 |     const args = { generation: snapshot.generation, passageIds: [snapshot.passages[0].passageId] }
+    > 31 |     expect(() => attestPolicy(lease, args)).toThrow("invalid_tool")
+         |                                             ^
+      32 |     expect(() => attestPolicy(lease, { ...args, indexGeneration: "forged" } as any)).toThrow("invalid_tool")
+      33 |     expect(attestPolicy(lease, { ...args, indexGeneration: "pyidx_" + "a".repeat(64) } as any)).toEqual(snapshot.passages)
+      34 |   })
+
+      at Object.toThrow (src/lib/ai/__tests__/python-vector.unit.spec.ts:31:45)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 3 total
+Snapshots:   0 total
+Time:        0.976 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

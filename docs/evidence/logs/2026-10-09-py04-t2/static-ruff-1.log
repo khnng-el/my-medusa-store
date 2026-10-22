@@ -1,0 +1,302 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> scripts/checkpoint_resume_integration.py:2:1
+   |
+ 1 |   """Real owned PostgreSQL migration, fencing and original-budget tests; no pytest network bypass."""
+ 2 | / import argparse
+ 3 | | import asyncio
+ 4 | | import getpass
+ 5 | | import json
+ 6 | | import os
+ 7 | | import re
+ 8 | | import secrets
+ 9 | | from datetime import UTC, datetime
+10 | | from importlib.resources import files
+11 | | from pathlib import Path
+12 | |
+13 | | import psycopg
+14 | | from psycopg import sql
+15 | |
+16 | | from medusa_ai.checkpoints.authority import AuthorityIssuer, epoch_ms
+17 | | from medusa_ai.checkpoints.contracts import CheckpointError, CheckpointProgress, ExecutionBinding, RunIntent
+18 | | from medusa_ai.checkpoints.postgres import CheckpointDatabase, PostgresCheckpointStore
+   | |______________________________________________________________________________________^
+help: Organize imports
+   |
+16 | from medusa_ai.checkpoints.authority import AuthorityIssuer, epoch_ms
+   - from medusa_ai.checkpoints.contracts import CheckpointError, CheckpointProgress, ExecutionBinding, RunIntent
+17 + from medusa_ai.checkpoints.contracts import (
+18 +     CheckpointError,
+19 +     CheckpointProgress,
+20 +     ExecutionBinding,
+21 +     RunIntent,
+22 + )
+23 | from medusa_ai.checkpoints.postgres import CheckpointDatabase, PostgresCheckpointStore
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> scripts/checkpoint_resume_integration.py:85:9
+   |
+83 |           await denied("conflict", store.renew_execution(proof, run.run_id, claim.fence))
+84 |           ok("expired-owner-takeover-monotonic-fence-original-budget")
+85 | /         from medusa_ai.checkpoints.native import NativeSnapshot
+86 | |         from test_checkpoint_wire import cursor
+   | |_______________________________________________^
+87 |           progress = CheckpointProgress(version="checkpoint-progress-v1", next_step="retrieve_policy", branch="policy")
+88 |           snapshot = NativeSnapshot.model_validate({"checkpoint": cursor(), "metadata": {"source": "loop", "step": 1, "parents": {}}})
+   |
+help: Organize imports
+   |
+84 |         ok("expired-owner-takeover-monotonic-fence-original-budget")
+   -         from medusa_ai.checkpoints.native import NativeSnapshot
+85 |         from test_checkpoint_wire import cursor
+86 +
+87 +         from medusa_ai.checkpoints.native import NativeSnapshot
+88 |         progress = CheckpointProgress(version="checkpoint-progress-v1", next_step="retrieve_policy", branch="policy")
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/medusa_ai/checkpoints/execution.py:1:1
+   |
+ 1 | / import asyncio
+ 2 | | import time
+ 3 | | from collections.abc import Awaitable, Callable
+ 4 | | from contextlib import suppress
+ 5 | | from typing import Any, Literal, Protocol
+ 6 | |
+ 7 | | from ..contracts import ChatRequest, ChatResult
+ 8 | | from ..errors import AiError
+ 9 | | from ..runtime import BudgetConfig, BudgetController, RunContext
+10 | | from .authority import AuthorityProof, epoch_ms
+11 | | from .contracts import BudgetUsage, CallKind, CheckpointError, CheckpointProgress, ExecutionClaim, ResumeCheckpoint, RunIntent, RunL…
+12 | | from .native import NativeSnapshot
+13 | | from .wire import ExecutionEnvelope, ExecutionIssuer
+   | |____________________________________________________^
+help: Organize imports
+   |
+10 | from .authority import AuthorityProof, epoch_ms
+   - from .contracts import BudgetUsage, CallKind, CheckpointError, CheckpointProgress, ExecutionClaim, ResumeCheckpoint, RunIntent, RunLimits, RunView
+11 + from .contracts import (
+12 +     BudgetUsage,
+13 +     CallKind,
+14 +     CheckpointError,
+15 +     CheckpointProgress,
+16 +     ExecutionClaim,
+17 +     ResumeCheckpoint,
+18 +     RunIntent,
+19 +     RunLimits,
+20 +     RunView,
+21 + )
+22 | from .native import NativeSnapshot
+   |
+
+F401 [*] `.contracts.BudgetUsage` imported but unused
+  --> src/medusa_ai/checkpoints/execution.py:11:24
+   |
+ 9 | from ..runtime import BudgetConfig, BudgetController, RunContext
+10 | from .authority import AuthorityProof, epoch_ms
+11 | from .contracts import BudgetUsage, CallKind, CheckpointError, CheckpointProgress, ExecutionClaim, ResumeCheckpoint, RunIntent, RunLim…
+   |                        ^^^^^^^^^^^
+12 | from .native import NativeSnapshot
+13 | from .wire import ExecutionEnvelope, ExecutionIssuer
+   |
+help: Remove unused import: `.contracts.BudgetUsage`
+   |
+10 | from .authority import AuthorityProof, epoch_ms
+   - from .contracts import BudgetUsage, CallKind, CheckpointError, CheckpointProgress, ExecutionClaim, ResumeCheckpoint, RunIntent, RunLimits, RunView
+11 + from .contracts import CallKind, CheckpointError, CheckpointProgress, ExecutionClaim, ResumeCheckpoint, RunIntent, RunLimits, RunView
+12 | from .native import NativeSnapshot
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/medusa_ai/checkpoints/safe_graph.py:1:1
+   |
+ 1 | / from typing import Any, TypedDict
+ 2 | |
+ 3 | | from langgraph.graph import END, START, StateGraph
+ 4 | | from langgraph.runtime import Runtime
+ 5 | |
+ 6 | | from ..agents.coordinator import coordinate
+ 7 | | from ..contracts import Branch, ChatRequest, ChatResult, CoordinatorPlan, utf16_length
+ 8 | | from ..errors import AiError
+ 9 | | from ..graph import GraphState, advisor_node, coordinator_node, finalize_node, product_node, support_node
+10 | | from ..runtime import RunContext
+11 | | from .execution import NativeExecution
+12 | | from .saver import SafeNativeSaver
+   | |__________________________________^
+help: Organize imports
+   |
+8  | from ..errors import AiError
+   - from ..graph import GraphState, advisor_node, coordinator_node, finalize_node, product_node, support_node
+9  + from ..graph import (
+10 +     GraphState,
+11 +     advisor_node,
+12 +     coordinator_node,
+13 +     finalize_node,
+14 +     product_node,
+15 +     support_node,
+16 + )
+17 | from ..runtime import RunContext
+   |
+
+F401 [*] `typing.Any` imported but unused
+ --> src/medusa_ai/checkpoints/safe_graph.py:1:20
+  |
+1 | from typing import Any, TypedDict
+  |                    ^^^
+2 |
+3 | from langgraph.graph import END, START, StateGraph
+  |
+help: Remove unused import: `typing.Any`
+  |
+  - from typing import Any, TypedDict
+1 + from typing import TypedDict
+2 |
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/medusa_ai/checkpoints/saver.py:1:1
+   |
+ 1 | / from collections.abc import Sequence
+ 2 | | from typing import Any, cast
+ 3 | |
+ 4 | | from langchain_core.runnables import RunnableConfig
+ 5 | | from langgraph.checkpoint.base import BaseCheckpointSaver, Checkpoint, CheckpointMetadata, CheckpointTuple
+ 6 | | from pydantic import ValidationError
+ 7 | |
+ 8 | | from ..errors import AiError
+ 9 | | from .contracts import CheckpointProgress
+10 | | from .execution import NativeExecution
+11 | | from .native import NativeSnapshot
+   | |__________________________________^
+help: Organize imports
+   |
+4  | from langchain_core.runnables import RunnableConfig
+   - from langgraph.checkpoint.base import BaseCheckpointSaver, Checkpoint, CheckpointMetadata, CheckpointTuple
+5  + from langgraph.checkpoint.base import (
+6  +     BaseCheckpointSaver,
+7  +     Checkpoint,
+8  +     CheckpointMetadata,
+9  +     CheckpointTuple,
+10 + )
+11 | from pydantic import ValidationError
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src/medusa_ai/checkpoints/wire.py:1:1
+   |
+ 1 | / import hashlib
+ 2 | | import hmac
+ 3 | | from collections.abc import Callable
+ 4 | | from typing import Annotated, Any, Literal
+ 5 | |
+ 6 | | from pydantic import Field
+ 7 | |
+ 8 | | from ..contracts import ChatResult, Id
+ 9 | | from .authority import AuthorityIssuer, AuthorityProof, binding_digest, canonical, epoch_ms
+10 | | from .contracts import BudgetUsage, CheckpointError, EpochMs, ExecutionBinding, FrozenWire, RunIntent, ServerId
+   | |_______________________________________________________________________________________________________________^
+help: Organize imports
+   |
+9  | from .authority import AuthorityIssuer, AuthorityProof, binding_digest, canonical, epoch_ms
+   - from .contracts import BudgetUsage, CheckpointError, EpochMs, ExecutionBinding, FrozenWire, RunIntent, ServerId
+10 + from .contracts import (
+11 +     BudgetUsage,
+12 +     CheckpointError,
+13 +     EpochMs,
+14 +     ExecutionBinding,
+15 +     FrozenWire,
+16 +     RunIntent,
+17 +     ServerId,
+18 + )
+19 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/test_checkpoint_execution.py:1:1
+   |
+ 1 | / import asyncio
+ 2 | | import importlib
+ 3 | | import importlib.util
+ 4 | | import time
+ 5 | | import uuid
+ 6 | |
+ 7 | | import pytest
+ 8 | | from test_graph import make_runtime, request_data
+ 9 | |
+10 | | from medusa_ai.checkpoints.authority import AuthorityIssuer, epoch_ms
+11 | | from medusa_ai.checkpoints.contracts import BudgetUsage, CheckpointError, ExecutionBinding, ResumeCheckpoint, RunIntent, RunLimits, …
+12 | | from medusa_ai.checkpoints.wire import ExecutionIssuer
+13 | | from medusa_ai.contracts import ChatRequest
+   | |___________________________________________^
+help: Organize imports
+   |
+10 | from medusa_ai.checkpoints.authority import AuthorityIssuer, epoch_ms
+   - from medusa_ai.checkpoints.contracts import BudgetUsage, CheckpointError, ExecutionBinding, ResumeCheckpoint, RunIntent, RunLimits, RunView
+11 + from medusa_ai.checkpoints.contracts import (
+12 +     BudgetUsage,
+13 +     CheckpointError,
+14 +     ExecutionBinding,
+15 +     ResumeCheckpoint,
+16 +     RunIntent,
+17 +     RunLimits,
+18 +     RunView,
+19 + )
+20 | from medusa_ai.checkpoints.wire import ExecutionIssuer
+   |
+
+F401 [*] `time` imported but unused
+ --> tests/test_checkpoint_execution.py:4:8
+  |
+2 | import importlib
+3 | import importlib.util
+4 | import time
+  |        ^^^^
+5 | import uuid
+  |
+help: Remove unused import: `time`
+  |
+3 | import importlib.util
+  - import time
+4 | import uuid
+  |
+
+F401 [*] `medusa_ai.checkpoints.authority.AuthorityIssuer` imported but unused
+  --> tests/test_checkpoint_execution.py:10:45
+   |
+ 8 | from test_graph import make_runtime, request_data
+ 9 |
+10 | from medusa_ai.checkpoints.authority import AuthorityIssuer, epoch_ms
+   |                                             ^^^^^^^^^^^^^^^
+11 | from medusa_ai.checkpoints.contracts import BudgetUsage, CheckpointError, ExecutionBinding, ResumeCheckpoint, RunIntent, RunLimits, Ru…
+12 | from medusa_ai.checkpoints.wire import ExecutionIssuer
+   |
+help: Remove unused import: `medusa_ai.checkpoints.authority.AuthorityIssuer`
+   |
+9  |
+   - from medusa_ai.checkpoints.authority import AuthorityIssuer, epoch_ms
+10 + from medusa_ai.checkpoints.authority import epoch_ms
+11 | from medusa_ai.checkpoints.contracts import BudgetUsage, CheckpointError, ExecutionBinding, ResumeCheckpoint, RunIntent, RunLimits, RunView
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> tests/test_checkpoint_execution.py:170:5
+    |
+168 |   async def test_legacy_async_reserve_and_recovery_never_truncates_query():
+169 |       implementation()
+170 | /     from medusa_ai.runtime import BudgetController
+171 | |     from medusa_ai.checkpoints.safe_graph import recover_plan
+    | |_____________________________________________________________^
+172 |       budget = BudgetController()
+173 |       await budget.reserve("model")
+    |
+help: Organize imports
+    |
+169 |     implementation()
+170 +     from medusa_ai.checkpoints.safe_graph import recover_plan
+171 |     from medusa_ai.runtime import BudgetController
+    -     from medusa_ai.checkpoints.safe_graph import recover_plan
+172 |     budget = BudgetController()
+    |
+
+Found 12 errors.
+[*] 12 fixable with the `--fix` option.

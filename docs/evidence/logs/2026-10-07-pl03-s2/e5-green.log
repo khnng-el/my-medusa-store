@@ -1,0 +1,29 @@
+
+> @dtc/backend@0.0.1 test:unit /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit -- src/lib/ai/__tests__/e5-local.unit.spec.ts
+
+FAIL src/lib/ai/__tests__/e5-local.unit.spec.ts (5.716 s)
+  ● local E5 preprocessing and output contract › rejects invalid or excessive input before runtime
+
+    thrown: "Exceeded timeout of 5000 ms for a test while waiting for `done()` to be called.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      41 |     expect(await test.make().embed(["Đoạn demo."], "document")).toEqual([vector()])
+      42 |   })
+    > 43 |   it.each([[], [""], [" "], Array(51).fill("demo"), ["x".repeat(1201)]])("rejects invalid or excessive input before runtime", async (texts) => {
+         |                                                                        ^
+      44 |     const test = setup()
+      45 |     await expect(test.make().embed(texts, "query")).rejects.toMatchObject({ code: "invalid_input" })
+      46 |     expect(test.inputs).toEqual([])
+
+      at ../../node_modules/.pnpm/jest-each@29.7.0/node_modules/jest-each/build/bind.js:47:15
+          at Array.forEach (<anonymous>)
+      at src/lib/ai/__tests__/e5-local.unit.spec.ts:43:72
+      at Object.describe (src/lib/ai/__tests__/e5-local.unit.spec.ts:10:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 16 passed, 17 total
+Snapshots:   0 total
+Time:        5.756 s, estimated 6 s
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

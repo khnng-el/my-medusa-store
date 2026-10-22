@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/ngockhanh/Documents/my-medusa-store/apps/ai-service/../../docs/evidence/logs/2026-10-07-py03-s1/bm25-parity.py", line 6, in <module>
+    data=json.loads((out/"bm25-ts-golden.json").read_text());index=Bm25Index(data["passages"])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/medusa-ai-python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/medusa-ai-python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-07-py03-s1/bm25-ts-golden.json'

@@ -1,0 +1,197 @@
+
+> @dtc/backend@0.0.1 ai:test:modules /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> node integration-tests/ai-module-runner.cjs
+
+Dedicated test database: medusa_ai_test_p03_20261006064948_cd83b5a4; local role: ngockhanh
+(node:42133) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL src/modules/ai-conversation/__tests__/service.spec.ts
+    conversation persistence
+      ✕ stores only a capability hash and returns a safe session DTO (250 ms)
+      ✕ denies missing/wrong capability and unknown IDs with the same safe error (45 ms)
+      ✕ requires the authenticated customer in addition to capability for a bound session (40 ms)
+      ✕ rejects invalid context before writing a session (59 ms)
+      ✕ atomically stores a turn and derives history from trusted messages (44 ms)
+      ✕ replays an identical retry without overwriting the original answer (41 ms)
+      ✕ serializes simultaneous identical retries to one persisted turn (40 ms)
+      ✕ rejects a competing request at the same revision without partial messages (43 ms)
+      ✕ rejects invalid answers without changing messages or revision (39 ms)
+      ✕ bounds authoritative history and prevents more than sixty turns (36 ms)
+      ✕ denies expired sessions including replay and physically removes their messages (52 ms)
+      ✕ loads committed state after module shutdown and fresh initialization (43 ms)
+
+  ●  › conversation persistence › stores only a capability hash and returns a safe session DTO
+
+    TypeError: service.openSession is not a function
+
+      34 |     describe("conversation persistence", () => {
+      35 |       it("stores only a capability hash and returns a safe session DTO", async () => {
+    > 36 |         const { session, capability } = await service.openSession(sessionInput)
+         |                                                       ^
+      37 |         expect(capability).toMatch(/^[A-Za-z0-9_-]{43}$/)
+      38 |         const stored = await service.retrieveAiConversation(session.id)
+      39 |         expect(stored.capability_hash).toBe(createHash("sha256").update(capability).digest("hex"))
+
+      at Object.openSession (src/modules/ai-conversation/__tests__/service.spec.ts:36:55)
+
+  ●  › conversation persistence › denies missing/wrong capability and unknown IDs with the same safe error
+
+    TypeError: service.openSession is not a function
+
+      47 |
+      48 |       it("denies missing/wrong capability and unknown IDs with the same safe error", async () => {
+    > 49 |         const { session } = await service.openSession(sessionInput)
+         |                                           ^
+      50 |         for (const [id, capability] of [[session.id, ""], [session.id, "wrong"], ["aic_missing", "wrong"]]) {
+      51 |           await expect(service.loadSession(id, { capability })).rejects.toMatchObject({ code: "SESSION_UNAUTHORIZED" })
+      52 |         }
+
+      at Object.openSession (src/modules/ai-conversation/__tests__/service.spec.ts:49:43)
+
+  ●  › conversation persistence › requires the authenticated customer in addition to capability for a bound session
+
+    TypeError: service.openSession is not a function
+
+      54 |
+      55 |       it("requires the authenticated customer in addition to capability for a bound session", async () => {
+    > 56 |         const { session, capability } = await service.openSession({ ...sessionInput, customerId: "cus_owner" })
+         |                                                       ^
+      57 |         await expect(service.loadSession(session.id, { capability })).rejects.toMatchObject({ code: "SESSION_UNAUTHORIZED" })
+      58 |         await expect(service.loadSession(session.id, { capability, customerId: "cus_other" })).rejects.toMatchObject({ code: "SESSION_UNAUTHORIZED" })
+      59 |         expect((await service.loadSession(session.id, { capability, customerId: "cus_owner" })).id).toBe(session.id)
+
+      at Object.openSession (src/modules/ai-conversation/__tests__/service.spec.ts:56:55)
+
+  ●  › conversation persistence › rejects invalid context before writing a session
+
+    TypeError: service.openSession is not a function
+
+      61 |
+      62 |       it("rejects invalid context before writing a session", async () => {
+    > 63 |         await expect(service.openSession({ ...sessionInput, sales: { ...sales, currency: "vnd" } })).rejects.toThrow()
+         |                              ^
+      64 |         expect(await service.listAiConversations()).toHaveLength(0)
+      65 |       })
+      66 |
+
+      at Object.openSession (src/modules/ai-conversation/__tests__/service.spec.ts:63:30)
+
+  ●  › conversation persistence › atomically stores a turn and derives history from trusted messages
+
+    TypeError: service.openSession is not a function
+
+      66 |
+      67 |       it("atomically stores a turn and derives history from trusted messages", async () => {
+    > 68 |         const { session, capability } = await service.openSession(sessionInput)
+         |                                                       ^
+      69 |         const result = await service.commitTurn({ sessionId: session.id, credentials: { capability },
+      70 |           requestId: "req_1", expectedRevision: 0, message: "Tìm áo", result: answer() })
+      71 |         expect(result.replayed).toBe(false)
+
+      at Object.openSession (src/modules/ai-conversation/__tests__/service.spec.ts:68:55)
+
+  ●  › conversation persistence › replays an identical retry without overwriting the original answer
+
+    TypeError: service.openSession is not a function
+
+      82 |
+      83 |       it("replays an identical retry without overwriting the original answer", async () => {
+    > 84 |         const { session, capability } = await service.openSession(sessionInput)
+         |                                                       ^
+      85 |         const input = { sessionId: session.id, credentials: { capability }, requestId: "req_1",
+      86 |           expectedRevision: 0, message: "Tìm áo", result: answer() }
+      87 |         const original = await service.commitTurn(input)
+
+      at Object.openSession (src/modules/ai-conversation/__tests__/service.spec.ts:84:55)
+
+  ●  › conversation persistence › serializes simultaneous identical retries to one persisted turn
+
+    TypeError: service.openSession is not a function
+
+       96 |
+       97 |       it("serializes simultaneous identical retries to one persisted turn", async () => {
+    >  98 |         const { session, capability } = await service.openSession(sessionInput)
+          |                                                       ^
+       99 |         const input = { sessionId: session.id, credentials: { capability }, requestId: "req_parallel",
+      100 |           expectedRevision: 0, message: "Tìm áo", result: answer() }
+      101 |         const results = await Promise.all([service.commitTurn(input), service.commitTurn(input), service.commitTurn(input)])
+
+      at Object.openSession (src/modules/ai-conversation/__tests__/service.spec.ts:98:55)
+
+  ●  › conversation persistence › rejects a competing request at the same revision without partial messages
+
+    TypeError: service.openSession is not a function
+
+      105 |
+      106 |       it("rejects a competing request at the same revision without partial messages", async () => {
+    > 107 |         const { session, capability } = await service.openSession(sessionInput)
+          |                                                       ^
+      108 |         const input = { sessionId: session.id, credentials: { capability }, expectedRevision: 0,
+      109 |           message: "Tìm áo", result: answer() }
+      110 |         const results = await Promise.allSettled([
+
+      at Object.openSession (src/modules/ai-conversation/__tests__/service.spec.ts:107:55)
+
+  ●  › conversation persistence › rejects invalid answers without changing messages or revision
+
+    TypeError: service.openSession is not a function
+
+      117 |
+      118 |       it("rejects invalid answers without changing messages or revision", async () => {
+    > 119 |         const { session, capability } = await service.openSession(sessionInput)
+          |                                                       ^
+      120 |         await expect(service.commitTurn({ sessionId: session.id, credentials: { capability }, requestId: "req_invalid",
+      121 |           expectedRevision: 0, message: "Tìm áo", result: { ...answer(), reply: "" } })).rejects.toThrow()
+      122 |         expect(await service.listAiMessages({ conversation_id: session.id })).toHaveLength(0)
+
+      at Object.openSession (src/modules/ai-conversation/__tests__/service.spec.ts:119:55)
+
+  ●  › conversation persistence › bounds authoritative history and prevents more than sixty turns
+
+    TypeError: service.openSession is not a function
+
+      125 |
+      126 |       it("bounds authoritative history and prevents more than sixty turns", async () => {
+    > 127 |         const { session, capability } = await service.openSession(sessionInput)
+          |                                                       ^
+      128 |         for (let revision = 0; revision < 60; revision++) {
+      129 |           await service.commitTurn({ sessionId: session.id, credentials: { capability }, requestId: `req_${revision}`,
+      130 |             expectedRevision: revision, message: `User ${revision}`, result: answer(`Assistant ${revision}`) })
+
+      at Object.openSession (src/modules/ai-conversation/__tests__/service.spec.ts:127:55)
+
+  ●  › conversation persistence › denies expired sessions including replay and physically removes their messages
+
+    TypeError: service.openSession is not a function
+
+      141 |
+      142 |       it("denies expired sessions including replay and physically removes their messages", async () => {
+    > 143 |         const expired = await service.openSession(sessionInput)
+          |                                       ^
+      144 |         const live = await service.openSession(sessionInput)
+      145 |         const input = { sessionId: expired.session.id, credentials: { capability: expired.capability },
+      146 |           requestId: "req_expired", expectedRevision: 0, message: "Tìm áo", result: answer() }
+
+      at Object.openSession (src/modules/ai-conversation/__tests__/service.spec.ts:143:39)
+
+  ●  › conversation persistence › loads committed state after module shutdown and fresh initialization
+
+    TypeError: service.openSession is not a function
+
+      157 |
+      158 |       it("loads committed state after module shutdown and fresh initialization", async () => {
+    > 159 |         const { session, capability } = await service.openSession(sessionInput)
+          |                                                       ^
+      160 |         await service.commitTurn({ sessionId: session.id, credentials: { capability }, requestId: "req_restart",
+      161 |           expectedRevision: 0, message: "Tìm áo", result: answer() })
+      162 |         const modulesConfig = { [AI_CONVERSATION_MODULE]: {
+
+      at Object.openSession (src/modules/ai-conversation/__tests__/service.spec.ts:159:55)
+
+Test Suites: 1 failed, 1 total
+Tests:       12 failed, 12 total
+Snapshots:   0 total
+Time:        1.602 s
+Ran all test suites matching /src\/modules\/ai-conversation\/__tests__\/service.spec.ts/i.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+ ELIFECYCLE  Command failed with exit code 1.

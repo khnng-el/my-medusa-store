@@ -1,0 +1,33 @@
+
+> @dtc/backend@0.0.1 ai:test:modules /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> node integration-tests/ai-module-runner.cjs
+
+Dedicated test database: medusa_ai_test_p03_20261006065442_9b9e7a32; local role: ngockhanh
+(node:47271) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS src/modules/ai-conversation/__tests__/service.spec.ts
+  generated migration on the dedicated test database
+    ✓ applies the generated migration once and enforces unique request roles (109 ms)
+    conversation persistence
+      ✓ stores only a capability hash and returns a safe session DTO (65 ms)
+      ✓ denies missing/wrong capability and unknown IDs with the same safe error (44 ms)
+      ✓ requires the authenticated customer in addition to capability for a bound session (38 ms)
+      ✓ rejects invalid context before writing a session (36 ms)
+      ✓ atomically stores a turn and derives history from trusted messages (64 ms)
+      ✓ replays an identical retry without overwriting the original answer (57 ms)
+      ✓ serializes simultaneous identical retries to one persisted turn (48 ms)
+      ✓ rejects a competing request at the same revision without partial messages (45 ms)
+      ✓ rejects invalid answers without changing messages or revision (43 ms)
+      ✓ rolls back both messages if updating state fails after message inserts (40 ms)
+      ✓ rejects oversized messages and unexpected identity/history fields (40 ms)
+      ✓ bounds authoritative history and prevents more than sixty turns (246 ms)
+      ✓ denies expired sessions including replay and physically removes their messages (58 ms)
+      ✓ loads committed state after module shutdown and fresh initialization (61 ms)
+      ✓ bounds each cleanup batch and leaves the next expired session for the next run (54 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       16 passed, 16 total
+Snapshots:   0 total
+Time:        1.953 s, estimated 3 s
+Ran all test suites matching /src\/modules\/ai-conversation\/__tests__\/service.spec.ts/i.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

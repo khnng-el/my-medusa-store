@@ -1,0 +1,179 @@
+{
+  "generation": "gen_026950173091864ac7c935b4a6fd3149226e247d51ba3042795278a630a0957f",
+  "chunker": "chars600-v1",
+  "scope": {
+    "salesChannelId": "sc_support_real",
+    "locale": "vi"
+  },
+  "embedding": {
+    "id": "e5small_761b726dd34fb83930e26aab4e9ac3899aa1fa78_q8_tjs381_mean_l2_prefix512_v1",
+    "dimension": 384,
+    "maxChars": 1200,
+    "kind": "semantic"
+  },
+  "passageCount": 10,
+  "documents": [
+    {
+      "sourceId": "fixture-policy",
+      "documentId": "fixture-policy-cancel",
+      "version": "p01-policies-v1",
+      "demo": true,
+      "contentHash": "bdf8cda45f00db59e60391f7121fdf720141b3606151fe3b8a035d0b47553921"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "documentId": "fixture-policy-payment",
+      "version": "p01-policies-v1",
+      "demo": true,
+      "contentHash": "901903d7ac2198f5886d92fe82539fbcfc114e52f33195a52faf809e1fac2519"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "documentId": "fixture-policy-privacy",
+      "version": "p01-policies-v1",
+      "demo": true,
+      "contentHash": "dcddb4c0c30e6ac42604ac277dceccc64d4ecfc48278a8f220232b73897521ca"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "documentId": "fixture-policy-refund",
+      "version": "p01-policies-v1",
+      "demo": true,
+      "contentHash": "5688d6cf0a343ebb533723763389e99f78536f178a0df1e9cd18215fc2c1b5af"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "documentId": "fixture-policy-return",
+      "version": "p01-policies-v1",
+      "demo": true,
+      "contentHash": "06d9209d3d3e58208a91f563211468de2f1bb71d58736a08eb95f465b194ed71"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "documentId": "fixture-policy-shipping",
+      "version": "p01-policies-v1",
+      "demo": true,
+      "contentHash": "bebd61851cfdea582b736ae080c64b5bc531fa869da46444eac06d71d6728f85"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "documentId": "fixture-policy-shipping-fee",
+      "version": "p01-policies-v1",
+      "demo": true,
+      "contentHash": "0ed31cabca9301f399a4d71efb9ef61f9a935509b0e6c8ccf7d221496d10bf59"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "documentId": "fixture-policy-size",
+      "version": "p01-policies-v1",
+      "demo": true,
+      "contentHash": "e02fe4952cdf4686f26f9e0c7853c8c8be5197c0b22d44697f7cdee5a051256e"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "documentId": "fixture-policy-stock",
+      "version": "p01-policies-v1",
+      "demo": true,
+      "contentHash": "b1e66ac2c15f3328200780270b62735f6e2bc7517264b3e047d9fc3179581b01"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "documentId": "fixture-policy-warranty",
+      "version": "p01-policies-v1",
+      "demo": true,
+      "contentHash": "ce59b46cfa628d21af576594bdbad41dca44adaa0af7909f9f15f2da845dd145"
+    }
+  ],
+  "passages": [
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_6f900a9ee09386c35d336ef38043a82b",
+      "demo": true,
+      "documentId": "fixture-policy-cancel",
+      "chunkIndex": 0,
+      "contentHash": "bdf8cda45f00db59e60391f7121fdf720141b3606151fe3b8a035d0b47553921"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_87d1dd8968d72e5c51beadade4940ac4",
+      "demo": true,
+      "documentId": "fixture-policy-payment",
+      "chunkIndex": 0,
+      "contentHash": "901903d7ac2198f5886d92fe82539fbcfc114e52f33195a52faf809e1fac2519"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_cfec0b17c05e2474108425480a4b2e59",
+      "demo": true,
+      "documentId": "fixture-policy-privacy",
+      "chunkIndex": 0,
+      "contentHash": "dcddb4c0c30e6ac42604ac277dceccc64d4ecfc48278a8f220232b73897521ca"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+      "demo": true,
+      "documentId": "fixture-policy-refund",
+      "chunkIndex": 0,
+      "contentHash": "5688d6cf0a343ebb533723763389e99f78536f178a0df1e9cd18215fc2c1b5af"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_645058e225c2ab146d8d7c93311bfb41",
+      "demo": true,
+      "documentId": "fixture-policy-return",
+      "chunkIndex": 0,
+      "contentHash": "06d9209d3d3e58208a91f563211468de2f1bb71d58736a08eb95f465b194ed71"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+      "demo": true,
+      "documentId": "fixture-policy-shipping",
+      "chunkIndex": 0,
+      "contentHash": "bebd61851cfdea582b736ae080c64b5bc531fa869da46444eac06d71d6728f85"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_5056170734e8b740fd9a14453bc435a4",
+      "demo": true,
+      "documentId": "fixture-policy-shipping-fee",
+      "chunkIndex": 0,
+      "contentHash": "0ed31cabca9301f399a4d71efb9ef61f9a935509b0e6c8ccf7d221496d10bf59"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_3a776147d466580af2841cb5a571eed2",
+      "demo": true,
+      "documentId": "fixture-policy-size",
+      "chunkIndex": 0,
+      "contentHash": "e02fe4952cdf4686f26f9e0c7853c8c8be5197c0b22d44697f7cdee5a051256e"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_1486d81a7366667581e25cf79932dfd5",
+      "demo": true,
+      "documentId": "fixture-policy-stock",
+      "chunkIndex": 0,
+      "contentHash": "b1e66ac2c15f3328200780270b62735f6e2bc7517264b3e047d9fc3179581b01"
+    },
+    {
+      "sourceId": "fixture-policy",
+      "version": "p01-policies-v1",
+      "passageId": "passage_48635d24c22126e49626a46ca6b2fa46",
+      "demo": true,
+      "documentId": "fixture-policy-warranty",
+      "chunkIndex": 0,
+      "contentHash": "ce59b46cfa628d21af576594bdbad41dca44adaa0af7909f9f15f2da845dd145"
+    }
+  ]
+}

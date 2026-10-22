@@ -1,0 +1,52 @@
+# Backlog: việc đã biết nhưng hoãn có chủ đích
+
+Lập 20/10/2026 theo yêu cầu của chủ dự án ("chỉnh sau, ghi lại để xử lí sau"). Đây là danh sách việc **chưa làm**, không phải kết quả. Mỗi mục có nguồn bằng chứng và điều kiện để làm. Cập nhật trạng thái khi xử lí, đừng xóa; ghi ngày và commit khi đóng. Trần model hiện tại: **195/300** lần gọi ([ledger](../../ai-evals/budget/gateway-ledger.jsonl)).
+
+## A. Lỗi và hạn chế đã chẩn đoán từ pilot dev (cần lần gọi model hoặc quyết định thiết kế)
+
+| ID | Việc | Bằng chứng | Điều kiện để làm | Ghi chú |
+|---|---|---|---|---|
+| BL-01 | **Coordinator trả `attributes` dạng chuỗi thay vì mảng** (D1) | [S12](../evidence/2026-10-20-PL-12-S12.md): B1 dev-001, B2 dev-007 | Chạy lại pilot sau khi sửa (cần lần gọi) | Rất có thể do lời văn "mỗi giá trị đúng một từ" trong prompt v3. Sửa: nói rõ "mảng", kèm ví dụ `{"color":["xanh"]}` trong prompt Coordinator, B0 và mô tả tool; bump `coordinator-v4`, `b0-v4`, cập nhật enum telemetry. Chưa sửa để mã khớp trạng thái đã đo |
+| BL-02 | **Truy vấn hội không diễn đạt được hai sản phẩm** (D2) | S12: B1 dev-003/004, B2 dev-004 (Coordinator chọn `clarify`); B0 làm được bằng nhiều lần tìm | **Quyết định thiết kế** của chủ dự án | Phương án: cho `conditions` nhiều truy vấn hoặc term dạng "hoặc"; ảnh hưởng contracts, Coordinator, Product, fixture, test và B1/B2 (và đã thành hạn chế của server-filled args) |
+| BL-03 | **Timeout 20 s ở một lần gọi model** (D3) | S12: B2 dev-003 `model/product/timeout` | Cần đo độ trễ gateway (p50/p95) trên nhiều lần gọi | Chưa biết do gateway hay deadline quá chặt; không đổi deadline khi chưa có số đo |
+| BL-04 | **B0 trả lời chính sách sai `citations`** (D4) | S12: B0 dev-005 (check `citations`); pilot đầu cũng lỗi | Có `diagnostics` của run mới; cần đọc kỹ | Riêng B0 (tự trích dẫn) |
+| BL-05 | **B0 dev-003 `commerce_quote` invalid_input** (D5) | S12: B0 dev-003 | Đọc `diagnostics` của run `pl12-b0-dev-20261020101632309` | Nguyên nhân chưa xác định |
+| BL-06 | **Đo dao động và tổng quát hóa** | S10 (2/7 lượt đổi kết quả khi chạy lại), S12 (số trong mẫu) | Nâng trần (đề xuất 600); thêm tùy chọn chọn case (`--skip`) cho runner | Đo hai lần lặp trên 10 case cũ (cùng phiên bản prompt) và một lượt trên 10 case dev chưa dùng; `ai:pilot-summary` chỉ gom run cùng phiên bản prompt |
+| BL-07 | **Review của người cho 30 lượt pilot** | [S10](../evidence/2026-10-20-PL-12-S10.md) (bảng ưu tiên) và S12 | Người review (không thay bằng mô hình) | Ghi `reviewerRole: "human"` theo [review-rubric](review-rubric.md); `validate` rồi `join` |
+
+## B. Điều kiện trước freeze và đánh giá chính thức (P05)
+
+| ID | Việc | Điều kiện | Ghi chú |
+|---|---|---|---|
+| BL-08 | Sinh lại manifest B0/B1/B2 **cùng một lúc**, điền các mục pending của protocol (model, generation, ceilings, tool/prompt versions, pricing, seed audit, readiness), rồi `ai:protocol freeze` | Xong BL-01..06 | `ai:protocol check` liệt kê pending; held-out **chưa chạy** trước freeze |
+| BL-09 | **Xác minh pricing của gateway** để có chi phí tiền | Thông tin giá từ nhà cung cấp gateway | Hiện `costUsd: null`; protocol cấm tự đặt số tiền |
+| BL-10 | Hỗ trợ **gateway trong runtime Python** (đường production) | Quyết định có cần đánh giá trên đường production | `provider.py` chỉ cho DeepSeek; cần allowlist URL/model và test tương đương bản TypeScript |
+| BL-11 | Memory study: mapping từ vựng preference (tiếng Anh) sang thuộc tính catalog (tiếng Việt) để chấm tác động xếp hạng; case held-out cho memory | Quyết định về mapping/dữ liệu | [memory-study](memory-study.md) |
+| BL-12 | Test resume cho nhánh product/combined của B2 (và B1) với ngân sách đủ | Thiết kế ngân sách resume | [b2-ablation](b2-ablation.md) |
+| BL-13 | Rubric của trường: ánh xạ vào schema review và báo cáo | Nhà trường cung cấp rubric | Schema review v1 đang là giả định |
+
+## C. Báo cáo và hồ sơ (P06)
+
+| ID | Việc | Điều kiện | Ghi chú |
+|---|---|---|---|
+| BL-14 | **Related work với nguồn đọc thật** | **Một phần (22/10/2026)**: 18 nguồn đã truy cập thật (tóm tắt hoặc bản HTML), đã viết [related-work](../report/related-work.md) kèm các chủ đề mua sắm hội thoại, bộ nhớ, prompt injection, thống kê | Còn: người viết **đọc toàn văn** các nguồn làm lập luận chính và đối chiếu số liệu/tác giả/ngày; đối chiếu bản gốc của Brown-Cai-DasGupta (chưa tải được); benchmark theo ngôn ngữ/tiếng Việt, hỏi làm rõ, so sánh BM25 và embedding, grounding; không phải khảo sát có hệ thống |
+| BL-21 | **Cân nhắc chỉ số nhất quán kiểu pass^k** (đề xuất trong τ-bench) trong protocol | Quyết định của chủ dự án | Gợi ý từ dao động đã quan sát ở pilot; chưa làm, đổi protocol phải có version mới. Theo τ-bench, pass^k = `E_task[C(c,k)/C(n,k)]` cần n ≥ k lần chạy mỗi tác vụ; protocol hiện chỉ có 2 lần chạy held-out nên tối đa pass^2 |
+| BL-15 | Chương **kết quả** và **phân tích lỗi** | Có kết quả P05 (held-out) | Hiện chỉ có pilot dev trong mẫu; không dùng thay kết quả |
+| BL-16 | Slide/Word/PDF theo mẫu trường | Yêu cầu và mẫu của trường | Hiện chỉ outline Markdown |
+
+## D. Vận hành và repo
+
+| ID | Việc | Điều kiện | Ghi chú |
+|---|---|---|---|
+| BL-17 | **Merge PR #1** vào `main`; bật branch protection yêu cầu CI xanh | Review của chủ dự án; quyền admin repo | PR #1 mở, CI xanh trên mọi commit gần đây |
+| BL-18 | Còn mở từ PL10: nhiều cặp backend+Python (sticky routing hoặc lease bền vững), tự khởi động lại sau crash, TLS/hosting thật, readiness theo schema/provider, nhãn mode ở storefront | Quyết định hosting | [container-runbook](container-runbook.md) |
+| BL-19 | `storefront-ui` (Playwright) và `telemetry` (Docker/Langfuse) chưa nằm trong CI; lint storefront đầy đủ đỏ do code upstream | Cần runner có trình duyệt/Docker | [ci-runbook](ci-runbook.md) |
+| BL-22 | **CI phụ thuộc `registry.npmjs.org` để corepack tải pnpm** | Ngày 22/10/2026 run `39713225923` (commit chỉ sửa tài liệu) đỏ hai job `db`/`db-python` do `HTTP 503` ở `https://registry.npmjs.org/pnpm/10.11.1` trên runner, khi cùng URL trả 200 từ máy cục bộ; phải chạy lại 4 lần (khoảng 15 phút) mới qua | **Đã làm một phần (22/10/2026)**: `enable_pnpm` thử lại tối đa 5 lần với backoff tuyến tính (15, 30, 45, 60 giây) và có test với corepack giả (`scripts/ci/test-enable-pnpm.sh`, chạy trong job unit) | Còn: nguồn dự phòng nếu registry hỏng lâu hơn khoảng 2,5 phút; hiệu quả trên runner thật chỉ biết sau lần gặp sự cố kế tiếp |
+| BL-20 | Ba run pilot cũ không có `diagnostics` (chỉ run mới có) | Không cần làm; ghi để khỏi nhầm | S11 |
+
+## Quy tắc khi lấy việc ra làm
+
+1. Sửa hành vi hệ thống chỉ trên **dev**, đánh version mới, giữ nguyên run cũ (không ghi đè).
+2. Trước khi đẩy: chạy unit **và** các mode DB (`foundation adapters product advisor memory-cases`) và `scripts/ci/db-python.sh` (đã có bài học ở S12).
+3. Mọi lần gọi model qua sổ đếm; không nâng trần khi chưa có quyết định của chủ dự án.
+4. Không claim kết quả chất lượng từ pilot dev; held-out chỉ chạy sau freeze.

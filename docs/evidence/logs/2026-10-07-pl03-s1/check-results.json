@@ -1,0 +1,346 @@
+{
+  "phase": "PL-03-S1",
+  "date": "2026-10-07",
+  "status": "engineering_verified",
+  "parentPhaseStatus": "in_progress",
+  "commandsNote": "pnpm commands prefixed rtk env XDG_CONFIG_HOME=/private/tmp/medusa-ai-p04-cli corepack pnpm and executed from apps/backend; condensed focused commands above are descriptions; exact args are in logs. SQL/Docker command descriptions reflect recorded tool audit, not fabricated command lines.",
+  "checks": [
+    {
+      "log": "baseline-unit.log",
+      "exitCode": 0,
+      "evidenceLevel": "unit/mock",
+      "commandOrDescription": "run test:unit",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained",
+      "passed": 231,
+      "failed": 0
+    },
+    {
+      "log": "knowledge-red.log",
+      "exitCode": 1,
+      "evidenceLevel": "unit/mock RED",
+      "commandOrDescription": "run test:unit -- src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts",
+      "expectedFailure": true,
+      "exitEvidence": "recorded tool result in this batch; raw log retained",
+      "passed": 0,
+      "failed": 32
+    },
+    {
+      "log": "knowledge-first.log",
+      "exitCode": 0,
+      "evidenceLevel": "unit/mock GREEN",
+      "commandOrDescription": "run test:unit -- src/lib/ai/__tests__/knowledge-ingest.unit.spec.ts",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained",
+      "passed": 32,
+      "failed": 0
+    },
+    {
+      "log": "runner-red.log",
+      "exitCode": 1,
+      "evidenceLevel": "unit/mock RED",
+      "commandOrDescription": "run test:unit -- knowledge-runner.unit.spec.ts pipeline-runner.unit.spec.ts",
+      "expectedFailure": true,
+      "exitEvidence": "recorded tool result in this batch; raw log retained",
+      "passed": 28,
+      "failed": 13
+    },
+    {
+      "log": "typecheck-first.log",
+      "exitCode": 2,
+      "evidenceLevel": "typecheck initial failure",
+      "commandOrDescription": "exec tsc --noEmit",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained"
+    },
+    {
+      "log": "unit-first.log",
+      "exitCode": 0,
+      "evidenceLevel": "unit/mock",
+      "commandOrDescription": "run test:unit -- three focused suites",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained",
+      "passed": 73,
+      "failed": 0
+    },
+    {
+      "log": "qdrant-first.log",
+      "exitCode": 1,
+      "evidenceLevel": "real Qdrant/test-double embedding fault discovery",
+      "commandOrDescription": "run ai:test:pipeline -- knowledge",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained",
+      "passed": 11,
+      "failed": 1
+    },
+    {
+      "log": "qdrant-second.log",
+      "exitCode": 0,
+      "evidenceLevel": "real Qdrant/test-double embedding",
+      "commandOrDescription": "run ai:test:pipeline -- knowledge",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "log": "unit-second.log",
+      "exitCode": 0,
+      "evidenceLevel": "unit/mock",
+      "commandOrDescription": "run test:unit -- three focused suites",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained",
+      "passed": 73,
+      "failed": 0
+    },
+    {
+      "log": "qdrant-final.log",
+      "exitCode": 0,
+      "evidenceLevel": "real Qdrant/test-double embedding",
+      "commandOrDescription": "run ai:test:pipeline -- knowledge",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "log": "unit-final.log",
+      "exitCode": 0,
+      "evidenceLevel": "unit/mock",
+      "commandOrDescription": "run test:unit",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained",
+      "passed": 275,
+      "failed": 0
+    },
+    {
+      "log": "typecheck-final.log",
+      "exitCode": 0,
+      "evidenceLevel": "typecheck",
+      "commandOrDescription": "exec tsc --noEmit",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained"
+    },
+    {
+      "log": "typecheck-acceptance.log",
+      "exitCode": 0,
+      "evidenceLevel": "typecheck",
+      "commandOrDescription": "exec tsc --noEmit",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained"
+    },
+    {
+      "log": "lint-final.log",
+      "exitCode": 0,
+      "evidenceLevel": "lint",
+      "commandOrDescription": "run lint",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained"
+    },
+    {
+      "log": "preview.log",
+      "exitCode": 0,
+      "evidenceLevel": "dry-run/no model or network",
+      "commandOrDescription": "run ai:index:knowledge",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained"
+    },
+    {
+      "log": "apply-gate.log",
+      "exitCode": 1,
+      "evidenceLevel": "configuration gate/no model or network",
+      "commandOrDescription": "run ai:index:knowledge -- --apply",
+      "expectedFailure": true,
+      "exitEvidence": "recorded tool result in this batch; raw log retained"
+    },
+    {
+      "log": "compose-config.log",
+      "exitCode": 0,
+      "evidenceLevel": "config only/no persistent startup",
+      "commandOrDescription": "rtk proxy docker compose -f compose.knowledge.yaml config --quiet",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained"
+    },
+    {
+      "log": "product-regression.log",
+      "exitCode": 0,
+      "evidenceLevel": "Medusa DB/scripted model",
+      "commandOrDescription": "run ai:test:pipeline -- product",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "log": "adapters-regression.log",
+      "exitCode": 0,
+      "evidenceLevel": "Medusa DB",
+      "commandOrDescription": "run ai:test:pipeline -- adapters",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained",
+      "passed": 21,
+      "failed": 0
+    },
+    {
+      "log": "foundation-regression.log",
+      "exitCode": 0,
+      "evidenceLevel": "Medusa DB",
+      "commandOrDescription": "run ai:test:pipeline -- foundation",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "log": "dev-counts.log",
+      "exitCode": 0,
+      "evidenceLevel": "read-only development DB audit",
+      "commandOrDescription": "read-only SQL table counts",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained"
+    },
+    {
+      "log": "db-cleanup.log",
+      "exitCode": 0,
+      "evidenceLevel": "read-only test DB cleanup audit",
+      "commandOrDescription": "read-only SQL pg_database audit",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained"
+    },
+    {
+      "log": "qdrant-cleanup.log",
+      "exitCode": 0,
+      "evidenceLevel": "Docker owned-resource cleanup audit",
+      "commandOrDescription": "Docker label-filtered container audit",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained"
+    },
+    {
+      "log": "image-digest.log",
+      "exitCode": 0,
+      "evidenceLevel": "Docker image digest/platform",
+      "commandOrDescription": "Docker image inspect",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained"
+    },
+    {
+      "log": "unit-closeout.log",
+      "exitCode": 0,
+      "evidenceLevel": "unit/mock after style edits",
+      "commandOrDescription": "run test:unit -- knowledge-ingest, knowledge-runner, pipeline-runner full paths",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained",
+      "passed": 73,
+      "failed": 0
+    },
+    {
+      "log": "typecheck-closeout.log",
+      "exitCode": 0,
+      "evidenceLevel": "typecheck after style edits",
+      "commandOrDescription": "exec tsc --noEmit",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained"
+    },
+    {
+      "log": "lint-closeout.log",
+      "exitCode": 0,
+      "evidenceLevel": "lint after style edits",
+      "commandOrDescription": "run lint",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained"
+    },
+    {
+      "log": "git-diff-check.log",
+      "exitCode": 0,
+      "evidenceLevel": "tracked diff whitespace",
+      "commandOrDescription": "rtk git diff --check",
+      "expectedFailure": false,
+      "exitEvidence": "recorded tool result in this batch; raw log retained"
+    },
+    {
+      "log": "syntax-closeout.json",
+      "evidenceLevel": "syntax",
+      "exitCode": 0,
+      "files": [
+        {
+          "file": "apps/backend/integration-tests/ai-knowledge-safety.cjs",
+          "exitCode": 0,
+          "output": ""
+        },
+        {
+          "file": "apps/backend/integration-tests/ai-knowledge-runner.cjs",
+          "exitCode": 0,
+          "output": ""
+        },
+        {
+          "file": "apps/backend/integration-tests/ai-pipeline-safety.cjs",
+          "exitCode": 0,
+          "output": ""
+        },
+        {
+          "file": "apps/backend/integration-tests/ai-pipeline-runner.cjs",
+          "exitCode": 0,
+          "output": ""
+        }
+      ]
+    },
+    {
+      "log": "docs-qa.json",
+      "evidenceLevel": "documentation/source integrity",
+      "exitCode": 0,
+      "commandOrDescription": "relative file-link existence, trailing whitespace, source SHA256 and ledger log consistency"
+    }
+  ],
+  "resolvedFailures": [
+    "Initial missing modules and knowledge-mode runner guard RED",
+    "Initial never[] inference typecheck failure",
+    "Real Qdrant text-integrity failure fixed with manifest chunk content hashes and verified by second/final Qdrant runs"
+  ],
+  "evidenceBoundaries": {
+    "semanticEmbedding": false,
+    "liveLLM": false,
+    "qualityBenchmark": false,
+    "embeddingExecuted": "SHA256 384-dimensional test double only",
+    "persistentComposeStarted": false,
+    "physicalGC": false,
+    "collectionRestartOrVolumeRestore": false,
+    "newClientManifestRead": true,
+    "productionCLIApply": false,
+    "devCatalogSeeded": false
+  },
+  "preview": {
+    "documents": 10,
+    "passages": 10,
+    "writes": 0,
+    "modelCalls": 0
+  },
+  "devCounts": {
+    "product": 0,
+    "product_variant": 0,
+    "region": 0,
+    "inventory_item": 0,
+    "stock_location": 0,
+    "ai_conversation": 0,
+    "ai_message": 0
+  },
+  "cleanup": {
+    "regressionDatabasesAndTemplatesRemaining": 0,
+    "ownedKnowledgeTestContainersRemaining": 0,
+    "userDockerServicesUntouched": true,
+    "pinnedImageRetainedAsCache": true
+  },
+  "notRerun": [
+    "P03 HTTP",
+    "module-process",
+    "build",
+    "storefront",
+    "provider-live"
+  ],
+  "postStyleVerification": [
+    "unit-closeout.log",
+    "typecheck-closeout.log",
+    "lint-closeout.log",
+    "syntax-closeout.json"
+  ],
+  "next": "PL-03-S2 awaiting user continuation"
+}

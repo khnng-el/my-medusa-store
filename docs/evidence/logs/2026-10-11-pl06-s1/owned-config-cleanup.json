@@ -1,0 +1,14 @@
+[
+  {
+    "path": "/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/medusa-py04-checkpoint-Nd0XuI",
+    "onlyTestPolicySha256": "0a50ee4467c3bcd4948fc5a482387f62a1ddf71a5782b24e4c5ba19e1ac61328",
+    "removed": true,
+    "reason": "owned temporary test fixture after evidence-directory failure"
+  },
+  {
+    "path": "/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/medusa-py04-checkpoint-GPxWbR",
+    "onlyTestPolicySha256": "d557978684da6485e052482963f8c81273579b974383572c09d35acd6481b232",
+    "removed": true,
+    "reason": "owned temporary test fixture after evidence-directory failure"
+  }
+]

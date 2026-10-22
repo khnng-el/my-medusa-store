@@ -1,0 +1,6 @@
+
+> @dtc/backend@0.0.1 ai:test:pipeline /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> node integration-tests/ai-pipeline-runner.cjs -- foundation
+
+AI pipeline tests failed: AI_TEST_PREFLIGHT_FAILED
+ ELIFECYCLE  Command failed with exit code 1.

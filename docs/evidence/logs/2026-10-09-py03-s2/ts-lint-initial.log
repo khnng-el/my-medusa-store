@@ -1,0 +1,25 @@
+
+> @dtc/backend@0.0.1 lint /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> medusa lint
+
+╔════════════════════════════════════════════════════════════════════════╗
+║                                                                        ║
+║   Medusa collects anonymous usage analytics                            ║
+║   to help improve Medusa for all users.                                ║
+║                                                                        ║
+║   If you'd like to opt-out, you can use `medusa telemetry --disable`   ║
+║                                                                        ║
+║                                                                        ║
+╚════════════════════════════════════════════════════════════════════════╝
+[32minfo[39m:    Linting project...
+
+/Users/ngockhanh/Documents/my-medusa-store/apps/backend/src/lib/ai/python-bridge/vector-authority.ts
+  41:115  warning  Throw `MedusaError` instead of a generic `Error`. Use `new MedusaError(MedusaError.Types.X, "...")` so the error maps to the correct HTTP status  @medusajs/use-medusa-error-not-generic-error
+
+/Users/ngockhanh/Documents/my-medusa-store/apps/backend/src/workflows/ai-python-turn.ts
+  60:10  error  Step callbacks must wrap their return value in `new StepResponse(...)`  @medusajs/step-must-return-step-response
+
+✖ 2 problems (1 error, 1 warning)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+[31merror[39m:   Lint failed with 1 error(s).
+ ELIFECYCLE  Command failed with exit code 1.

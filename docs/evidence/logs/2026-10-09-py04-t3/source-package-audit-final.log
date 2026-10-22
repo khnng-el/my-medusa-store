@@ -1,0 +1,102 @@
+{
+  "baselineFiles": 227,
+  "changedBaseline": [
+    "apps/ai-service/.env.template",
+    "apps/ai-service/README.md",
+    "apps/ai-service/src/medusa_ai/agents/advisor.py",
+    "apps/ai-service/src/medusa_ai/agents/product.py",
+    "apps/ai-service/src/medusa_ai/agents/support.py",
+    "apps/ai-service/src/medusa_ai/api.py",
+    "apps/ai-service/src/medusa_ai/bridge_contracts.py",
+    "apps/ai-service/src/medusa_ai/checkpoints/fingerprint.py",
+    "apps/ai-service/src/medusa_ai/medusa_tools.py",
+    "apps/ai-service/src/medusa_ai/production.py",
+    "apps/ai-service/src/medusa_ai/runtime.py",
+    "apps/ai-service/tests/policy_test_server.py",
+    "apps/ai-service/tests/test_checkpoints.py",
+    "apps/backend/.env.template",
+    "apps/backend/integration-tests/ai-pipeline/python-checkpoint.spec.ts",
+    "apps/backend/integration-tests/ai-pipeline-safety.cjs",
+    "apps/backend/src/api/middlewares.ts",
+    "apps/backend/src/lib/ai/__tests__/pipeline-runner.unit.spec.ts",
+    "apps/backend/src/lib/ai/python-bridge/checkpoint.ts",
+    "apps/backend/src/lib/ai/python-bridge/client.ts",
+    "apps/backend/src/lib/ai/python-bridge/lease.ts",
+    "apps/backend/src/modules/ai-conversation/contracts.ts",
+    "apps/backend/src/modules/ai-conversation/migrations/.snapshot-ai-conversation.json",
+    "apps/backend/src/modules/ai-conversation/service.ts",
+    "apps/backend/src/workflows/ai-python-authority.ts",
+    "apps/backend/src/workflows/ai-python-tools.ts",
+    "apps/backend/src/workflows/ai-python-turn.ts"
+  ],
+  "missing": [],
+  "filesOutsideCapturedBaseline": [
+    "apps/ai-service/src/medusa_ai/memory.py",
+    "apps/ai-service/tests/test_memory.py",
+    "apps/ai-service/tests/test_memory_bridge.py",
+    "apps/backend/integration-tests/ai-knowledge-runner.cjs",
+    "apps/backend/integration-tests/ai-knowledge-safety.cjs",
+    "apps/backend/integration-tests/ai-module-runner.cjs",
+    "apps/backend/integration-tests/ai-pipeline/python-memory-runtime.spec.ts",
+    "apps/backend/integration-tests/ai-pipeline/python-memory.spec.ts",
+    "apps/backend/integration-tests/ai-preference-reload.ts",
+    "apps/backend/integration-tests/ai-session-reload.ts",
+    "apps/backend/integration-tests/ai-test-no-dotenv.cjs",
+    "apps/backend/integration-tests/http/ai-sessions.spec.ts",
+    "apps/backend/src/admin/i18n/index.ts",
+    "apps/backend/src/admin/vite-env.d.ts",
+    "apps/backend/src/api/internal/ai/v1/memory-authority/route.ts",
+    "apps/backend/src/api/store/ai/preferences/[salesChannelId]/route.ts",
+    "apps/backend/src/jobs/ai-conversation-cleanup.ts",
+    "apps/backend/src/jobs/ai-preference-cleanup.ts",
+    "apps/backend/src/lib/ai/__tests__/shopping-memory.unit.spec.ts",
+    "apps/backend/src/lib/ai/memory/contracts.ts",
+    "apps/backend/src/lib/ai/memory/http.ts",
+    "apps/backend/src/migration-scripts/initial-data-seed.ts",
+    "apps/backend/src/modules/ai-conversation/migrations/Migration20261009132538.ts",
+    "apps/backend/src/modules/ai-conversation/models/preference.ts",
+    "apps/backend/src/modules/ai-conversation/preference-service.ts",
+    "apps/backend/src/scripts/ai-index-knowledge.ts",
+    "apps/backend/src/scripts/ai-policy-smoke.ts",
+    "apps/backend/src/scripts/ai-prepare-embedding.ts",
+    "apps/backend/src/scripts/ai-python-contract-export.ts",
+    "apps/backend/src/scripts/ai-python-smoke-verify.ts",
+    "apps/backend/src/scripts/ai-smoke.ts",
+    "apps/backend/src/scripts/bootstrap-p00.ts",
+    "apps/backend/src/workflows/ai-memory-authority.ts",
+    "apps/backend/src/workflows/ai-preference.ts"
+  ],
+  "onlyAuthorizedBaselineChanges": true,
+  "rootBackendPythonDependenciesAndLockfilesUnchanged": true,
+  "existingMedusaModelsMigrationsAndSql001002Unchanged": true,
+  "pytestNetworkGuardUnchanged": true,
+  "updatedGeneratedSchemaSnapshot": "apps/backend/src/modules/ai-conversation/migrations/.snapshot-ai-conversation.json",
+  "newMedusaMigration": "apps/backend/src/modules/ai-conversation/migrations/Migration20261009132538.ts",
+  "packagedSourcesMatched": 49,
+  "migrationSqlPackaged": [
+    "001_checkpoint.sql",
+    "002_native_execution.sql"
+  ],
+  "cachesEnvAndSymlinksExcluded": true,
+  "fingerprints": {
+    "off": {
+      "source": "py_rt_d497bce06e7f914d18fcbc849a22ec6265cd415834f34f7f61cc4e6ffaf8f13f",
+      "wheel": "py_rt_d497bce06e7f914d18fcbc849a22ec6265cd415834f34f7f61cc4e6ffaf8f13f"
+    },
+    "medusa": {
+      "source": "py_rt_af35eef358ad918918fa16a86210d475fd7cf6f3b9bfc80189ce01b470cad527",
+      "wheel": "py_rt_af35eef358ad918918fa16a86210d475fd7cf6f3b9bfc80189ce01b470cad527"
+    }
+  },
+  "matchingSuccessfulServiceReports": [
+    "regression-PY04T2/checkpoint-service-medusa_ai_checkpoint_test_20261009134542_7b55d272.json",
+    "regression-PY04T2/checkpoint-service-results.json",
+    "memory-runtime-service-medusa_ai_checkpoint_test_20261009134157_328c51eb.json"
+  ],
+  "serviceRuntimeMatchesRelease": true,
+  "artifactHashes": {
+    "medusa_ai_service-0.1.0-py3-none-any.whl": "70ac7ac613be7df0c484054d560db5791221fa590cad9105206bf9378284cf4b",
+    "medusa_ai_service-0.1.0.tar.gz": "1039510100ce7677128272e2dd6cb115df794ac9bef55b21d04f58126cecc0e1"
+  },
+  "elapsedWallSecondsSinceBaseline": 2970.3563208580017
+}

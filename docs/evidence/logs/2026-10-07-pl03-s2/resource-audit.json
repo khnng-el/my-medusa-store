@@ -1,0 +1,20 @@
+{
+  "testDatabases": [
+    "medusa_ai_test_p04_20261007045621_9609a212",
+    "medusa_ai_test_p04_20261007045621_86429eff",
+    "medusa_ai_test_p04_20261007045625_547a0ace"
+  ],
+  "remainingDatabasesAndTemplates": 0,
+  "ownedKnowledgeContainersRemaining": 0,
+  "ownedBindStorageRemoved": [
+    "/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/ai-knowledge-owned-storage-2VoFSW",
+    "/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/ai-knowledge-owned-storage-y85fo3",
+    "/var/folders/4g/l61jsvm13hj7hcrkdfc7q36w0000gn/T/ai-knowledge-owned-storage-FbIjDf"
+  ],
+  "writerLocksRemaining": 0,
+  "cacheRetained": true,
+  "dev7CountsZero": true,
+  "dockerAuditExit": 0,
+  "dbAuditExit": 0,
+  "manualResourceDeletion": false
+}

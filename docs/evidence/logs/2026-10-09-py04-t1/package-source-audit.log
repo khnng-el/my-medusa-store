@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/ngockhanh/Documents/my-medusa-store/docs/evidence/logs/2026-10-09-py04-t1/source-audit.py", line 52, in <module>
+    assert dependency_delta == {"added": {"psycopg":"3.2.10", "psycopg-binary":"3.2.10"}, "removed": [], "changedVersions": []}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

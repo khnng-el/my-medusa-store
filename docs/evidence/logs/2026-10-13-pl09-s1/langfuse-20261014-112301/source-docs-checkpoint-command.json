@@ -1,0 +1,11 @@
+{
+  "label": "source-docs-checkpoint",
+  "command": [
+    "rtk",
+    "proxy",
+    "python3",
+    "docs/evidence/logs/2026-10-13-pl09-s1/langfuse-20261014-112301/source_docs_audit.py"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 0.2815549579972867
+}

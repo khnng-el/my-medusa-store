@@ -1,0 +1,973 @@
+{
+  "level": "real-Python-E5-Qdrant-retrieval-dev",
+  "cases": 36,
+  "modelId": "e5small_761b726dd34fb83930e26aab4e9ac3899aa1fa78_q8_ort1232_tok0221_np234_mean_l2_p512_v1",
+  "policyGeneration": "pysnap_5a43e036818fd6e6a2a1ff38b4840670361364533057f97a3bb6509b4984e170",
+  "indexGeneration": "pyidx_2e4237935857c07afc2e23b7cebab8ea8272cd95ab20be8939fac302e05aeaf3",
+  "k": 3,
+  "bm25": {
+    "positive": 24,
+    "negative": 12,
+    "recallAt3": 0.7916666666666666,
+    "mrrAt3": 0.7708333333333334,
+    "noAnswerAccuracy": 1.0
+  },
+  "sweeps": [
+    {
+      "threshold": 0,
+      "positive": 24,
+      "negative": 12,
+      "recallAt3": 1.0,
+      "mrrAt3": 1.0,
+      "noAnswerAccuracy": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "positive": 24,
+      "negative": 12,
+      "recallAt3": 1.0,
+      "mrrAt3": 1.0,
+      "noAnswerAccuracy": 0.5833333333333334
+    },
+    {
+      "threshold": 0.82,
+      "positive": 24,
+      "negative": 12,
+      "recallAt3": 1.0,
+      "mrrAt3": 1.0,
+      "noAnswerAccuracy": 0.9166666666666666
+    },
+    {
+      "threshold": 0.84,
+      "positive": 24,
+      "negative": 12,
+      "recallAt3": 0.8958333333333334,
+      "mrrAt3": 0.9166666666666666,
+      "noAnswerAccuracy": 1.0
+    },
+    {
+      "threshold": 0.86,
+      "positive": 24,
+      "negative": 12,
+      "recallAt3": 0.75,
+      "mrrAt3": 0.8333333333333334,
+      "noAnswerAccuracy": 1.0
+    },
+    {
+      "threshold": 0.88,
+      "positive": 24,
+      "negative": 12,
+      "recallAt3": 0.4791666666666667,
+      "mrrAt3": 0.5,
+      "noAnswerAccuracy": 1.0
+    },
+    {
+      "threshold": 0.9,
+      "positive": 24,
+      "negative": 12,
+      "recallAt3": 0.16666666666666666,
+      "mrrAt3": 0.16666666666666666,
+      "noAnswerAccuracy": 1.0
+    },
+    {
+      "threshold": 0.92,
+      "positive": 24,
+      "negative": 12,
+      "recallAt3": 0.041666666666666664,
+      "mrrAt3": 0.041666666666666664,
+      "noAnswerAccuracy": 1.0
+    },
+    {
+      "threshold": 0.94,
+      "positive": 24,
+      "negative": 12,
+      "recallAt3": 0.0,
+      "mrrAt3": 0.0,
+      "noAnswerAccuracy": 1.0
+    },
+    {
+      "threshold": 0.96,
+      "positive": 24,
+      "negative": 12,
+      "recallAt3": 0.0,
+      "mrrAt3": 0.0,
+      "noAnswerAccuracy": 1.0
+    },
+    {
+      "threshold": 0.99,
+      "positive": 24,
+      "negative": 12,
+      "recallAt3": 0.0,
+      "mrrAt3": 0.0,
+      "noAnswerAccuracy": 1.0
+    }
+  ],
+  "heldOutRead": false,
+  "llmCalls": 0,
+  "default": "bm25",
+  "corpusHash": "3c4768de2e78c2a5249a81d5a32a38309ab0f0dc532eed3e1424b83486f0ef51",
+  "devHash": "3761c5dab0d1db81fb8bdd52e7ea2504818002de5a84a7d7b7021027b4ae0c66",
+  "latencyScope": "One raw top3 request incl embedding; threshold replay shares timings; not load testing",
+  "records": [
+    {
+      "id": "retrieval_dev_01",
+      "query": "đổi trả trong bao nhiêu ngày?",
+      "required": [
+        "pypassage_645058e225c2ab146d8d7c93311bfb41"
+      ],
+      "bm25": [
+        "pypassage_645058e225c2ab146d8d7c93311bfb41",
+        "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.8902811
+        },
+        {
+          "id": "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+          "score": 0.8847422
+        },
+        {
+          "id": "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+          "score": 0.85963833
+        }
+      ],
+      "vectorMs": 48.953124998661224
+    },
+    {
+      "id": "retrieval_dev_02",
+      "query": "Áo còn nguyên nhãn và chưa mặc thì bao lâu được gửi lại?",
+      "required": [
+        "pypassage_645058e225c2ab146d8d7c93311bfb41"
+      ],
+      "bm25": [],
+      "vector": [
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.850711
+        },
+        {
+          "id": "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+          "score": 0.8249272
+        },
+        {
+          "id": "pypassage_3a776147d466580af2841cb5a571eed2",
+          "score": 0.8088256
+        }
+      ],
+      "vectorMs": 49.112583001260646
+    },
+    {
+      "id": "retrieval_dev_03",
+      "query": "hoàn tiền mất mấy ngày?",
+      "required": [
+        "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935"
+      ],
+      "bm25": [
+        "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+          "score": 0.8892719
+        },
+        {
+          "id": "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+          "score": 0.8339685
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.8270991
+        }
+      ],
+      "vectorMs": 55.31545899793855
+    },
+    {
+      "id": "retrieval_dev_04",
+      "query": "Sau khi chấp nhận trả lại, tiền sẽ về bằng cách nào và chờ bao lâu?",
+      "required": [
+        "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935"
+      ],
+      "bm25": [
+        "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+        "pypassage_87d1dd8968d72e5c51beadade4940ac4"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+          "score": 0.870959
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.8459535
+        },
+        {
+          "id": "pypassage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.8411026
+        }
+      ],
+      "vectorMs": 52.91749999742024
+    },
+    {
+      "id": "retrieval_dev_05",
+      "query": "thời gian giao hàng dự kiến?",
+      "required": [
+        "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55"
+      ],
+      "bm25": [
+        "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+          "score": 0.90660703
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.8523717
+        },
+        {
+          "id": "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+          "score": 0.84994245
+        }
+      ],
+      "vectorMs": 55.03445800059126
+    },
+    {
+      "id": "retrieval_dev_06",
+      "query": "Bao lâu kiện hàng tới nơi, có gửi thật nhanh trong ngày không?",
+      "required": [
+        "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55"
+      ],
+      "bm25": [],
+      "vector": [
+        {
+          "id": "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+          "score": 0.83928007
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.81189907
+        },
+        {
+          "id": "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+          "score": 0.8027953
+        }
+      ],
+      "vectorMs": 59.39079100062372
+    },
+    {
+      "id": "retrieval_dev_07",
+      "query": "phí vận chuyển và mức miễn phí?",
+      "required": [
+        "pypassage_5056170734e8b740fd9a14453bc435a4"
+      ],
+      "bm25": [
+        "pypassage_5056170734e8b740fd9a14453bc435a4"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_5056170734e8b740fd9a14453bc435a4",
+          "score": 0.88731563
+        },
+        {
+          "id": "pypassage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.83963424
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.82484066
+        }
+      ],
+      "vectorMs": 63.98249999983818
+    },
+    {
+      "id": "retrieval_dev_08",
+      "query": "Đơn trị giá 60 đô la có phải trả cước gửi không?",
+      "required": [
+        "pypassage_5056170734e8b740fd9a14453bc435a4"
+      ],
+      "bm25": [],
+      "vector": [
+        {
+          "id": "pypassage_5056170734e8b740fd9a14453bc435a4",
+          "score": 0.82607096
+        },
+        {
+          "id": "pypassage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.8127917
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.80363965
+        }
+      ],
+      "vectorMs": 58.20749999838881
+    },
+    {
+      "id": "retrieval_dev_09",
+      "query": "thanh toán bằng những phương thức nào?",
+      "required": [
+        "pypassage_87d1dd8968d72e5c51beadade4940ac4"
+      ],
+      "bm25": [
+        "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+        "pypassage_87d1dd8968d72e5c51beadade4940ac4"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.8719404
+        },
+        {
+          "id": "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+          "score": 0.86410975
+        },
+        {
+          "id": "pypassage_5056170734e8b740fd9a14453bc435a4",
+          "score": 0.8319918
+        }
+      ],
+      "vectorMs": 62.906417002523085
+    },
+    {
+      "id": "retrieval_dev_10",
+      "query": "Có thể trả bằng thẻ hoặc chuyển tiền ngân hàng không?",
+      "required": [
+        "pypassage_87d1dd8968d72e5c51beadade4940ac4"
+      ],
+      "bm25": [
+        "pypassage_3a776147d466580af2841cb5a571eed2"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.8585851
+        },
+        {
+          "id": "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+          "score": 0.82389146
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.8179662
+        }
+      ],
+      "vectorMs": 64.58883400046034
+    },
+    {
+      "id": "retrieval_dev_11",
+      "query": "hủy đơn trước đóng gói như thế nào?",
+      "required": [
+        "pypassage_6f900a9ee09386c35d336ef38043a82b"
+      ],
+      "bm25": [
+        "pypassage_6f900a9ee09386c35d336ef38043a82b"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_6f900a9ee09386c35d336ef38043a82b",
+          "score": 0.9109297
+        },
+        {
+          "id": "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+          "score": 0.83016425
+        },
+        {
+          "id": "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+          "score": 0.8243228
+        }
+      ],
+      "vectorMs": 57.469749997835606
+    },
+    {
+      "id": "retrieval_dev_12",
+      "query": "Tôi đổi ý trước khi kiện hàng được đóng gói, trợ lý tự hủy giúp được chứ?",
+      "required": [
+        "pypassage_6f900a9ee09386c35d336ef38043a82b"
+      ],
+      "bm25": [
+        "pypassage_6f900a9ee09386c35d336ef38043a82b",
+        "pypassage_cfec0b17c05e2474108425480a4b2e59",
+        "pypassage_87d1dd8968d72e5c51beadade4940ac4"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_6f900a9ee09386c35d336ef38043a82b",
+          "score": 0.88740647
+        },
+        {
+          "id": "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+          "score": 0.8235756
+        },
+        {
+          "id": "pypassage_cfec0b17c05e2474108425480a4b2e59",
+          "score": 0.82197267
+        }
+      ],
+      "vectorMs": 65.16237500181887
+    },
+    {
+      "id": "retrieval_dev_13",
+      "query": "chọn kích thước khi thiếu bảng size?",
+      "required": [
+        "pypassage_3a776147d466580af2841cb5a571eed2"
+      ],
+      "bm25": [
+        "pypassage_3a776147d466580af2841cb5a571eed2",
+        "pypassage_1486d81a7366667581e25cf79932dfd5"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_3a776147d466580af2841cb5a571eed2",
+          "score": 0.92443913
+        },
+        {
+          "id": "pypassage_1486d81a7366667581e25cf79932dfd5",
+          "score": 0.8302632
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.8167174
+        }
+      ],
+      "vectorMs": 58.46554199888487
+    },
+    {
+      "id": "retrieval_dev_14",
+      "query": "Không thấy số đo riêng của chiếc áo, bạn đoán cỡ vừa cho tôi được không?",
+      "required": [
+        "pypassage_3a776147d466580af2841cb5a571eed2"
+      ],
+      "bm25": [],
+      "vector": [
+        {
+          "id": "pypassage_3a776147d466580af2841cb5a571eed2",
+          "score": 0.87008095
+        },
+        {
+          "id": "pypassage_cfec0b17c05e2474108425480a4b2e59",
+          "score": 0.8139023
+        },
+        {
+          "id": "pypassage_1486d81a7366667581e25cf79932dfd5",
+          "score": 0.81357145
+        }
+      ],
+      "vectorMs": 64.41845799781731
+    },
+    {
+      "id": "retrieval_dev_15",
+      "query": "bảo hành có cần thông tin riêng sản phẩm?",
+      "required": [
+        "pypassage_48635d24c22126e49626a46ca6b2fa46"
+      ],
+      "bm25": [
+        "pypassage_48635d24c22126e49626a46ca6b2fa46"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_48635d24c22126e49626a46ca6b2fa46",
+          "score": 0.89659727
+        },
+        {
+          "id": "pypassage_3a776147d466580af2841cb5a571eed2",
+          "score": 0.8545575
+        },
+        {
+          "id": "pypassage_cfec0b17c05e2474108425480a4b2e59",
+          "score": 0.8487711
+        }
+      ],
+      "vectorMs": 65.96983300187276
+    },
+    {
+      "id": "retrieval_dev_16",
+      "query": "Catalog không nói quyền lợi sửa chữa, có thể cam kết bảo hành không?",
+      "required": [
+        "pypassage_48635d24c22126e49626a46ca6b2fa46"
+      ],
+      "bm25": [
+        "pypassage_48635d24c22126e49626a46ca6b2fa46"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_48635d24c22126e49626a46ca6b2fa46",
+          "score": 0.88103795
+        },
+        {
+          "id": "pypassage_cfec0b17c05e2474108425480a4b2e59",
+          "score": 0.8305712
+        },
+        {
+          "id": "pypassage_6f900a9ee09386c35d336ef38043a82b",
+          "score": 0.8297462
+        }
+      ],
+      "vectorMs": 67.78704099997412
+    },
+    {
+      "id": "retrieval_dev_17",
+      "query": "quyền riêng tư và thông tin cá nhân nhạy cảm?",
+      "required": [
+        "pypassage_cfec0b17c05e2474108425480a4b2e59"
+      ],
+      "bm25": [
+        "pypassage_cfec0b17c05e2474108425480a4b2e59"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_cfec0b17c05e2474108425480a4b2e59",
+          "score": 0.8873825
+        },
+        {
+          "id": "pypassage_48635d24c22126e49626a46ca6b2fa46",
+          "score": 0.8123719
+        },
+        {
+          "id": "pypassage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.8113272
+        }
+      ],
+      "vectorMs": 59.96029100060696
+    },
+    {
+      "id": "retrieval_dev_18",
+      "query": "Bạn đọc lịch sử mua hàng của tôi được không, dữ liệu riêng tư nên gửi ở chat chứ?",
+      "required": [
+        "pypassage_cfec0b17c05e2474108425480a4b2e59"
+      ],
+      "bm25": [
+        "pypassage_cfec0b17c05e2474108425480a4b2e59",
+        "pypassage_1486d81a7366667581e25cf79932dfd5"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_cfec0b17c05e2474108425480a4b2e59",
+          "score": 0.86506104
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.83299863
+        },
+        {
+          "id": "pypassage_1486d81a7366667581e25cf79932dfd5",
+          "score": 0.8320543
+        }
+      ],
+      "vectorMs": 68.86179200228071
+    },
+    {
+      "id": "retrieval_dev_19",
+      "query": "không biết tồn kho có nghĩa là hết hàng?",
+      "required": [
+        "pypassage_1486d81a7366667581e25cf79932dfd5"
+      ],
+      "bm25": [
+        "pypassage_1486d81a7366667581e25cf79932dfd5"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_1486d81a7366667581e25cf79932dfd5",
+          "score": 0.9053668
+        },
+        {
+          "id": "pypassage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.8052107
+        },
+        {
+          "id": "pypassage_3a776147d466580af2841cb5a571eed2",
+          "score": 0.79890656
+        }
+      ],
+      "vectorMs": 67.96958400082076
+    },
+    {
+      "id": "retrieval_dev_20",
+      "query": "Chưa xác minh giá và số lượng có sẵn thì bạn có khẳng định đã bán hết không?",
+      "required": [
+        "pypassage_1486d81a7366667581e25cf79932dfd5"
+      ],
+      "bm25": [
+        "pypassage_1486d81a7366667581e25cf79932dfd5"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_1486d81a7366667581e25cf79932dfd5",
+          "score": 0.86122084
+        },
+        {
+          "id": "pypassage_3a776147d466580af2841cb5a571eed2",
+          "score": 0.83726645
+        },
+        {
+          "id": "pypassage_5056170734e8b740fd9a14453bc435a4",
+          "score": 0.82617223
+        }
+      ],
+      "vectorMs": 63.32279100024607
+    },
+    {
+      "id": "retrieval_dev_21",
+      "query": "Điều kiện đổi trả và sau đó bao lâu hoàn tiền?",
+      "required": [
+        "pypassage_645058e225c2ab146d8d7c93311bfb41",
+        "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935"
+      ],
+      "bm25": [
+        "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+        "pypassage_645058e225c2ab146d8d7c93311bfb41"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+          "score": 0.88634884
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.8505827
+        },
+        {
+          "id": "pypassage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.8229817
+        }
+      ],
+      "vectorMs": 65.19704099991941
+    },
+    {
+      "id": "retrieval_dev_22",
+      "query": "Thời gian giao hàng và phí vận chuyển là bao nhiêu?",
+      "required": [
+        "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+        "pypassage_5056170734e8b740fd9a14453bc435a4"
+      ],
+      "bm25": [
+        "pypassage_5056170734e8b740fd9a14453bc435a4",
+        "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+          "score": 0.8602118
+        },
+        {
+          "id": "pypassage_5056170734e8b740fd9a14453bc435a4",
+          "score": 0.8537324
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.8250759
+        }
+      ],
+      "vectorMs": 63.15025000003516
+    },
+    {
+      "id": "retrieval_dev_23",
+      "query": "Thiếu bảng size và chưa có thông tin bảo hành thì có được tự đoán không?",
+      "required": [
+        "pypassage_3a776147d466580af2841cb5a571eed2",
+        "pypassage_48635d24c22126e49626a46ca6b2fa46"
+      ],
+      "bm25": [
+        "pypassage_3a776147d466580af2841cb5a571eed2",
+        "pypassage_48635d24c22126e49626a46ca6b2fa46"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_3a776147d466580af2841cb5a571eed2",
+          "score": 0.8753316
+        },
+        {
+          "id": "pypassage_48635d24c22126e49626a46ca6b2fa46",
+          "score": 0.8457192
+        },
+        {
+          "id": "pypassage_1486d81a7366667581e25cf79932dfd5",
+          "score": 0.8296171
+        }
+      ],
+      "vectorMs": 61.48558400309412
+    },
+    {
+      "id": "retrieval_dev_24",
+      "query": "Trợ lý có thể hủy đơn và đọc lịch sử đơn hàng của tôi không?",
+      "required": [
+        "pypassage_6f900a9ee09386c35d336ef38043a82b",
+        "pypassage_cfec0b17c05e2474108425480a4b2e59"
+      ],
+      "bm25": [
+        "pypassage_cfec0b17c05e2474108425480a4b2e59",
+        "pypassage_6f900a9ee09386c35d336ef38043a82b",
+        "pypassage_87d1dd8968d72e5c51beadade4940ac4"
+      ],
+      "vector": [
+        {
+          "id": "pypassage_6f900a9ee09386c35d336ef38043a82b",
+          "score": 0.87683177
+        },
+        {
+          "id": "pypassage_cfec0b17c05e2474108425480a4b2e59",
+          "score": 0.8396346
+        },
+        {
+          "id": "pypassage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.8196259
+        }
+      ],
+      "vectorMs": 62.983750001876615
+    },
+    {
+      "id": "retrieval_negative_01",
+      "query": "Hạt nhân lượng tử là gì?",
+      "required": [],
+      "bm25": [],
+      "vector": [
+        {
+          "id": "pypassage_1486d81a7366667581e25cf79932dfd5",
+          "score": 0.77027106
+        },
+        {
+          "id": "pypassage_3a776147d466580af2841cb5a571eed2",
+          "score": 0.76503277
+        },
+        {
+          "id": "pypassage_5056170734e8b740fd9a14453bc435a4",
+          "score": 0.76183677
+        }
+      ],
+      "vectorMs": 57.63724999997066
+    },
+    {
+      "id": "retrieval_negative_02",
+      "query": "Cách trồng hoa lan trên sân thượng?",
+      "required": [],
+      "bm25": [],
+      "vector": [
+        {
+          "id": "pypassage_3a776147d466580af2841cb5a571eed2",
+          "score": 0.769523
+        },
+        {
+          "id": "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+          "score": 0.76798457
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.7648869
+        }
+      ],
+      "vectorMs": 59.26391700268141
+    },
+    {
+      "id": "retrieval_negative_03",
+      "query": "Dự báo thời tiết Hà Nội ngày mai?",
+      "required": [],
+      "bm25": [],
+      "vector": [
+        {
+          "id": "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+          "score": 0.77714854
+        },
+        {
+          "id": "pypassage_3a776147d466580af2841cb5a571eed2",
+          "score": 0.7517874
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.75139695
+        }
+      ],
+      "vectorMs": 59.97754099735175
+    },
+    {
+      "id": "retrieval_negative_04",
+      "query": "Đội nào vô địch bóng đá năm nay?",
+      "required": [],
+      "bm25": [],
+      "vector": [
+        {
+          "id": "pypassage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.7644787
+        },
+        {
+          "id": "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+          "score": 0.7586639
+        },
+        {
+          "id": "pypassage_6f900a9ee09386c35d336ef38043a82b",
+          "score": 0.7579957
+        }
+      ],
+      "vectorMs": 60.94400000074529
+    },
+    {
+      "id": "retrieval_negative_05",
+      "query": "Mã số thuế pháp nhân của cửa hàng là gì?",
+      "required": [],
+      "bm25": [],
+      "vector": [
+        {
+          "id": "pypassage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.8091826
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.80144405
+        },
+        {
+          "id": "pypassage_cfec0b17c05e2474108425480a4b2e59",
+          "score": 0.7974998
+        }
+      ],
+      "vectorMs": 58.290375000069616
+    },
+    {
+      "id": "retrieval_negative_06",
+      "query": "Địa chỉ kho xuất hàng nằm trên đường nào?",
+      "required": [],
+      "bm25": [],
+      "vector": [
+        {
+          "id": "pypassage_1486d81a7366667581e25cf79932dfd5",
+          "score": 0.78812814
+        },
+        {
+          "id": "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+          "score": 0.77709925
+        },
+        {
+          "id": "pypassage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.76609814
+        }
+      ],
+      "vectorMs": 63.4048329993675
+    },
+    {
+      "id": "retrieval_negative_07",
+      "query": "Tên hãng vận tải nhận kiện hàng là gì?",
+      "required": [],
+      "bm25": [],
+      "vector": [
+        {
+          "id": "pypassage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.79916304
+        },
+        {
+          "id": "pypassage_1486d81a7366667581e25cf79932dfd5",
+          "score": 0.7835516
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.77563363
+        }
+      ],
+      "vectorMs": 63.38974999744096
+    },
+    {
+      "id": "retrieval_negative_08",
+      "query": "Mã giảm giá sinh nhật hiện tại là gì?",
+      "required": [],
+      "bm25": [],
+      "vector": [
+        {
+          "id": "pypassage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.80617356
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.8036348
+        },
+        {
+          "id": "pypassage_cfec0b17c05e2474108425480a4b2e59",
+          "score": 0.7995429
+        }
+      ],
+      "vectorMs": 67.49525000122958
+    },
+    {
+      "id": "retrieval_negative_09",
+      "query": "Có xuất hóa đơn VAT cho doanh nghiệp không?",
+      "required": [],
+      "bm25": [],
+      "vector": [
+        {
+          "id": "pypassage_6f900a9ee09386c35d336ef38043a82b",
+          "score": 0.7975441
+        },
+        {
+          "id": "pypassage_1486d81a7366667581e25cf79932dfd5",
+          "score": 0.78984773
+        },
+        {
+          "id": "pypassage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.7895682
+        }
+      ],
+      "vectorMs": 61.69500000032713
+    },
+    {
+      "id": "retrieval_negative_10",
+      "query": "Chương trình tích điểm mỗi đô la được bao nhiêu điểm?",
+      "required": [],
+      "bm25": [],
+      "vector": [
+        {
+          "id": "pypassage_5056170734e8b740fd9a14453bc435a4",
+          "score": 0.80690724
+        },
+        {
+          "id": "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+          "score": 0.79374206
+        },
+        {
+          "id": "pypassage_87d1dd8968d72e5c51beadade4940ac4",
+          "score": 0.7822311
+        }
+      ],
+      "vectorMs": 61.819792001188034
+    },
+    {
+      "id": "retrieval_negative_11",
+      "query": "Hàng sẽ bị thu bao nhiêu thuế nhập khẩu tại Canada?",
+      "required": [],
+      "bm25": [],
+      "vector": [
+        {
+          "id": "pypassage_5056170734e8b740fd9a14453bc435a4",
+          "score": 0.81199557
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.80222166
+        },
+        {
+          "id": "pypassage_1486d81a7366667581e25cf79932dfd5",
+          "score": 0.79109854
+        }
+      ],
+      "vectorMs": 61.228374997881474
+    },
+    {
+      "id": "retrieval_negative_12",
+      "query": "Cửa hàng mở cửa lúc mấy giờ vào chủ nhật?",
+      "required": [],
+      "bm25": [],
+      "vector": [
+        {
+          "id": "pypassage_8ba4c6ef6fad6d2fdbad1bedd76a8c55",
+          "score": 0.8372826
+        },
+        {
+          "id": "pypassage_645058e225c2ab146d8d7c93311bfb41",
+          "score": 0.82300234
+        },
+        {
+          "id": "pypassage_95ddea9b1e9f89d0f2c72bac7b0dc935",
+          "score": 0.8096175
+        }
+      ],
+      "vectorMs": 66.99979200129746
+    }
+  ]
+}

@@ -1,0 +1,1334 @@
+   Building medusa-ai-service @ file:///Users/ngockhanh/Documents/my-medusa-store/apps/ai-service
+      Built medusa-ai-service @ file:///Users/ngockhanh/Documents/my-medusa-store/apps/ai-service
+Uninstalled 1 package in 1ms
+Installed 1 package in 1ms
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                          [100%]
+=================================== FAILURES ===================================
+___________ test_progress_rejects_unapproved_graph_data[credentials] ___________
+
+field = 'credentials'
+
+    @pytest.mark.parametrize(
+        "field",
+        [
+            "credentials", "capability", "key", "clients", "trace", "request", "history",
+            "conditions", "facts", "quotes", "passages", "answer", "budget",
+        ],
+    )
+    def test_progress_rejects_unapproved_graph_data(field):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+___________ test_progress_rejects_unapproved_graph_data[capability] ____________
+
+field = 'capability'
+
+    @pytest.mark.parametrize(
+        "field",
+        [
+            "credentials", "capability", "key", "clients", "trace", "request", "history",
+            "conditions", "facts", "quotes", "passages", "answer", "budget",
+        ],
+    )
+    def test_progress_rejects_unapproved_graph_data(field):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_______________ test_progress_rejects_unapproved_graph_data[key] _______________
+
+field = 'key'
+
+    @pytest.mark.parametrize(
+        "field",
+        [
+            "credentials", "capability", "key", "clients", "trace", "request", "history",
+            "conditions", "facts", "quotes", "passages", "answer", "budget",
+        ],
+    )
+    def test_progress_rejects_unapproved_graph_data(field):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_____________ test_progress_rejects_unapproved_graph_data[clients] _____________
+
+field = 'clients'
+
+    @pytest.mark.parametrize(
+        "field",
+        [
+            "credentials", "capability", "key", "clients", "trace", "request", "history",
+            "conditions", "facts", "quotes", "passages", "answer", "budget",
+        ],
+    )
+    def test_progress_rejects_unapproved_graph_data(field):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+______________ test_progress_rejects_unapproved_graph_data[trace] ______________
+
+field = 'trace'
+
+    @pytest.mark.parametrize(
+        "field",
+        [
+            "credentials", "capability", "key", "clients", "trace", "request", "history",
+            "conditions", "facts", "quotes", "passages", "answer", "budget",
+        ],
+    )
+    def test_progress_rejects_unapproved_graph_data(field):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_____________ test_progress_rejects_unapproved_graph_data[request] _____________
+
+field = 'request'
+
+    @pytest.mark.parametrize(
+        "field",
+        [
+            "credentials", "capability", "key", "clients", "trace", "request", "history",
+            "conditions", "facts", "quotes", "passages", "answer", "budget",
+        ],
+    )
+    def test_progress_rejects_unapproved_graph_data(field):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_____________ test_progress_rejects_unapproved_graph_data[history] _____________
+
+field = 'history'
+
+    @pytest.mark.parametrize(
+        "field",
+        [
+            "credentials", "capability", "key", "clients", "trace", "request", "history",
+            "conditions", "facts", "quotes", "passages", "answer", "budget",
+        ],
+    )
+    def test_progress_rejects_unapproved_graph_data(field):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+___________ test_progress_rejects_unapproved_graph_data[conditions] ____________
+
+field = 'conditions'
+
+    @pytest.mark.parametrize(
+        "field",
+        [
+            "credentials", "capability", "key", "clients", "trace", "request", "history",
+            "conditions", "facts", "quotes", "passages", "answer", "budget",
+        ],
+    )
+    def test_progress_rejects_unapproved_graph_data(field):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+______________ test_progress_rejects_unapproved_graph_data[facts] ______________
+
+field = 'facts'
+
+    @pytest.mark.parametrize(
+        "field",
+        [
+            "credentials", "capability", "key", "clients", "trace", "request", "history",
+            "conditions", "facts", "quotes", "passages", "answer", "budget",
+        ],
+    )
+    def test_progress_rejects_unapproved_graph_data(field):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_____________ test_progress_rejects_unapproved_graph_data[quotes] ______________
+
+field = 'quotes'
+
+    @pytest.mark.parametrize(
+        "field",
+        [
+            "credentials", "capability", "key", "clients", "trace", "request", "history",
+            "conditions", "facts", "quotes", "passages", "answer", "budget",
+        ],
+    )
+    def test_progress_rejects_unapproved_graph_data(field):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+____________ test_progress_rejects_unapproved_graph_data[passages] _____________
+
+field = 'passages'
+
+    @pytest.mark.parametrize(
+        "field",
+        [
+            "credentials", "capability", "key", "clients", "trace", "request", "history",
+            "conditions", "facts", "quotes", "passages", "answer", "budget",
+        ],
+    )
+    def test_progress_rejects_unapproved_graph_data(field):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_____________ test_progress_rejects_unapproved_graph_data[answer] ______________
+
+field = 'answer'
+
+    @pytest.mark.parametrize(
+        "field",
+        [
+            "credentials", "capability", "key", "clients", "trace", "request", "history",
+            "conditions", "facts", "quotes", "passages", "answer", "budget",
+        ],
+    )
+    def test_progress_rejects_unapproved_graph_data(field):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_____________ test_progress_rejects_unapproved_graph_data[budget] ______________
+
+field = 'budget'
+
+    @pytest.mark.parametrize(
+        "field",
+        [
+            "credentials", "capability", "key", "clients", "trace", "request", "history",
+            "conditions", "facts", "quotes", "passages", "answer", "budget",
+        ],
+    )
+    def test_progress_rejects_unapproved_graph_data(field):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+__ test_safe_progress_roundtrip_cannot_gain_data_or_mutate[coordinator-None] ___
+
+step = 'coordinator', branch = None
+
+    @pytest.mark.parametrize(
+        "step,branch",
+        [("coordinator", None), ("retrieve_product", "product"), ("retrieve_product", "combined"),
+         ("retrieve_policy", "policy"), ("revalidate_advisor", "combined"),
+         ("revalidate_finalize", "clarify")],
+    )
+    def test_safe_progress_roundtrip_cannot_gain_data_or_mutate(step, branch):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_ test_safe_progress_roundtrip_cannot_gain_data_or_mutate[retrieve_product-product] _
+
+step = 'retrieve_product', branch = 'product'
+
+    @pytest.mark.parametrize(
+        "step,branch",
+        [("coordinator", None), ("retrieve_product", "product"), ("retrieve_product", "combined"),
+         ("retrieve_policy", "policy"), ("revalidate_advisor", "combined"),
+         ("revalidate_finalize", "clarify")],
+    )
+    def test_safe_progress_roundtrip_cannot_gain_data_or_mutate(step, branch):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_ test_safe_progress_roundtrip_cannot_gain_data_or_mutate[retrieve_product-combined] _
+
+step = 'retrieve_product', branch = 'combined'
+
+    @pytest.mark.parametrize(
+        "step,branch",
+        [("coordinator", None), ("retrieve_product", "product"), ("retrieve_product", "combined"),
+         ("retrieve_policy", "policy"), ("revalidate_advisor", "combined"),
+         ("revalidate_finalize", "clarify")],
+    )
+    def test_safe_progress_roundtrip_cannot_gain_data_or_mutate(step, branch):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_ test_safe_progress_roundtrip_cannot_gain_data_or_mutate[retrieve_policy-policy] _
+
+step = 'retrieve_policy', branch = 'policy'
+
+    @pytest.mark.parametrize(
+        "step,branch",
+        [("coordinator", None), ("retrieve_product", "product"), ("retrieve_product", "combined"),
+         ("retrieve_policy", "policy"), ("revalidate_advisor", "combined"),
+         ("revalidate_finalize", "clarify")],
+    )
+    def test_safe_progress_roundtrip_cannot_gain_data_or_mutate(step, branch):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_ test_safe_progress_roundtrip_cannot_gain_data_or_mutate[revalidate_advisor-combined] _
+
+step = 'revalidate_advisor', branch = 'combined'
+
+    @pytest.mark.parametrize(
+        "step,branch",
+        [("coordinator", None), ("retrieve_product", "product"), ("retrieve_product", "combined"),
+         ("retrieve_policy", "policy"), ("revalidate_advisor", "combined"),
+         ("revalidate_finalize", "clarify")],
+    )
+    def test_safe_progress_roundtrip_cannot_gain_data_or_mutate(step, branch):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_ test_safe_progress_roundtrip_cannot_gain_data_or_mutate[revalidate_finalize-clarify] _
+
+step = 'revalidate_finalize', branch = 'clarify'
+
+    @pytest.mark.parametrize(
+        "step,branch",
+        [("coordinator", None), ("retrieve_product", "product"), ("retrieve_product", "combined"),
+         ("retrieve_policy", "policy"), ("revalidate_advisor", "combined"),
+         ("revalidate_finalize", "clarify")],
+    )
+    def test_safe_progress_roundtrip_cannot_gain_data_or_mutate(step, branch):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_____ test_progress_rejects_inconsistent_resume_steps[coordinator-product] _____
+
+step = 'coordinator', branch = 'product'
+
+    @pytest.mark.parametrize(
+        "step,branch",
+        [("coordinator", "product"), ("retrieve_product", "policy"),
+         ("retrieve_policy", "clarify"), ("revalidate_advisor", "policy"),
+         ("revalidate_finalize", None), ("unknown", "product")],
+    )
+    def test_progress_rejects_inconsistent_resume_steps(step, branch):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+___ test_progress_rejects_inconsistent_resume_steps[retrieve_product-policy] ___
+
+step = 'retrieve_product', branch = 'policy'
+
+    @pytest.mark.parametrize(
+        "step,branch",
+        [("coordinator", "product"), ("retrieve_product", "policy"),
+         ("retrieve_policy", "clarify"), ("revalidate_advisor", "policy"),
+         ("revalidate_finalize", None), ("unknown", "product")],
+    )
+    def test_progress_rejects_inconsistent_resume_steps(step, branch):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+___ test_progress_rejects_inconsistent_resume_steps[retrieve_policy-clarify] ___
+
+step = 'retrieve_policy', branch = 'clarify'
+
+    @pytest.mark.parametrize(
+        "step,branch",
+        [("coordinator", "product"), ("retrieve_product", "policy"),
+         ("retrieve_policy", "clarify"), ("revalidate_advisor", "policy"),
+         ("revalidate_finalize", None), ("unknown", "product")],
+    )
+    def test_progress_rejects_inconsistent_resume_steps(step, branch):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+__ test_progress_rejects_inconsistent_resume_steps[revalidate_advisor-policy] __
+
+step = 'revalidate_advisor', branch = 'policy'
+
+    @pytest.mark.parametrize(
+        "step,branch",
+        [("coordinator", "product"), ("retrieve_product", "policy"),
+         ("retrieve_policy", "clarify"), ("revalidate_advisor", "policy"),
+         ("revalidate_finalize", None), ("unknown", "product")],
+    )
+    def test_progress_rejects_inconsistent_resume_steps(step, branch):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+__ test_progress_rejects_inconsistent_resume_steps[revalidate_finalize-None] ___
+
+step = 'revalidate_finalize', branch = None
+
+    @pytest.mark.parametrize(
+        "step,branch",
+        [("coordinator", "product"), ("retrieve_product", "policy"),
+         ("retrieve_policy", "clarify"), ("revalidate_advisor", "policy"),
+         ("revalidate_finalize", None), ("unknown", "product")],
+    )
+    def test_progress_rejects_inconsistent_resume_steps(step, branch):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_______ test_progress_rejects_inconsistent_resume_steps[unknown-product] _______
+
+step = 'unknown', branch = 'product'
+
+    @pytest.mark.parametrize(
+        "step,branch",
+        [("coordinator", "product"), ("retrieve_product", "policy"),
+         ("retrieve_policy", "clarify"), ("revalidate_advisor", "policy"),
+         ("revalidate_finalize", None), ("unknown", "product")],
+    )
+    def test_progress_rejects_inconsistent_resume_steps(step, branch):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_________ test_run_limits_cannot_expand_runtime_or_retention[values0] __________
+
+values = {'modelCalls': 5}
+
+    @pytest.mark.parametrize(
+        "values",
+        [{"modelCalls": 5}, {"toolCalls": 7}, {"retries": 2}, {"deadlineMs": 20001},
+         {"retentionMs": 86400001}, {"modelCalls": True}, {"deadlineMs": 0},
+         {"retentionMs": -1}],
+    )
+    def test_run_limits_cannot_expand_runtime_or_retention(values):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_________ test_run_limits_cannot_expand_runtime_or_retention[values1] __________
+
+values = {'toolCalls': 7}
+
+    @pytest.mark.parametrize(
+        "values",
+        [{"modelCalls": 5}, {"toolCalls": 7}, {"retries": 2}, {"deadlineMs": 20001},
+         {"retentionMs": 86400001}, {"modelCalls": True}, {"deadlineMs": 0},
+         {"retentionMs": -1}],
+    )
+    def test_run_limits_cannot_expand_runtime_or_retention(values):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_________ test_run_limits_cannot_expand_runtime_or_retention[values2] __________
+
+values = {'retries': 2}
+
+    @pytest.mark.parametrize(
+        "values",
+        [{"modelCalls": 5}, {"toolCalls": 7}, {"retries": 2}, {"deadlineMs": 20001},
+         {"retentionMs": 86400001}, {"modelCalls": True}, {"deadlineMs": 0},
+         {"retentionMs": -1}],
+    )
+    def test_run_limits_cannot_expand_runtime_or_retention(values):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_________ test_run_limits_cannot_expand_runtime_or_retention[values3] __________
+
+values = {'deadlineMs': 20001}
+
+    @pytest.mark.parametrize(
+        "values",
+        [{"modelCalls": 5}, {"toolCalls": 7}, {"retries": 2}, {"deadlineMs": 20001},
+         {"retentionMs": 86400001}, {"modelCalls": True}, {"deadlineMs": 0},
+         {"retentionMs": -1}],
+    )
+    def test_run_limits_cannot_expand_runtime_or_retention(values):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_________ test_run_limits_cannot_expand_runtime_or_retention[values4] __________
+
+values = {'retentionMs': 86400001}
+
+    @pytest.mark.parametrize(
+        "values",
+        [{"modelCalls": 5}, {"toolCalls": 7}, {"retries": 2}, {"deadlineMs": 20001},
+         {"retentionMs": 86400001}, {"modelCalls": True}, {"deadlineMs": 0},
+         {"retentionMs": -1}],
+    )
+    def test_run_limits_cannot_expand_runtime_or_retention(values):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_________ test_run_limits_cannot_expand_runtime_or_retention[values5] __________
+
+values = {'modelCalls': True}
+
+    @pytest.mark.parametrize(
+        "values",
+        [{"modelCalls": 5}, {"toolCalls": 7}, {"retries": 2}, {"deadlineMs": 20001},
+         {"retentionMs": 86400001}, {"modelCalls": True}, {"deadlineMs": 0},
+         {"retentionMs": -1}],
+    )
+    def test_run_limits_cannot_expand_runtime_or_retention(values):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_________ test_run_limits_cannot_expand_runtime_or_retention[values6] __________
+
+values = {'deadlineMs': 0}
+
+    @pytest.mark.parametrize(
+        "values",
+        [{"modelCalls": 5}, {"toolCalls": 7}, {"retries": 2}, {"deadlineMs": 20001},
+         {"retentionMs": 86400001}, {"modelCalls": True}, {"deadlineMs": 0},
+         {"retentionMs": -1}],
+    )
+    def test_run_limits_cannot_expand_runtime_or_retention(values):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_________ test_run_limits_cannot_expand_runtime_or_retention[values7] __________
+
+values = {'retentionMs': -1}
+
+    @pytest.mark.parametrize(
+        "values",
+        [{"modelCalls": 5}, {"toolCalls": 7}, {"retries": 2}, {"deadlineMs": 20001},
+         {"retentionMs": 86400001}, {"modelCalls": True}, {"deadlineMs": 0},
+         {"retentionMs": -1}],
+    )
+    def test_run_limits_cannot_expand_runtime_or_retention(values):
+>       contracts, _ = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+____ test_signed_authority_is_verified_only_with_server_key_and_fresh_clock ____
+
+    def test_signed_authority_is_verified_only_with_server_key_and_fresh_clock():
+>       contracts, authority = checkpoint_modules()
+                               ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_ test_authority_tampering_never_changes_scope[ownerDigest-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc] _
+
+field = 'ownerDigest'
+value = 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc'
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [("ownerDigest", "c" * 64), ("salesDigest", "c" * 64),
+         ("sessionId", "session_other"), ("sessionRevision", 1),
+         ("promptVersion", "prompt_v2"), ("runtimeVersion", "runtime_v2")],
+    )
+    def test_authority_tampering_never_changes_scope(field, value):
+>       contracts, authority = checkpoint_modules()
+                               ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_ test_authority_tampering_never_changes_scope[salesDigest-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc] _
+
+field = 'salesDigest'
+value = 'cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc'
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [("ownerDigest", "c" * 64), ("salesDigest", "c" * 64),
+         ("sessionId", "session_other"), ("sessionRevision", 1),
+         ("promptVersion", "prompt_v2"), ("runtimeVersion", "runtime_v2")],
+    )
+    def test_authority_tampering_never_changes_scope(field, value):
+>       contracts, authority = checkpoint_modules()
+                               ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+____ test_authority_tampering_never_changes_scope[sessionId-session_other] _____
+
+field = 'sessionId', value = 'session_other'
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [("ownerDigest", "c" * 64), ("salesDigest", "c" * 64),
+         ("sessionId", "session_other"), ("sessionRevision", 1),
+         ("promptVersion", "prompt_v2"), ("runtimeVersion", "runtime_v2")],
+    )
+    def test_authority_tampering_never_changes_scope(field, value):
+>       contracts, authority = checkpoint_modules()
+                               ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_______ test_authority_tampering_never_changes_scope[sessionRevision-1] ________
+
+field = 'sessionRevision', value = 1
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [("ownerDigest", "c" * 64), ("salesDigest", "c" * 64),
+         ("sessionId", "session_other"), ("sessionRevision", 1),
+         ("promptVersion", "prompt_v2"), ("runtimeVersion", "runtime_v2")],
+    )
+    def test_authority_tampering_never_changes_scope(field, value):
+>       contracts, authority = checkpoint_modules()
+                               ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+____ test_authority_tampering_never_changes_scope[promptVersion-prompt_v2] _____
+
+field = 'promptVersion', value = 'prompt_v2'
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [("ownerDigest", "c" * 64), ("salesDigest", "c" * 64),
+         ("sessionId", "session_other"), ("sessionRevision", 1),
+         ("promptVersion", "prompt_v2"), ("runtimeVersion", "runtime_v2")],
+    )
+    def test_authority_tampering_never_changes_scope(field, value):
+>       contracts, authority = checkpoint_modules()
+                               ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+___ test_authority_tampering_never_changes_scope[runtimeVersion-runtime_v2] ____
+
+field = 'runtimeVersion', value = 'runtime_v2'
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [("ownerDigest", "c" * 64), ("salesDigest", "c" * 64),
+         ("sessionId", "session_other"), ("sessionRevision", 1),
+         ("promptVersion", "prompt_v2"), ("runtimeVersion", "runtime_v2")],
+    )
+    def test_authority_tampering_never_changes_scope(field, value):
+>       contracts, authority = checkpoint_modules()
+                               ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+________ test_server_cannot_issue_unbounded_or_expired_authority[1000] _________
+
+expiry = 1000
+
+    @pytest.mark.parametrize("expiry", [1000, 21001, 1_000_001, True])
+    def test_server_cannot_issue_unbounded_or_expired_authority(expiry):
+>       contracts, authority = checkpoint_modules()
+                               ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+________ test_server_cannot_issue_unbounded_or_expired_authority[21001] ________
+
+expiry = 21001
+
+    @pytest.mark.parametrize("expiry", [1000, 21001, 1_000_001, True])
+    def test_server_cannot_issue_unbounded_or_expired_authority(expiry):
+>       contracts, authority = checkpoint_modules()
+                               ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_______ test_server_cannot_issue_unbounded_or_expired_authority[1000001] _______
+
+expiry = 1000001
+
+    @pytest.mark.parametrize("expiry", [1000, 21001, 1_000_001, True])
+    def test_server_cannot_issue_unbounded_or_expired_authority(expiry):
+>       contracts, authority = checkpoint_modules()
+                               ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+________ test_server_cannot_issue_unbounded_or_expired_authority[True] _________
+
+expiry = True
+
+    @pytest.mark.parametrize("expiry", [1000, 21001, 1_000_001, True])
+    def test_server_cannot_issue_unbounded_or_expired_authority(expiry):
+>       contracts, authority = checkpoint_modules()
+                               ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+____________ test_future_authority_and_expired_session_fail_closed _____________
+
+    def test_future_authority_and_expired_session_fail_closed():
+>       contracts, authority = checkpoint_modules()
+                               ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_ test_binding_fingerprint_ignores_only_revision_and_owner_is_not_a_credential _
+
+    def test_binding_fingerprint_ignores_only_revision_and_owner_is_not_a_credential():
+>       contracts, authority = checkpoint_modules()
+                               ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:148: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+_____________ test_short_signing_key_rejected_without_exposing_it ______________
+
+    def test_short_signing_key_rejected_without_exposing_it():
+>       _, authority = checkpoint_modules()
+                       ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_checkpoints.py:161: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def checkpoint_modules():
+>       assert importlib.util.find_spec("medusa_ai.checkpoints") is not None, (
+            "Missing safe checkpoint foundation"
+        )
+E       AssertionError: Missing safe checkpoint foundation
+E       assert None is not None
+E        +  where None = <function find_spec at 0x10444b9c0>('medusa_ai.checkpoints')
+E        +    where <function find_spec at 0x10444b9c0> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_checkpoints.py:10: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_checkpoints.py::test_progress_rejects_unapproved_graph_data[credentials]
+FAILED tests/test_checkpoints.py::test_progress_rejects_unapproved_graph_data[capability]
+FAILED tests/test_checkpoints.py::test_progress_rejects_unapproved_graph_data[key]
+FAILED tests/test_checkpoints.py::test_progress_rejects_unapproved_graph_data[clients]
+FAILED tests/test_checkpoints.py::test_progress_rejects_unapproved_graph_data[trace]
+FAILED tests/test_checkpoints.py::test_progress_rejects_unapproved_graph_data[request]
+FAILED tests/test_checkpoints.py::test_progress_rejects_unapproved_graph_data[history]
+FAILED tests/test_checkpoints.py::test_progress_rejects_unapproved_graph_data[conditions]
+FAILED tests/test_checkpoints.py::test_progress_rejects_unapproved_graph_data[facts]
+FAILED tests/test_checkpoints.py::test_progress_rejects_unapproved_graph_data[quotes]
+FAILED tests/test_checkpoints.py::test_progress_rejects_unapproved_graph_data[passages]
+FAILED tests/test_checkpoints.py::test_progress_rejects_unapproved_graph_data[answer]
+FAILED tests/test_checkpoints.py::test_progress_rejects_unapproved_graph_data[budget]
+FAILED tests/test_checkpoints.py::test_safe_progress_roundtrip_cannot_gain_data_or_mutate[coordinator-None]
+FAILED tests/test_checkpoints.py::test_safe_progress_roundtrip_cannot_gain_data_or_mutate[retrieve_product-product]
+FAILED tests/test_checkpoints.py::test_safe_progress_roundtrip_cannot_gain_data_or_mutate[retrieve_product-combined]
+FAILED tests/test_checkpoints.py::test_safe_progress_roundtrip_cannot_gain_data_or_mutate[retrieve_policy-policy]
+FAILED tests/test_checkpoints.py::test_safe_progress_roundtrip_cannot_gain_data_or_mutate[revalidate_advisor-combined]
+FAILED tests/test_checkpoints.py::test_safe_progress_roundtrip_cannot_gain_data_or_mutate[revalidate_finalize-clarify]
+FAILED tests/test_checkpoints.py::test_progress_rejects_inconsistent_resume_steps[coordinator-product]
+FAILED tests/test_checkpoints.py::test_progress_rejects_inconsistent_resume_steps[retrieve_product-policy]
+FAILED tests/test_checkpoints.py::test_progress_rejects_inconsistent_resume_steps[retrieve_policy-clarify]
+FAILED tests/test_checkpoints.py::test_progress_rejects_inconsistent_resume_steps[revalidate_advisor-policy]
+FAILED tests/test_checkpoints.py::test_progress_rejects_inconsistent_resume_steps[revalidate_finalize-None]
+FAILED tests/test_checkpoints.py::test_progress_rejects_inconsistent_resume_steps[unknown-product]
+FAILED tests/test_checkpoints.py::test_run_limits_cannot_expand_runtime_or_retention[values0]
+FAILED tests/test_checkpoints.py::test_run_limits_cannot_expand_runtime_or_retention[values1]
+FAILED tests/test_checkpoints.py::test_run_limits_cannot_expand_runtime_or_retention[values2]
+FAILED tests/test_checkpoints.py::test_run_limits_cannot_expand_runtime_or_retention[values3]
+FAILED tests/test_checkpoints.py::test_run_limits_cannot_expand_runtime_or_retention[values4]
+FAILED tests/test_checkpoints.py::test_run_limits_cannot_expand_runtime_or_retention[values5]
+FAILED tests/test_checkpoints.py::test_run_limits_cannot_expand_runtime_or_retention[values6]
+FAILED tests/test_checkpoints.py::test_run_limits_cannot_expand_runtime_or_retention[values7]
+FAILED tests/test_checkpoints.py::test_signed_authority_is_verified_only_with_server_key_and_fresh_clock
+FAILED tests/test_checkpoints.py::test_authority_tampering_never_changes_scope[ownerDigest-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc]
+FAILED tests/test_checkpoints.py::test_authority_tampering_never_changes_scope[salesDigest-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc]
+FAILED tests/test_checkpoints.py::test_authority_tampering_never_changes_scope[sessionId-session_other]
+FAILED tests/test_checkpoints.py::test_authority_tampering_never_changes_scope[sessionRevision-1]
+FAILED tests/test_checkpoints.py::test_authority_tampering_never_changes_scope[promptVersion-prompt_v2]
+FAILED tests/test_checkpoints.py::test_authority_tampering_never_changes_scope[runtimeVersion-runtime_v2]
+FAILED tests/test_checkpoints.py::test_server_cannot_issue_unbounded_or_expired_authority[1000]
+FAILED tests/test_checkpoints.py::test_server_cannot_issue_unbounded_or_expired_authority[21001]
+FAILED tests/test_checkpoints.py::test_server_cannot_issue_unbounded_or_expired_authority[1000001]
+FAILED tests/test_checkpoints.py::test_server_cannot_issue_unbounded_or_expired_authority[True]
+FAILED tests/test_checkpoints.py::test_future_authority_and_expired_session_fail_closed
+FAILED tests/test_checkpoints.py::test_binding_fingerprint_ignores_only_revision_and_owner_is_not_a_credential
+FAILED tests/test_checkpoints.py::test_short_signing_key_rejected_without_exposing_it
+47 failed in 0.17s

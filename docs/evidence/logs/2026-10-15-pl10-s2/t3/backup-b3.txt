@@ -1,0 +1,12 @@
+    "sales_channel": 2,
+    "region": 1,
+    "api_key": 2,
+    "publishable_api_key_sales_channel": 2,
+    "product_sales_channel": 3,
+    "mikro_orm_migrations": 180
+  },
+  "qdrantCollections": {
+    "pl10s2_probe": 5
+  },
+  "seconds": 1.0
+}

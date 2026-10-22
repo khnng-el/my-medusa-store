@@ -1,0 +1,120 @@
+{"case":"assistant starts without a catalog seed in dev","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"search, follow-up, comparison, policy and current cards with escaped sources","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"reload and delete keep a single durable history and clear pending storage","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost action response recovers same request after reload without another model call","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"slow, empty, failed retry and raw HTML remain controlled","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer opt-in/edit/disable/delete, reload and CAS conflict","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer identity change and server expiry require explicit new session","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"assistant starts without a catalog seed in dev","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"search, follow-up, comparison, policy and current cards with escaped sources","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"reload and delete keep a single durable history and clear pending storage","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost action response recovers same request after reload without another model call","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"slow, empty, failed retry and raw HTML remain controlled","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer opt-in/edit/disable/delete, reload and CAS conflict","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer identity change and server expiry require explicit new session","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"DOM, action/RSC responses and storage contain no private credentials or memory subject","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"foreign and absent Origin cannot create sessions through server actions","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"assistant starts without a catalog seed in dev","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"search, follow-up, comparison, policy and current cards with escaped sources","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"reload and delete keep a single durable history and clear pending storage","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost action response recovers same request after reload without another model call","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"slow, empty, failed retry and raw HTML remain controlled","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer opt-in/edit/disable/delete, reload and CAS conflict","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer identity change and server expiry require explicit new session","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"DOM, action/RSC responses and storage contain no private credentials or memory subject","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"foreign and absent Origin cannot create sessions through server actions","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"assistant starts without a catalog seed in dev","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"search, follow-up, comparison, policy and current cards with escaped sources","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"reload and delete keep a single durable history and clear pending storage","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost action response recovers same request after reload without another model call","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"slow, empty, failed retry and raw HTML remain controlled","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer opt-in/edit/disable/delete, reload and CAS conflict","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer identity change and server expiry require explicit new session","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"DOM, action/RSC responses and storage contain no private credentials or memory subject","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"foreign and absent Origin cannot create sessions through server actions","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"assistant starts without a catalog seed in dev","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"search, follow-up, comparison, policy and current cards with escaped sources","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"reload and delete keep a single durable history and clear pending storage","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost action response recovers same request after reload without another model call","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"slow, empty, failed retry and raw HTML remain controlled","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer opt-in/edit/disable/delete, reload and CAS conflict","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer identity change and server expiry require explicit new session","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"DOM, action/RSC responses and storage contain no private credentials or memory subject","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"foreign and absent Origin cannot create sessions through server actions","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"assistant starts without a catalog seed in dev","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"search, follow-up, comparison, policy and current cards with escaped sources","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"reload and delete keep a single durable history and clear pending storage","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost action response recovers same request after reload without another model call","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"slow, empty, failed retry and raw HTML remain controlled","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer opt-in/edit/disable/delete, reload and CAS conflict","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer identity change and server expiry require explicit new session","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"DOM, action/RSC responses and storage contain no private credentials or memory subject","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"foreign and absent Origin cannot create sessions through server actions","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"assistant starts without a catalog seed in dev","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"search, follow-up, comparison, policy and current cards with escaped sources","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"reload and delete keep a single durable history and clear pending storage","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost action response recovers same request after reload without another model call","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"slow, empty, failed retry and raw HTML remain controlled","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer opt-in/edit/disable/delete, reload and CAS conflict","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer identity change and server expiry require explicit new session","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"DOM, action/RSC responses and storage contain no private credentials or memory subject","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"foreign and absent Origin cannot create sessions through server actions","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"assistant starts without a catalog seed in dev","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"search, follow-up, comparison, policy and current cards with escaped sources","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"reload and delete keep a single durable history and clear pending storage","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost action response recovers same request after reload without another model call","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"slow, empty, failed retry and raw HTML remain controlled","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer opt-in/edit/disable/delete, reload and CAS conflict","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer identity change and server expiry require explicit new session","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"DOM, action/RSC responses and storage contain no private credentials or memory subject","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"foreign and absent Origin cannot create sessions through server actions","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"assistant starts without a catalog seed in dev","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"search, follow-up, comparison, policy and current cards with escaped sources","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"reload and delete keep a single durable history and clear pending storage","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost action response recovers same request after reload without another model call","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"slow, empty, failed retry and raw HTML remain controlled","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost initial action response offers reload before another session creation","status":"timedOut","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer opt-in/edit/disable/delete, reload and CAS conflict","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer identity change and server expiry require explicit new session","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"DOM, action/RSC responses and storage contain no private credentials or memory subject","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"foreign and absent Origin cannot create sessions through server actions","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"assistant starts without a catalog seed in dev","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"search, follow-up, comparison, policy and current cards with escaped sources","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"reload and delete keep a single durable history and clear pending storage","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost action response recovers same request after reload without another model call","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"slow, empty, failed retry and raw HTML remain controlled","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost initial action response offers reload before another session creation","status":"failed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer opt-in/edit/disable/delete, reload and CAS conflict","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer identity change and server expiry require explicit new session","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"DOM, action/RSC responses and storage contain no private credentials or memory subject","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"foreign and absent Origin cannot create sessions through server actions","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"assistant starts without a catalog seed in dev","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"search, follow-up, comparison, policy and current cards with escaped sources","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"reload and delete keep a single durable history and clear pending storage","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost action response recovers same request after reload without another model call","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"slow, empty, failed retry and raw HTML remain controlled","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost initial action body offers reload and recovers the issued cookie without another session","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer opt-in/edit/disable/delete, reload and CAS conflict","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer identity change and server expiry require explicit new session","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"DOM, action/RSC responses and storage contain no private credentials or memory subject","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"foreign and absent Origin cannot create sessions through server actions","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"assistant starts without a catalog seed in dev","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"search, follow-up, comparison, policy and current cards with escaped sources","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"reload and delete keep a single durable history and clear pending storage","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost action response recovers same request after reload without another model call","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"slow, empty, failed retry and raw HTML remain controlled","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost initial action body offers reload and recovers the issued cookie without another session","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer opt-in/edit/disable/delete, reload and CAS conflict","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer identity change and server expiry require explicit new session","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"DOM, action/RSC responses and storage contain no private credentials or memory subject","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"foreign and absent Origin cannot create sessions through server actions","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"assistant starts without a catalog seed in dev","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"search, follow-up, comparison, policy and current cards with escaped sources","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"reload and delete keep a single durable history and clear pending storage","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost action response recovers same request after reload without another model call","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"slow, empty, failed retry and raw HTML remain controlled","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"lost initial action body offers reload and recovers the issued cookie without another session","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer opt-in/edit/disable/delete, reload and CAS conflict","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"customer identity change and server expiry require explicit new session","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"DOM, action/RSC responses and storage contain no private credentials or memory subject","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}
+{"case":"foreign and absent Origin cannot create sessions through server actions","status":"passed","retry":0,"level":"Chrome-Next-Medusa-PG-Python-scripted"}

@@ -1,0 +1,21 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+__ test_reference_preserves_valid_utc_timestamp_precision[2026-10-07T00:00Z] ___
+
+timestamp = '2026-10-07T00:00Z'
+
+    @pytest.mark.parametrize("timestamp", ["2026-10-07T00:00Z", "2026-10-07T00:00:00.123456Z"])
+    def test_reference_preserves_valid_utc_timestamp_precision(timestamp):
+        from medusa_ai.contracts import EvidenceRef
+    
+        value = {"sourceId": "s", "version": "v", "observedAt": timestamp, "demo": True}
+>       assert EvidenceRef.model_validate(value).wire() == value
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       pydantic_core._pydantic_core.ValidationError: 1 validation error for EvidenceRef
+E         Value error, UTC timestamp required [type=value_error, input_value={'sourceId': 's', 'versio...7T00:00Z', 'demo': True}, input_type=dict]
+E           For further information visit https://errors.pydantic.dev/2.13/v/value_error
+
+tests/test_grounding.py:217: ValidationError
+=========================== short test summary info ============================
+FAILED tests/test_grounding.py::test_reference_preserves_valid_utc_timestamp_precision[2026-10-07T00:00Z]
+1 failed, 1 passed, 29 deselected in 0.04s

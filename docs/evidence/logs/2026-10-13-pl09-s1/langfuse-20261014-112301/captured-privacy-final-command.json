@@ -1,0 +1,17 @@
+{
+  "label": "captured-privacy-final",
+  "command": [
+    "rtk",
+    "proxy",
+    "uv",
+    "run",
+    "--project",
+    "apps/ai-service",
+    "--frozen",
+    "--offline",
+    "python",
+    "docs/evidence/logs/2026-10-13-pl09-s1/langfuse-20261014-112301/privacy_audit.py"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 0.36338579101720825
+}

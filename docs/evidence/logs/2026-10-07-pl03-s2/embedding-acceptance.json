@@ -1,0 +1,28 @@
+[
+  {
+    "evidenceLevel": "real-local-semantic-pilot",
+    "model": {
+      "id": "e5small_761b726dd34fb83930e26aab4e9ac3899aa1fa78_q8_tjs381_mean_l2_prefix512_v1",
+      "dimension": 384,
+      "maxChars": 1200,
+      "kind": "semantic"
+    },
+    "artifact": {
+      "repo": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "dtype": "q8",
+      "runtime": "3.8.1"
+    },
+    "related": 0.8751560764034567,
+    "unrelated": 0.8046087923988897,
+    "norms": [
+      0.9999998894935304,
+      1.000000106305894
+    ],
+    "tokenOverflowRejected": true,
+    "loadedMs": 656.11825,
+    "totalMs": 686.332208,
+    "benchmark": false,
+    "llmCalls": 0
+  }
+]

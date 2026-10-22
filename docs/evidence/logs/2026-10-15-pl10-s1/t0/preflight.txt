@@ -1,0 +1,40 @@
+2026-10-15T02:59:47Z
+/dev/disk3s5   228Gi   174Gi    12Gi    94%    1.8M  131M    1%   /System/Volumes/Data
+mem=8217059328 containers=9 images=16
+port 443: 0 listeners
+port 8443: 0 listeners
+port 6379: 0 listeners
+port 5432: 3 listeners
+port 6333: 0 listeners
+port 9000: 0 listeners
+port 8080: 0 listeners
+port 8000: 0 listeners
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          16        6         11.66GB   5.832GB (50%)
+Containers      9         0         6.713MB   6.713MB (100%)
+Local Volumes   8         5         951.5MB   692.4MB (72%)
+Build Cache     32        0         2.428GB   2.344GB
+yhct-local-check-mailhog-1 Exited (255) 5 days ago
+yhct-local-check-db-1 Exited (255) 5 days ago
+yhct-local-check-opensearch-1 Exited (255) 5 days ago
+so-hoa-tai-lieu-dong-y-web-1 Exited (255) 8 days ago
+so-hoa-tai-lieu-dong-y-backend-1 Exited (255) 8 days ago
+so-hoa-tai-lieu-dong-y-migrate-1 Exited (0) 2 weeks ago
+so-hoa-tai-lieu-dong-y-db-1 Exited (255) 8 days ago
+so-hoa-tai-lieu-dong-y-opensearch-1 Exited (255) 8 days ago
+qdrant Exited (255) 2 weeks ago
+ai-voicecopy_qdrant_storage
+ai-voicee_qdrant_storage
+aiteacher-smartconversation-poc_qdrant_storage
+so-hoa-tai-lieu-dong-y_opensearch_data
+so-hoa-tai-lieu-dong-y_pgdata
+so-hoa-tai-lieu-dong-y_uploads
+yhct-local-check_opensearch_data
+yhct-local-check_pgdata
+ai-voicecopy_default
+ai-voicee_default
+bridge
+host
+none
+so-hoa-tai-lieu-dong-y_default
+yhct-local-check_default

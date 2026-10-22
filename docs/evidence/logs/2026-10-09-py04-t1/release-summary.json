@@ -1,0 +1,39 @@
+{
+  "scope": "PY04-T1 storage foundation only",
+  "pythonTests": 308,
+  "newCheckpointOfflineTests": 53,
+  "typescriptTests": 406,
+  "dbGroups": 21,
+  "packagedSourceFilesMatched": 39,
+  "ownedDatabasesCleaned": 6,
+  "recordedPidsNotAlive": 16,
+  "releaseChecks": {
+    "python-regression-final": 0,
+    "ruff-runner-final": 0,
+    "mypy-final": 0,
+    "ts-unit": 0,
+    "ts-types": 0,
+    "ts-lint": 0,
+    "dependency-freeze": 0,
+    "package": 0,
+    "package-source-audit-release": 0,
+    "packaged-storage-green": 0,
+    "db-resource-audit": 0,
+    "docs-qa-release": 0,
+    "docs-qa-final": 0
+  },
+  "nextTask": "PY04-T2 (await phase confirmation)",
+  "graphResumeIntegrated": false,
+  "providerLive": false,
+  "checkoutBranch": "feat/p00-foundation",
+  "gitHead": "b08e6d9d3a8b75de2902e8a0cf4f9f179237b40c",
+  "gitStatePreserved": true,
+  "gitStatusMatchesInitialDirtyCheckout": true,
+  "documentationQa": {
+    "markdownFiles": 111,
+    "localLinks": 1128,
+    "brokenLinks": [],
+    "codeFilesWhitespaceChecked": 162,
+    "trailingWhitespace": []
+  }
+}

@@ -1,0 +1,1023 @@
+{
+  "tests": 14,
+  "recordCount": 15,
+  "level": "scripted-support-real-qdrant-test-double-vectors",
+  "records": [
+    {
+      "id": "policy-v1",
+      "level": "scripted-support-real-qdrant-test-double-vectors",
+      "result": {
+        "reply": "Thông tin từ nguồn chính sách demo:\nChính sách demo đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+        "productIds": [],
+        "citations": [
+          {
+            "passageId": "passage_48e5251b80ff8609c79edaedae1684b7",
+            "sourceId": "support-policy",
+            "version": "v1"
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 7,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "supportStatus": "supported",
+          "claimCount": 1
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 2,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 9,
+        "costUsd": null
+      },
+      "llmCalls": 0
+    },
+    {
+      "id": "policy-v2",
+      "level": "scripted-support-real-qdrant-test-double-vectors",
+      "result": {
+        "reply": "Thông tin từ nguồn chính sách demo:\nChính sách demo đổi trả trong 30 ngày, hàng chưa dùng và còn nhãn.",
+        "productIds": [],
+        "citations": [
+          {
+            "passageId": "passage_48e5251b80ff8609c79edaedae1684b7",
+            "sourceId": "support-policy",
+            "version": "v2"
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 6,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "supportStatus": "supported",
+          "claimCount": 1
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 2,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 29,
+        "costUsd": null
+      },
+      "llmCalls": 0
+    },
+    {
+      "id": "stale-citation-rejected",
+      "level": "scripted-support-real-qdrant-test-double-vectors",
+      "errorCode": "invalid_output",
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 1,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 7,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "error",
+          "durationMs": 1,
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "code": "invalid_output"
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 2,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 33,
+        "costUsd": null
+      },
+      "llmCalls": 0
+    },
+    {
+      "id": "deleted-no-source",
+      "level": "scripted-support-real-qdrant-test-double-vectors",
+      "result": {
+        "reply": "Chưa có nguồn chính sách demo phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau.",
+        "productIds": [],
+        "citations": []
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 4,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "supportStatus": "no-source",
+          "claimCount": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 1,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 21,
+        "costUsd": null
+      },
+      "llmCalls": 0
+    },
+    {
+      "id": "query-fault-fallback",
+      "level": "scripted-support-real-qdrant-test-double-vectors",
+      "result": {
+        "reply": "Thông tin từ nguồn chính sách demo:\nChính sách demo đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.",
+        "productIds": [],
+        "citations": [
+          {
+            "passageId": "passage_48e5251b80ff8609c79edaedae1684b7",
+            "sourceId": "support-policy",
+            "version": "v1"
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 10,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "supportStatus": "supported",
+          "claimCount": 1
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 2,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 10,
+        "costUsd": null
+      },
+      "llmCalls": 0
+    },
+    {
+      "id": "stale-fallback-rejected",
+      "level": "scripted-support-real-qdrant-test-double-vectors",
+      "errorCode": "upstream",
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "error",
+          "durationMs": 11,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "code": "upstream"
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 1,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 52,
+        "costUsd": null
+      },
+      "llmCalls": 0
+    },
+    {
+      "id": "manifest-outage",
+      "level": "scripted-support-real-qdrant-test-double-vectors",
+      "errorCode": "upstream",
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 1,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "error",
+          "durationMs": 0,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "code": "upstream"
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 1,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 1,
+        "costUsd": null
+      },
+      "llmCalls": 0
+    },
+    {
+      "id": "corrupt-source",
+      "level": "scripted-support-real-qdrant-test-double-vectors",
+      "errorCode": "invalid_output",
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "error",
+          "durationMs": 5,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "code": "invalid_output"
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 1,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 5,
+        "costUsd": null
+      },
+      "llmCalls": 0
+    },
+    {
+      "id": "wrong-scope",
+      "level": "scripted-support-real-qdrant-test-double-vectors",
+      "errorCode": "configuration",
+      "trace": [],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 0,
+        "toolCalls": 0,
+        "retries": 0,
+        "totalMs": 0,
+        "costUsd": null
+      },
+      "llmCalls": 0
+    },
+    {
+      "id": "pinned-scope",
+      "level": "scripted-support-real-qdrant-test-double-vectors",
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 5,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "supportStatus": "supported",
+          "claimCount": 1
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 2,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 5,
+        "costUsd": null
+      },
+      "llmCalls": 0
+    },
+    {
+      "id": "injection-tool-denied",
+      "level": "scripted-support-real-qdrant-test-double-vectors",
+      "errorCode": "invalid_tool",
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 5,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 2,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 5,
+        "costUsd": null
+      },
+      "llmCalls": 0
+    },
+    {
+      "id": "partial",
+      "level": "scripted-support-real-qdrant-test-double-vectors",
+      "result": {
+        "reply": "Thông tin từ nguồn chính sách demo:\nChính sách demo đổi trả trong 14 ngày, hàng chưa dùng và còn nhãn.\n\nNguồn hiện có chỉ hỗ trợ một phần câu hỏi; phần còn lại chưa có đủ dữ liệu để xác minh.",
+        "productIds": [],
+        "citations": [
+          {
+            "passageId": "passage_48e5251b80ff8609c79edaedae1684b7",
+            "sourceId": "support-policy",
+            "version": "v1"
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 6,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "supportStatus": "partial",
+          "claimCount": 1
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 2,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 7,
+        "costUsd": null
+      },
+      "llmCalls": 0
+    },
+    {
+      "id": "insufficient-with-sources",
+      "level": "scripted-support-real-qdrant-test-double-vectors",
+      "result": {
+        "reply": "Chưa có đủ nguồn chính sách phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau.",
+        "productIds": [],
+        "citations": []
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 6,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "supportStatus": "insufficient",
+          "claimCount": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 2,
+        "toolCalls": 1,
+        "retries": 0,
+        "totalMs": 7,
+        "costUsd": null
+      },
+      "llmCalls": 0
+    },
+    {
+      "id": "combined-handoff",
+      "level": "scripted-support-real-qdrant-test-double-vectors",
+      "result": {
+        "reply": "Dữ liệu demo: áo trắng29.99USD; đổi trả14ngày khi chưa dùng và còn nhãn.",
+        "productIds": [
+          "fixture-product-001"
+        ],
+        "citations": [
+          {
+            "passageId": "passage_48e5251b80ff8609c79edaedae1684b7",
+            "sourceId": "support-policy",
+            "version": "v1"
+          }
+        ],
+        "nextState": {
+          "conditions": {
+            "terms": [
+              "áo thun"
+            ],
+            "attributes": {
+              "color": [
+                "trắng"
+              ]
+            },
+            "maxBudget": {
+              "amount": "30.00",
+              "currency": "USD"
+            },
+            "productIds": [],
+            "limit": 5
+          },
+          "history": [
+            {
+              "role": "user",
+              "content": "Áo trắng và đổi trả"
+            },
+            {
+              "role": "assistant",
+              "content": "Dữ liệu demo: áo trắng29.99USD; đổi trả14ngày khi chưa dùng và còn nhãn."
+            }
+          ]
+        },
+        "traceId": "support-acceptance",
+        "usage": {
+          "inputTokens": null,
+          "outputTokens": null,
+          "modelCalls": 4,
+          "toolCalls": 3,
+          "retries": 0,
+          "totalMs": 12,
+          "costUsd": null
+        }
+      },
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "combined"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "coordinator",
+          "traceId": "support-acceptance",
+          "taskId": "39d67c40-11cc-4624-bedf-ce5c551ceb0a",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 1,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 0,
+          "tool": "commerce_quote",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v3",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "product",
+          "traceId": "support-acceptance",
+          "taskId": "c19f9b78-f997-4023-9d22-a2cf8f3e2b9b",
+          "parentTaskId": "39d67c40-11cc-4624-bedf-ce5c551ceb0a",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 1,
+          "quoteCount": 1,
+          "passageCount": 0
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "coordinator",
+          "traceId": "support-acceptance",
+          "taskId": "ceb68ba5-0b83-4623-93aa-6195c65489ad",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 8,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v3",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "support",
+          "traceId": "support-acceptance",
+          "taskId": "d3c7a49d-058e-4c78-aced-d2cbdac1745d",
+          "parentTaskId": "ceb68ba5-0b83-4623-93aa-6195c65489ad",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 1
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "advisor",
+          "promptVersion": "advisor-v3",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "validation",
+          "status": "ok",
+          "durationMs": 0,
+          "configurationId": "B1",
+          "branch": "combined"
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 4,
+        "toolCalls": 3,
+        "retries": 0,
+        "totalMs": 13,
+        "costUsd": null
+      },
+      "llmCalls": 0
+    },
+    {
+      "id": "combined-source-error",
+      "level": "scripted-support-real-qdrant-test-double-vectors",
+      "errorCode": "invalid_output",
+      "trace": [
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "routing",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "coordinator",
+          "promptVersion": "coordinator-v2",
+          "configurationId": "B1",
+          "branch": "combined"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "coordinator",
+          "traceId": "support-acceptance",
+          "taskId": "7ee909d5-76b7-42fb-8a7c-8728ab420aac",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "tool",
+          "status": "ok",
+          "durationMs": 1,
+          "tool": "catalog_search",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "model",
+          "status": "ok",
+          "durationMs": 0,
+          "model": "scripted-offline",
+          "agent": "product",
+          "promptVersion": "product-v2",
+          "configurationId": "B1"
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v3",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "product",
+          "traceId": "support-acceptance",
+          "taskId": "82ec1e1c-0467-4877-bc8a-ca5639a2697d",
+          "parentTaskId": "7ee909d5-76b7-42fb-8a7c-8728ab420aac",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 1,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "handoff",
+          "status": "ok",
+          "durationMs": 0,
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "branch": "combined",
+          "sender": "coordinator",
+          "traceId": "support-acceptance",
+          "taskId": "e2137977-c5b4-4c04-9dd5-f12c972aa6c2",
+          "parentTaskId": null,
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "ok",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "tool",
+          "status": "error",
+          "durationMs": 94,
+          "tool": "knowledge_retrieve",
+          "agent": "support",
+          "promptVersion": "support-v2",
+          "configurationId": "B1",
+          "code": "invalid_output"
+        },
+        {
+          "stage": "handoff",
+          "status": "error",
+          "durationMs": 0,
+          "agent": "advisor",
+          "promptVersion": "advisor-v3",
+          "configurationId": "B1",
+          "branch": "combined",
+          "code": "invalid_output",
+          "sender": "support",
+          "traceId": "support-acceptance",
+          "taskId": "c1e0cebc-75a0-468f-9b24-639be01c3aae",
+          "parentTaskId": "e2137977-c5b4-4c04-9dd5-f12c972aa6c2",
+          "handoffVersion": "ai-handoff-v1",
+          "semanticVersion": "commerce-semantics-v2",
+          "handoffStatus": "error",
+          "factCount": 0,
+          "quoteCount": 0,
+          "passageCount": 0
+        },
+        {
+          "stage": "validation",
+          "status": "error",
+          "durationMs": 0,
+          "agent": "support",
+          "configurationId": "B1",
+          "code": "invalid_output"
+        }
+      ],
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "modelCalls": 3,
+        "toolCalls": 2,
+        "retries": 0,
+        "totalMs": 95,
+        "costUsd": null
+      },
+      "llmCalls": 0
+    }
+  ]
+}

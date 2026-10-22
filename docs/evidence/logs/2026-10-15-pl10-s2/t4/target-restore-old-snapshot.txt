@@ -1,0 +1,16 @@
+### replace the T3 target (its receipts are kept): down -v of the owned project pl10s2tgt151324
+ Volume pl10s2tgt151324_pg Removed 
+ Network pl10s2tgt151324_internal Removed 
+ Network pl10s2tgt151324_edge Removed 
+0
+new target: pl10s2tgt152111 (authority policy = v2)
+ Container pl10s2tgt152111-qdrant-1 Started 
+{'ai_py_knowledge_demo_staging': 8, 'pl10s2_probe': 5}
+verified True failed: []
+ Container pl10s2tgt152111-ai-service-1 Started 
+postgres health=healthy
+redis health=healthy
+qdrant health=healthy
+backend 200 {"status":"ready","checks":{"database":true}}
+ai-service 503 {"status":"not_ready","checks":{"configuration":true,"policySnapshot":true,"medusaHealth":false,"vectorRuntime":false},"providerValidation":"not_probed"}
+gateway /health 200

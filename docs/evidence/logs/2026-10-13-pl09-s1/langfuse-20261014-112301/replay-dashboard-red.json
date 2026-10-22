@@ -1,0 +1,11 @@
+{
+  "traceId": "00bab88e73c8fd1d87c7e5827438b0ec",
+  "expectedOriginal": {
+    "traceId": "5025ab135c7366fb611e87d606ba2e1d",
+    "spanId": "1a882da8d5dde776"
+  },
+  "storedReplayOfTraceId": null,
+  "storedReplayOfSpanId": null,
+  "allBusinessCallsZero": true,
+  "pythonDispatchAbsent": true
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "probe": "top",
+    "exitCode": 0,
+    "stdout": "PID                 COMMAND\n941                 entrypoint.sh\n5273                sleep\n",
+    "stderr": ""
+  },
+  {
+    "probe": "ELF-offset",
+    "exitCode": 0,
+    "stdout": "            550276488\n",
+    "stderr": ""
+  },
+  {
+    "probe": "ELF-section-size-count",
+    "exitCode": 0,
+    "stdout": "    64    40    37\n",
+    "stderr": ""
+  }
+]

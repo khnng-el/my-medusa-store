@@ -1,0 +1,24 @@
+{
+  "qdrant": {
+    "version": "1.16.3",
+    "openapiUrl": "https://raw.githubusercontent.com/qdrant/qdrant/v1.16.3/docs/redoc/master/openapi.json",
+    "openapiSha256": "30f7c6ad5c44ed3caf724c04ec0dbeb7acf5b0c4f6b323c15d0b4de9038cfe87",
+    "image": "qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46"
+  },
+  "embeddingCandidate": {
+    "repository": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "license": "mit",
+    "dimension": 384,
+    "maxTokens": 512,
+    "prefixes": [
+      "query: ",
+      "passage: "
+    ],
+    "weightsDownloaded": false,
+    "runtimeChosen": false,
+    "semanticEvidence": false,
+    "modelCardUrl": "https://huggingface.co/intfloat/multilingual-e5-small",
+    "modelCardSha256": "0038de97aee16258cecbad7ffda4b4febd6953e747a00e0ddbc8e6ed241e9c1c"
+  }
+}

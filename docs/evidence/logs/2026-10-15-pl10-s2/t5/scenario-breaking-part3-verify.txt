@@ -1,0 +1,12 @@
+### B5 functional verification on the restored target (known-good image, no migration run, no re-index)
+backend image: pl10s2/backend:staging
+turns: {'product': (200, True), 'policy': (200, True), 'combined': (200, True), 'clarify': (200, True)}
+    200 ['policy@v2'] Thông tin từ nguồn chính sách demo: / Đổi trả tron
+    200 [] Chưa có nguồn chính sách demo phù hợp để xác min
+oldest session (created on the source before any backup): replay committed request -> (200, 1, True)
+same session, wrong capability -> (401, 'SESSION_UNAUTHORIZED')
+### RPO: rows written on the source after bK2 and before the failed migration
+source conversations at failure time: 51 (bK2 had 47); restored target conversations at restore time: 47
+### schema on the restored target
+state column present|1
+### source (broken schema) is still serving 500s: left as the failed release for evidence

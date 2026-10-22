@@ -1,0 +1,39 @@
+{
+  "database": "medusa_ai_checkpoint_test_20261009135645_1f0ab309",
+  "tests": [
+    "fresh_database_and_role_verified",
+    "explicit_idempotent_concurrent_migration",
+    "minted_identity_replay_input_limits_revision_and_active_run_conflicts",
+    "owner_scope_revision_version_and_forged_authority_fail_closed",
+    "latest_immutable_safe_checkpoint_and_cas_without_budget_reset",
+    "independent_process_restart_reads_same_checkpoint_and_consumed_budget",
+    "concurrent_open_returns_one_run",
+    "cross_process_cas_reservation_charges_once",
+    "concurrent_checkpoint_cas_has_one_winner",
+    "model_tool_retry_ceilings_terminal_replay_and_next_turn",
+    "checkpoint_count_is_bounded",
+    "fresh_authority_cannot_extend_original_deadline",
+    "ttl_purge_removes_payload_but_keeps_no_reset_ledger",
+    "expired_proof_rejected_and_run_deadline_capped_by_original_authority",
+    "delete_cascades_and_tombstone_blocks_resurrection",
+    "session_expiry_bounds_retention_and_purges_tombstone",
+    "unknown_schema_and_corrupt_progress_never_resume",
+    "corrupt_ledger_and_unknown_database_migration_fail_closed",
+    "authority_rechecked_after_waiting_on_row_lock",
+    "lock_timeout_and_db_failure_are_safe_atomic_and_recoverable",
+    "persisted_rows_have_no_credentials_transcript_commerce_or_raw_trace"
+  ],
+  "ownedProcessIds": [
+    97826,
+    97916,
+    97919
+  ],
+  "ownedRunnerPid": 97737,
+  "packageRootVerified": null,
+  "created": true,
+  "cleaned": true,
+  "providerCalls": 0,
+  "catalogSeeded": false,
+  "emptyPublicSchemaVerified": true,
+  "persistedProgressWhitelistVerified": true
+}

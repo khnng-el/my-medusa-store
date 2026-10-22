@@ -1,0 +1,189 @@
+..FFFFF................                                                  [100%]
+=================================== FAILURES ===================================
+_ test_existing_demo_fixture_retrieval_preserves_source[DOI TRA-fixture-policy-return] _
+
+query = 'DOI TRA', pid = 'fixture-policy-return'
+
+    @pytest.mark.parametrize("query,pid", [
+        ("DOI TRA", "fixture-policy-return"), ("hoàn tiền", "fixture-policy-refund"),
+        ("thời gian giao hàng", "fixture-policy-shipping"), ("phí vận chuyển", "fixture-policy-shipping-fee"),
+        ("thanh toán", "fixture-policy-payment"),
+    ])
+    def test_existing_demo_fixture_retrieval_preserves_source(query, pid):
+        fixtures = json.loads((Path(__file__).parents[2] / "backend/src/lib/ai/fixtures/policies.json").read_text())
+>       result = Bm25Index(fixtures["passages"]).retrieve(query, 1)[0]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <medusa_ai.retrieval.Bm25Index object at 0x113979130>
+passages = [{'sourceId': 'fixture-policy', 'version': 'p01-policies-v1', 'passageId': 'fixture-policy-return', 'text': 'Chính sác...nh sách demo hủy đơn: liên hệ hỗ trợ trước khi đóng gói để yêu cầu hủy đơn. Trợ lý không có quyền hủy đơn.', ...}, ...]
+
+    def __init__(self, passages: Any) -> None:
+        if not isinstance(passages, list) or len(passages) > 500:
+            raise AiError("invalid_input")
+        self._documents = []
+        df: Counter[str] = Counter()
+        try:
+            for passage in assert_passages(passages):
+                tokens = policy_tokens(passage.text)
+                counts = Counter(tokens)
+                df.update(counts.keys())
+                self._documents.append((passage, counts, len(tokens), bigrams(tokens)))
+        except AiError:
+>           raise AiError("invalid_input") from None
+E           medusa_ai.errors.AiError: AI request failed: invalid_input
+
+src/medusa_ai/retrieval.py:42: AiError
+_ test_existing_demo_fixture_retrieval_preserves_source[ho\xe0n ti\u1ec1n-fixture-policy-refund] _
+
+query = 'hoàn tiền', pid = 'fixture-policy-refund'
+
+    @pytest.mark.parametrize("query,pid", [
+        ("DOI TRA", "fixture-policy-return"), ("hoàn tiền", "fixture-policy-refund"),
+        ("thời gian giao hàng", "fixture-policy-shipping"), ("phí vận chuyển", "fixture-policy-shipping-fee"),
+        ("thanh toán", "fixture-policy-payment"),
+    ])
+    def test_existing_demo_fixture_retrieval_preserves_source(query, pid):
+        fixtures = json.loads((Path(__file__).parents[2] / "backend/src/lib/ai/fixtures/policies.json").read_text())
+>       result = Bm25Index(fixtures["passages"]).retrieve(query, 1)[0]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <medusa_ai.retrieval.Bm25Index object at 0x11397ba70>
+passages = [{'sourceId': 'fixture-policy', 'version': 'p01-policies-v1', 'passageId': 'fixture-policy-return', 'text': 'Chính sác...nh sách demo hủy đơn: liên hệ hỗ trợ trước khi đóng gói để yêu cầu hủy đơn. Trợ lý không có quyền hủy đơn.', ...}, ...]
+
+    def __init__(self, passages: Any) -> None:
+        if not isinstance(passages, list) or len(passages) > 500:
+            raise AiError("invalid_input")
+        self._documents = []
+        df: Counter[str] = Counter()
+        try:
+            for passage in assert_passages(passages):
+                tokens = policy_tokens(passage.text)
+                counts = Counter(tokens)
+                df.update(counts.keys())
+                self._documents.append((passage, counts, len(tokens), bigrams(tokens)))
+        except AiError:
+>           raise AiError("invalid_input") from None
+E           medusa_ai.errors.AiError: AI request failed: invalid_input
+
+src/medusa_ai/retrieval.py:42: AiError
+_ test_existing_demo_fixture_retrieval_preserves_source[th\u1eddi gian giao h\xe0ng-fixture-policy-shipping] _
+
+query = 'thời gian giao hàng', pid = 'fixture-policy-shipping'
+
+    @pytest.mark.parametrize("query,pid", [
+        ("DOI TRA", "fixture-policy-return"), ("hoàn tiền", "fixture-policy-refund"),
+        ("thời gian giao hàng", "fixture-policy-shipping"), ("phí vận chuyển", "fixture-policy-shipping-fee"),
+        ("thanh toán", "fixture-policy-payment"),
+    ])
+    def test_existing_demo_fixture_retrieval_preserves_source(query, pid):
+        fixtures = json.loads((Path(__file__).parents[2] / "backend/src/lib/ai/fixtures/policies.json").read_text())
+>       result = Bm25Index(fixtures["passages"]).retrieve(query, 1)[0]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <medusa_ai.retrieval.Bm25Index object at 0x11397b830>
+passages = [{'sourceId': 'fixture-policy', 'version': 'p01-policies-v1', 'passageId': 'fixture-policy-return', 'text': 'Chính sác...nh sách demo hủy đơn: liên hệ hỗ trợ trước khi đóng gói để yêu cầu hủy đơn. Trợ lý không có quyền hủy đơn.', ...}, ...]
+
+    def __init__(self, passages: Any) -> None:
+        if not isinstance(passages, list) or len(passages) > 500:
+            raise AiError("invalid_input")
+        self._documents = []
+        df: Counter[str] = Counter()
+        try:
+            for passage in assert_passages(passages):
+                tokens = policy_tokens(passage.text)
+                counts = Counter(tokens)
+                df.update(counts.keys())
+                self._documents.append((passage, counts, len(tokens), bigrams(tokens)))
+        except AiError:
+>           raise AiError("invalid_input") from None
+E           medusa_ai.errors.AiError: AI request failed: invalid_input
+
+src/medusa_ai/retrieval.py:42: AiError
+_ test_existing_demo_fixture_retrieval_preserves_source[ph\xed v\u1eadn chuy\u1ec3n-fixture-policy-shipping-fee] _
+
+query = 'phí vận chuyển', pid = 'fixture-policy-shipping-fee'
+
+    @pytest.mark.parametrize("query,pid", [
+        ("DOI TRA", "fixture-policy-return"), ("hoàn tiền", "fixture-policy-refund"),
+        ("thời gian giao hàng", "fixture-policy-shipping"), ("phí vận chuyển", "fixture-policy-shipping-fee"),
+        ("thanh toán", "fixture-policy-payment"),
+    ])
+    def test_existing_demo_fixture_retrieval_preserves_source(query, pid):
+        fixtures = json.loads((Path(__file__).parents[2] / "backend/src/lib/ai/fixtures/policies.json").read_text())
+>       result = Bm25Index(fixtures["passages"]).retrieve(query, 1)[0]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <medusa_ai.retrieval.Bm25Index object at 0x11397aa20>
+passages = [{'sourceId': 'fixture-policy', 'version': 'p01-policies-v1', 'passageId': 'fixture-policy-return', 'text': 'Chính sác...nh sách demo hủy đơn: liên hệ hỗ trợ trước khi đóng gói để yêu cầu hủy đơn. Trợ lý không có quyền hủy đơn.', ...}, ...]
+
+    def __init__(self, passages: Any) -> None:
+        if not isinstance(passages, list) or len(passages) > 500:
+            raise AiError("invalid_input")
+        self._documents = []
+        df: Counter[str] = Counter()
+        try:
+            for passage in assert_passages(passages):
+                tokens = policy_tokens(passage.text)
+                counts = Counter(tokens)
+                df.update(counts.keys())
+                self._documents.append((passage, counts, len(tokens), bigrams(tokens)))
+        except AiError:
+>           raise AiError("invalid_input") from None
+E           medusa_ai.errors.AiError: AI request failed: invalid_input
+
+src/medusa_ai/retrieval.py:42: AiError
+_ test_existing_demo_fixture_retrieval_preserves_source[thanh to\xe1n-fixture-policy-payment] _
+
+query = 'thanh toán', pid = 'fixture-policy-payment'
+
+    @pytest.mark.parametrize("query,pid", [
+        ("DOI TRA", "fixture-policy-return"), ("hoàn tiền", "fixture-policy-refund"),
+        ("thời gian giao hàng", "fixture-policy-shipping"), ("phí vận chuyển", "fixture-policy-shipping-fee"),
+        ("thanh toán", "fixture-policy-payment"),
+    ])
+    def test_existing_demo_fixture_retrieval_preserves_source(query, pid):
+        fixtures = json.loads((Path(__file__).parents[2] / "backend/src/lib/ai/fixtures/policies.json").read_text())
+>       result = Bm25Index(fixtures["passages"]).retrieve(query, 1)[0]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_retrieval.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <medusa_ai.retrieval.Bm25Index object at 0x11397b920>
+passages = [{'sourceId': 'fixture-policy', 'version': 'p01-policies-v1', 'passageId': 'fixture-policy-return', 'text': 'Chính sác...nh sách demo hủy đơn: liên hệ hỗ trợ trước khi đóng gói để yêu cầu hủy đơn. Trợ lý không có quyền hủy đơn.', ...}, ...]
+
+    def __init__(self, passages: Any) -> None:
+        if not isinstance(passages, list) or len(passages) > 500:
+            raise AiError("invalid_input")
+        self._documents = []
+        df: Counter[str] = Counter()
+        try:
+            for passage in assert_passages(passages):
+                tokens = policy_tokens(passage.text)
+                counts = Counter(tokens)
+                df.update(counts.keys())
+                self._documents.append((passage, counts, len(tokens), bigrams(tokens)))
+        except AiError:
+>           raise AiError("invalid_input") from None
+E           medusa_ai.errors.AiError: AI request failed: invalid_input
+
+src/medusa_ai/retrieval.py:42: AiError
+=========================== short test summary info ============================
+FAILED tests/test_retrieval.py::test_existing_demo_fixture_retrieval_preserves_source[DOI TRA-fixture-policy-return]
+FAILED tests/test_retrieval.py::test_existing_demo_fixture_retrieval_preserves_source[ho\xe0n ti\u1ec1n-fixture-policy-refund]
+FAILED tests/test_retrieval.py::test_existing_demo_fixture_retrieval_preserves_source[th\u1eddi gian giao h\xe0ng-fixture-policy-shipping]
+FAILED tests/test_retrieval.py::test_existing_demo_fixture_retrieval_preserves_source[ph\xed v\u1eadn chuy\u1ec3n-fixture-policy-shipping-fee]
+FAILED tests/test_retrieval.py::test_existing_demo_fixture_retrieval_preserves_source[thanh to\xe1n-fixture-policy-payment]
+5 failed, 18 passed in 0.11s

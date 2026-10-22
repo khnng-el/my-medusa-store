@@ -1,0 +1,11 @@
+{
+  "label": "browser-login-probe",
+  "command": [
+    "rtk",
+    "proxy",
+    "node",
+    "docs/evidence/logs/2026-10-13-pl09-s1/langfuse-20261014-112301/browser_login_probe.cjs"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 7.728386791975936
+}

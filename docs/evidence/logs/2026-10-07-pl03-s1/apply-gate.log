@@ -1,0 +1,6 @@
+
+> @dtc/backend@0.0.1 ai:index:knowledge /Users/ngockhanh/Documents/my-medusa-store/apps/backend
+> ts-node --project tsconfig.json --transpile-only src/scripts/ai-index-knowledge.ts -- --apply
+
+Knowledge index preview failed: configuration
+ ELIFECYCLE  Command failed with exit code 1.

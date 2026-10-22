@@ -1,0 +1,20 @@
+{
+  "url": "http://127.0.0.1:13090/auth/sign-in?targetPath=%2F",
+  "inputs": [
+    {
+      "type": "text",
+      "name": "email",
+      "placeholder": "jsdoe@example.com"
+    },
+    {
+      "type": "password",
+      "name": "password",
+      "placeholder": ""
+    }
+  ],
+  "buttons": [
+    "",
+    "Sign in"
+  ],
+  "text": "Sign in to your account\nEmail\nPassword (forgot password?)\nSign in\n\nNo account yet? Sign up\n\nSign in | Langfuse"
+}

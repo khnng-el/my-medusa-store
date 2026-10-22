@@ -1,0 +1,20 @@
+{
+  "native": [
+    {
+      "kind": "latency",
+      "url": "http://127.0.0.1:13090/project/pl09-test-project/dashboards/cmawk4ywj00jmad072jn7s0ru",
+      "text": "Langfuse\nv3.137.0 OSS\nGo to...\n⌘\nK\nHome\nDashboards\nObservability\nTracing\nSessions\nUsers\nPrompt Management\nPrompts\nPlayground\nEvaluation\nScores\nLLM-as-a-Judge\nHuman Annotation\nDatasets\nStar Langfuse\nSee the latest releases and help grow the community on GitHub\nSettings\nSupport\nPR\nPL09 Reviewer\npl09-local@example.test\nToggle Sidebar\nPL09 Local Test\nPL09 Metadata\nLangfuse Latency Dashboard (Langfuse Maintained) \nClone\n1d\nPast 1 day\nFilters\nP 95 Latency by Use Case\nP95 latency metrics segmented by trace name\n10/13/26, 04:00 PM\n10/14/26, 12:00 AM\n10/14/26, 11:00 AM\n0\n45\n90\n135\n180\nP 95 Latency by Level (Observations)\nP95 latency metrics for observations segmented by level\n10/13/26, 04:00 PM\n10/14/26, 12:00 AM\n10/14/26, 11:00 AM\n0\n25\n50\n75\n100\nMax Latency by User Id (Traces)\nMaximum latency for the top 50 users by trace userId\n0\n60\n120\n180\n240\nn/a\nAvg Time To First Token by Prompt Name (Observations)\nAverage time to first token segmented by prompt name\nn/a\n0\n1\n2\n3\n4\nP 95 Time To First Token by Model\nP95 time to first token metrics segmented by model\n10/13/26, 05:00 PM\n10/14/26, 11:00 AM\n0\n1\n2\n3\n4\nP 95 Latency by Model\nP95 latency metrics for observations segmented by model\n10/13/26, 05:00 PM\n10/14/26, 11:00 AM\n0\n25\n50\n75\n100\nAvg Output Tokens Per Second by Model\nAverage output tokens per second segmented by model\n10/13/26, 05:00 PM\n10/14/26, 11:00 AM\n0\n1\n2\n3\n4\n\n/project/pl09-test-project/dashboards/cmawk4ywj00jmad072jn7s0ru\n\n4",
+      "screenshot": "dashboard-native-latency.png"
+    },
+    {
+      "kind": "usage",
+      "url": "http://127.0.0.1:13090/project/pl09-test-project/dashboards/cmawln8k700xqad07000k1q8b",
+      "text": "Langfuse\nv3.137.0 OSS\nGo to...\n⌘\nK\nHome\nDashboards\nObservability\nTracing\nSessions\nUsers\nPrompt Management\nPrompts\nPlayground\nEvaluation\nScores\nLLM-as-a-Judge\nHuman Annotation\nDatasets\nStar Langfuse\nSee the latest releases and help grow the community on GitHub\nSettings\nSupport\nPR\nPL09 Reviewer\npl09-local@example.test\nToggle Sidebar\nPL09 Local Test\nPL09 Metadata\nLangfuse Usage Management (Langfuse Maintained) \nClone\n1d\nPast 1 day\nFilters\nTotal Trace Count\nTotal count of traces across all environments\n22\nTotal Observation Count\nTotal count of observations across all environments\n272\nTotal Score Count (numeric)\nTotal count of numeric scores across all environments\n0\nTotal Score Count (categorical)\nTotal count of categorical scores across all environments\n0\nTotal Trace Count (over time)\nTrend of trace count over time\n10/14/26, 11:00 AM\n0\n6\n12\n18\n24\nTotal Observation Count (over time)\nTrend of observation count over time\n10/14/26, 11:00 AM\n0\n70\n140\n210\n280\n\n10/14/26, 02:00 AM\n\nCount : 0\nTotal Score Count (numeric)\nTrend of numeric score count over time\n10/14/26, 10:00 AM\n0\n1\n2\n3\n4\nTotal Score Count (categorical)\nTrend of categorical score count over time\n10/14/26, 10:00 AM\n0\n1\n2\n3\n4\nTotal Trace Count (by env)\nDistribution of trace count across different environments\n10/13/26, 04:00 PM\n10/14/26, 12:00 AM\n10/14/26, 11:00 AM\n0\n6\n12\n18\n24\nTotal Observation Count (by env)\nDistribution of observation count across different environments\n10/13/26, 04:00 PM\n10/14/26, 12:00 AM\n10/14/26, 11:00 AM\n0\n70\n140\n210\n280\n\n/project/pl09-test-project/dashboards/cmawln8k700xqad07000k1q8b\n\n12:00",
+      "screenshot": "dashboard-native-usage.png"
+    }
+  ],
+  "pilotSnapshot": "metadata-pilot.html",
+  "source": "authenticated Langfuse API; final11traces136spans",
+  "screenshot": "metadata-pilot.png",
+  "browserClosed": true
+}

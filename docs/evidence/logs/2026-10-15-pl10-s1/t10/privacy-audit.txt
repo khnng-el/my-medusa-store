@@ -1,0 +1,13 @@
+## privacy/credential-shape scan of PL10 evidence + infra + new source
+pattern pk_[0-9a-f]{40,} -> files: 0
+pattern [0-9a-f]{48} -> files: 0
+pattern sk-[A-Za-z0-9]{20,} -> files: 0
+pattern eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,} -> files: 0
+pattern Bearer [A-Za-z0-9._-]{30,} -> files: 0
+pattern [A-Za-z0-9_-]{43} -> files: 3
+## files matching 43-char base64url (inspect)
+docs/evidence/logs/2026-10-15-pl10-s1/t9/services-2-RED-stale-netns-and-wrong-revision.json
+infra/staging/fault-drill.py
+docs/evidence/logs/2026-10-15-pl10-s1/t9/services-3.json
+## .env tracked/new?
+## text artifacts scanned: 82

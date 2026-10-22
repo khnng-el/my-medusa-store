@@ -1,0 +1,2 @@
+src/medusa_ai/grounding.py:121: error: Name "sources" already defined on line 110  [no-redef]
+Found 1 error in 1 file (checked 16 source files)

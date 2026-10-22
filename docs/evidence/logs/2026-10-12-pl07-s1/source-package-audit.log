@@ -1,0 +1,48 @@
+{
+  "baselineFiles": 281,
+  "changedBaseline": [
+    "apps/ai-service/tests/reservation_test_server.py",
+    "apps/backend/integration-tests/ai-pipeline/public-turn.spec.ts",
+    "apps/backend/integration-tests/ai-pipeline/python-checkpoint.spec.ts",
+    "apps/backend/integration-tests/ai-pipeline/python-memory-runtime.spec.ts",
+    "apps/backend/integration-tests/ai-pipeline/python-memory.spec.ts",
+    "apps/backend/src/api/middlewares.ts",
+    "apps/backend/src/api/store/ai/session-http.ts",
+    "apps/backend/src/api/store/ai/turn-http.ts",
+    "apps/backend/src/lib/ai/memory/http.ts"
+  ],
+  "missing": [],
+  "filesOutsideCapturedBaseline": [
+    "apps/ai-service/tests/test_security.py",
+    "apps/backend/src/lib/ai/__tests__/public-security.unit.spec.ts"
+  ],
+  "onlyAuthorizedBaselineChanges": true,
+  "rootBackendPythonDependenciesAndLockfilesUnchanged": true,
+  "existingMedusaModelsMigrationsAndSql001002Unchanged": true,
+  "pytestNetworkGuardUnchanged": true,
+  "pythonRuntimeAndScriptsUnchanged": true,
+  "packagedSourcesMatched": 49,
+  "cachesEnvAndSymlinksExcluded": true,
+  "fingerprints": {
+    "off": {
+      "source": "py_rt_d497bce06e7f914d18fcbc849a22ec6265cd415834f34f7f61cc4e6ffaf8f13f",
+      "wheel": "py_rt_d497bce06e7f914d18fcbc849a22ec6265cd415834f34f7f61cc4e6ffaf8f13f"
+    },
+    "medusa": {
+      "source": "py_rt_af35eef358ad918918fa16a86210d475fd7cf6f3b9bfc80189ce01b470cad527",
+      "wheel": "py_rt_af35eef358ad918918fa16a86210d475fd7cf6f3b9bfc80189ce01b470cad527"
+    }
+  },
+  "matchingSuccessfulServiceReports": [
+    "native/checkpoint-service-results.json",
+    "native/checkpoint-service-medusa_ai_checkpoint_test_20261012033629_722b72b1.json",
+    "memory-runtime/memory-runtime-service-medusa_ai_checkpoint_test_20261012033629_efa0a699.json"
+  ],
+  "serviceRuntimeMatchesRelease": true,
+  "artifactHashes": {
+    "medusa_ai_service-0.1.0-py3-none-any.whl": "70ac7ac613be7df0c484054d560db5791221fa590cad9105206bf9378284cf4b",
+    "medusa_ai_service-0.1.0.tar.gz": "6921169f73bfb9debe35fa357518447dabbd68fbcdb6ba30b67b6a976e3bc7bf"
+  },
+  "branch": "feat/p00-foundation",
+  "head": "b08e6d9d3a8b75de2902e8a0cf4f9f179237b40c"
+}
