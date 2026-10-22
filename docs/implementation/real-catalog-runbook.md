@@ -13,6 +13,22 @@ Các bước: (1) tải và lọc 600 sản phẩm (`prepare_amazon_fashion.py`,
 
 An toàn: script nạp chỉ chạy khi `DATABASE_URL` trỏ đúng `medusa_catalog_demo` trên máy cục bộ, `CATALOG_OWNER` khớp và database có marker `catalog-demo:<owner>` (`src/lib/catalog/guard.ts`, có test). Database dev của bạn không bị đụng. Id và publishable key lưu ở `data/catalog/ids.json` (quyền 600, bị gitignore), không in ra màn hình.
 
+## Dịch sang tiếng Việt (gọi model)
+
+```bash
+cd apps/backend
+pnpm run catalog:translate -- --batch 4 --max-calls 200   # tiếp tục được: sản phẩm đã dịch được bỏ qua
+```
+
+Mỗi lần gọi dịch 4 sản phẩm: tiêu đề, mô tả cắt ở cuối câu trong 700 ký tự, tối đa 4 đặc điểm (mỗi cái 180 ký tự). Kết quả ghi vào `data/catalog/translations-vi.jsonl` (gitignore) kèm phiên bản prompt và model; `loadCatalog` gắn bản dịch vào sản phẩm, còn bản tiếng Anh giữ trong `metadata.*_en` khi nạp vào Medusa. Mọi lần gọi tính vào sổ `ai-evals/budget/gateway-ledger.jsonl` và dừng ở trần.
+
+- Riêng script này dùng tối đa 4 096 token đầu ra mỗi lần (`maxOutputTokens`); đánh giá vẫn dùng 1 536 như protocol đã freeze.
+- Kiểm tra **từng sản phẩm** trong câu trả lời (đúng id, qua schema, không rỗng, không nhiều đặc điểm hơn nguồn). Sản phẩm lỗi được gom lại dịch theo lô ở cuối, mỗi sản phẩm tối đa 2 lần; vẫn lỗi thì giữ tiếng Anh. Lô bị cắt do quá token được chia đôi.
+- Câu trả lời bị từ chối lưu ở `data/catalog/rejected/` (gitignore) để chẩn đoán mà không tốn thêm lần gọi.
+- Quan sát khi chạy thử (prompt v1): sản phẩm **cuối lô** hay bị trả mô tả rỗng; prompt v2 nhấn mạnh mọi mục phải đầy đủ.
+
+Sau khi dịch: `scripts/catalog/setup.sh --down && scripts/catalog/setup.sh` để nạp lại Medusa và chỉ mục bằng tiếng Việt, rồi `pnpm run catalog:rag -- eval --out ...` để so sánh với báo cáo trên mô tả tiếng Anh.
+
 ## Quy trình RAG (đúng các bước chuẩn)
 
 | Bước | Thực hiện | Mã |

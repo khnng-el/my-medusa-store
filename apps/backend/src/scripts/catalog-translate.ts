@@ -26,8 +26,11 @@ async function main() {
   const queue: CatalogRecord[][] = []
   const attempts = new Map<string, number>()
   const givenUp: string[] = []
+  const retryPool: CatalogRecord[] = []
   for (let i = 0; i < pending.length; i += batchSize) { queue.push(pending.slice(i, i + batchSize)) }
-  while (queue.length && stats.calls < maxCalls) {
+  while ((queue.length || retryPool.length) && stats.calls < maxCalls) {
+    // Failed products are retried together in normal-size batches once the first pass is done.
+    if (!queue.length) { queue.push(...Array.from({ length: Math.ceil(retryPool.length / batchSize) }, (_, i) => retryPool.slice(i * batchSize, (i + 1) * batchSize))); retryPool.length = 0 }
     const batch = queue.shift()!
     if (gateway.ledgerStatus().remaining < 1) { break }
     stats.calls++
@@ -48,7 +51,7 @@ async function main() {
         // Each product gets at most two attempts; after that it keeps its English text.
         const retry = checked.failed.filter((r) => (attempts.get(r.sourceId) ?? 0) < 2)
         givenUp.push(...checked.failed.filter((r) => !retry.includes(r)).map((r) => r.sourceId))
-        if (retry.length) { queue.push(retry) }
+        retryPool.push(...retry)
       }
       const items = checked.items
       stats.translated += items.length
@@ -63,6 +66,6 @@ async function main() {
     }
     if (stats.calls % 10 === 0) { console.log(JSON.stringify({ ...stats, ledger: gateway.ledgerStatus() })) }
   }
-  console.log(JSON.stringify({ ...stats, givenUp: givenUp.length, remainingProducts: queue.reduce((s, b) => s + b.length, 0), ledger: gateway.ledgerStatus() }))
+  console.log(JSON.stringify({ ...stats, givenUp: givenUp.length, remainingProducts: queue.reduce((s, b) => s + b.length, 0) + retryPool.length, ledger: gateway.ledgerStatus() }))
 }
 main().catch((e) => { console.error(`catalog-translate failed: ${e instanceof AiError ? e.code : e instanceof Error ? e.message : "unknown"}`); process.exitCode = 1 })

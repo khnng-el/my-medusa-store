@@ -1,0 +1,45 @@
+import fs from "node:fs"
+import path from "node:path"
+import type { ExecArgs } from "@medusajs/framework/types"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+import { FixtureKnowledge } from "../lib/ai/adapters/fixture-knowledge"
+import { MedusaCatalog } from "../lib/ai/adapters/medusa-catalog"
+import { MedusaCommerce } from "../lib/ai/adapters/medusa-commerce"
+import { askTurn } from "../lib/ai/ask"
+import type { AskConfiguration } from "../lib/ai/ask"
+import { loadE5Local } from "../lib/ai/embeddings/e5-local"
+import { gatewayFromEnv, loadGatewayEnv } from "../lib/ai/gateway-provider"
+import { assertCatalogTarget } from "../lib/catalog/guard"
+import { loadCatalog } from "../lib/catalog/load"
+import { CatalogRetriever } from "../lib/catalog/rag/pipeline"
+import { ChunkStore } from "../lib/catalog/rag/store"
+import { RagCatalog } from "../lib/catalog/rag-catalog"
+
+// Ask the agent one question about the real fashion catalog (Medusa demo database + Qdrant RAG), through the gateway.
+//   CATALOG_OWNER=catalogdemo1 DATABASE_URL=... medusa exec ./src/scripts/catalog-ask.ts "<question>" [B0|B1|B2]
+// Every model call is counted in the ledger. Policies are still the demo policy fixture.
+export default async function catalogAsk({ container, args }: ExecArgs) {
+  const repo = path.resolve(process.cwd(), "../..")
+  const pg = container.resolve(ContainerRegistrationKeys.PG_CONNECTION)
+  const marker = await pg.raw("select shobj_description(oid, 'pg_database') as marker from pg_database where datname = current_database()")
+  assertCatalogTarget({ databaseUrl: process.env.DATABASE_URL ?? "", owner: process.env.CATALOG_OWNER ?? "", marker: marker.rows?.[0]?.marker ?? null })
+  const [question, config = "B2"] = args
+  if (!question?.trim() || !["B0", "B1", "B2"].includes(config)) { throw new Error("usage: catalog-ask.ts \"<question>\" [B0|B1|B2]") }
+  const ids = JSON.parse(fs.readFileSync(path.join(repo, "data/catalog/ids.json"), "utf8")) as { salesChannelId: string; regionId: string }
+  const sales = { regionId: ids.regionId, salesChannelId: ids.salesChannelId, currency: "USD" }
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const resolve = async (handles: string[]) => {
+    const { data } = await query.graph({ entity: "product", fields: ["id", "handle"], filters: { handle: handles } })
+    return new Map((data as Array<{ id: string; handle: string }>).map((p) => [p.handle, p.id]))
+  }
+  const embedding = await loadE5Local()
+  try {
+    const records = loadCatalog(path.join(repo, "data/catalog/amazon-fashion-subset.jsonl"), path.join(repo, "data/catalog/translations-vi.jsonl"))
+    const retriever = new CatalogRetriever(records, new ChunkStore(process.env.CATALOG_QDRANT_URL ?? "http://127.0.0.1:56333", embedding.model.dimension), embedding)
+    const env = { ...process.env, ...loadGatewayEnv(path.join(process.cwd(), ".env.gateway")) }
+    const gateway = gatewayFromEnv(env, path.join(repo, "ai-evals/budget/gateway-ledger.jsonl"))
+    const outcome = await askTurn({ message: question, configurationId: config as AskConfiguration, provider: gateway, state: { conditions: null, history: [] }, turn: 1,
+      adapters: { catalog: new RagCatalog(new MedusaCatalog(container), retriever, resolve), commerce: new MedusaCommerce(container), knowledge: new FixtureKnowledge(), sales } })
+    console.log(outcome.ok ? `\n${outcome.result.reply}\n(${config}, ${outcome.modelCalls} lần gọi model; sổ còn ${gateway.ledgerStatus().remaining})\n` : `[lỗi: ${outcome.errorCode}]`)
+  } finally { await embedding.dispose() }
+}
