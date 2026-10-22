@@ -29,7 +29,8 @@ Lập 20/10/2026 theo yêu cầu của chủ dự án ("chỉnh sau, ghi lại �
 
 | ID | Việc | Điều kiện | Ghi chú |
 |---|---|---|---|
-| BL-14 | **Related work với nguồn đọc thật** (tên, năm, URL/DOI, phần liên quan) | Đọc nguồn thật | Không bịa trích dẫn; chương này chưa viết |
+| BL-14 | **Related work với nguồn đọc thật** | **Một phần (22/10/2026)**: 11 nguồn đã truy cập thật ở mức tóm tắt, đã viết [related-work](../report/related-work.md) | Còn: đọc **toàn văn** các nguồn dùng làm lập luận chính; phủ thêm chủ đề chưa có (trợ lý mua sắm hội thoại, thống kê trong protocol, bộ nhớ dài hạn, prompt injection qua dữ liệu công cụ) |
+| BL-21 | **Cân nhắc chỉ số nhất quán kiểu pass^k** (đề xuất trong τ-bench) trong protocol | Quyết định của chủ dự án | Gợi ý từ dao động đã quan sát ở pilot; chưa làm, đổi protocol phải có version mới |
 | BL-15 | Chương **kết quả** và **phân tích lỗi** | Có kết quả P05 (held-out) | Hiện chỉ có pilot dev trong mẫu; không dùng thay kết quả |
 | BL-16 | Slide/Word/PDF theo mẫu trường | Yêu cầu và mẫu của trường | Hiện chỉ outline Markdown |
 
