@@ -38,3 +38,6 @@ Chỉ điền từ run manifest của P05 (có cỡ mẫu, khoảng tin cậy v�
 | Vì sao kết quả pilot thay đổi giữa các lần? | Model không xác định hoàn toàn (temperature 0,2); đã thấy 2/7 lượt đổi kết quả; vì vậy cần chạy lặp |
 | Dữ liệu có thật không? | Không: fixture demo 24 sản phẩm và chính sách giả lập có nhãn |
 | Phần nào là của sinh viên? | [implementation](../report/implementation.md) mục 2; catalog, giá, tồn kho, thanh toán, xác thực là Medusa |
+
+
+Hỏi đáp trực tiếp trong buổi demo: xem [ask-runbook](ask-runbook.md) (`pnpm run ai:ask`, dùng B2 hoặc B0, sổ gọi model còn ít).

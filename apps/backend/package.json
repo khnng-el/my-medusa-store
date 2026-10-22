@@ -18,6 +18,7 @@
     "dev": "medusa develop",
     "lint": "medusa lint",
     "ai:eval": "ts-node --project tsconfig.json --transpile-only ../../ai-evals/scripts/run.ts",
+    "ai:ask": "ts-node --project tsconfig.json --transpile-only src/scripts/ai-ask.ts",
     "ai:smoke": "ts-node --project tsconfig.json --transpile-only src/scripts/ai-smoke.ts",
     "ai:memory-cases": "ts-node --project tsconfig.json --transpile-only ../../ai-evals/scripts/memory-cases.ts",
     "ai:protocol": "ts-node --project tsconfig.json --transpile-only ../../ai-evals/scripts/protocol.ts",
