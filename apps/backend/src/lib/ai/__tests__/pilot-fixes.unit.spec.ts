@@ -38,7 +38,7 @@ describe("JSON replies wrapped in a single code fence are accepted, nothing loos
 
 describe("catalog vocabulary guidance and prompt versions (PL12 dev iteration 1)", () => {
   it("bumps the prompt versions that changed and keeps telemetry able to record them", () => {
-    expect([COORDINATOR_PROMPT_VERSION, PRODUCT_PROMPT_VERSION, BASELINE_PROMPT_VERSION]).toEqual(["coordinator-v3", "product-v3", "b0-v3"])
+    expect([COORDINATOR_PROMPT_VERSION, PRODUCT_PROMPT_VERSION, BASELINE_PROMPT_VERSION]).toEqual(["coordinator-v4", "product-v3", "b0-v3"])
     const telemetry = new Telemetry()
     for (const promptVersion of [COORDINATOR_PROMPT_VERSION, PRODUCT_PROMPT_VERSION, BASELINE_PROMPT_VERSION]) {
       expect(() => telemetry.record({ stage: "model", status: "ok", durationMs: 1, promptVersion })).not.toThrow()

@@ -8,7 +8,7 @@ Gateway: `https://9router.pmai.space/v1` (router của bên thứ ba: prompt và
 
 1. Tạo `apps/backend/.env.gateway` từ `apps/backend/.env.gateway.template` (file này bị gitignore) và điền `AI_GATEWAY_API_KEY`. **Không dán key vào chat, không commit.**
 2. Chỉ năm tên biến trong file đó được đọc; `.env` chính không phải sửa.
-3. `AI_GATEWAY_MAX_MODEL_CALLS=300` là trần bắt buộc, không có giá trị mặc định.
+3. `AI_GATEWAY_MAX_MODEL_CALLS` là trần bắt buộc (nâng từ 300 lên 1400 ngày 22/10/2026 theo ý chủ dự án "vừa đủ để hoàn thành": đã dùng 195, held-out ≈1050, lượt dev ≈150, dự phòng ≈5%), không có giá trị mặc định.
 
 ## An toàn đã chốt trong code (`gateway-provider.ts`)
 

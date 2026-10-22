@@ -71,7 +71,7 @@ describe("B1 bounded orchestration", () => {
       .toEqual(["coordinator", "product", "product", "advisor"])
     expect(ctx.telemetry.events.every((event) => event.configurationId === "B1")).toBe(true)
     expect(ctx.telemetry.events.filter((event) => event.stage === "model").map((event) => event.promptVersion))
-      .toEqual(["coordinator-v3", "product-v3", "product-v3", "advisor-v4"])
+      .toEqual(["coordinator-v4", "product-v3", "product-v3", "advisor-v4"])
   })
 
   it("completes clarify without commerce or policy tools", async () => {

@@ -1,0 +1,208 @@
+{
+  "level": "Medusa-PGtest-Uvicorn-provider-HTTP-double",
+  "dbName": "medusa_ai_test_p04_20261022041348_99e6b82b",
+  "processStopped": true,
+  "cases": [
+    {
+      "case": "production-readiness",
+      "result": {
+        "status": "ready",
+        "checks": {
+          "configuration": true,
+          "policySnapshot": true,
+          "medusaHealth": true
+        },
+        "providerValidation": "not_probed"
+      }
+    },
+    {
+      "case": "policy-scoped-commit-replay",
+      "result": {
+        "result": {
+          "reply": "Thông tin từ nguồn chính sách demo:\nChính sách demo đổi trả: trong 14 ngày, giữ nhãn và hóa đơn.",
+          "productIds": [],
+          "citations": [
+            {
+              "passageId": "pypassage_11cedff6d8d9b40a8557fe0a3b4c3457",
+              "sourceId": "policy_test",
+              "version": "v1"
+            }
+          ],
+          "nextState": {
+            "conditions": null,
+            "history": [
+              {
+                "role": "user",
+                "content": "policy"
+              },
+              {
+                "role": "assistant",
+                "content": "Thông tin từ nguồn chính sách demo:\nChính sách demo đổi trả: trong 14 ngày, giữ nhãn và hóa đơn."
+              }
+            ]
+          },
+          "traceId": "ef29535d-97e1-418f-a49b-24e1c5bec5ac",
+          "usage": {
+            "inputTokens": 9,
+            "outputTokens": 15,
+            "modelCalls": 3,
+            "toolCalls": 1,
+            "retries": 0,
+            "totalMs": 39.619959017727524,
+            "costUsd": null
+          }
+        },
+        "revision": 1,
+        "replayed": false
+      }
+    },
+    {
+      "case": "combined-commerce-policy",
+      "result": {
+        "result": {
+          "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nThông tin từ nguồn chính sách demo:\nChính sách demo đổi trả: trong 14 ngày, giữ nhãn và hóa đơn.",
+          "productIds": [
+            "prod_01M5GX1GX86JQACKVSQH3NXPCK"
+          ],
+          "citations": [
+            {
+              "passageId": "pypassage_11cedff6d8d9b40a8557fe0a3b4c3457",
+              "sourceId": "policy_test",
+              "version": "v1"
+            }
+          ],
+          "nextState": {
+            "conditions": {
+              "terms": [
+                "ao"
+              ],
+              "attributes": {
+                "size": [
+                  "M"
+                ]
+              },
+              "maxBudget": null,
+              "quantity": 2,
+              "productIds": [],
+              "limit": 5
+            },
+            "history": [
+              {
+                "role": "user",
+                "content": "combined"
+              },
+              {
+                "role": "assistant",
+                "content": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.\n\nThông tin từ nguồn chính sách demo:\nChính sách demo đổi trả: trong 14 ngày, giữ nhãn và hóa đơn."
+              }
+            ]
+          },
+          "traceId": "c83a50a7-c825-42df-a2e1-ca6d2e201410",
+          "usage": {
+            "inputTokens": 12,
+            "outputTokens": 20,
+            "modelCalls": 4,
+            "toolCalls": 3,
+            "retries": 0,
+            "totalMs": 121.31604203023016,
+            "costUsd": null
+          }
+        },
+        "revision": 1,
+        "replayed": false
+      }
+    },
+    {
+      "case": "no-source",
+      "result": {
+        "result": {
+          "reply": "Chưa có nguồn chính sách demo phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau.",
+          "productIds": [],
+          "citations": [],
+          "nextState": {
+            "conditions": null,
+            "history": [
+              {
+                "role": "user",
+                "content": "no-source"
+              },
+              {
+                "role": "assistant",
+                "content": "Chưa có nguồn chính sách demo phù hợp để xác minh câu hỏi này. Bạn có thể nêu rõ nội dung cần hỏi hoặc cung cấp chính sách sau."
+              }
+            ]
+          },
+          "traceId": "9366fafc-a2fe-4e0b-9246-75202ff6d9a7",
+          "usage": {
+            "inputTokens": 6,
+            "outputTokens": 10,
+            "modelCalls": 2,
+            "toolCalls": 1,
+            "retries": 0,
+            "totalMs": 33.24245801195502,
+            "costUsd": null
+          }
+        },
+        "revision": 1,
+        "replayed": false
+      }
+    },
+    {
+      "case": "forged-citation",
+      "committed": false
+    },
+    {
+      "case": "provider-auth-failure",
+      "committed": false
+    },
+    {
+      "case": "provider-429-shared-budget",
+      "result": {
+        "result": {
+          "reply": "Thông tin từ nguồn chính sách demo:\nChính sách demo đổi trả: trong 14 ngày, giữ nhãn và hóa đơn.",
+          "productIds": [],
+          "citations": [
+            {
+              "passageId": "pypassage_11cedff6d8d9b40a8557fe0a3b4c3457",
+              "sourceId": "policy_test",
+              "version": "v1"
+            }
+          ],
+          "nextState": {
+            "conditions": null,
+            "history": [
+              {
+                "role": "user",
+                "content": "rate-limit"
+              },
+              {
+                "role": "assistant",
+                "content": "Thông tin từ nguồn chính sách demo:\nChính sách demo đổi trả: trong 14 ngày, giữ nhãn và hóa đơn."
+              }
+            ]
+          },
+          "traceId": "1b7931f5-baba-4ec8-b78e-d5b625d199b8",
+          "usage": {
+            "inputTokens": null,
+            "outputTokens": null,
+            "modelCalls": 4,
+            "toolCalls": 1,
+            "retries": 1,
+            "totalMs": 57.22225003410131,
+            "costUsd": null
+          }
+        },
+        "revision": 1,
+        "replayed": false
+      }
+    },
+    {
+      "case": "callback-tampering",
+      "committed": false
+    },
+    {
+      "case": "policy-stale-before-commit",
+      "committed": false
+    }
+  ]
+}
