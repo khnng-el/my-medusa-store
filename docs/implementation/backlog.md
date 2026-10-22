@@ -56,3 +56,5 @@ Lập 20/10/2026 theo yêu cầu của chủ dự án ("chỉnh sau, ghi lại �
 
 - BL-01 (D1) và BL-02 (D2): đã sửa trong `coordinator-v4` + `alternatives` (TS); xem [S13](../evidence/2026-10-22-PL-12-S13.md). Còn nợ: **port `alternatives` và `normalizeCoordinatorOutput` sang Python**, và đo dao động (chạy lặp cùng phiên bản).
 - Phiếu review cho chủ dự án: [review-sheet-pilot-iter1.md](review-sheet-pilot-iter1.md) (33 lượt từ lượt pilot lặp 1; chưa có phiếu cho lap 2).
+- BL-08 (freeze): `ai:protocol check` còn pending `shared.model/toolContractVersion/generation/ceilings/pricing`, `audit.seed`, `promptVersion` B0/B1/B2 và `readiness.{liveProviderPilotDone,humanRubricAvailable,allEngineeringGatesVerified}`. Chặn bởi: review người (phiếu trên), rubric của trường, giá gateway. Chưa freeze; held-out chưa chạy.
+- D3 (timeout 20 s) gây mọi lỗi còn lại của B1/B2 ở lap 3; trần là ràng buộc runtime, chờ quyết định nâng hay giữ như một kết quả đo.
