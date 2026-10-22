@@ -26,7 +26,8 @@ function context() {
 
 function main(argv: string[]): number {
   const [command, ...rest] = argv.filter((arg) => arg !== "--")
-  const input = JSON.parse(fs.readFileSync(manifestFile, "utf8"))
+  // After the freeze, `check` verifies the frozen file (the draft would flag held-out runs as executed before the freeze).
+  const input = JSON.parse(fs.readFileSync(command === "check" && fs.existsSync(frozenFile) ? frozenFile : manifestFile, "utf8"))
   const ctx = context()
   if (command === "check") {
     const result = checkProtocol(input, ctx)

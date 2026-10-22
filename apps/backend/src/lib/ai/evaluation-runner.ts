@@ -28,6 +28,7 @@ import { DeepSeekProvider } from "./provider"
 import { gatewayFromEnv, loadGatewayEnv } from "./gateway-provider"
 import type { GatewayProvider } from "./gateway-provider"
 import { Telemetry } from "./telemetry"
+import { assertHeldOutAllowed, HELD_OUT_MIN_REMAINING_CALLS } from "./evaluation-held-out"
 import { RecordingProvider } from "./evaluation-diagnostics"
 
 function sha256(content: string | Buffer): string {
@@ -150,10 +151,17 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
   let limit = 20
   let validate = false
   let offline = false
+  let heldOutSplit = false
+  let limitGiven = false
   let configurationId: EvalConfiguration = "B0"
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--validate") { validate = true }
     else if (args[i] === "--offline-smoke") { offline = true }
+    else if (args[i] === "--split") {
+      const value = args[++i]
+      if (value !== "dev" && value !== "held-out") { throw new AiError("configuration") }
+      heldOutSplit = value === "held-out"
+    }
     else if (args[i] === "--configuration") {
       const value = args[++i]
       if (value !== "B0" && value !== "B1" && value !== "B2") { throw new AiError("configuration") }
@@ -163,10 +171,12 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
       const raw = args[++i] ?? ""
       if (!/^\d+$/.test(raw)) { throw new AiError("configuration") }
       limit = Number(raw)
+      limitGiven = true
       if (limit < 1 || limit > 60) { throw new AiError("configuration") }
     } else { throw new AiError("configuration") }
   }
   if (validate && offline) { throw new AiError("configuration") }
+  if (heldOutSplit && (validate || offline || limitGiven)) { throw new AiError("configuration") }
   if (JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "package.json"), "utf8")).name !== "@dtc/backend") {
     throw new AiError("configuration")
   }
@@ -251,8 +261,32 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
       makeProvider = () => client
     }
   }
-  const selected = offline ? dev.slice(0, 1) : dev.slice(0, limit)
-  const runId = `pl12-${configurationId.toLowerCase()}-${offline ? "offline" : "dev"}-${new Date().toISOString().replace(/[^0-9]/g, "")}`
+  const ceilings = { modelAttempts: 4, toolCalls: 6, retries: 1, deadlineMs: 20000 }
+  const generation = { thinking: gateway ? "not-sent" : "disabled", temperature: 0.2, maxOutputTokens: 1536 }
+  let protocolSha256: string | null = null
+  if (heldOutSplit) {
+    if (!gateway) { throw new AiError("configuration") }
+    const runsDir = path.join(evalRoot, "runs")
+    const existingHeldOutRuns = fs.readdirSync(runsDir).flatMap((name) => {
+      const file = path.join(runsDir, name, "manifest.json")
+      if (!fs.existsSync(file)) { return [] }
+      const m = JSON.parse(fs.readFileSync(file, "utf8")) as { configurationId: string; heldOutExecuted?: boolean }
+      return m.heldOutExecuted === true ? [{ configurationId: m.configurationId }] : []
+    })
+    const frozenFile = path.join(evalRoot, "manifests/protocol/evaluation-protocol-v1.frozen.json")
+    if (!fs.existsSync(frozenFile)) { throw new AiError("configuration") }
+    const protocol = assertHeldOutAllowed({
+      protocol: JSON.parse(fs.readFileSync(frozenFile, "utf8")),
+      texts: { devText: fs.readFileSync(devFile, "utf8"), heldText: fs.readFileSync(heldFile, "utf8"),
+        memoryText: fs.existsSync(path.join(evalRoot, "cases/memory-dev.jsonl"))
+          ? fs.readFileSync(path.join(evalRoot, "cases/memory-dev.jsonl"), "utf8") : undefined },
+      configurationId, promptVersion, model, generation, ceilings, existingHeldOutRuns,
+    })
+    protocolSha256 = protocol.protocolSha256 ?? null
+  }
+  const heldCases = heldOutSplit ? readCases(heldFile) : []
+  const selected = heldOutSplit ? heldCases : offline ? dev.slice(0, 1) : dev.slice(0, limit)
+  const runId = `pl12-${configurationId.toLowerCase()}-${heldOutSplit ? "held" : offline ? "offline" : "dev"}-${new Date().toISOString().replace(/[^0-9]/g, "")}`
   IdSchema.parse(runId)
   const runDir = path.join(evalRoot, "runs", runId)
   fs.mkdirSync(path.dirname(runDir), { recursive: true })
@@ -267,14 +301,18 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
     hashes, sourceHashes: sourceHashes(path.join(process.cwd(), "src/lib/ai")),
     runnerHash: sha256(fs.readFileSync(path.join(process.cwd(), "src/lib/ai/evaluation-runner.ts"))),
     node: process.version, selectedCaseIds: selected.map((c) => c.id),
-    generation: { thinking: gateway ? "not-sent" : "disabled", temperature: 0.2, maxOutputTokens: 1536 },
+    generation,
     ...(gateway ? { gateway: { kind: "openai-compatible", host: gatewayHost, requestedModel: gateway.requestedModel, ledgerBefore: gatewayBefore } } : {}),
-    ceilings: { modelAttempts: 4, toolCalls: 6, retries: 1, deadlineMs: 20000 },
-    semanticAudit: "pending", heldOutExecuted: false,
+    ceilings,
+    semanticAudit: "pending", heldOutExecuted: heldOutSplit,
+    ...(heldOutSplit ? { split: "held-out", frozen: true, protocolSha256 } : {}),
   }
   fs.writeFileSync(path.join(runDir, "manifest.json"), JSON.stringify(runManifest, null, 2) + "\n")
   const records: Awaited<ReturnType<typeof runScenario>>[] = []
+  let incomplete = false
   for (const item of selected) {
+    // Stop instead of recording budget exhaustion as agent failures; the run is then marked incomplete.
+    if (heldOutSplit && gateway && gateway.ledgerStatus().remaining < HELD_OUT_MIN_REMAINING_CALLS) { incomplete = true; break }
     const record = await runScenario(item, makeProvider, configurationId)
     records.push(record)
     fs.appendFileSync(path.join(runDir, "records.jsonl"), JSON.stringify(record) + "\n")
@@ -285,7 +323,7 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
     hardConstraintPassCases: records.filter((r) => r.hardConstraintsPassed).length,
     errorCases: records.filter((r) => r.turns.some((turn) => turn.errorCode)).length,
     overallTaskSuccess: null, semanticAudit: "pending", costUsd: null,
-    heldOutExecuted: false, outputDir: runDir,
+    heldOutExecuted: heldOutSplit, ...(heldOutSplit ? { incomplete, completedScenarios: records.length } : {}), outputDir: runDir,
     ...(gateway ? { gateway: { requestedModel: gateway.requestedModel, reportedModels: gateway.reportedModels(), ledger: gateway.ledgerStatus() } } : {}),
   }
   fs.writeFileSync(path.join(runDir, "summary.json"), JSON.stringify(summary, null, 2) + "\n")
@@ -297,7 +335,7 @@ export async function runEvaluation(rawArgs: string[]): Promise<void> {
   ].join("\n")
   fs.writeFileSync(path.join(runDir, "review.md"), review)
   console.log(JSON.stringify(summary))
-  if (summary.errorCases) { process.exitCode = 1 }
+  if (summary.errorCases || incomplete) { process.exitCode = 1 }
 }
 
 export function printSafeRunnerError(error: unknown): void {
