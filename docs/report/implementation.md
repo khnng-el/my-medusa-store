@@ -22,11 +22,11 @@ Ghi chú: một phần logic AI tồn tại hai bản. Bản **TypeScript** là 
 
 ## 4.3 Kiểm thử và kiểm chứng
 
-Số liệu tại 20/10/2026 (các con số mới nhất ghi ở [progress](../implementation/progress.md)):
+Số liệu tại 20/10/2026, trừ dòng unit backend cập nhật 22/10/2026 (các con số mới nhất ghi ở [progress](../implementation/progress.md)):
 
 | Lớp | Số lượng | Ghi chú |
 |---|---|---|
-| Unit backend (Jest) | 599 test, 50 suite | không cần DB |
+| Unit backend (Jest) | 612 test, 53 suite (22/10/2026) | không cần DB |
 | Unit Python (pytest) + ruff + mypy | 439 test | chặn TCP/DNS trong test |
 | Unit storefront | 8 test | `node --test` |
 | Suite DB (Medusa + PostgreSQL riêng) | 5 mode, 87 test | foundation, adapters, product, advisor, memory-cases |
