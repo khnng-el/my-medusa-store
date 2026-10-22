@@ -1,6 +1,6 @@
 import rawFixtures from "../fixtures/products.json"
 import {
-  FixtureDatasetSchema, IdsSchema, ProductFactSchema, ProductQuerySchema, SalesContextSchema,
+  FixtureDatasetSchema, IdsSchema, ProductFactSchema, ProductQuerySchema, SalesContextSchema, queryBranches,
 } from "../contracts"
 import type { CatalogProvider, ProductFact, ProductQuery, SalesContext } from "../contracts"
 import { AiError } from "../errors"
@@ -27,14 +27,12 @@ export class FixtureCatalog implements CatalogProvider {
       }
       const text = normalizeText([product.title, ...product.keywords,
         ...Object.values(product.attributes).filter((value) => value !== null)].join(" "))
-      if (!query.terms.every((term) => text.includes(normalizeText(term)))) {
-        return false
-      }
-      if (!Object.entries(query.attributes).every(([key, values]) => {
-        if (!Object.prototype.hasOwnProperty.call(product.attributes, key)) { return false }
-        const value = product.attributes[key]
-        return value != null && values.some((candidate) => normalizeText(candidate) === normalizeText(value))
-      })) {
+      if (!queryBranches(query).some((branch) => branch.terms.every((term) => text.includes(normalizeText(term))) &&
+        Object.entries(branch.attributes).every(([key, values]) => {
+          if (!Object.prototype.hasOwnProperty.call(product.attributes, key)) { return false }
+          const value = product.attributes[key]
+          return value != null && values.some((candidate) => normalizeText(candidate) === normalizeText(value))
+        }))) {
         return false
       }
       const budget = query.maxBudget

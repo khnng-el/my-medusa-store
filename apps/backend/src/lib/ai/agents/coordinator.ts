@@ -38,7 +38,7 @@ export async function coordinate(message: string, context: RunContext): Promise<
   let plan: CoordinatorPlan = { branch: output.branch, conditions, quantity,
     policyQuery: output.policyQuery, clarification: output.clarification }
   if (["product", "combined"].includes(plan.branch)) {
-    if (!conditions || (!conditions.terms.length && !Object.keys(conditions.attributes).length && !conditions.productIds.length)) {
+    if (!conditions || (!conditions.terms.length && !Object.keys(conditions.attributes).length && !conditions.productIds.length && !conditions.alternatives?.length)) {
       throw new AiError("invalid_output")
     }
     if (conditions.maxBudget && conditions.maxBudget.currency !== context.sales.currency) {

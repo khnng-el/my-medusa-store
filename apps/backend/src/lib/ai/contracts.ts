@@ -18,11 +18,18 @@ const attributesSchema = z.record(
 export const SalesContextSchema = z.strictObject({
   regionId: IdSchema, salesChannelId: IdSchema, currency: CurrencySchema,
 })
+const QueryTermsSchema = z.array(z.string().trim().min(1).max(128)).max(8)
+const QueryAttributesSchema = z.record(z.string().min(1).max(32),
+  z.array(z.string().trim().min(1).max(128)).min(1).max(8)
+).refine((attributes) => Object.keys(attributes).length <= 16, "Too many filters")
+export const QueryAlternativeSchema = z.strictObject({ terms: QueryTermsSchema, attributes: QueryAttributesSchema })
+  .refine((alternative) => Object.keys(alternative.attributes).every(
+    (key) => !["__proto__", "constructor", "prototype"].includes(key)), "Reserved attribute")
+  .refine((alternative) => alternative.terms.length > 0 || Object.keys(alternative.attributes).length > 0,
+    "Empty alternative")
 export const ProductQuerySchema = z.strictObject({
-  terms: z.array(z.string().trim().min(1).max(128)).max(8),
-  attributes: z.record(z.string().min(1).max(32),
-    z.array(z.string().trim().min(1).max(128)).min(1).max(8)
-  ).refine((attributes) => Object.keys(attributes).length <= 16, "Too many filters"),
+  terms: QueryTermsSchema, attributes: QueryAttributesSchema,
+  alternatives: z.array(QueryAlternativeSchema).min(1).max(3).optional(),
   maxBudget: BudgetSchema.nullable(), quantity: QuantitySchema.optional(),
   productIds: IdsSchema,
   limit: z.number().int().min(1).max(20),
@@ -124,6 +131,15 @@ export const FixturePoliciesSchema = z.strictObject({
 
 export type SalesContext = z.infer<typeof SalesContextSchema>
 export type ProductQuery = z.infer<typeof ProductQuerySchema>
+export type QueryAlternative = z.infer<typeof QueryAlternativeSchema>
+
+/** Each entry is a complete conjunctive filter; a product matches the query when it matches any entry. */
+export function queryBranches(query: ProductQuery): Array<{ terms: string[]; attributes: Record<string, string[]> }> {
+  if (!query.alternatives?.length) { return [{ terms: query.terms, attributes: query.attributes }] }
+  return query.alternatives.map((alternative) => ({
+    terms: [...query.terms, ...alternative.terms], attributes: { ...query.attributes, ...alternative.attributes },
+  }))
+}
 export type EvidenceRef = z.infer<typeof EvidenceRefSchema>
 export type ProductFact = z.infer<typeof ProductFactSchema>
 export type VariantQuote = z.infer<typeof VariantQuoteSchema>

@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util"
 import { z } from "@medusajs/framework/zod"
 import { AssistantAnswerSchema, EvidenceRefSchema, IdSchema, ProductFactSchema, ProductQuerySchema,
-  SalesContextSchema, VariantQuoteSchema } from "./contracts"
+  SalesContextSchema, VariantQuoteSchema, queryBranches } from "./contracts"
 import type { ProductQuery, SalesContext, PolicyPassage, ProductFact, VariantQuote } from "./contracts"
 import type { ProductTaskResult } from "./agent-contracts"
 import { withinBudget } from "./commerce-semantics"
@@ -49,10 +49,10 @@ type PreparedAdvice = ReturnType<typeof prepareAdvisorEvidence>
 
 export function eligible(fact: ProductFact, quote: VariantQuote, conditions: ProductQuery) {
   return (!conditions.maxBudget || withinBudget(quote.amount, quote.quantity, conditions.maxBudget)) &&
-    Object.entries(conditions.attributes).every(([key, values]) => {
+    queryBranches(conditions).some((branch) => Object.entries(branch.attributes).every(([key, values]) => {
       const value = Object.prototype.hasOwnProperty.call(fact.attributes, key) ? fact.attributes[key] : null
       return value === null || !value.trim() || values.some((candidate) => normalizeText(candidate) === normalizeText(value))
-    })
+    }))
 }
 
 export function renderAdvisorEvidence(input: unknown, prepared: PreparedAdvice, policyRequested: boolean) {
@@ -78,7 +78,7 @@ export function renderAdvisorEvidence(input: unknown, prepared: PreparedAdvice, 
   if (selections.length) {
     reply = `${decision.mode === "compare" ? "So sánh" : "Các lựa chọn có thể cân nhắc"} từ nguồn sản phẩm:\n` +
       selections.map(({ fact, quote }, index) => {
-        const keys = [...new Set([...Object.keys(fact.attributes), ...Object.keys(conditions.attributes)])].sort()
+        const keys = [...new Set([...Object.keys(fact.attributes), ...queryBranches(conditions).flatMap((branch) => Object.keys(branch.attributes))])].sort()
         const attrs = keys.map((key) => `${key}: ${Object.prototype.hasOwnProperty.call(fact.attributes, key) && fact.attributes[key]?.trim()
           ? fact.attributes[key] : "chưa có dữ liệu"}`).join("; ")
         const missing = Object.keys(conditions.attributes).some((key) => !Object.prototype.hasOwnProperty.call(fact.attributes, key) || !fact.attributes[key]?.trim())

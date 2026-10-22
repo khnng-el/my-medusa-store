@@ -1,5 +1,5 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
-import { IdsSchema, ProductQuerySchema } from "../contracts"
+import { IdsSchema, ProductQuerySchema, queryBranches } from "../contracts"
 import type { CatalogProvider, ProductFact, ProductQuery, SalesContext } from "../contracts"
 import { withinBudget } from "../commerce-semantics"
 import { AiError } from "../errors"
@@ -25,11 +25,11 @@ export class MedusaCatalog implements CatalogProvider {
           const variants = (product.variants ?? []).filter((variant) => {
             const attributes = variantAttributes(product, variant)
             const text = normalizeText([product.title, product.description ?? "", ...Object.values(attributes)].join(" "))
-            return query.terms.every((term) => text.includes(normalizeText(term))) &&
-              Object.entries(query.attributes).every(([key, values]) => {
+            return queryBranches(query).some((branch) => branch.terms.every((term) => text.includes(normalizeText(term))) &&
+              Object.entries(branch.attributes).every(([key, values]) => {
                 const actual = attributes[normalizeText(key)]
                 return actual != null && values.some((value) => normalizeText(value) === normalizeText(actual))
-              }) && (!query.maxBudget || withinBudget(unitAmount(variant.calculated_price, sales.currency),
+              })) && (!query.maxBudget || withinBudget(unitAmount(variant.calculated_price, sales.currency),
                 quantity, query.maxBudget, "unit"))
           })
           if (!variants.length) { continue }

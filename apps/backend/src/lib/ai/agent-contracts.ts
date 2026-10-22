@@ -1,5 +1,5 @@
 import { z } from "@medusajs/framework/zod"
-import { BudgetSchema, IdsSchema, ProductQuerySchema, QuantitySchema } from "./contracts"
+import { BudgetSchema, IdsSchema, ProductQuerySchema, QuantitySchema, QueryAlternativeSchema } from "./contracts"
 import type { ProductFact, ProductQuery, VariantQuote } from "./contracts"
 
 const attributeKey = z.string().min(1).max(32).refine(
@@ -10,6 +10,7 @@ export const ConditionsUpdateSchema = z.strictObject({
   attributes: z.record(attributeKey,
     z.array(z.string().trim().min(1).max(128)).min(1).max(8).nullable()
   ).refine((values) => Object.keys(values).length <= 16).optional(),
+  alternatives: z.array(QueryAlternativeSchema).max(3).optional(),
   maxBudget: BudgetSchema.nullable().optional(),
   productIds: IdsSchema.optional(), limit: ProductQuerySchema.shape.limit.optional(),
 })
@@ -44,10 +45,12 @@ export function mergeConditions(
   for (const [key, value] of Object.entries(update.attributes ?? {})) {
     if (value === null) { delete attributes[key] } else { attributes[key] = [...value] }
   }
+  const { alternatives: updated, ...rest } = update
+  const alternatives = updated !== undefined ? updated : base?.alternatives
   return ProductQuerySchema.parse({
     terms: base?.terms ?? [], maxBudget: base?.maxBudget ?? null,
     productIds: base?.productIds ?? [], limit: base?.limit ?? 5,
-    ...update, attributes,
+    ...rest, attributes, ...(alternatives?.length ? { alternatives } : {}),
     ...((quantity !== 1 || base?.quantity !== undefined || update.maxBudget?.scope === "total") ? { quantity } : {}),
   })
 }
