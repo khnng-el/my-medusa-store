@@ -19,7 +19,17 @@ run() {
   return "$code"
 }
 
+# corepack downloads pnpm from registry.npmjs.org, which returned transient HTTP 503 on hosted runners (22/10/2026).
+# Retry with a linear backoff (15s, 30s, 45s, 60s by default) before failing; the delay unit is overridable for tests.
 enable_pnpm() {
   corepack enable
-  corepack prepare "pnpm@${PNPM_VERSION}" --activate
+  local attempt max=5
+  for attempt in $(seq 1 "$max"); do
+    if corepack prepare "pnpm@${PNPM_VERSION}" --activate; then return 0; fi
+    [ "$attempt" = "$max" ] && break
+    echo "corepack prepare failed (attempt ${attempt}/${max}); retrying" >&2
+    sleep $(( attempt * ${CI_RETRY_SLEEP_UNIT:-15} ))
+  done
+  echo "corepack prepare failed after ${max} attempts" >&2
+  return 1
 }
