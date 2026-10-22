@@ -1,0 +1,78 @@
+import fs from "node:fs"
+import path from "node:path"
+import { loadE5Local } from "../lib/ai/embeddings/e5-local"
+import { AiError } from "../lib/ai/errors"
+import { CatalogRetriever, buildIndex, embedFitting } from "../lib/catalog/rag/pipeline"
+import type { Mode } from "../lib/catalog/rag/pipeline"
+import { ChunkStore } from "../lib/catalog/rag/store"
+import { relevantSet, summarize } from "../lib/catalog/rag/eval"
+import type { QuerySpec } from "../lib/catalog/rag/eval"
+import { CatalogRecordSchema } from "../lib/catalog/schema"
+import type { CatalogRecord } from "../lib/catalog/schema"
+
+// Catalog RAG over Qdrant (chunked, local E5, hybrid with BM25). No LLM calls.
+//   index  [--file f] [--url http://127.0.0.1:56333]
+//   search "<query>" [--limit 5] [--mode dense|sparse|hybrid] [--category quần áo] [--max-price 30]
+//   eval   [--file f] [--out dir]    compares whole-product dense, chunk dense, BM25 and hybrid on ai-evals/cases/catalog-retrieval-dev.json
+const repo = path.resolve(process.cwd(), "../..")
+const flag = (args: string[], name: string, fallback?: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : fallback }
+
+function load(file: string): CatalogRecord[] {
+  return fs.readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => CatalogRecordSchema.parse(JSON.parse(l)))
+}
+const cosine = (a: number[], b: number[]) => a.reduce((s, v, i) => s + v * b[i], 0) // E5 vectors are L2-normalized
+
+async function main() {
+  const args = process.argv.slice(2).filter((a) => a !== "--")
+  const [command, ...rest] = args
+  const url = flag(args, "--url", "http://127.0.0.1:56333")!
+  const file = flag(args, "--file", path.join(repo, "data/catalog/amazon-fashion-subset.jsonl"))!
+  const embedding = await loadE5Local()
+  try {
+    const store = new ChunkStore(url, embedding.model.dimension)
+    const records = load(file)
+    if (command === "index") {
+      console.log(JSON.stringify({ ...(await buildIndex(store, embedding, records)), llmCalls: 0 }))
+    } else if (command === "search" && rest[0]) {
+      const retriever = new CatalogRetriever(records, store, embedding)
+      const maxPrice = flag(args, "--max-price")
+      const hits = await retriever.retrieve(rest[0], { limit: Number(flag(args, "--limit", "5")), mode: flag(args, "--mode", "hybrid") as Mode,
+        filter: { category: flag(args, "--category"), maxPriceUsd: maxPrice === undefined ? undefined : Number(maxPrice) } })
+      for (const h of hits) {
+        console.log(`${h.score.toFixed(4)}  ${h.category.padEnd(10)} ${String(h.priceUsd).padStart(7)} USD  ${h.title.slice(0, 70)}  [${h.handle}]`)
+        for (const e of h.evidence) { console.log(`        - ${e.kind}: ${e.text.slice(0, 110).replace(/\s+/g, " ")}`) }
+      }
+    } else if (command === "eval") {
+      const spec = JSON.parse(fs.readFileSync(path.join(repo, "ai-evals/cases/catalog-retrieval-dev.json"), "utf8")) as { version: string; queries: QuerySpec[] }
+      const retriever = new CatalogRetriever(records, store, embedding)
+      const docVectors: number[][] = []
+      for (const r of records) {
+        const t = r.vi ?? r
+        docVectors.push(await embedFitting(embedding, `${t.title}. ${t.description} ${t.features.join("; ")}`.slice(0, 1200), "document"))
+      }
+      const systems: Record<string, (q: string) => Promise<string[]>> = {
+        "whole-product dense (baseline)": async (q) => { const v = await embedFitting(embedding, q, "query")
+          return docVectors.map((d, i) => ({ id: records[i].sourceId, s: cosine(v, d) })).sort((a, b) => b.s - a.s).slice(0, 10).map((x) => x.id) },
+        "chunk dense": async (q) => (await retriever.retrieve(q, { limit: 10, mode: "dense" })).map((r) => r.sourceId),
+        "bm25 (chunks)": async (q) => (await retriever.retrieve(q, { limit: 10, mode: "sparse" })).map((r) => r.sourceId),
+        "hybrid (RRF)": async (q) => (await retriever.retrieve(q, { limit: 10, mode: "hybrid" })).map((r) => r.sourceId),
+      }
+      const usable = spec.queries.map((q) => ({ q, relevant: relevantSet(records, q) })).filter((x) => x.relevant.size >= 2 && x.relevant.size <= 80)
+      const report: Record<string, unknown> = { version: spec.version, products: records.length, translated: records.filter((r) => r.vi).length,
+        usedQueries: usable.length, droppedQueries: spec.queries.filter((q) => !usable.some((u) => u.q.id === q.id)).map((q) => q.id), results: {} }
+      for (const lang of ["en", "vi"] as const) {
+        const row: Record<string, unknown> = {}
+        for (const [name, run] of Object.entries(systems)) {
+          const rows: Array<{ ranked: string[]; relevant: Set<string> }> = []
+          for (const { q, relevant } of usable) { rows.push({ ranked: await run(q[lang]), relevant }) }
+          row[name] = summarize(rows)
+        }
+        (report.results as Record<string, unknown>)[lang] = row
+      }
+      const out = flag(args, "--out")
+      if (out) { fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(report, null, 2) + "\n") }
+      console.log(JSON.stringify(report, null, 2))
+    } else { throw new Error("usage: index | search <query> | eval") }
+  } finally { await embedding.dispose() }
+}
+main().catch((e) => { console.error(`catalog-rag failed: ${e instanceof AiError ? e.code : e instanceof Error ? e.message : "unknown"}`); process.exitCode = 1 })

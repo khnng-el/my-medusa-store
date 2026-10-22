@@ -1,0 +1,33 @@
+# Throwaway demo namespace for the real fashion catalog (Postgres + Qdrant). Not the dev database and not the PL10 staging stack.
+#   CATALOG_OWNER=catalogdemo1 docker compose -f infra/catalog/compose.yaml up -d
+name: ${CATALOG_OWNER:-catalogdemo1}
+
+services:
+  postgres:
+    image: postgres:17.6-alpine@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${CATALOG_PG_PASSWORD:-catalogdemo-local}
+      POSTGRES_DB: medusa_catalog_demo
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d medusa_catalog_demo"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    mem_limit: 512m
+    labels: {ai.owner: "${CATALOG_OWNER:-catalogdemo1}"}
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.16.3@sha256:0425e3e03e7fd9b3dc95c4214546afe19de2eb2e28ca621441a56663ac6e1f46
+    ports: ["127.0.0.1:56333:6333"]
+    volumes: [qdrant:/qdrant/storage]
+    mem_limit: 512m
+    labels: {ai.owner: "${CATALOG_OWNER:-catalogdemo1}"}
+    restart: unless-stopped
+
+volumes:
+  pg:
+  qdrant:
