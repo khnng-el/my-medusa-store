@@ -41,6 +41,7 @@ Lập 20/10/2026 theo yêu cầu của chủ dự án ("chỉnh sau, ghi lại �
 | BL-17 | **Merge PR #1** vào `main`; bật branch protection yêu cầu CI xanh | Review của chủ dự án; quyền admin repo | PR #1 mở, CI xanh trên mọi commit gần đây |
 | BL-18 | Còn mở từ PL10: nhiều cặp backend+Python (sticky routing hoặc lease bền vững), tự khởi động lại sau crash, TLS/hosting thật, readiness theo schema/provider, nhãn mode ở storefront | Quyết định hosting | [container-runbook](container-runbook.md) |
 | BL-19 | `storefront-ui` (Playwright) và `telemetry` (Docker/Langfuse) chưa nằm trong CI; lint storefront đầy đủ đỏ do code upstream | Cần runner có trình duyệt/Docker | [ci-runbook](ci-runbook.md) |
+| BL-22 | **CI phụ thuộc `registry.npmjs.org` để corepack tải pnpm** | Ngày 22/10/2026 run `39713225923` (commit chỉ sửa tài liệu) đỏ hai job `db`/`db-python` do `HTTP 503` ở `https://registry.npmjs.org/pnpm/10.11.1` trên runner, khi cùng URL trả 200 từ máy cục bộ; phải chạy lại 4 lần (khoảng 15 phút) mới qua | Chỉ làm nếu muốn tăng độ bền | Phương án: retry có backoff trong `scripts/ci/install.sh`, hoặc cài pnpm bằng cách khác khi corepack lỗi; chưa làm vì đây là sự cố bên ngoài, không đổi hành vi test |
 | BL-20 | Ba run pilot cũ không có `diagnostics` (chỉ run mới có) | Không cần làm; ghi để khỏi nhầm | S11 |
 
 ## Quy tắc khi lấy việc ra làm
