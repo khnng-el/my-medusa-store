@@ -1,0 +1,160 @@
+{
+  "protocolSha256": "e20c5dd85279a106c2039b38e99eb38d5df1ca4023347d70304923aa8fff7d11",
+  "completedRuns": {
+    "B0": 1,
+    "B1": 1,
+    "B2": 1
+  },
+  "abortedRuns": [
+    "pl12-b0-held-20261022064938473"
+  ],
+  "protocolDeviation": "protocol requires 2 runs per configuration; fewer were completed",
+  "configurations": {
+    "B0": {
+      "perRun": [
+        {
+          "runId": "pl12-b0-held-20261022061439766",
+          "scenarios": 60,
+          "passed": 37,
+          "rate": 0.6166666666666667,
+          "wilson95": [
+            0.4901759572481935,
+            0.7291172770438202
+          ],
+          "errorTurns": {
+            "invalid_input": 6,
+            "invalid_output": 8,
+            "budget_exceeded": 1
+          }
+        }
+      ],
+      "pooled": {
+        "scenarioRuns": 60,
+        "passed": 37,
+        "rate": 0.6166666666666667,
+        "wilson95": [
+          0.4901759572481935,
+          0.7291172770438202
+        ]
+      },
+      "betweenRunRange": [
+        0.6166666666666667,
+        0.6166666666666667
+      ],
+      "latencyMs": {
+        "p50": 6772,
+        "p95": 11676
+      },
+      "modelCalls": 180,
+      "inputTokens": 970795,
+      "outputTokens": 32982
+    },
+    "B1": {
+      "perRun": [
+        {
+          "runId": "pl12-b1-held-20261022062237315",
+          "scenarios": 60,
+          "passed": 19,
+          "rate": 0.31666666666666665,
+          "wilson95": [
+            0.21305867482950364,
+            0.4423376712830463
+          ],
+          "errorTurns": {
+            "timeout": 25,
+            "invalid_response": 3,
+            "truncated": 1,
+            "invalid_output": 1
+          }
+        }
+      ],
+      "pooled": {
+        "scenarioRuns": 60,
+        "passed": 19,
+        "rate": 0.31666666666666665,
+        "wilson95": [
+          0.21305867482950364,
+          0.4423376712830463
+        ]
+      },
+      "betweenRunRange": [
+        0.31666666666666665,
+        0.31666666666666665
+      ],
+      "latencyMs": {
+        "p50": 15628,
+        "p95": 20005
+      },
+      "modelCalls": 217,
+      "inputTokens": 587070,
+      "outputTokens": 27996
+    },
+    "B2": {
+      "perRun": [
+        {
+          "runId": "pl12-b2-held-20261022063912490",
+          "scenarios": 60,
+          "passed": 42,
+          "rate": 0.7,
+          "wilson95": [
+            0.5749129195048435,
+            0.8010183392814656
+          ],
+          "errorTurns": {
+            "timeout": 1,
+            "invalid_response": 1
+          }
+        }
+      ],
+      "pooled": {
+        "scenarioRuns": 60,
+        "passed": 42,
+        "rate": 0.7,
+        "wilson95": [
+          0.5749129195048435,
+          0.8010183392814656
+        ]
+      },
+      "betweenRunRange": [
+        0.7,
+        0.7
+      ],
+      "latencyMs": {
+        "p50": 7921,
+        "p95": 15479
+      },
+      "modelCalls": 193,
+      "inputTokens": 847915,
+      "outputTokens": 41252
+    }
+  },
+  "comparisons": {
+    "B1-B0": {
+      "difference": -0.3,
+      "interval95": [
+        -0.5666666666666667,
+        -0.03333333333333333
+      ],
+      "clusters": 10,
+      "resamples": 10000
+    },
+    "B2-B0": {
+      "difference": 0.08333333333333333,
+      "interval95": [
+        -0.15,
+        0.3333333333333333
+      ],
+      "clusters": 10,
+      "resamples": 10000
+    },
+    "B2-B1": {
+      "difference": 0.38333333333333336,
+      "interval95": [
+        0.21666666666666667,
+        0.5333333333333333
+      ],
+      "clusters": 10,
+      "resamples": 10000
+    }
+  }
+}
