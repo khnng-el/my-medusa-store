@@ -3,7 +3,7 @@ import path from "node:path"
 import { createHash } from "node:crypto"
 import {
   REVIEW_REASONS, REVIEW_SCHEMA_VERSION, auditCoverage, joinReviews, proposeDevCandidate,
-  sampleForAudit, validateReviews,
+  sampleForAudit, sampleTurnsForAudit, validateReviews,
 } from "../evaluation-review"
 import type { EvalCase } from "../evaluation"
 
@@ -194,5 +194,20 @@ describe("feedback to dev regression candidates", () => {
     expect(errs({ split: "held-out" })).toContain("schema_invalid")
     expect(errs({ sourceReviewId: undefined })).toContain("missing_provenance")
     expect(errs({ expected: { ...dev[0].expected, allowedProductIds: ["invented-product"] } })).toContain("oracle_invalid")
+  })
+})
+
+describe("turn-level audit sample for single-case families", () => {
+  const judged = [...Array(5).fill("accept"), ...Array(3).fill("needs-edit"), ...Array(3).fill("reject")]
+    .map((verdict, i) => ({ caseId: `dev-${i + 1}`, turnIndex: 1, verdict }))
+  it("is deterministic, covers every verdict and reaches the minimum rate", () => {
+    const a = sampleTurnsForAudit(judged, "s", 0.2)
+    expect(sampleTurnsForAudit(judged, "s", 0.2)).toEqual(a)
+    expect(a.length).toBeGreaterThanOrEqual(Math.ceil(judged.length * 0.2))
+    expect(a.length).toBeLessThan(judged.length)
+    const verdicts = new Set(a.map((turn) => judged.find((r) => r.caseId === turn.caseId)!.verdict))
+    expect(verdicts).toEqual(new Set(["accept", "needs-edit", "reject"]))
+    expect(() => sampleTurnsForAudit(judged, "", 0.2)).toThrow()
+    expect(() => sampleTurnsForAudit(judged, "s", 0.1)).toThrow()
   })
 })
