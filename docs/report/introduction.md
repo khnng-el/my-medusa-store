@@ -1,6 +1,6 @@
 # 1. Giới thiệu
 
-Bản nháp 20/10/2026. Nguồn: [định hướng đề tài](../do-an-ai-multi-agent.md), [requirements](../implementation/requirements.md).
+Bản nháp 20/10/2026, cập nhật 22/10/2026. Nguồn: [định hướng đề tài](../do-an-ai-multi-agent.md), [requirements](../implementation/requirements.md).
 
 ## 1.1 Bài toán
 
@@ -12,9 +12,15 @@ Khách hàng của một cửa hàng trực tuyến diễn đạt nhu cầu bằ
 2. Truy xuất và kiểm chứng bằng công cụ/RAG giúp giảm các phát biểu thiếu căn cứ như thế nào?
 3. Chất lượng thay đổi ra sao khi đánh đổi số lượt gọi model, thời gian đáp ứng và chi phí, và việc bỏ riêng Advisor (B2) đóng góp bao nhiêu?
 
-Chưa có câu trả lời thực nghiệm: xem [results](results.md). Protocol: [evaluation-protocol](evaluation-protocol.md).
+Trả lời tóm tắt (chi tiết và giới hạn ở [results](results.md), [conclusion](conclusion.md)):
 
-## 1.3 Đóng góp dự kiến
+1. **Câu 1:** trên 60 kịch bản held-out (một lần chạy mỗi cấu hình) B1 không cải thiện so với B0 (31,7% so với 61,7% đạt ràng buộc cứng); phần lớn thất bại của B1 là timeout 20 giây, nên chưa kết luận được về chất lượng thuần của kiến trúc.
+2. **Câu 2:** **chưa trả lời được bằng số liệu**: held-out chỉ đo ràng buộc cứng, chưa có chấm citation/grounding bởi người.
+3. **Câu 3:** trả lời một phần: có số lần gọi model, token và độ trễ theo cấu hình (B2 cao nhất, 70,0%, cùng độ trễ gần B0); chưa có chi phí bằng tiền vì giá gateway chưa xác minh.
+
+Protocol: [evaluation-protocol](evaluation-protocol.md).
+
+## 1.3 Đóng góp
 
 - Kiến trúc điều phối **có giới hạn**: một Coordinator và ba chuyên viên (Product, Support, Advisor), quyền công cụ theo vai trò, ngân sách gọi model/tool/thời gian cố định, mọi đầu ra qua validator bằng code ([design](design.md)).
 - Hợp đồng dữ liệu độc lập với dataset, nối Medusa theo region và sales channel; ngữ nghĩa thương mại (variant, số lượng, ngân sách, tiền tệ, tồn kho) có phiên bản.
