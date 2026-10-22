@@ -92,7 +92,7 @@ export async function runProductTask(plan: CoordinatorPlan, context: RunContext)
       if (!args.success || !isDeepStrictEqual(args.data, query)) { throw new AiError("invalid_input") }
     } else if (call.name === "catalog_get") {
       const args = CatalogGetSchema.safeParse(call.arguments)
-      if (!args.success || query.terms.length || Object.keys(query.attributes).length || query.maxBudget ||
+      if (!args.success || query.terms.length || Object.keys(query.attributes).length || query.alternatives?.length || query.maxBudget ||
         args.data.productIds.some((id) => !query.productIds.includes(id))) { throw new AiError("invalid_input") }
     } else {
       const args = CommerceQuoteSchema.safeParse(call.arguments)

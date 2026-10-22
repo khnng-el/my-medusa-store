@@ -50,3 +50,15 @@ Lập 20/10/2026 theo yêu cầu của chủ dự án ("chỉnh sau, ghi lại �
 2. Trước khi đẩy: chạy unit **và** các mode DB (`foundation adapters product advisor memory-cases`) và `scripts/ci/db-python.sh` (đã có bài học ở S12).
 3. Mọi lần gọi model qua sổ đếm; không nâng trần khi chưa có quyết định của chủ dự án.
 4. Không claim kết quả chất lượng từ pilot dev; held-out chỉ chạy sau freeze.
+
+
+## Cập nhật 22/10/2026 (S13)
+
+- BL-01 (D1) và BL-02 (D2): đã sửa trong `coordinator-v4` + `alternatives` (TS); xem [S13](../evidence/2026-10-22-PL-12-S13.md). Còn nợ: **port `alternatives` và `normalizeCoordinatorOutput` sang Python**, và đo dao động (chạy lặp cùng phiên bản).
+- Phiếu review cho chủ dự án: [review-sheet-pilot-iter1.md](review-sheet-pilot-iter1.md) (33 lượt từ lượt pilot lặp 1; chưa có phiếu cho lap 2).
+- BL-08 (freeze): `ai:protocol check` còn pending `shared.model/toolContractVersion/generation/ceilings/pricing`, `audit.seed`, `promptVersion` B0/B1/B2 và `readiness.{liveProviderPilotDone,humanRubricAvailable,allEngineeringGatesVerified}`. Chặn bởi: review người (phiếu trên), rubric của trường, giá gateway. Chưa freeze; held-out chưa chạy.
+- D3 (timeout 20 s) gây mọi lỗi còn lại của B1/B2 ở lap 3; trần là ràng buộc runtime, chờ quyết định nâng hay giữ như một kết quả đo.
+- Review llm-judge (22/10/2026): 33 record `reviewerRole: llm-judge` (reviewerId `claude-sonnet-5-5`) cho 3 run pilot lượt 1 trong `ai-evals/reviews/`, `ai:review validate` đạt. Chưa có record `human`; `audit-sample` (seed `pl12-iter1-audit`, tỷ lệ 0,2) chọn **cả 10 case** vì mỗi case là một family riêng (quy tắc tối thiểu một case mỗi family), nên audit người theo quy tắc hiện tại là 100%. Quyết định cần chủ dự án: giữ quy tắc hay đổi phân tầng.
+- Audit người (22/10/2026): chọn phân tầng theo lượt (`audit-turns`); phiếu mù [audit-sheet-human-iter1.md](audit-sheet-human-iter1.md), 9 lượt. Chờ verdict `human`.
+- Audit người (22/10/2026): 9 record `human` (reviewerId `project-owner-1`) ghi theo bảng gợi ý mà chủ dự án xác nhận ("đồng ý bảng"); độ phủ 9/33 = 27% (>= 20%), 0 bất đồng. **Lưu ý:** audit này không mù và không độc lập (người xác nhận verdict do mình đề xuất), nên 0 bất đồng chỉ cho thấy chủ dự án đồng ý, không chứng minh judge đáng tin. Báo cáo phải nêu rõ; nếu cần độ tin cậy thật, chủ dự án chấm mù một mẫu mới trước khi dùng judge cho held-out.
+- Held-out (22/10/2026, S14): vòng 1 xong cho B0/B1/B2; vòng 2 **không chạy** theo yêu cầu giới hạn chi phí (nợ: đủ 2 lần chạy theo protocol, review chất lượng người trên held-out, đo độ trễ gateway riêng để tách khỏi kiến trúc). Trần hiện 1100, used 1052. Việc thêm lần chạy cần nâng trần (khoảng 600 lần gọi mỗi vòng).

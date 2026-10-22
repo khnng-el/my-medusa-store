@@ -26,6 +26,10 @@ Mã lỗi validator: `schema_invalid, run_mismatch, case_not_in_run, config_mism
 - `ai:review audit-sample` lấy mẫu deterministic theo seed, phân tầng theo family (mỗi family ít nhất một case), tối thiểu 20% mỗi family. Tỷ lệ dưới 0,2 hoặc seed rỗng bị từ chối.
 - `auditCoverage` tính tỷ lệ mẫu `llm-judge` đã có review `human` (mặc định tối thiểu 0,2) và liệt kê bất đồng verdict. LLM judge không bật mặc định và không phải role mới.
 
+## Lấy mẫu audit theo lượt (22/10/2026)
+
+`ai:review audit-turns <runId> --seed <s> [--rate 0.2]` lấy mẫu **theo lượt** từ các review `llm-judge`, phân tầng theo verdict (mỗi verdict ít nhất một lượt, tổng >= tỷ lệ, tối thiểu 0,2). Dùng khi mỗi case là một family riêng nên `audit-sample` theo family sẽ chọn 100%. Người audit **mù** verdict của judge. Quyết định của chủ dự án ngày 22/10/2026 ("chọn cách 1").
+
 ## Dev regression candidate
 
 `ai:review candidate <file.json>` đề xuất một dev case từ feedback đã review: bắt buộc `sourceReviewId` + `feedbackVersion`, `split: dev`, chặn trùng id, family thuộc held-out, kịch bản trùng (cùng context + lượt đã chuẩn hóa, như `validateCaseSet`) với dev hoặc held-out, và oracle sai (sản phẩm/passage/quote không có trong fixture). Công cụ **không ghi** `ai-evals/cases/*.jsonl`; người phát triển review rồi tự thêm kèm version mới.

@@ -30,7 +30,7 @@ export const CoordinatorPlanSchema = z.strictObject({
   (["policy", "combined"].includes(plan.branch)) === (plan.policyQuery !== null) &&
   (plan.conditions?.quantity === undefined || plan.conditions.quantity === plan.quantity) &&
   (!["product", "combined"].includes(plan.branch) || (plan.conditions !== null &&
-    (plan.conditions.terms.length > 0 || Object.keys(plan.conditions.attributes).length > 0 || plan.conditions.productIds.length > 0))),
+    (plan.conditions.terms.length > 0 || Object.keys(plan.conditions.attributes).length > 0 || plan.conditions.productIds.length > 0 || !!plan.conditions.alternatives?.length))),
 "Inconsistent trusted plan")
 
 export const HandoffSchema = z.strictObject({

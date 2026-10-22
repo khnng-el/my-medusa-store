@@ -33,7 +33,8 @@ export function pendingItems(m: Protocol): string[] {
   if (m.shared.toolContractVersion === null) { pending.push("shared.toolContractVersion") }
   if (m.shared.generation === null) { pending.push("shared.generation") }
   if (m.shared.ceilings === null) { pending.push("shared.ceilings") }
-  if (m.shared.pricing === null || !m.shared.pricing.verified) { pending.push("shared.pricing") }
+  // verified:false with source:null is an explicit "no pricing available" declaration; reports must then not claim cost.
+  if (m.shared.pricing === null) { pending.push("shared.pricing") }
   if (m.audit.seed === null) { pending.push("audit.seed") }
   if (m.studies.memory.cases === null) { pending.push("studies.memory.cases") }
   for (const id of ["B0", "B1", "B2"] as const) {

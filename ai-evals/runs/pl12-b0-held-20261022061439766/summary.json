@@ -1,0 +1,25 @@
+{
+  "runId": "pl12-b0-held-20261022061439766",
+  "providerKind": "live-candidate",
+  "scenarios": 60,
+  "hardConstraintPassCases": 37,
+  "errorCases": 15,
+  "overallTaskSuccess": null,
+  "semanticAudit": "pending",
+  "costUsd": null,
+  "heldOutExecuted": true,
+  "incomplete": false,
+  "completedScenarios": 60,
+  "outputDir": "/Users/ngockhanh/Documents/my-medusa-store/ai-evals/runs/pl12-b0-held-20261022061439766",
+  "gateway": {
+    "requestedModel": "alitp-intl/deepseek-v4.1-flash",
+    "reportedModels": [
+      "deepseek-v4.1-flash"
+    ],
+    "ledger": {
+      "used": 632,
+      "remaining": 768,
+      "limit": 1400
+    }
+  }
+}

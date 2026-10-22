@@ -1,5 +1,5 @@
 import { z } from "@medusajs/framework/zod"
-import { BudgetSchema, IdsSchema, ProductQuerySchema, QuantitySchema } from "./contracts"
+import { BudgetSchema, IdsSchema, ProductQuerySchema, QuantitySchema, QueryAlternativeSchema } from "./contracts"
 import type { ProductFact, ProductQuery, VariantQuote } from "./contracts"
 
 const attributeKey = z.string().min(1).max(32).refine(
@@ -10,6 +10,7 @@ export const ConditionsUpdateSchema = z.strictObject({
   attributes: z.record(attributeKey,
     z.array(z.string().trim().min(1).max(128)).min(1).max(8).nullable()
   ).refine((values) => Object.keys(values).length <= 16).optional(),
+  alternatives: z.array(QueryAlternativeSchema).max(3).optional(),
   maxBudget: BudgetSchema.nullable().optional(),
   productIds: IdsSchema.optional(), limit: ProductQuerySchema.shape.limit.optional(),
 })
@@ -25,6 +26,23 @@ export const CoordinatorOutputSchema = z.strictObject({
     ctx.addIssue({ code: "custom", message: "Inconsistent routing fields" })
   }
 })
+/**
+ * Models often fill every key of the output schema with null. For the optional update fields null means "no change",
+ * exactly like omission, so it is dropped here; maxBudget keeps null (it means "remove the budget").
+ */
+const NULLABLE_PLACEHOLDERS = new Set(["terms", "attributes", "alternatives", "productIds", "limit"])
+export function normalizeCoordinatorOutput(raw: unknown): unknown {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) { return raw }
+  const output: Record<string, unknown> = { ...raw }
+  if (output.conditionsUpdate === null) { output.conditionsUpdate = {} }
+  if (output.resetConditions === null) { output.resetConditions = false }
+  const update = output.conditionsUpdate
+  if (typeof update === "object" && update !== null && !Array.isArray(update)) {
+    output.conditionsUpdate = Object.fromEntries(Object.entries(update).filter(
+      ([key, value]) => value !== null || !NULLABLE_PLACEHOLDERS.has(key)))
+  }
+  return output
+}
 export type CoordinatorPlan = {
   branch: "clarify" | "product" | "policy" | "combined"
   conditions: ProductQuery | null
@@ -44,10 +62,12 @@ export function mergeConditions(
   for (const [key, value] of Object.entries(update.attributes ?? {})) {
     if (value === null) { delete attributes[key] } else { attributes[key] = [...value] }
   }
+  const { alternatives: updated, ...rest } = update
+  const alternatives = updated !== undefined ? updated : base?.alternatives
   return ProductQuerySchema.parse({
     terms: base?.terms ?? [], maxBudget: base?.maxBudget ?? null,
     productIds: base?.productIds ?? [], limit: base?.limit ?? 5,
-    ...update, attributes,
+    ...rest, attributes, ...(alternatives?.length ? { alternatives } : {}),
     ...((quantity !== 1 || base?.quantity !== undefined || update.maxBudget?.scope === "total") ? { quantity } : {}),
   })
 }

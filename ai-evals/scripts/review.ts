@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import {
-  joinReviews, proposeDevCandidate, sampleForAudit, sha256, validateReviews,
+  joinReviews, proposeDevCandidate, sampleForAudit, sampleTurnsForAudit, sha256, validateReviews,
 } from "../../apps/backend/src/lib/ai/evaluation-review"
 import type { RunManifestView } from "../../apps/backend/src/lib/ai/evaluation-review"
 import { EvalCaseSchema } from "../../apps/backend/src/lib/ai/evaluation"
@@ -50,6 +50,13 @@ function main(argv: string[]): number {
     const items = lines(run.recordsFile).map((line) => JSON.parse(line) as { caseId: string; family: string })
     const sample = sampleForAudit(items, seed, Number(flag(args, "--rate") ?? "0.2"))
     console.log(JSON.stringify({ runId: target, seed, total: items.length, sampled: sample.length, caseIds: sample }, null, 2))
+    return 0
+  }
+  if (command === "audit-turns") {
+    const judged = (loadReviews(target, args) as Array<{ caseId: string; turnIndex?: number; verdict: string; reviewerRole: string }>)
+      .filter((review) => review.reviewerRole === "llm-judge")
+    const sample = sampleTurnsForAudit(judged, flag(args, "--seed") ?? "", Number(flag(args, "--rate") ?? "0.2"))
+    console.log(JSON.stringify({ runId: target, judged: judged.length, sampled: sample.length, turns: sample }, null, 2))
     return 0
   }
   const rawBefore = sha256(run.recordsText)

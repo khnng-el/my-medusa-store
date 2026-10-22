@@ -18,6 +18,30 @@ export function sampleForAudit(
   return items.map((item) => item.caseId).filter((id) => chosen.has(id))
 }
 
+/**
+ * Turn-level audit sample for runs where every case is its own family. Stratified by the judge's verdict so that
+ * accepts are audited too (not only rejects); each verdict stratum gets at least one turn and the total is >= rate.
+ */
+export function sampleTurnsForAudit(
+  judged: ReadonlyArray<{ caseId: string; turnIndex?: number; verdict: string }>, seed: string, rate: number = MIN_AUDIT_RATE,
+): Array<{ caseId: string; turnIndex: number | null }> {
+  if (!seed.trim() || !(rate >= MIN_AUDIT_RATE) || rate > 1) { throw new Error("invalid_audit_sampling_config") }
+  const id = (r: { caseId: string; turnIndex?: number }) => `${r.caseId}|${r.turnIndex ?? 0}`
+  const rank = (a: { caseId: string; turnIndex?: number }, b: { caseId: string; turnIndex?: number }) =>
+    sha256(`${seed}|${id(a)}`).localeCompare(sha256(`${seed}|${id(b)}`))
+  const strata = new Map<string, typeof judged[number][]>()
+  for (const r of judged) { strata.set(r.verdict, [...(strata.get(r.verdict) ?? []), r]) }
+  const chosen = new Set<string>()
+  for (const rows of strata.values()) {
+    [...rows].sort(rank).slice(0, Math.max(1, Math.ceil(rows.length * rate))).forEach((r) => chosen.add(id(r)))
+  }
+  const missing = Math.ceil(judged.length * rate) - chosen.size
+  if (missing > 0) {
+    [...judged].filter((r) => !chosen.has(id(r))).sort(rank).slice(0, missing).forEach((r) => chosen.add(id(r)))
+  }
+  return judged.filter((r) => chosen.has(id(r))).map((r) => ({ caseId: r.caseId, turnIndex: r.turnIndex ?? null }))
+}
+
 type AuditReview = Pick<ReviewRecord, "caseId" | "reviewerRole" | "verdict"> & { turnIndex?: number }
 
 export function auditCoverage(reviews: readonly AuditReview[], minRate: number = MIN_AUDIT_RATE) {

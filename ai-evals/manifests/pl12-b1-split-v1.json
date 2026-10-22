@@ -1,11 +1,11 @@
 {
   "version": "pl12-b1-split-v1",
   "status": "provisional",
-  "generatedAt": "2026-10-20T10:16:31.396Z",
+  "generatedAt": "2026-10-22T04:23:15.035Z",
   "configurationId": "B1",
   "promptVersion": "b1-pl12-v2",
   "promptVersions": {
-    "coordinator": "coordinator-v3",
+    "coordinator": "coordinator-v4",
     "product": "product-v3",
     "advisor": "advisor-v4",
     "support": "support-v2"
@@ -25,11 +25,11 @@
     "heldOut": "c2992ab27342a6cb8dab5f5aa6f6804a5c1c5a895c623e54e81491dc641e0b33",
     "products": "bebe8c57eea15682fa02e6f2e18b844cae2a1940549631b62852806945e59ce4",
     "policies": "3c4768de2e78c2a5249a81d5a32a38309ab0f0dc532eed3e1424b83486f0ef51",
-    "prompt": "1ffcc371db0fd2cc2fb751fa1d1a4eef139627791217c2ca419af51e68c62fac",
+    "prompt": "5a360679f132e9f17efccfce5d2a2ba42abe66f6e4cc0f21b750b70fd012f34e",
     "retrieval": "8bf8f2ee8d81e5c89221c75dbbd79fda4a9d3d991e6d3ed5e21d6e957a2da5bd",
     "lockfile": "44370e67eb59fd17a596e6fe71b855c7d44e05ca4e25196ffd23eebe20b2e6eb",
-    "semantics": "ca2f85ad3f36ee7195d4074e3ed30128a484e0bb3a7d3753a0d2ad5903226a5b",
-    "handoff": "7a56b0ee52855b9099f802aa313c93be10e98a41899ca86a97543f9011654c5a"
+    "semantics": "306dfb647c59093a73bc5c5935d57c33cc26acdc9e3e0d85aea57a457808c12d",
+    "handoff": "f8d956d60e7a67e0f891b708c4560e053f6601e4f4abaacc841d2477752c47fe"
   },
   "devCount": 60,
   "heldOutCount": 60,

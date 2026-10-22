@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { createHash } from "node:crypto"
-import { checkProtocol, freezeProtocol, PROTOCOL_VERSION } from "../evaluation-protocol"
+import { checkProtocol, freezeProtocol, pendingItems, PROTOCOL_VERSION } from "../evaluation-protocol"
 
 const repo = path.resolve(process.cwd(), "../..")
 const read = (rel: string) => fs.readFileSync(path.join(repo, rel), "utf8")
@@ -13,6 +13,16 @@ const draft = () => JSON.parse(read("ai-evals/manifests/protocol/evaluation-prot
 const ctx = (runs: Array<{ runId: string; configurationId: string; heldOutExecuted: boolean }> = []) =>
   ({ devText, heldText, memoryText, runs })
 const codes = (r: { errors: Array<{ code: string }> }) => r.errors.map((e) => e.code)
+
+// The committed manifest as it was before the pilot filled the pending items (synthetic blanking for the tests).
+function blank() {
+  const m = draft()
+  m.shared.model = null; m.shared.toolContractVersion = null; m.shared.generation = null; m.shared.ceilings = null
+  m.shared.pricing = null; m.audit.seed = null
+  m.perConfig = { B0: { promptVersion: null }, B1: { promptVersion: null }, B2: { promptVersion: null } }
+  m.readiness = { b2Implemented: true, liveProviderPilotDone: false, humanRubricAvailable: false, allEngineeringGatesVerified: false }
+  return m
+}
 
 // Fully specified synthetic manifest (labelled test data): everything pending in the real draft is filled.
 function complete() {
@@ -30,9 +40,10 @@ function complete() {
 
 describe("evaluation protocol check and freeze (PL12-S2)", () => {
   it("the committed draft is valid, unfrozen and lists what blocks a freeze", () => {
-    const result = checkProtocol(draft(), ctx())
+    const result = checkProtocol(blank(), ctx())
     expect(result.errors).toEqual([])
     expect(result.freezable).toBe(false)
+    expect(checkProtocol(draft(), ctx()).errors).toEqual([])
     expect(result.pending).toEqual(expect.arrayContaining([
       "shared.model", "shared.toolContractVersion", "perConfig.B0.promptVersion", "perConfig.B1.promptVersion", "perConfig.B2.promptVersion", "shared.generation", "shared.ceilings", "shared.pricing", "audit.seed",
       "readiness.liveProviderPilotDone",
@@ -93,7 +104,7 @@ describe("evaluation protocol check and freeze (PL12-S2)", () => {
   })
 
   it("cannot freeze while anything is pending, and never freezes with errors", () => {
-    expect(() => freezeProtocol(draft(), ctx(), new Date("2026-10-20T10:00:00Z"))).toThrow(/pending/)
+    expect(() => freezeProtocol(blank(), ctx(), new Date("2026-10-20T10:00:00Z"))).toThrow(/pending/)
     const bad = complete(); bad.caseSets.devSha256 = "0".repeat(64)
     expect(() => freezeProtocol(bad, ctx(), new Date("2026-10-20T10:00:00Z"))).toThrow(/errors/)
     const leaked = complete()
@@ -121,5 +132,15 @@ describe("evaluation protocol check and freeze (PL12-S2)", () => {
     const doc = read("docs/report/evaluation-protocol.md")
     expect(doc).toContain(PROTOCOL_VERSION)
     expect(sha(devText)).toBe(draft().caseSets.devSha256)
+  })
+})
+
+describe("pricing declaration", () => {
+  it("treats an explicit unverified/no-source declaration as decided, but null as pending", () => {
+    const manifest = blank()
+    manifest.shared.pricing = null
+    expect(pendingItems(manifest)).toContain("shared.pricing")
+    manifest.shared.pricing = { verified: false, source: null }
+    expect(pendingItems(manifest)).not.toContain("shared.pricing")
   })
 })
