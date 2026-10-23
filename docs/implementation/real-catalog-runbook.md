@@ -13,6 +13,22 @@ Các bước: (1) tải và lọc 600 sản phẩm (`prepare_amazon_fashion.py`,
 
 An toàn: script nạp chỉ chạy khi `DATABASE_URL` trỏ đúng `medusa_catalog_demo` trên máy cục bộ, `CATALOG_OWNER` khớp và database có marker `catalog-demo:<owner>` (`src/lib/catalog/guard.ts`, có test). Database dev của bạn không bị đụng. Id và publishable key lưu ở `data/catalog/ids.json` (quyền 600, bị gitignore), không in ra màn hình.
 
+## Dịch sang tiếng Việt (gọi model)
+
+```bash
+cd apps/backend
+pnpm run catalog:translate -- --batch 4 --max-calls 200   # tiếp tục được: sản phẩm đã dịch được bỏ qua
+```
+
+Mỗi lần gọi dịch 4 sản phẩm: tiêu đề, mô tả cắt ở cuối câu trong 700 ký tự, tối đa 4 đặc điểm (mỗi cái 180 ký tự). Kết quả ghi vào `data/catalog/translations-vi.jsonl` (gitignore) kèm phiên bản prompt và model; `loadCatalog` gắn bản dịch vào sản phẩm, còn bản tiếng Anh giữ trong `metadata.*_en` khi nạp vào Medusa. Mọi lần gọi tính vào sổ `ai-evals/budget/gateway-ledger.jsonl` và dừng ở trần.
+
+- Riêng script này dùng tối đa 4 096 token đầu ra mỗi lần (`maxOutputTokens`); đánh giá vẫn dùng 1 536 như protocol đã freeze.
+- Kiểm tra **từng sản phẩm** trong câu trả lời (đúng id, qua schema, không rỗng, không nhiều đặc điểm hơn nguồn). Sản phẩm lỗi được gom lại dịch theo lô ở cuối, mỗi sản phẩm tối đa 2 lần; vẫn lỗi thì giữ tiếng Anh. Lô bị cắt do quá token được chia đôi.
+- Câu trả lời bị từ chối lưu ở `data/catalog/rejected/` (gitignore) để chẩn đoán mà không tốn thêm lần gọi.
+- Quan sát khi chạy thử (prompt v1): sản phẩm **cuối lô** hay bị trả mô tả rỗng; prompt v2 nhấn mạnh mọi mục phải đầy đủ.
+
+Sau khi dịch: `scripts/catalog/setup.sh --down && scripts/catalog/setup.sh` để nạp lại Medusa và chỉ mục bằng tiếng Việt, rồi `pnpm run catalog:rag -- eval --out ...` để so sánh với báo cáo trên mô tả tiếng Anh.
+
 ## Quy trình RAG (đúng các bước chuẩn)
 
 | Bước | Thực hiện | Mã |
@@ -48,8 +64,31 @@ pnpm run catalog:rag -- eval --out ../../ai-evals/runs/catalog-retrieval-<ngày>
 | BM25 theo đoạn | 1,00 | 0,94 | 0,86 | 0,43 | 0,33 | 0,23 |
 | Lai (RRF) | 1,00 | 0,98 | 0,84 | 0,53 | 0,45 | 0,29 |
 
+Sau khi dịch (572/600 sản phẩm có bản tiếng Việt; tiêu đề, mô tả cắt 700 ký tự, tối đa 4 đặc điểm; 2 096 đoạn; [báo cáo](../../ai-evals/runs/catalog-retrieval-20261022-vietnamese-text/report.json)):
+
+| Hệ thống | EN hit@5 | EN MRR@10 | EN nDCG@10 | VI hit@5 | VI MRR@10 | VI nDCG@10 |
+|---|---|---|---|---|---|---|
+| Vector cả sản phẩm | 0,83 | 0,65 | 0,37 | 1,00 | 0,95 | 0,67 |
+| Vector theo đoạn | 0,80 | 0,61 | 0,39 | 1,00 | 0,97 | 0,69 |
+| BM25 theo đoạn | 0,83 | 0,70 | 0,37 | 0,97 | 0,88 | 0,69 |
+| Lai (RRF) | 0,83 | 0,74 | 0,42 | 1,00 | 0,95 | 0,72 |
+
+Truy vấn tiếng Việt cải thiện rõ (hit@5 từ 0,43-0,60 lên 0,97-1,00), truy vấn tiếng Anh giảm vì văn bản đã sang tiếng Việt và ngắn hơn. Nhãn vẫn định nghĩa trên văn bản gốc tiếng Anh; hai lần đo khác cả ngôn ngữ lẫn độ dài văn bản nên không tách được riêng tác động của dịch.
+
 Diễn giải thận trọng: nhãn đúng/sai định nghĩa bằng từ khóa nên thiên về truy xuất từ vựng và làm các hệ thống tiếng Anh chạm trần (không phân biệt được); chỉ phần tiếng Việt là phép thử có ý nghĩa, và ở đó chia đoạn cải thiện so với một vector cho cả sản phẩm (hit@5 0,60 so với 0,50), lai cho MRR tốt nhất (0,45), nhưng với 30 truy vấn chênh lệch này chưa đủ để kết luận. Truy vấn tiếng Việt trên mô tả tiếng Anh vẫn yếu: cần bản dịch (pha B) rồi chạy lại cùng lệnh `eval` để so sánh.
+
+## Agent trên catalog thật (pha E)
+
+`RagCatalog` (`src/lib/catalog/rag-catalog.ts`) là một `CatalogProvider`: điều kiện tự do (từ khóa, màu, chất liệu) đi vào RAG để lấy tối đa 20 sản phẩm ứng viên, rồi `MedusaCatalog` lọc lại chính xác theo **danh mục, size**, ngân sách, kênh bán và region; giá và tồn kho vẫn do `MedusaCommerce` và validator quyết định. Agent và prompt không đổi. Màu và chất liệu không lọc chính xác vì dữ liệu gốc ghi tiếng Anh.
+
+```bash
+scripts/catalog/ask.sh "Tìm ví da nữ dưới 40 USD" B2      # mỗi câu khoảng 3 lần gọi model
+```
+
+Kiểm chứng không cần LLM (23/10/2026): 8 truy vấn tiếng Việt qua `RagCatalog` + Medusa thật (ví da dưới 40 USD, đồng hồ nam dây da, giày chạy bộ size 40, váy hoa, bông tai bạc, mũ lưỡi trai, hai sản phẩm trong một lượt) đều trả sản phẩm, mỗi truy vấn 50-160 ms, báo giá kèm tồn kho. Lỗi tìm ra và đã sửa: 11 tiêu đề dịch dài hơn giới hạn 200 ký tự của dữ kiện sản phẩm làm cả lượt tìm bị từ chối; nay cắt ở ranh giới từ khi nạp, bản đầy đủ ở `metadata.title_full`.
+
+Thử qua agent với model thật (23/10/2026): **chưa có lượt nào thành công**. Ba lần thử hết trần 20 giây vì gateway chậm (một lần gọi Coordinator mất 13-20 giây, so với khoảng 2 giây ở pilot 20/10); một lần bị lỗi tiêu đề dài ở trên (đã sửa). Trần 20 giây là ràng buộc runtime nên không nâng; cần thử lại khi gateway bình thường.
 
 ## Giới hạn
 
-Size và tồn kho là **tổng hợp** (`metadata.ai_synthetic_inventory`); mô tả, giá, ảnh là dữ liệu thật nhưng còn nhiễu (một số mặt hàng không điển hình). Ảnh dùng URL gốc của Amazon, không tải về. Agent **chưa** dùng chỉ mục này (pha E); hiện chỉ có CLI tìm kiếm và đánh giá. Seed mặc định của starter (Medusa T-Shirt, kênh bán mặc định) cũng nằm trong database demo do migration chạy; agent chỉ thấy sản phẩm trong kênh "Catalog demo channel".
+Size và tồn kho là **tổng hợp** (`metadata.ai_synthetic_inventory`); mô tả, giá, ảnh là dữ liệu thật nhưng còn nhiễu (một số mặt hàng không điển hình). Ảnh dùng URL gốc của Amazon, không tải về. Agent dùng chỉ mục này qua `RagCatalog` (pha E), nhưng chưa có lượt hỏi thành công với model thật do gateway chậm. Seed mặc định của starter (Medusa T-Shirt, kênh bán mặc định) cũng nằm trong database demo do migration chạy; agent chỉ thấy sản phẩm trong kênh "Catalog demo channel".

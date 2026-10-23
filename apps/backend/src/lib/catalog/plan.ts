@@ -5,6 +5,13 @@ export const CATALOG_SOURCE = "amazon-fashion-2023"
 
 const short = (value: string | undefined, max = 60) => (value && value.length <= max ? value : undefined)
 
+/** Product facts allow at most 200 characters of title; longer (translated) titles are cut at a word boundary. */
+export function shortTitle(title: string, max = 200): string {
+  if (title.length <= max) { return title }
+  const head = title.slice(0, max - 1)
+  return `${head.slice(0, head.lastIndexOf(" ") > max / 2 ? head.lastIndexOf(" ") : head.length).trim()}…`
+}
+
 export function skuOf(record: CatalogRecord, size: string): string {
   return `${record.sourceId}-${size}`.toUpperCase().replace(/[^A-Z0-9-]/g, "")
 }
@@ -25,7 +32,7 @@ export function aiAttributes(record: CatalogRecord): Record<string, string> {
 export function toProductInput(record: CatalogRecord, ids: { salesChannelId: string; shippingProfileId: string }) {
   const text = record.vi ?? { title: record.title, description: record.description, features: record.features }
   return {
-    title: text.title,
+    title: shortTitle(text.title),
     handle: `p-${record.sourceId.toLowerCase()}`,
     description: text.description,
     status: "published" as const,
@@ -40,7 +47,7 @@ export function toProductInput(record: CatalogRecord, ids: { salesChannelId: str
     sales_channels: [{ id: ids.salesChannelId }],
     metadata: {
       ai_source: CATALOG_SOURCE, ai_synthetic_inventory: true, ai_attributes: aiAttributes(record),
-      source_id: record.sourceId, features: text.features, translated: Boolean(record.vi),
+      source_id: record.sourceId, features: text.features, translated: Boolean(record.vi), title_full: text.title,
       title_en: record.title, description_en: record.description, features_en: record.features,
     },
   }

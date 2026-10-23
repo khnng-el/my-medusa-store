@@ -1,5 +1,5 @@
 import { assertCatalogTarget } from "../guard"
-import { aiAttributes, skuOf, stockBySku, toProductInput } from "../plan"
+import { aiAttributes, shortTitle, skuOf, stockBySku, toProductInput } from "../plan"
 import { CatalogRecordSchema } from "../schema"
 
 const record = CatalogRecordSchema.parse({
@@ -25,6 +25,17 @@ describe("catalog import planning", () => {
     const input = toProductInput({ ...record, vi }, { salesChannelId: "sc_1", shippingProfileId: "sp_1" })
     expect(input.title).toBe(vi.title)
     expect(input.metadata).toMatchObject({ translated: true, title_en: record.title })
+  })
+
+  it("cuts titles longer than the 200-character fact limit at a word boundary and keeps the full title in metadata", () => {
+    const long = "Váy phù dâu ".repeat(25).trim()
+    expect(shortTitle(long).length).toBeLessThanOrEqual(200)
+    expect(shortTitle(long).endsWith("…")).toBe(true)
+    expect(shortTitle("Ví da")).toBe("Ví da")
+    const vi = { title: long, description: "Mô tả.", features: ["Một"] }
+    const input = toProductInput({ ...record, vi }, { salesChannelId: "sc_1", shippingProfileId: "sp_1" })
+    expect(input.title.length).toBeLessThanOrEqual(200)
+    expect(input.metadata.title_full).toBe(long)
   })
 
   it("rejects malformed records and drops overlong attribute values", () => {

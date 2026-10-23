@@ -24,6 +24,6 @@ describe("askTurn answers one demo turn with the provider it is given", () => {
 
   it("reports a safe error code instead of throwing when the provider fails", async () => {
     const outcome = await askTurn({ message: "Xin chào", configurationId: "B2", provider: scripted([]), state, turn: 1 })
-    expect(outcome).toEqual({ ok: false, errorCode: expect.any(String) })
+    expect(outcome).toEqual({ ok: false, errorCode: expect.any(String), trace: expect.any(Array) })
   })
 })

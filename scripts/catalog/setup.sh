@@ -19,6 +19,8 @@ docker exec "$CATALOG_OWNER-postgres-1" psql -U postgres -d postgres -v ON_ERROR
 cd "$ROOT/apps/backend"
 export DATABASE_URL="postgres://postgres:$CATALOG_PG_PASSWORD@127.0.0.1:55432/medusa_catalog_demo?sslmode=disable" MEDUSA_DISABLE_TELEMETRY=true
 export CATALOG_FILE="$ROOT/data/catalog/amazon-fashion-subset.jsonl"
+# Vietnamese text is used when scripts translate it first (pnpm run catalog:translate); otherwise English.
+export CATALOG_TRANSLATIONS="$ROOT/data/catalog/translations-vi.jsonl"
 echo "[3/5] migrate"
 npx medusa db:migrate > "$ROOT/data/catalog/migrate.log" 2>&1
 echo "[4/5] import into Medusa"
