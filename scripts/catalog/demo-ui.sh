@@ -8,7 +8,18 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 STATE="$ROOT/data/catalog/demo-ui"
 cmd="${1:-status}"
 
-stop() { [ -f "$STATE/pids" ] && while read -r pid; do kill "$pid" 2>/dev/null || true; done < "$STATE/pids"; rm -f "$STATE/pids"; }
+# nohup/npx/uv start children that hold the ports, so stop each whole process tree, then any listener still on our ports
+# whose command line belongs to this repository.
+kill_tree() { local c; for c in $(pgrep -P "$1" 2>/dev/null); do kill_tree "$c"; done; kill "$1" 2>/dev/null || true; }
+stop() {
+  if [ -f "$STATE/pids" ]; then while read -r pid; do kill_tree "$pid"; done < "$STATE/pids"; rm -f "$STATE/pids"; fi
+  local port pid
+  for port in 9100 9000 8000; do
+    for pid in $(lsof -t -nP -iTCP:"$port" -sTCP:LISTEN 2>/dev/null); do
+      case "$(ps -o command= -p "$pid")" in *"$ROOT"*|next-server*) kill "$pid" 2>/dev/null || true ;; esac
+    done
+  done
+}
 if [ "$cmd" = "down" ]; then stop; echo "stopped"; exit 0; fi
 if [ "$cmd" = "status" ]; then
   for u in http://127.0.0.1:9100/readyz http://127.0.0.1:9000/health http://127.0.0.1:8000/us/assistant; do
