@@ -143,6 +143,14 @@ Kiểm chứng: cả ba thành phần trả 200, tạo phiên chat qua API công
 
 **Đã port (23/10/2026)**, không gọi model: prompt `coordinator-v4`/`product-v3` chép nguyên văn từ TypeScript; `normalize_coordinator_output` coi `null` của năm khóa tùy chọn là không đổi (`maxBudget: null` vẫn xóa ngân sách); `require_final` chấp nhận đúng một cặp ``` quanh JSON; Product: server điền tham số `catalog_search` bằng truy vấn tin cậy và bỏ qua nội dung bước cuối; `alternatives` trong `ProductQuery`/`ConditionsUpdate`, `query_branches`, gộp qua các lượt, kiểm tra rỗng ở Coordinator và handoff, `catalog_get` chặt hơn, kiểm tra đủ điều kiện theo từng nhánh. 7 test mới (`tests/test_pilot_fixes.py`), hai test hành vi cũ viết lại theo hành vi mới; 460 test Python đạt. Chưa thử lại trên giao diện (cần lần gọi model).
 
+## Phân loại như cửa hàng (23/10/2026)
+
+`src/lib/catalog/taxonomy.ts` xếp 600 sản phẩm vào cây danh mục Medusa theo loại sản phẩm, bằng quy tắc từ khóa có thứ tự trên tên tiếng Anh (không gọi model): Quần áo (Áo, Quần, Váy & đầm, Đồ ngủ & đồ lót, Đồ bơi), Giày dép (Giày thể thao, Bốt, Sandal & dép, Giày cao gót, Giày khác), Túi & ví (Ví, Balo, Túi tote, Túi xách & túi đeo), Đồng hồ, Trang sức (Nhẫn, Ghim & trâm cài, Bông tai, Vòng tay, Dây chuyền), Phụ kiện (Kính mát, Cà vạt, Găng tay, Thắt lưng, Khăn, Mũ) và Khác. Mỗi sản phẩm thuộc cả danh mục con lẫn danh mục cha để trang danh mục lớn liệt kê đủ cây con. Bộ sưu tập Nam (130), Nữ (242), Trẻ em (50), Unisex (82) lấy từ trường "Department" (96 sản phẩm không có).
+
+Storefront có thanh danh mục dưới header (`modules/layout/components/category-bar`): chỉ hiện danh mục cấp cao có `metadata.nav_order` (script nạp đặt), nên danh mục mẫu của seed starter không lên menu. Kiểm chứng (không gọi model): `/us/store`, `/us/categories/quan-ao`, `/us/categories/giay-dep`, `/us/categories/vi`, `/us/collections/nam` đều trả 200, có thanh danh mục và sản phẩm.
+
+Giới hạn: phân loại theo quy tắc nên còn lẫn (khoảng 10 sản phẩm ở "Giày khác" như vớ, 13 ở "Khác" như tạp dề, nhuộm giày); agent vẫn dùng nhãn danh mục cũ trong `metadata.ai_attributes`, không dùng cây này.
+
 ## Giới hạn
 
 Size và tồn kho là **tổng hợp** (`metadata.ai_synthetic_inventory`); mô tả, giá, ảnh là dữ liệu thật nhưng còn nhiễu (một số mặt hàng không điển hình). Ảnh dùng URL gốc của Amazon, không tải về. Agent dùng chỉ mục này qua `RagCatalog` (pha E); mới có một lượt hỏi thành công với model thật, chưa có đánh giá trên catalog thật. Seed mặc định của starter (Medusa T-Shirt, kênh bán mặc định) cũng nằm trong database demo do migration chạy; agent chỉ thấy sản phẩm trong kênh "Catalog demo channel".

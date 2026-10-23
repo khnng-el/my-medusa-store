@@ -1,4 +1,5 @@
 import { CATEGORY_LABELS } from "./schema"
+import { audienceOf, placeProduct } from "./taxonomy"
 import type { CatalogRecord } from "./schema"
 
 export const CATALOG_SOURCE = "amazon-fashion-2023"
@@ -28,8 +29,17 @@ export function aiAttributes(record: CatalogRecord): Record<string, string> {
   return out
 }
 
-/** Pure mapping from a catalog record to a Medusa product input; the script adds channel and shipping profile ids. */
-export function toProductInput(record: CatalogRecord, ids: { salesChannelId: string; shippingProfileId: string }) {
+/**
+ * Pure mapping from a catalog record to a Medusa product input; the script supplies channel and shipping profile ids and,
+ * when the store taxonomy was created, the category and collection ids by handle.
+ */
+export function toProductInput(record: CatalogRecord, ids: { salesChannelId: string; shippingProfileId: string
+  categoryIds?: ReadonlyMap<string, string>; collectionIds?: ReadonlyMap<string, string> }) {
+  const place = placeProduct(record), audience = audienceOf(record)
+  // Both the sub category and its parent, so a top-level category page lists its whole subtree like a real store.
+  const categoryIds = [place.sub?.handle, place.top.handle].map((h) => (h ? ids.categoryIds?.get(h) : undefined))
+    .filter((id): id is string => Boolean(id))
+  const collectionId = audience ? ids.collectionIds?.get(audience) : undefined
   const text = record.vi ?? { title: record.title, description: record.description, features: record.features }
   return {
     title: shortTitle(text.title),
@@ -45,6 +55,8 @@ export function toProductInput(record: CatalogRecord, ids: { salesChannelId: str
       prices: [{ amount: record.priceUsd, currency_code: "usd" }],
     })),
     sales_channels: [{ id: ids.salesChannelId }],
+    ...(categoryIds.length ? { category_ids: categoryIds } : {}),
+    ...(collectionId ? { collection_id: collectionId } : {}),
     metadata: {
       ai_source: CATALOG_SOURCE, ai_synthetic_inventory: true, ai_attributes: aiAttributes(record),
       source_id: record.sourceId, features: text.features, translated: Boolean(record.vi), title_full: text.title,

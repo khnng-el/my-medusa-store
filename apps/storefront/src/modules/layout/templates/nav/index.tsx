@@ -6,6 +6,7 @@ import { listRegions } from "@lib/data/regions"
 import { StoreRegion } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import CartButton from "@modules/layout/components/cart-button"
+import CategoryBar from "@modules/layout/components/category-bar"
 import SideMenu from "@modules/layout/components/side-menu"
 
 export default async function Nav() {
@@ -60,6 +61,9 @@ export default async function Nav() {
           </div>
         </nav>
       </header>
+      <Suspense fallback={null}>
+        <CategoryBar />
+      </Suspense>
     </div>
   )
 }
