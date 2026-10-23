@@ -22,5 +22,9 @@ export const CatalogRecordSchema = z.strictObject({
     synthetic: z.literal(true),
   }),
   vi: z.strictObject({ title: Text(250), description: Text(2500), features: z.array(Text(500)).min(1).max(8) }).optional(),
+  // Optional fields of datasets that ship their own taxonomy and prices (Fashion Product Images: Myntra, INR).
+  source: z.enum(["amazon-fashion-2023", "fashion-product-images"]).optional(),
+  taxonomy: z.strictObject({ master: Text(40), sub: Text(40), article: Text(40) }).optional(),
+  priceInr: z.number().positive().max(100000).optional(),
 })
 export type CatalogRecord = z.infer<typeof CatalogRecordSchema>

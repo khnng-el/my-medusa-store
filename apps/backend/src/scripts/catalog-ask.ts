@@ -34,7 +34,8 @@ export default async function catalogAsk({ container, args }: ExecArgs) {
   }
   const embedding = await loadE5Local()
   try {
-    const records = loadCatalog(path.join(repo, "data/catalog/amazon-fashion-subset.jsonl"), path.join(repo, "data/catalog/translations-vi.jsonl"))
+    const records = loadCatalog(process.env.CATALOG_FILE || path.join(repo, "data/catalog/amazon-fashion-subset.jsonl"),
+      process.env.CATALOG_TRANSLATIONS || path.join(repo, "data/catalog/translations-vi.jsonl"))
     const base = new CatalogRetriever(records, new ChunkStore(process.env.CATALOG_QDRANT_URL ?? "http://127.0.0.1:56333", embedding.model.dimension), embedding)
     // Records what the agent sends to retrieval, so CATALOG_ASK_COMPARE=1 can replay the same queries without the robustness
     // improvements (no model calls) and show both candidate lists.

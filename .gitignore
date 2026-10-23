@@ -72,3 +72,5 @@ apps/ai-service/.cache/
 
 # Output of scripts/ci/db-python.sh when run locally (CI runners are ephemeral); never commit it
 /docs/evidence/logs/2026-10-13-pl09-s1/ci/
+# Catalog images copied for the local demo (served by Medusa at /static/catalog), never committed
+/apps/backend/static/catalog/

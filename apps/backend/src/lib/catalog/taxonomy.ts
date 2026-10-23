@@ -7,6 +7,7 @@ import type { CatalogRecord } from "./schema"
  * Rule-based on purpose (no model calls); see the distribution printed by `catalog:taxonomy`.
  */
 type Node = { handle: string; name: string }
+export type Placement = { top: Node; sub: Node | null }
 type Rule = { top: Node; sub: Node | null; pattern: RegExp }
 
 const w = (words: string) => new RegExp(`\\b(${words})\\b`, "i")
@@ -51,20 +52,65 @@ export const RULES: Rule[] = [
   { top: TOPS.tuiVi, sub: sub("tui-xach", "Túi xách & túi đeo"), pattern: w("handbags?|purses?|crossbody|shoulder bags?|satchels?|clutch(es)?|hobo|messenger|belt bags?|fanny packs?|bags?") },
 ]
 
-export type Placement = { top: Node; sub: Node | null }
 
-/** First rule matching the title, then the first two features; products matching none go to the "Khác" category. */
+const s = sub
+/** Article types of Fashion Product Images (source taxonomy) mapped straight to the store tree. */
+export const ARTICLES: Record<string, Placement> = {
+  Tshirts: { top: TOPS.quanAo, sub: s("ao-thun", "Áo thun") }, Shirts: { top: TOPS.quanAo, sub: s("ao-so-mi", "Áo sơ mi") },
+  Tops: { top: TOPS.quanAo, sub: s("ao-kieu", "Áo kiểu") }, Tunics: { top: TOPS.quanAo, sub: s("ao-kieu", "Áo kiểu") },
+  Sweatshirts: { top: TOPS.quanAo, sub: s("ao-khoac-ao-len", "Áo khoác & áo len") }, Jackets: { top: TOPS.quanAo, sub: s("ao-khoac-ao-len", "Áo khoác & áo len") },
+  Sweaters: { top: TOPS.quanAo, sub: s("ao-khoac-ao-len", "Áo khoác & áo len") },
+  Kurtas: { top: TOPS.quanAo, sub: s("trang-phuc-truyen-thong", "Trang phục truyền thống") }, Kurtis: { top: TOPS.quanAo, sub: s("trang-phuc-truyen-thong", "Trang phục truyền thống") },
+  Sarees: { top: TOPS.quanAo, sub: s("trang-phuc-truyen-thong", "Trang phục truyền thống") }, "Kurta Sets": { top: TOPS.quanAo, sub: s("trang-phuc-truyen-thong", "Trang phục truyền thống") },
+  Jeans: { top: TOPS.quanAo, sub: s("quan-jeans", "Quần jeans") }, Trousers: { top: TOPS.quanAo, sub: s("quan-dai", "Quần dài") },
+  "Track Pants": { top: TOPS.quanAo, sub: s("quan-dai", "Quần dài") }, Leggings: { top: TOPS.quanAo, sub: s("quan-dai", "Quần dài") },
+  Capris: { top: TOPS.quanAo, sub: s("quan-dai", "Quần dài") }, Shorts: { top: TOPS.quanAo, sub: s("quan-short", "Quần short") },
+  Dresses: { top: TOPS.quanAo, sub: s("vay-dam", "Váy & đầm") }, Skirts: { top: TOPS.quanAo, sub: s("vay-dam", "Váy & đầm") },
+  Briefs: { top: TOPS.quanAo, sub: s("do-lot-do-ngu", "Đồ lót & đồ ngủ") }, Bra: { top: TOPS.quanAo, sub: s("do-lot-do-ngu", "Đồ lót & đồ ngủ") },
+  Trunk: { top: TOPS.quanAo, sub: s("do-lot-do-ngu", "Đồ lót & đồ ngủ") }, "Innerwear Vests": { top: TOPS.quanAo, sub: s("do-lot-do-ngu", "Đồ lót & đồ ngủ") },
+  "Night suits": { top: TOPS.quanAo, sub: s("do-lot-do-ngu", "Đồ lót & đồ ngủ") }, Nightdress: { top: TOPS.quanAo, sub: s("do-lot-do-ngu", "Đồ lót & đồ ngủ") },
+  Boxers: { top: TOPS.quanAo, sub: s("do-lot-do-ngu", "Đồ lót & đồ ngủ") },
+  "Casual Shoes": { top: TOPS.giayDep, sub: s("giay-thuong", "Giày thường") }, "Sports Shoes": { top: TOPS.giayDep, sub: s("giay-the-thao", "Giày thể thao") },
+  "Formal Shoes": { top: TOPS.giayDep, sub: s("giay-tay", "Giày tây") }, Heels: { top: TOPS.giayDep, sub: s("giay-cao-got", "Giày cao gót") },
+  Flats: { top: TOPS.giayDep, sub: s("giay-bet", "Giày bệt") }, Sandals: { top: TOPS.giayDep, sub: s("sandal-dep", "Sandal & dép") },
+  "Sports Sandals": { top: TOPS.giayDep, sub: s("sandal-dep", "Sandal & dép") }, "Flip Flops": { top: TOPS.giayDep, sub: s("sandal-dep", "Sandal & dép") },
+  Handbags: { top: TOPS.tuiVi, sub: s("tui-xach", "Túi xách & túi đeo") }, Clutches: { top: TOPS.tuiVi, sub: s("tui-xach", "Túi xách & túi đeo") },
+  "Laptop Bag": { top: TOPS.tuiVi, sub: s("tui-xach", "Túi xách & túi đeo") }, "Duffel Bag": { top: TOPS.tuiVi, sub: s("tui-xach", "Túi xách & túi đeo") },
+  Backpacks: { top: TOPS.tuiVi, sub: s("balo", "Balo") }, Wallets: { top: TOPS.tuiVi, sub: s("vi", "Ví") },
+  Watches: { top: TOPS.dongHo, sub: null },
+  Earrings: { top: TOPS.trangSuc, sub: s("bong-tai", "Bông tai") }, "Necklace and Chains": { top: TOPS.trangSuc, sub: s("day-chuyen", "Dây chuyền") },
+  Pendant: { top: TOPS.trangSuc, sub: s("day-chuyen", "Dây chuyền") }, Bracelet: { top: TOPS.trangSuc, sub: s("vong-tay", "Vòng tay") },
+  Bangle: { top: TOPS.trangSuc, sub: s("vong-tay", "Vòng tay") }, Ring: { top: TOPS.trangSuc, sub: s("nhan", "Nhẫn") },
+  Sunglasses: { top: TOPS.phuKien, sub: s("kinh-mat", "Kính mát") }, Belts: { top: TOPS.phuKien, sub: s("that-lung", "Thắt lưng") },
+  Caps: { top: TOPS.phuKien, sub: s("mu", "Mũ") }, Hat: { top: TOPS.phuKien, sub: s("mu", "Mũ") }, Socks: { top: TOPS.phuKien, sub: s("tat", "Tất") },
+  Ties: { top: TOPS.phuKien, sub: s("ca-vat", "Cà vạt") }, Scarves: { top: TOPS.phuKien, sub: s("khan", "Khăn") },
+  Stoles: { top: TOPS.phuKien, sub: s("khan", "Khăn") }, Mufflers: { top: TOPS.phuKien, sub: s("khan", "Khăn") }, Gloves: { top: TOPS.phuKien, sub: s("gang-tay", "Găng tay") },
+}
+const TOP_OF: Record<CatalogRecord["category"], Node> = { clothing: TOPS.quanAo, shoes: TOPS.giayDep, bags: TOPS.tuiVi,
+  watches: TOPS.dongHo, jewelry: TOPS.trangSuc, accessories: TOPS.phuKien }
+
+/**
+ * The source taxonomy when the dataset has one (an unmapped article type goes to its top category's "Khác"); otherwise
+ * the first keyword rule matching the title, then the first two features, else the "Khác" category.
+ */
 export function placeProduct(record: CatalogRecord): Placement {
+  if (record.taxonomy) {
+    const top = TOP_OF[record.category]
+    return ARTICLES[record.taxonomy.article] ?? { top, sub: top === TOPS.dongHo ? null : s(`${top.handle}-khac`, "Khác") }
+  }
   const rule = RULES.find((r) => r.pattern.test(record.title)) ?? RULES.find((r) => r.pattern.test(record.features.slice(0, 2).join(" ")))
   return rule ? { top: rule.top, sub: rule.sub } : { top: TOPS.khac, sub: null }
 }
 
-/** Every category the import needs: the tops, then each sub with its parent handle. */
-export function categoryTree(): Array<{ handle: string; name: string; parent: string | null }> {
-  const seen = new Set<string>()
-  const out: Array<{ handle: string; name: string; parent: string | null }> = []
-  for (const top of Object.values(TOPS)) { out.push({ ...top, parent: null }); seen.add(top.handle) }
-  for (const r of RULES) { if (r.sub && !seen.has(r.sub.handle)) { out.push({ ...r.sub, parent: r.top.handle }); seen.add(r.sub.handle) } }
+/** The categories the import needs for these records (only non-empty ones): tops in menu order, then subs with parents. */
+export function categoryTree(records: readonly CatalogRecord[]): Array<{ handle: string; name: string; parent: string | null }> {
+  const places = records.map(placeProduct)
+  const tops = Object.values(TOPS).filter((t) => places.some((p) => p.top.handle === t.handle))
+  const out: Array<{ handle: string; name: string; parent: string | null }> = tops.map((t) => ({ ...t, parent: null }))
+  const seen = new Set(out.map((c) => c.handle))
+  for (const p of places) {
+    if (p.sub && !seen.has(p.sub.handle)) { out.push({ ...p.sub, parent: p.top.handle }); seen.add(p.sub.handle) }
+  }
   return out
 }
 

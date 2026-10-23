@@ -48,6 +48,8 @@ for f in ("policy.json", "secrets.env"):
 PY
 set -a; . "$STATE/secrets.env"; . "$ROOT/apps/backend/.env.gateway"; set +a
 POLICY="$STATE/policy.json"
+if [ "${CATALOG_DATASET:-fpi}" = "fpi" ]; then DATA_DIR="$ROOT/data/catalog/fpi"; SUBSET="$DATA_DIR/subset.jsonl"
+else DATA_DIR="$ROOT/data/catalog"; SUBSET="$DATA_DIR/amazon-fashion-subset.jsonl"; fi
 DB="postgres://postgres:${CATALOG_PG_PASSWORD:-catalogdemo-local}@127.0.0.1:55432/medusa_catalog_demo?sslmode=disable"
 
 echo "[1/3] Python AI service on 127.0.0.1:9100 (gateway, B2)"
@@ -64,8 +66,8 @@ echo "[2/3] Medusa on 127.0.0.1:9000 (demo database, RAG catalog)"
     STORE_CORS=http://localhost:8000 AUTH_CORS=http://localhost:8000,http://localhost:9000 ADMIN_CORS=http://localhost:9000 \
     AI_PYTHON_URL=http://127.0.0.1:9100 AI_SERVICE_TOKEN="$DEMO_SERVICE" AI_MEDUSA_TOOL_TOKEN="$DEMO_TOOL" \
     AI_POLICY_DOCUMENTS="$POLICY" AI_PYTHON_RETRIEVAL_MODE=bm25 AI_PYTHON_CHECKPOINT_MODE=off AI_PYTHON_MEMORY_MODE=off AI_TELEMETRY_MODE=off \
-    AI_RUNTIME_CONFIGURATION=B2 AI_CATALOG_RAG=on AI_CATALOG_FILE="$ROOT/data/catalog/amazon-fashion-subset.jsonl" \
-    AI_CATALOG_TRANSLATIONS="$ROOT/data/catalog/translations-vi.jsonl" AI_CATALOG_QDRANT_URL=http://127.0.0.1:56333 \
+    AI_RUNTIME_CONFIGURATION=B2 AI_CATALOG_RAG=on AI_CATALOG_FILE="$SUBSET" \
+    AI_CATALOG_TRANSLATIONS="$DATA_DIR/translations-vi.jsonl" AI_CATALOG_QDRANT_URL=http://127.0.0.1:56333 \
     AI_GATEWAY_API_KEY= DEEPSEEK_API_KEY= \
     nohup npx medusa develop > "$STATE/logs/medusa.log" 2>&1 & echo $! >> "$STATE/pids" )
 
