@@ -2,13 +2,14 @@ import fs from "node:fs"
 import type { ExecArgs } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, MedusaError } from "@medusajs/framework/utils"
 import {
-  createApiKeysWorkflow, createInventoryLevelsWorkflow, createProductsWorkflow, createRegionsWorkflow,
+  createApiKeysWorkflow, createCollectionsWorkflow, createInventoryLevelsWorkflow, createProductCategoriesWorkflow, createProductsWorkflow, createRegionsWorkflow,
   createSalesChannelsWorkflow, createShippingProfilesWorkflow, createStockLocationsWorkflow, createStoresWorkflow,
   linkSalesChannelsToApiKeyWorkflow, linkSalesChannelsToStockLocationWorkflow,
 } from "@medusajs/medusa/core-flows"
 import { assertCatalogTarget } from "../lib/catalog/guard"
 import { toProductInput, stockBySku } from "../lib/catalog/plan"
 import { loadCatalog } from "../lib/catalog/load"
+import { categoryTree, COLLECTIONS } from "../lib/catalog/taxonomy"
 
 const CHANNEL = "Catalog demo channel"
 const KEY_TITLE = "Catalog demo publishable key"
@@ -47,7 +48,21 @@ export default async function catalogImport({ container }: ExecArgs) {
     input: { locations: [{ name: "Catalog demo warehouse", address: { country_code: "us", city: "Demo", address_1: "1 Demo St" } }] } })
   await linkSalesChannelsToStockLocationWorkflow(container).run({ input: { id: location.id, add: [channel.id] } })
 
-  const ids = { salesChannelId: channel.id, shippingProfileId: profile.id }
+  // Store taxonomy (display): product-type category tree and audience collections, created before the products.
+  const categoryIds = new Map<string, string>()
+  const tree = categoryTree()
+  for (const level of [tree.filter((c) => !c.parent), tree.filter((c) => c.parent)]) {
+    const { result } = await createProductCategoriesWorkflow(container).run({ input: { product_categories: level.map((c) => ({
+      name: c.name, handle: c.handle, is_active: true, is_internal: false,
+      // Top-level categories opt into the storefront category bar, in this order (see modules/layout/components/category-bar).
+      ...(c.parent ? {} : { metadata: { nav_order: tree.findIndex((t) => t.handle === c.handle) } }),
+      ...(c.parent ? { parent_category_id: categoryIds.get(c.parent)! } : {}) })) } })
+    for (const created of result as Array<{ id: string; handle: string }>) { categoryIds.set(created.handle, created.id) }
+  }
+  const { result: collections } = await createCollectionsWorkflow(container).run({ input: { collections:
+    Object.entries(COLLECTIONS).map(([handle, title]) => ({ handle, title })) } })
+  const collectionIds = new Map((collections as Array<{ id: string; handle: string }>).map((c) => [c.handle, c.id]))
+  const ids = { salesChannelId: channel.id, shippingProfileId: profile.id, categoryIds, collectionIds }
   for (let i = 0; i < records.length; i += 25) {
     await createProductsWorkflow(container).run({ input: { products: records.slice(i, i + 25).map((r) => toProductInput(r, ids)) } })
   }
