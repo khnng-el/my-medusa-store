@@ -149,16 +149,28 @@ async def test_tool_permissions(role):
     assert all(e.get("tool") != "shell" for e in runtime.trace)
 
 
-async def test_product_cannot_override_trusted_query():
-    from medusa_ai.errors import AiError
+async def test_product_search_uses_the_trusted_query_whatever_the_model_sent():
+    # The server fills catalog_search arguments with the trusted query (mirrors agents/product.ts after pilot fix C1).
     from medusa_ai.graph import run_chat
+    from medusa_ai.testing import demo_steps
 
-    runtime = make_runtime(
-        steps=[response(plan()), response(calls=[call("catalog_search", {"terms": ["different"]})])]
-    )
-    with pytest.raises(AiError, match="invalid_input"):
-        await run_chat(request_data(), runtime)
-    assert runtime.budget.tool_calls == 0
+    steps = demo_steps("product")
+    seen = {}
+    quote = steps[2]
+
+    def drifted(request):
+        return response(calls=[call("catalog_search", {"terms": ["different"]}, "search1")])
+
+    def checked_quote(request):
+        seen["history"] = request.messages[-2]["toolCalls"][0]["arguments"]
+        seen["trusted"] = json.loads(request.messages[1]["content"])["trustedQuery"]
+        return quote(request)
+
+    steps[1], steps[2] = drifted, checked_quote
+    runtime = make_runtime(steps=steps)
+    result = await run_chat(request_data(), runtime)
+    assert seen["history"] == seen["trusted"]
+    assert result.product_ids
 
 
 async def test_unknown_variant_is_denied_before_commerce_tool():
@@ -382,9 +394,11 @@ async def test_smoke_report_contains_four_graph_runs_and_explicit_evidence_level
 @pytest.mark.parametrize(
     "done", [{"done": 1}, {"done": False}, {"done": True, "extra": "field"}, {}]
 )
-async def test_product_done_requires_literal_boolean_and_exact_schema(done):
-    from medusa_ai.errors import AiError
+async def test_product_final_message_content_is_not_used(done):
+    # The final Product message only signals "enough evidence"; its content is never used (pilot fix, product-v3).
     from medusa_ai.graph import run_chat
+    from medusa_ai.testing import demo_steps
 
-    with pytest.raises(AiError, match="invalid_output"):
-        await run_chat(request_data(), make_runtime(steps=[response(plan()), response(done)]))
+    advisor = demo_steps("product")[3]
+    result = await run_chat(request_data(), make_runtime(steps=[response(plan()), response(done), advisor]))
+    assert result.product_ids == []
