@@ -41,3 +41,17 @@ Chỉ điền từ run manifest của P05 (có cỡ mẫu, khoảng tin cậy v�
 
 
 Hỏi đáp trực tiếp trong buổi demo: xem [ask-runbook](ask-runbook.md) (`pnpm run ai:ask`, dùng B2 hoặc B0, sổ gọi model còn ít).
+
+## Demo catalog thật (bổ sung 23/10/2026)
+
+Chuẩn bị trước buổi bảo vệ (không tốn lần gọi model): `scripts/catalog/setup.sh` dựng Postgres, Qdrant, nạp 600 sản phẩm và chỉ mục (khoảng 10 phút); kiểm tra bằng `pnpm --dir apps/backend run catalog:rag -- search "bóp da cho con gái"`.
+
+1. Tìm kiếm không cần LLM, cho thấy độ bền: so sánh `search "ví da cho nữ"`, `search "vi da cho nu"` (không dấu), `search "bóp da cho con gái"` (từ địa phương); mỗi kết quả kèm đoạn bằng chứng.
+2. Hỏi agent: `scripts/catalog/ask.sh "Tìm ví da nữ dưới 40 USD" B2` (khoảng 3 lần gọi). Chỉ ra: giá và tồn kho lấy từ Medusa; khi dữ liệu thiếu chất liệu, agent nói "chưa có dữ liệu" thay vì khẳng định.
+3. Nói rõ giới hạn: dữ liệu Amazon không rõ giấy phép (chỉ nghiên cứu), size và tồn kho tổng hợp, bản dịch do model.
+
+| Câu hỏi dự kiến | Trả lời dựa trên bằng chứng |
+|---|---|
+| RAG ở đây làm gì, khác gì tìm kiếm thường? | RAG chỉ đề xuất ứng viên theo ngữ nghĩa; Medusa lọc lại và quyết định giá, tồn kho; quy trình chia đoạn, chỉ mục có phiên bản, truy xuất lai ở [design](../report/design.md) 3.7 |
+| Có đo không hay chỉ demo? | Có đo ở tầng truy xuất: 30 truy vấn, hit@5/MRR/nDCG, trước và sau dịch, trước và sau cải tiến độ bền ([results](../report/results.md) 6.6); chưa đánh giá câu trả lời của agent trên catalog thật |
+| Vì sao không đánh giá agent trên catalog thật? | Cần protocol và bộ câu hỏi mới do người khác viết, cùng chi phí gọi model; để cho đồ án tốt nghiệp ([scope](../report/scope.md)) |

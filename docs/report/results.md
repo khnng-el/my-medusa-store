@@ -49,3 +49,31 @@ B1 có ít token vào hơn vì nhiều kịch bản dừng sớm do timeout, nê
 - Không có bằng chứng multi-agent đầy đủ (B1) tốt hơn một agent (B0) trong thiết lập này; B1 kém hơn chủ yếu vì độ trễ. B2 (bỏ Advisor) cao nhất nhưng chưa tách biệt có ý nghĩa với B0.
 - Giới hạn: fixture demo, 10 family mỗi split, một nhà cung cấp, một model, một lần chạy, thời hạn 20 s cố định, chưa review chất lượng trên held-out, oracle chỉ đo ràng buộc cứng. Prompt/code đã được chỉnh trên dev trước freeze (in-sample với dev, không với held-out).
 - Pilot dev trước đó (3/5/5, 8/7/7, 9/9/10 trên 10 case, trong mẫu) chỉ để định hướng sửa lỗi, không phải kết quả.
+
+## 6.6 Truy xuất trên catalog thật (bổ sung 23/10/2026, ngoài protocol đã freeze)
+
+Phần này **không thuộc** protocol `eval-protocol-v1` (bộ kịch bản 120 case và fixture 24 sản phẩm), mà đo riêng tầng truy xuất trên catalog thật 600 sản phẩm. Bộ truy vấn: 30 ý (mỗi ý có bản tiếng Anh và tiếng Việt), nhãn đúng/sai định nghĩa bằng từ khóa trên văn bản gốc trong cùng danh mục (`ai-evals/cases/catalog-retrieval-dev.json`); một lần chạy, không gọi LLM.
+
+**Tác động của việc dịch catalog sang tiếng Việt** (hệ thống lai RRF, truy vấn tiếng Việt):
+
+| Văn bản catalog | hit@5 | MRR@10 | nDCG@10 |
+|---|---|---|---|
+| Tiếng Anh (gốc) | 0,53 | 0,45 | 0,29 |
+| Tiếng Việt (572/600 đã dịch) | 1,00 | 0,95 | 0,72 |
+
+Trên văn bản tiếng Anh, chia đoạn tốt hơn một vector cho cả sản phẩm ở truy vấn tiếng Việt (hit@5 0,60 so với 0,50); trên văn bản tiếng Việt các hệ thống gần trần (hit@5 0,97-1,00). Hai lần đo khác cả ngôn ngữ lẫn độ dài văn bản (bản dịch cắt mô tả ở 700 ký tự), nên không tách riêng được tác động của dịch. Nhãn bằng từ khóa thiên về truy xuất từ vựng.
+
+**Độ bền** (hit@5 / MRR@10 của hệ thống lai, trước và sau ba cải tiến ở 3.7):
+
+| Kiểu câu hỏi | Trước | Sau |
+|---|---|---|
+| Tiếng Việt chuẩn | 1,00 / 0,95 | 1,00 / 0,95 |
+| Không dấu | 0,90 / 0,83 | 0,97 / 0,89 |
+| Sai một chữ | 0,97 / 0,85 | 0,97 / 0,88 |
+| Diễn đạt khác, từ địa phương | 0,77 / 0,62 | 0,90 / 0,80 |
+
+Con số "diễn đạt khác" sau cải tiến là **lạc quan**: từ điển từ địa phương và các câu diễn đạt do cùng một người viết. Biến thể không dấu và sai chữ được sinh tự động có seed.
+
+**Một lượt qua agent với model thật**: "Tìm ví da nữ dưới 40 USD" (B2, 3 lần gọi model) trả 3 sản phẩm dưới 40 USD còn hàng, giá và tồn kho từ Medusa; sản phẩm thứ nhất đúng yêu cầu, hai sản phẩm còn lại là ví không phải da và túi điện thoại, vì dữ liệu gốc thiếu trường chất liệu nên "da" chỉ được tìm theo ngữ nghĩa; agent ghi "chất liệu: chưa có dữ liệu" thay vì khẳng định. Đây là một ví dụ, không phải đánh giá. Ba lần thử trước đó hết trần 20 giây vì gateway chậm.
+
+Báo cáo máy đọc: [tiếng Anh](../../ai-evals/runs/catalog-retrieval-20261022-english-text/report.json), [tiếng Việt](../../ai-evals/runs/catalog-retrieval-20261022-vietnamese-text/report.json), [độ bền trước](../../ai-evals/runs/catalog-robustness-20261023-baseline/report.json), [sau](../../ai-evals/runs/catalog-robustness-20261023-improved/report.json).

@@ -10,6 +10,14 @@ Bản nháp 22/10/2026, cập nhật cùng ngày. **Mức đọc: các bảng 2.
 | Schick, Dwivedi-Yu, Dessì, Raileanu, Lomeli, Zettlemoyer, Cancedda, Scialom. *Toolformer: Language Models Can Teach Themselves to Use Tools*. arXiv:2302.04761, 09/02/2023. <https://arxiv.org/abs/2302.04761> | Model học theo cách tự giám sát việc gọi công cụ nào, khi nào, với đầu vào gì và dùng kết quả ra sao, chỉ cần vài ví dụ cho mỗi công cụ | Đồ án **không huấn luyện model**: dùng model có sẵn với function calling, quyền công cụ theo vai trò do mã quyết định |
 | Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal, Küttler, Lewis, Yih, Rocktäschel, Riedel, Kiela. *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*. arXiv:2005.11401, 22/05/2020, NeurIPS 2020. <https://arxiv.org/abs/2005.11401> | Kết hợp model seq2seq đã huấn luyện với chỉ mục dày của Wikipedia qua retriever; nêu rõ vấn đề nguồn gốc (provenance) và cập nhật tri thức của model; báo cáo kết quả tốt trên ba tác vụ hỏi đáp mở | Đồ án dùng truy xuất trên tài liệu chính sách có phiên bản và phạm vi theo kênh (BM25 mặc định, E5/Qdrant tùy chọn) và buộc câu trả lời trích dẫn passage được cấp; **không huấn luyện chung retriever và generator**, và dùng fixture chính sách giả lập |
 
+Bổ sung 23/10/2026 cho phần catalog thật (đọc ở mức trang tóm tắt và trang dataset, chưa đọc toàn văn):
+
+| Nguồn | Nguồn nói | Liên hệ với đồ án |
+|---|---|---|
+| Hou, Li, He, Yan, Chen, McAuley. *Bridging Language and Items for Retrieval and Recommendation*. arXiv:2403.03952, 2024. Trang dataset: <https://amazon-reviews-2023.github.io/> | Giới thiệu bộ Amazon Reviews 2023 (đánh giá và metadata sản phẩm, 33 danh mục); trang dataset không nêu giấy phép | Nguồn của catalog thật 600 sản phẩm (mục Amazon_Fashion); vì không rõ giấy phép nên chỉ dùng cho nghiên cứu và không phân phối lại |
+| Wang, Yang, Huang, Yang, Majumder, Wei. *Multilingual E5 Text Embeddings: A Technical Report*. arXiv:2402.05672, 08/02/2024. <https://arxiv.org/abs/2402.05672> | Báo cáo kỹ thuật về họ model embedding E5 đa ngôn ngữ | Model `multilingual-e5-small` dùng cho chỉ mục chính sách và catalog, chạy cục bộ |
+| Cormack, Clarke, Büttcher. *Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods*. SIGIR 2009, tr. 758-759, DOI 10.1145/1571941.1572114 | Gộp xếp hạng của nhiều hệ thống bằng tổng 1/(k + hạng), k = 60 cố định từ thử nghiệm sơ bộ, không cần dữ liệu huấn luyện | Cách gộp vector và BM25 trong truy xuất lai (k = 60) |
+
 ## 2.2 Điều phối nhiều tác tử
 
 | Nguồn | Nguồn nói | Liên hệ với đồ án |
