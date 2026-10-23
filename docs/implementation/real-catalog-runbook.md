@@ -113,6 +113,22 @@ Kiểm chứng không cần LLM (23/10/2026): 8 truy vấn tiếng Việt qua `R
 
 Thử qua agent với model thật (23/10/2026): ba lần đầu hết trần 20 giây vì gateway chậm (một lần gọi Coordinator mất 13-20 giây, so với khoảng 2 giây ở pilot 20/10), một lần vướng lỗi tiêu đề dài ở trên (đã sửa). Khi gateway bình thường trở lại, lượt "Tìm ví da nữ dưới 40 USD" (B2, 3 lần gọi) **thành công**: 3 sản phẩm dưới 40 USD còn hàng, giá và tồn kho từ Medusa; sản phẩm 1 đúng yêu cầu (ví da nữ), sản phẩm 2 là ví vỏ dừa và sản phẩm 3 là túi điện thoại, tức là "da" chỉ được tìm theo ngữ nghĩa vì dữ liệu gốc thiếu hoặc ghi chất liệu bằng tiếng Anh. Agent ghi "chất liệu: chưa có dữ liệu" và cảnh báo thiếu dữ liệu đối chiếu thay vì khẳng định là da. Hướng cải thiện: chuẩn hóa chất liệu khi nạp hoặc thêm bước xếp hạng lại. Một lượt duy nhất, không phải đánh giá.
 
+## Agent qua giao diện: công cụ catalog dùng RAG (23/10/2026)
+
+Đường giao diện là storefront → Medusa → service Python → công cụ Medusa (`workflows/ai-python-tools.ts`). Công cụ `catalog_search`/`catalog_get` lấy nguồn catalog từ `catalogFor` (`src/lib/catalog/runtime.ts`):
+
+| Biến môi trường (Medusa) | Ý nghĩa |
+|---|---|
+| `AI_CATALOG_RAG` | `off` (mặc định, `MedusaCatalog` như trước) hoặc `on` (`RagCatalog`); giá trị khác bị từ chối |
+| `AI_CATALOG_FILE`, `AI_CATALOG_TRANSLATIONS` | đường dẫn tuyệt đối tới tập con và bản dịch trong `data/catalog/` (không chấp nhận file `.env*`) |
+| `AI_CATALOG_QDRANT_URL` | Qdrant loopback, mặc định `http://127.0.0.1:56333` |
+
+Bộ truy xuất (mô hình E5, chỉ mục BM25, kết nối Qdrant) được dựng **một lần mỗi tiến trình** và làm nóng trước, lần lỗi thì được dựng lại ở lần sau. Kiểm chứng trên Medusa thật (không gọi model): bật cờ, "bóp da" trả 3 ví da trong 870 ms (gồm nạp mô hình), lần dựng sau dùng lại ngay.
+
+Phát hiện: với catalog 600 sản phẩm, `MedusaCatalog` cũ dừng an toàn với `budget_exceeded` khi từ khóa tự do không có kết quả trong 200 sản phẩm đầu quét được (giới hạn quét của adapter, không phải sổ gọi model). Vì vậy catalog thật cần `RagCatalog`: RAG chọn ứng viên trước, Medusa chỉ tra theo id.
+
+Còn lại để demo trên giao diện: chạy Medusa (cờ bật, database demo), service Python với `AI_PROVIDER=openai-compatible` và storefront trỏ vào kênh bán/region của catalog demo; cần nâng trần gọi model để kiểm chứng.
+
 ## Giới hạn
 
 Size và tồn kho là **tổng hợp** (`metadata.ai_synthetic_inventory`); mô tả, giá, ảnh là dữ liệu thật nhưng còn nhiễu (một số mặt hàng không điển hình). Ảnh dùng URL gốc của Amazon, không tải về. Agent dùng chỉ mục này qua `RagCatalog` (pha E); mới có một lượt hỏi thành công với model thật, chưa có đánh giá trên catalog thật. Seed mặc định của starter (Medusa T-Shirt, kênh bán mặc định) cũng nằm trong database demo do migration chạy; agent chỉ thấy sản phẩm trong kênh "Catalog demo channel".

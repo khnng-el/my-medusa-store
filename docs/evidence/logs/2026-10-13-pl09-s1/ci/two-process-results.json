@@ -1,6 +1,6 @@
 {
   "level": "Medusa-PGtest-Uvicorn-real-HTTP-scripted-LLM",
-  "dbName": "medusa_ai_test_p04_20261022042806_6ced90af",
+  "dbName": "medusa_ai_test_p04_20261023160104_8ddd9bc8",
   "processStopped": true,
   "cases": [
     {
@@ -8,7 +8,7 @@
       "result": {
         "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Áo cotton (dữ liệu demo)\nThuộc tính từ nguồn: color: Đỏ; material: Cotton; size: M\nBáo giá: 500000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
         "productIds": [
-          "prod_01M5GXVMKGGG3QPE40CJVR98QY"
+          "prod_01M5MQX81DFW1AG4ZG200PDCJ1"
         ],
         "citations": [],
         "nextState": {
@@ -37,14 +37,14 @@
             }
           ]
         },
-        "traceId": "a5fc6e1c-0068-4ca9-8852-41e212b4e41b",
+        "traceId": "7b9a671b-7db2-4180-94e1-4e328b8a676f",
         "usage": {
           "inputTokens": null,
           "outputTokens": null,
           "modelCalls": 4,
           "toolCalls": 2,
           "retries": 0,
-          "totalMs": 109.72591600148007,
+          "totalMs": 77.99699995666742,
           "costUsd": null
         }
       },
@@ -83,14 +83,14 @@
             }
           ]
         },
-        "traceId": "01f0a53e-bda7-4005-af5e-f1d9f5b50948",
+        "traceId": "6c323ea0-f179-495f-a6de-4473d1147864",
         "usage": {
           "inputTokens": null,
           "outputTokens": null,
           "modelCalls": 4,
           "toolCalls": 1,
           "retries": 0,
-          "totalMs": 24.999250017572194,
+          "totalMs": 24.925499979872257,
           "costUsd": null
         }
       }
@@ -114,14 +114,14 @@
             }
           ]
         },
-        "traceId": "581ef678-6e16-4edb-b5f0-f34a8c839513",
+        "traceId": "1be040c7-8b37-484d-9434-afc004234707",
         "usage": {
           "inputTokens": null,
           "outputTokens": null,
           "modelCalls": 1,
           "toolCalls": 0,
           "retries": 0,
-          "totalMs": 15.12704195920378,
+          "totalMs": 15.433542022947222,
           "costUsd": null
         }
       }
@@ -139,7 +139,7 @@
       "result": {
         "reply": "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Bộ phụ kiện (dữ liệu demo)\nThuộc tính từ nguồn: material: Cotton; size: One\nBáo giá: 200000 VND (tổng cho 2 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn\n\nMỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
         "productIds": [
-          "prod_01M5GXVMKG6JRJ1PXCR9YK3WFY"
+          "prod_01M5MQX81D1FTVVE1Y08X8RVGA"
         ],
         "citations": [],
         "nextState": {
@@ -149,14 +149,14 @@
             "maxBudget": null,
             "quantity": 2,
             "productIds": [
-              "prod_01M5GXVMKG6JRJ1PXCR9YK3WFY"
+              "prod_01M5MQX81D1FTVVE1Y08X8RVGA"
             ],
             "limit": 5
           },
           "history": [
             {
               "role": "user",
-              "content": "get:prod_01M5GXVMKG6JRJ1PXCR9YK3WFY"
+              "content": "get:prod_01M5MQX81D1FTVVE1Y08X8RVGA"
             },
             {
               "role": "assistant",
@@ -164,14 +164,14 @@
             }
           ]
         },
-        "traceId": "f4d46622-d4cd-485c-a9c6-b4823f1a367a",
+        "traceId": "55dd6355-4c42-464f-b281-d78d3b6fedd6",
         "usage": {
           "inputTokens": null,
           "outputTokens": null,
           "modelCalls": 4,
           "toolCalls": 2,
           "retries": 0,
-          "totalMs": 60.09220902342349,
+          "totalMs": 55.98033400019631,
           "costUsd": null
         }
       },

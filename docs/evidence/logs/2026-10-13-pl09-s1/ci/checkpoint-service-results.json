@@ -1,14 +1,14 @@
 {
   "level": "Medusa-PGtest-own-checkpoint-PG-Uvicorn-provider-HTTP-double",
-  "dbName": "medusa_ai_test_p04_20261022042900_8d075e7d",
-  "checkpointDb": "medusa_ai_checkpoint_test_20261022042902_24e9a52d",
+  "dbName": "medusa_ai_test_p04_20261023160208_b9300004",
+  "checkpointDb": "medusa_ai_checkpoint_test_20261023160210_b394b65f",
   "checkpointCleaned": true,
   "runtimeVersion": "py_rt_90c77cc5833bdf13c90156d4e782bbcd79116cebb4c88b56201aa679b9f743cc",
   "ownedProcessIds": [
-    25537,
-    25691,
-    25822,
-    25904
+    9208,
+    9499,
+    9577,
+    9662
   ],
   "processStopped": true,
   "cases": [
@@ -33,7 +33,7 @@
         "modelCalls": 1,
         "toolCalls": 0,
         "retries": 0,
-        "totalMs": 113.84612502297387,
+        "totalMs": 119.5283749839291,
         "costUsd": null
       }
     },
@@ -45,7 +45,7 @@
         "modelCalls": 4,
         "toolCalls": 2,
         "retries": 0,
-        "totalMs": 220.50533298170194,
+        "totalMs": 212.27775001898408,
         "costUsd": null
       }
     },
@@ -57,7 +57,7 @@
         "modelCalls": 3,
         "toolCalls": 1,
         "retries": 0,
-        "totalMs": 141.434165998362,
+        "totalMs": 164.23133300850168,
         "costUsd": null
       }
     },
@@ -69,50 +69,50 @@
         "modelCalls": 4,
         "toolCalls": 3,
         "retries": 0,
-        "totalMs": 219.9166250647977,
+        "totalMs": 269.6003329474479,
         "costUsd": null
       }
     },
     {
       "case": "SIGKILL-block-support-same-run-thread-start-deadline-receipt-delta",
-      "before": "1fe67edd-5cc3-4e53-9f1e-64ae04d0f001,aab10ff0-319a-44e3-ac37-3b562dc7d04b,1792643348758,1792643368757,{\"retries\": 0, \"toolCalls\": 0, \"modelCalls\": 2}",
-      "after": "1fe67edd-5cc3-4e53-9f1e-64ae04d0f001,aab10ff0-319a-44e3-ac37-3b562dc7d04b,1792643348758,1792643368757,{\"retries\": 0, \"toolCalls\": 1, \"modelCalls\": 4}",
+      "before": "9e325bf3-76d3-42b9-9ba7-dfd99ecaa205,9902e9f9-ebed-45de-8cd3-14fed77ff675,1792771337701,1792771357698,{\"retries\": 0, \"toolCalls\": 0, \"modelCalls\": 2}",
+      "after": "9e325bf3-76d3-42b9-9ba7-dfd99ecaa205,9902e9f9-ebed-45de-8cd3-14fed77ff675,1792771337701,1792771357698,{\"retries\": 0, \"toolCalls\": 1, \"modelCalls\": 4}",
       "usage": {
         "inputTokens": null,
         "outputTokens": null,
         "modelCalls": 4,
         "toolCalls": 1,
         "retries": 0,
-        "totalMs": 2862.4175839941017,
+        "totalMs": 3051.5357500407845,
         "costUsd": null
       },
       "medusa": {
         "chargeCount": 1,
         "dispatchCount": 2,
         "fence": 2,
-        "originalStartedAt": 1792643348757,
-        "originalDeadlineAt": 1792643368757
+        "originalStartedAt": 1792771337698,
+        "originalDeadlineAt": 1792771357698
       }
     },
     {
       "case": "SIGKILL-block-attest-same-run-thread-start-deadline-receipt-delta",
-      "before": "dbf94deb-2d26-42b7-82c8-e0cff20ff1ad,1970d0a5-f4fb-4714-b932-30b9528af7af,1792643351965,1792643371963,{\"retries\": 0, \"toolCalls\": 1, \"modelCalls\": 2}",
-      "after": "dbf94deb-2d26-42b7-82c8-e0cff20ff1ad,1970d0a5-f4fb-4714-b932-30b9528af7af,1792643351965,1792643371963,{\"retries\": 0, \"toolCalls\": 2, \"modelCalls\": 4}",
+      "before": "5af46bbe-2dc9-42a7-a5c2-36eff44cf01a,77f966d7-a4d9-46e9-bdd2-dac7c40382df,1792771341132,1792771361129,{\"retries\": 0, \"toolCalls\": 1, \"modelCalls\": 2}",
+      "after": "5af46bbe-2dc9-42a7-a5c2-36eff44cf01a,77f966d7-a4d9-46e9-bdd2-dac7c40382df,1792771341132,1792771361129,{\"retries\": 0, \"toolCalls\": 2, \"modelCalls\": 4}",
       "usage": {
         "inputTokens": null,
         "outputTokens": null,
         "modelCalls": 4,
         "toolCalls": 2,
         "retries": 0,
-        "totalMs": 2874.595000001136,
+        "totalMs": 2913.1693330127746,
         "costUsd": null
       },
       "medusa": {
         "chargeCount": 1,
         "dispatchCount": 2,
         "fence": 2,
-        "originalStartedAt": 1792643351963,
-        "originalDeadlineAt": 1792643371963
+        "originalStartedAt": 1792771341129,
+        "originalDeadlineAt": 1792771361129
       }
     },
     {
@@ -123,21 +123,21 @@
         "modelCalls": 4,
         "toolCalls": 3,
         "retries": 0,
-        "totalMs": 211.96504100225866,
+        "totalMs": 246.96475005475804,
         "costUsd": null
       }
     },
     {
       "case": "public-SIGKILL-native-original-budget-receipt-deadline",
-      "before": "629e0c24-a6a3-4f78-b3f9-0c9e41a20ec6,e66108d7-4c3b-4157-8b3b-bfbc9c728ff7,1792643356075,1792643376074,{\"retries\": 0, \"toolCalls\": 0, \"modelCalls\": 2}",
-      "after": "629e0c24-a6a3-4f78-b3f9-0c9e41a20ec6,e66108d7-4c3b-4157-8b3b-bfbc9c728ff7,1792643356075,1792643376074,{\"retries\": 0, \"toolCalls\": 1, \"modelCalls\": 4}",
+      "before": "57e2c2db-0e3c-4fe8-bf02-f93dfb02b568,02128515-8e37-4cac-8930-2961c1892223,1792771345210,1792771365208,{\"retries\": 0, \"toolCalls\": 0, \"modelCalls\": 2}",
+      "after": "57e2c2db-0e3c-4fe8-bf02-f93dfb02b568,02128515-8e37-4cac-8930-2961c1892223,1792771345210,1792771365208,{\"retries\": 0, \"toolCalls\": 1, \"modelCalls\": 4}",
       "usage": {
         "inputTokens": null,
         "outputTokens": null,
         "modelCalls": 4,
         "toolCalls": 1,
         "retries": 0,
-        "totalMs": 2847.07395802252,
+        "totalMs": 2818.385875027161,
         "costUsd": null
       }
     },
