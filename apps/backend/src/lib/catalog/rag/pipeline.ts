@@ -6,10 +6,21 @@ import { ChunkBm25 } from "./bm25"
 import { CHUNKER_VERSION, chunkProduct } from "./chunk"
 import type { Chunk } from "./chunk"
 import { groupByProduct, rrf } from "./fusion"
+import { SpellCorrector } from "./spelling"
+import { expansions } from "./synonyms"
 import type { Filter } from "./store"
 import { ChunkStore } from "./store"
 
 export type Mode = "dense" | "sparse" | "hybrid"
+/** Query robustness options (all on by default): see the robustness report for what each contributes. */
+export type Robustness = { accentAware: boolean; spelling: boolean; synonyms: boolean }
+export const ROBUST: Robustness = { accentAware: true, spelling: true, synonyms: true }
+export const PLAIN: Robustness = { accentAware: false, spelling: false, synonyms: false }
+
+/** True when a query has letters but no Vietnamese diacritics, e.g. "vi da nu" typed on a phone. */
+export function lacksDiacritics(query: string): boolean {
+  return /\p{L}/u.test(query) && !/\p{M}/u.test(query.normalize("NFD")) && !/đ/i.test(query)
+}
 export type Evidence = { chunkId: string; kind: string; text: string }
 export type Retrieved = { sourceId: string; handle: string; title: string; category: string; priceUsd: number; score: number; evidence: Evidence[] }
 
@@ -61,24 +72,33 @@ export class CatalogRetriever {
   private readonly chunks: Map<string, Chunk>
   private readonly bm25: ChunkBm25
   private readonly records: Map<string, CatalogRecord>
+  private readonly speller: SpellCorrector
   constructor(records: readonly CatalogRecord[], private readonly store: ChunkStore, private readonly embedding: EmbeddingProvider) {
     const chunks = chunkCatalog(records)
     this.chunks = new Map(chunks.map((c) => [c.chunkId, c]))
     this.bm25 = new ChunkBm25(chunks)
     this.records = new Map(records.map((r) => [r.sourceId, r]))
+    this.speller = new SpellCorrector(chunks.map((c) => c.indexText))
   }
 
-  async retrieve(query: string, options: { limit?: number; mode?: Mode; filter?: Filter } = {}): Promise<Retrieved[]> {
+  async retrieve(query: string, options: { limit?: number; mode?: Mode; filter?: Filter; robustness?: Robustness } = {}): Promise<Retrieved[]> {
     const limit = Math.min(Math.max(options.limit ?? 5, 1), 20), mode = options.mode ?? "hybrid", filter = options.filter
     const pool = 40
     const allow = (id: string) => {
       const p = this.chunks.get(id)!.payload
       return (!filter?.category || p.category === filter.category) && (filter?.maxPriceUsd === undefined || p.priceUsd <= filter.maxPriceUsd)
     }
-    const dense = mode === "sparse" ? [] : (await this.store.search(await embedFitting(this.embedding, query, "query"), pool, filter))
+    const robust = options.robustness ?? ROBUST
+    // Regional words add the catalog wording to both queries; spelling fixes only the lexical query (dense already tolerates
+    // typos); a query without diacritics lowers the weight of the dense ranking, which suffers most from missing accents.
+    const extra = robust.synonyms ? expansions(query) : []
+    const denseQuery = extra.length ? `${query} ${extra.join(" ")}` : query
+    const sparseQuery = [robust.spelling ? this.speller.correct(query) : query, ...extra].join(" ")
+    const weights = [robust.accentAware && lacksDiacritics(query) ? 0.5 : 1, 1]
+    const dense = mode === "sparse" ? [] : (await this.store.search(await embedFitting(this.embedding, denseQuery, "query"), pool, filter))
       .map((h) => ({ chunkId: h.chunkId, sourceId: h.sourceId }))
-    const sparse = mode === "dense" ? [] : this.bm25.search(query, pool, allow).map((h) => ({ chunkId: h.chunkId, sourceId: this.chunks.get(h.chunkId)!.sourceId }))
-    return groupByProduct(rrf([dense, sparse]), limit).map((r) => {
+    const sparse = mode === "dense" ? [] : this.bm25.search(sparseQuery, pool, allow).map((h) => ({ chunkId: h.chunkId, sourceId: this.chunks.get(h.chunkId)!.sourceId }))
+    return groupByProduct(rrf([dense, sparse], 60, weights), limit).map((r) => {
       const record = this.records.get(r.sourceId)!
       const text = record.vi ?? record
       return { sourceId: r.sourceId, handle: `p-${r.sourceId.toLowerCase()}`, title: text.title, category: this.chunks.get(r.chunkIds[0])!.payload.category,
