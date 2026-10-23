@@ -4,6 +4,7 @@ import asyncio
 import hashlib
 import math
 import os
+import re
 from collections.abc import AsyncIterator, Mapping
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
@@ -24,6 +25,7 @@ from .checkpoints.wire import DeletionEnvelope, ExecutionIssuer
 from .contracts import SalesContext
 from .embeddings import MODEL_ID, E5Local
 from .errors import AiError
+from .gateway import GATEWAY_MODELS, GatewayLedger, GatewayProvider, gateway_endpoint
 from .knowledge.manifest import build_manifest
 from .knowledge.retrieval import VectorIndex
 from .knowledge.store import QdrantStore
@@ -75,12 +77,28 @@ class ProductionConfig:
     threshold: float
     memory_mode: str
     configuration: Literal["B1", "B2"] = "B1"
+    # "deepseek" (direct) or "openai-compatible" (gateway with a shared, capped call ledger).
+    provider: Literal["deepseek", "openai-compatible"] = "deepseek"
+    gateway_url: str = ""
+    ledger: Path = Path()
+    cap: int = 0
 
     @classmethod
     def load(cls, env: Mapping[str, str]) -> "ProductionConfig":
         service = env.get("AI_SERVICE_TOKEN", "")
         tool = env.get("AI_MEDUSA_TOOL_TOKEN", "")
-        key = env.get("DEEPSEEK_API_KEY", "")
+        kind = env.get("AI_PROVIDER", "deepseek")
+        gateway = kind == "openai-compatible"
+        key = env.get("AI_GATEWAY_API_KEY" if gateway else "DEEPSEEK_API_KEY", "")
+        model = env.get("AI_MODEL", "" if gateway else "deepseek-flash")
+        ledger = Path(env.get("AI_GATEWAY_LEDGER", ""))
+        cap = env.get("AI_GATEWAY_MAX_MODEL_CALLS", "")
+        gateway_url = env.get("AI_GATEWAY_BASE_URL", "")
+        if gateway:
+            gateway_endpoint(gateway_url)
+            if (model not in GATEWAY_MODELS or not re.fullmatch(r"[1-9]\d{0,6}", cap) or not ledger.is_absolute()
+                    or any(part.startswith(".env") for part in ledger.parts)):
+                raise AiError("configuration")
         path = Path(env.get("AI_POLICY_DOCUMENTS", ""))
         mode = env.get("AI_PYTHON_RETRIEVAL_MODE", "bm25")
         cache = Path(env.get("AI_PYTHON_E5_CACHE", ""))
@@ -89,12 +107,12 @@ class ProductionConfig:
             threshold = float(env.get("AI_PYTHON_VECTOR_THRESHOLD", "0.86"))
         except ValueError:
             raise AiError("configuration") from None
-        if (env.get("AI_PROVIDER", "deepseek") != "deepseek"
+        if (kind not in {"deepseek", "openai-compatible"}
                 or mode not in {"bm25", "vector", "vector-fallback"}
                 or not math.isfinite(threshold) or not 0 <= threshold <= 1
                 or (mode != "bm25" and (not cache.is_absolute() or not lock_root.is_absolute()
                     or not env.get("AI_PYTHON_QDRANT_COLLECTION") or not env.get("AI_PYTHON_QDRANT_URL")))
-                or env.get("AI_MODEL", "deepseek-flash") not in MODELS
+                or (not gateway and model not in MODELS)
                 or service == tool or not path.is_absolute()
                 or any(part.startswith(".env") for part in path.parts)
                 or not 1 <= len(key) <= 512 or not all(33 <= ord(c) <= 126 for c in key)
@@ -104,9 +122,10 @@ class ProductionConfig:
         if configuration not in {"B1", "B2"}:
             raise AiError("configuration")
         return cls(service, tool, key, fixed_base_url(env.get("AI_MEDUSA_TOOL_URL", "")), path,
-                   env.get("AI_MODEL", "deepseek-flash"), mode,
+                   model, mode,
                    env.get("AI_PYTHON_QDRANT_URL", ""), env.get("AI_PYTHON_QDRANT_COLLECTION", ""), cache, lock_root, threshold, memory_mode(env),
-                   cast(Literal["B1", "B2"], configuration))
+                   cast(Literal["B1", "B2"], configuration), cast(Literal["deepseek", "openai-compatible"], kind),
+                   gateway_url, ledger, int(cap) if gateway else 0)
 
 
 def create_production_app(
@@ -198,7 +217,9 @@ def create_production_app(
                 raise AiError("invalid_response")
             vector = VectorIndex(store, embeddings, snapshot, active,
                                  fallback=config.retrieval_mode == "vector-fallback", lock_held=True, threshold=config.threshold)
-        provider = DeepSeekProvider(config.api_key, config.model, transport=transport)
+        provider = (GatewayProvider(config.api_key, config.gateway_url, config.model, GatewayLedger(config.ledger, config.cap),
+                                    transport=transport)
+                    if config.provider == "openai-compatible" else DeepSeekProvider(config.api_key, config.model, transport=transport))
         tools = MedusaTools(config.medusa_url, config.tool_token, request, transport=transport)
         native: NativeExecution | None = None
 
