@@ -36,10 +36,20 @@ export default async function catalogAsk({ container, args }: ExecArgs) {
   try {
     const records = loadCatalog(path.join(repo, "data/catalog/amazon-fashion-subset.jsonl"), path.join(repo, "data/catalog/translations-vi.jsonl"))
     const retriever = new CatalogRetriever(records, new ChunkStore(process.env.CATALOG_QDRANT_URL ?? "http://127.0.0.1:56333", embedding.model.dimension), embedding)
+    // Warm up the local embedding model so its first, slow inference is not charged to the turn deadline.
+    await embedding.embed(["khởi động"], "query")
     const env = { ...process.env, ...loadGatewayEnv(path.join(process.cwd(), ".env.gateway")) }
     const gateway = gatewayFromEnv(env, path.join(repo, "ai-evals/budget/gateway-ledger.jsonl"))
     const outcome = await askTurn({ message: question, configurationId: config as AskConfiguration, provider: gateway, state: { conditions: null, history: [] }, turn: 1,
       adapters: { catalog: new RagCatalog(new MedusaCatalog(container), retriever, resolve), commerce: new MedusaCommerce(container), knowledge: new FixtureKnowledge(), sales } })
-    console.log(outcome.ok ? `\n${outcome.result.reply}\n(${config}, ${outcome.modelCalls} lần gọi model; sổ còn ${gateway.ledgerStatus().remaining})\n` : `[lỗi: ${outcome.errorCode}]`)
+    if (outcome.ok) {
+      console.log(`\n${outcome.result.reply}\n(${config}, ${outcome.modelCalls} lần gọi model; sổ còn ${gateway.ledgerStatus().remaining})\n`)
+    } else {
+      // Sanitized trace only: stage, agent, status, duration and safe error codes; no prompts or replies.
+      console.log(`[lỗi: ${outcome.errorCode}]`)
+      for (const e of outcome.trace) { console.log(`  ${e.stage} ${e.agent ?? ""} ${e.status} ${e.durationMs}ms ${e.code ?? ""}`) }
+    }
   } finally { await embedding.dispose() }
+  // onnxruntime can abort while tearing down its threads at normal exit; leave explicitly once output is flushed.
+  process.stdout.write("", () => process.exit(0))
 }

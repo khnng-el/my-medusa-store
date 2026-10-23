@@ -1,0 +1,63 @@
+{
+  "version": "catalog-retrieval-dev-v1",
+  "products": 600,
+  "translated": 572,
+  "usedQueries": 30,
+  "droppedQueries": [
+    "tshirt-cotton"
+  ],
+  "results": {
+    "en": {
+      "whole-product dense (baseline)": {
+        "queries": 30,
+        "hitAt5": 0.8333333333333334,
+        "mrrAt10": 0.6455555555555555,
+        "ndcgAt10": 0.36910362017043014
+      },
+      "chunk dense": {
+        "queries": 30,
+        "hitAt5": 0.8,
+        "mrrAt10": 0.6111111111111112,
+        "ndcgAt10": 0.38618507579978956
+      },
+      "bm25 (chunks)": {
+        "queries": 30,
+        "hitAt5": 0.8333333333333334,
+        "mrrAt10": 0.7011111111111111,
+        "ndcgAt10": 0.36751351742235844
+      },
+      "hybrid (RRF)": {
+        "queries": 30,
+        "hitAt5": 0.8333333333333334,
+        "mrrAt10": 0.7444444444444446,
+        "ndcgAt10": 0.4223416560897996
+      }
+    },
+    "vi": {
+      "whole-product dense (baseline)": {
+        "queries": 30,
+        "hitAt5": 1,
+        "mrrAt10": 0.95,
+        "ndcgAt10": 0.6701016477554184
+      },
+      "chunk dense": {
+        "queries": 30,
+        "hitAt5": 1,
+        "mrrAt10": 0.9666666666666667,
+        "ndcgAt10": 0.6858820193220729
+      },
+      "bm25 (chunks)": {
+        "queries": 30,
+        "hitAt5": 0.9666666666666667,
+        "mrrAt10": 0.8830555555555556,
+        "ndcgAt10": 0.6870199056073243
+      },
+      "hybrid (RRF)": {
+        "queries": 30,
+        "hitAt5": 1,
+        "mrrAt10": 0.95,
+        "ndcgAt10": 0.7211397410988758
+      }
+    }
+  }
+}

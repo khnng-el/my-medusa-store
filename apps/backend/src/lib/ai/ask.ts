@@ -20,17 +20,18 @@ export const DEMO_SALES: SalesContext = { regionId: "fixture-region", salesChann
 export async function askTurn(input: {
   message: string; configurationId: AskConfiguration; provider: AiProvider; state: ConversationState; turn: number
   adapters?: { catalog: CatalogProvider; commerce: CommerceProvider; knowledge: KnowledgeProvider; sales: SalesContext }
-}): Promise<{ ok: true; result: ChatResult; modelCalls: number } | { ok: false; errorCode: string }> {
+}): Promise<{ ok: true; result: ChatResult; modelCalls: number } | { ok: false; errorCode: string; trace: Telemetry["events"] }> {
   const catalog = input.adapters?.catalog ?? new FixtureCatalog(), commerce = input.adapters?.commerce ?? new FixtureCommerce()
   const knowledge = input.adapters?.knowledge ?? new FixtureKnowledge()
   const budget = new Budget()
+  const telemetry = new Telemetry()
   try {
     const result = await EXECUTORS[input.configurationId](input.message, {
       traceId: `ask-turn-${input.turn}`, configurationId: input.configurationId, state: input.state, sales: input.adapters?.sales ?? DEMO_SALES,
-      provider: input.provider, budget, telemetry: new Telemetry(), catalog, commerce, knowledge,
+      provider: input.provider, budget, telemetry, catalog, commerce, knowledge,
     })
     return { ok: true, result, modelCalls: budget.summary().modelCalls }
   } catch (error) {
-    return { ok: false, errorCode: error instanceof AiError ? error.code : "invalid_output" }
+    return { ok: false, errorCode: error instanceof AiError ? error.code : "invalid_output", trace: telemetry.events }
   }
 }
