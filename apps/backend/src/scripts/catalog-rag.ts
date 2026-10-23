@@ -2,10 +2,11 @@ import fs from "node:fs"
 import path from "node:path"
 import { loadE5Local } from "../lib/ai/embeddings/e5-local"
 import { AiError } from "../lib/ai/errors"
-import { CatalogRetriever, buildIndex, embedFitting } from "../lib/catalog/rag/pipeline"
-import type { Mode } from "../lib/catalog/rag/pipeline"
+import { CatalogRetriever, buildIndex, embedFitting, PLAIN, ROBUST } from "../lib/catalog/rag/pipeline"
+import type { Mode, Robustness } from "../lib/catalog/rag/pipeline"
 import { ChunkStore } from "../lib/catalog/rag/store"
 import { relevantSet, summarize } from "../lib/catalog/rag/eval"
+import { noAccent, typo } from "../lib/catalog/rag/variants"
 import type { QuerySpec } from "../lib/catalog/rag/eval"
 import { loadCatalog } from "../lib/catalog/load"
 
@@ -50,9 +51,9 @@ async function main() {
       const systems: Record<string, (q: string) => Promise<string[]>> = {
         "whole-product dense (baseline)": async (q) => { const v = await embedFitting(embedding, q, "query")
           return docVectors.map((d, i) => ({ id: records[i].sourceId, s: cosine(v, d) })).sort((a, b) => b.s - a.s).slice(0, 10).map((x) => x.id) },
-        "chunk dense": async (q) => (await retriever.retrieve(q, { limit: 10, mode: "dense" })).map((r) => r.sourceId),
-        "bm25 (chunks)": async (q) => (await retriever.retrieve(q, { limit: 10, mode: "sparse" })).map((r) => r.sourceId),
-        "hybrid (RRF)": async (q) => (await retriever.retrieve(q, { limit: 10, mode: "hybrid" })).map((r) => r.sourceId),
+        "chunk dense": async (q) => (await retriever.retrieve(q, { limit: 10, mode: "dense", robustness: PLAIN })).map((r) => r.sourceId),
+        "bm25 (chunks)": async (q) => (await retriever.retrieve(q, { limit: 10, mode: "sparse", robustness: PLAIN })).map((r) => r.sourceId),
+        "hybrid (RRF)": async (q) => (await retriever.retrieve(q, { limit: 10, mode: "hybrid", robustness: PLAIN })).map((r) => r.sourceId),
       }
       const usable = spec.queries.map((q) => ({ q, relevant: relevantSet(records, q) })).filter((x) => x.relevant.size >= 2 && x.relevant.size <= 80)
       const report: Record<string, unknown> = { version: spec.version, products: records.length, translated: records.filter((r) => r.vi).length,
@@ -69,7 +70,36 @@ async function main() {
       const out = flag(args, "--out")
       if (out) { fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(report, null, 2) + "\n") }
       console.log(JSON.stringify(report, null, 2))
-    } else { throw new Error("usage: index | search <query> | eval") }
+    } else if (command === "robustness") {
+      // Same relevance as eval; the Vietnamese query is perturbed (no accents, one typo) or replaced by a paraphrase.
+      const spec = JSON.parse(fs.readFileSync(path.join(repo, "ai-evals/cases/catalog-retrieval-dev.json"), "utf8")) as { version: string; queries: QuerySpec[] }
+      const variantsSpec = JSON.parse(fs.readFileSync(path.join(repo, "ai-evals/cases/catalog-retrieval-robustness.json"), "utf8")) as { version: string; paraphrases: Record<string, string> }
+      const retriever = new CatalogRetriever(records, store, embedding)
+      const usable = spec.queries.map((q) => ({ q, relevant: relevantSet(records, q) })).filter((x) => x.relevant.size >= 2 && x.relevant.size <= 80)
+      const variants: Record<string, (q: QuerySpec) => string> = { vi: (q) => q.vi, noAccent: (q) => noAccent(q.vi), typo: (q) => typo(q.vi),
+        paraphrase: (q) => variantsSpec.paraphrases[q.id] }
+      const systems: Record<string, { mode: Mode; robustness: Robustness }> = {
+        "dense": { mode: "dense", robustness: PLAIN }, "bm25": { mode: "sparse", robustness: PLAIN },
+        "hybrid": { mode: "hybrid", robustness: PLAIN },
+        "hybrid +accent": { mode: "hybrid", robustness: { ...PLAIN, accentAware: true } },
+        "hybrid +accent +spelling": { mode: "hybrid", robustness: { ...PLAIN, accentAware: true, spelling: true } },
+        "hybrid +all (synonyms)": { mode: "hybrid", robustness: ROBUST },
+      }
+      const results: Record<string, Record<string, unknown>> = {}
+      for (const [name, make] of Object.entries(variants)) {
+        results[name] = {}
+        for (const [label, system] of Object.entries(systems)) {
+          const rows: Array<{ ranked: string[]; relevant: Set<string> }> = []
+          for (const { q, relevant } of usable) { rows.push({ ranked: (await retriever.retrieve(make(q), { limit: 10, ...system })).map((r) => r.sourceId), relevant }) }
+          results[name][label] = summarize(rows)
+        }
+      }
+      const report = { version: variantsSpec.version, base: spec.version, products: records.length, translated: records.filter((r) => r.vi).length,
+        usedQueries: usable.length, examples: usable.slice(0, 3).map(({ q }) => Object.fromEntries(Object.entries(variants).map(([k, f]) => [k, f(q)]))), results }
+      const out = flag(args, "--out")
+      if (out) { fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(report, null, 2) + "\n") }
+      console.log(JSON.stringify(report, null, 2))
+    } else { throw new Error("usage: index | search <query> | eval | robustness") }
   } finally { await embedding.dispose() }
 }
 main().catch((e) => { console.error(`catalog-rag failed: ${e instanceof AiError ? e.code : e instanceof Error ? e.message : "unknown"}`); process.exitCode = 1 })

@@ -1,0 +1,109 @@
+{
+  "version": "catalog-retrieval-robustness-v1",
+  "base": "catalog-retrieval-dev-v1",
+  "products": 600,
+  "translated": 572,
+  "usedQueries": 30,
+  "examples": [
+    {
+      "vi": "ví da cho nữ",
+      "noAccent": "vi da cho nu",
+      "typo": "ví da choo nữ",
+      "paraphrase": "bóp da cho con gái"
+    },
+    {
+      "vi": "balo đi học cho trẻ em",
+      "noAccent": "balo di hoc cho tre em",
+      "typo": "ballo đi học cho trẻ em",
+      "paraphrase": "cặp sách cho bé đi học"
+    },
+    {
+      "vi": "túi tote vải canvas",
+      "noAccent": "tui tote vai canvas",
+      "typo": "túi tote vải canas",
+      "paraphrase": "giỏ vải tote đựng đồ"
+    }
+  ],
+  "results": {
+    "vi": {
+      "dense": {
+        "queries": 30,
+        "hitAt5": 1,
+        "mrrAt10": 0.9666666666666667,
+        "ndcgAt10": 0.6858820193220729
+      },
+      "sparse": {
+        "queries": 30,
+        "hitAt5": 0.9666666666666667,
+        "mrrAt10": 0.8830555555555556,
+        "ndcgAt10": 0.6870199056073243
+      },
+      "hybrid": {
+        "queries": 30,
+        "hitAt5": 1,
+        "mrrAt10": 0.95,
+        "ndcgAt10": 0.7211397410988758
+      }
+    },
+    "noAccent": {
+      "dense": {
+        "queries": 30,
+        "hitAt5": 0.6666666666666666,
+        "mrrAt10": 0.5090211640211639,
+        "ndcgAt10": 0.34772564533979017
+      },
+      "sparse": {
+        "queries": 30,
+        "hitAt5": 0.9666666666666667,
+        "mrrAt10": 0.8830555555555556,
+        "ndcgAt10": 0.6870199056073243
+      },
+      "hybrid": {
+        "queries": 30,
+        "hitAt5": 0.9,
+        "mrrAt10": 0.8319444444444444,
+        "ndcgAt10": 0.6053563553951108
+      }
+    },
+    "typo": {
+      "dense": {
+        "queries": 30,
+        "hitAt5": 1,
+        "mrrAt10": 0.9,
+        "ndcgAt10": 0.6107126741487866
+      },
+      "sparse": {
+        "queries": 30,
+        "hitAt5": 0.8666666666666667,
+        "mrrAt10": 0.7464285714285714,
+        "ndcgAt10": 0.5167417827453548
+      },
+      "hybrid": {
+        "queries": 30,
+        "hitAt5": 0.9666666666666667,
+        "mrrAt10": 0.851111111111111,
+        "ndcgAt10": 0.6215948024910978
+      }
+    },
+    "paraphrase": {
+      "dense": {
+        "queries": 30,
+        "hitAt5": 0.7666666666666667,
+        "mrrAt10": 0.5522222222222222,
+        "ndcgAt10": 0.3684462218344205
+      },
+      "sparse": {
+        "queries": 30,
+        "hitAt5": 0.7333333333333333,
+        "mrrAt10": 0.5777777777777778,
+        "ndcgAt10": 0.40686716221835967
+      },
+      "hybrid": {
+        "queries": 30,
+        "hitAt5": 0.7666666666666667,
+        "mrrAt10": 0.6167460317460317,
+        "ndcgAt10": 0.43443147579680425
+      }
+    }
+  }
+}

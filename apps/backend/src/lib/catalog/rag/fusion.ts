@@ -1,13 +1,14 @@
 export type Ranked = { chunkId: string; sourceId: string }
 export type ProductResult = { sourceId: string; score: number; chunkIds: string[] }
 
-/** Reciprocal Rank Fusion over several ranked chunk lists (Cormack et al.): score = sum 1 / (k + rank). */
-export function rrf(lists: ReadonlyArray<ReadonlyArray<Ranked>>, k = 60): Array<Ranked & { score: number }> {
+/** Weighted Reciprocal Rank Fusion over several ranked chunk lists (Cormack et al.): score = sum weight / (k + rank). */
+export function rrf(lists: ReadonlyArray<ReadonlyArray<Ranked>>, k = 60, weights: readonly number[] = []): Array<Ranked & { score: number }> {
   const scores = new Map<string, { item: Ranked; score: number }>()
-  for (const list of lists) {
+  for (const [index, list] of lists.entries()) {
+    const weight = weights[index] ?? 1
     list.forEach((item, rank) => {
       const entry = scores.get(item.chunkId) ?? { item, score: 0 }
-      entry.score += 1 / (k + rank + 1)
+      entry.score += weight / (k + rank + 1)
       scores.set(item.chunkId, entry)
     })
   }
