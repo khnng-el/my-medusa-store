@@ -76,4 +76,14 @@ Con số "diễn đạt khác" sau cải tiến là **lạc quan**: từ điển
 
 **Một lượt qua agent với model thật**: "Tìm ví da nữ dưới 40 USD" (B2, 3 lần gọi model) trả 3 sản phẩm dưới 40 USD còn hàng, giá và tồn kho từ Medusa; sản phẩm thứ nhất đúng yêu cầu, hai sản phẩm còn lại là ví không phải da và túi điện thoại, vì dữ liệu gốc thiếu trường chất liệu nên "da" chỉ được tìm theo ngữ nghĩa; agent ghi "chất liệu: chưa có dữ liệu" thay vì khẳng định. Đây là một ví dụ, không phải đánh giá. Ba lần thử trước đó hết trần 20 giây vì gateway chậm.
 
+**Thử ở tầng agent (23/10/2026, B2, 9 lần gọi)**: mỗi câu chạy agent một lần, câu truy vấn agent gửi xuống RAG được chạy lại không có cải tiến (`CATALOG_ASK_COMPARE=1`, không gọi model) để so sánh trên cùng truy vấn.
+
+| Khách gõ | Agent gửi xuống RAG | Không cải tiến | Có cải tiến |
+|---|---|---|---|
+| "tim vi da nu duoi 40 usd" | "ví da nữ", giá <= 40 | ví da | ví da (giống nhau) |
+| "có bóp da cho con gái không" | "bóp da" | quần da, dây xích bốt, bốt nữ | ví da |
+| "đồng hồ nam dâyy da" | "đồng hồ nam da" | đồng hồ nam dây da | giống nhau |
+
+Coordinator (LLM) tự thêm dấu và sửa lỗi gõ trước khi tìm, nên ở tầng agent hai cải tiến đó không tạo khác biệt (vẫn có ích khi tìm trực tiếp); **từ địa phương** thì LLM giữ nguyên ("bóp") và chỉ từ điển mới đưa về đúng ví da. Cả ba câu trả lời đều trong ngân sách, giá và tồn kho từ Medusa. Còn yếu: giới tính ("nữ", "con gái") không được lọc nên lẫn ví nam; danh sách ứng viên có lúc lẫn mặt hàng lạ. Ba lượt, không phải đánh giá.
+
 Báo cáo máy đọc: [tiếng Anh](../../ai-evals/runs/catalog-retrieval-20261022-english-text/report.json), [tiếng Việt](../../ai-evals/runs/catalog-retrieval-20261022-vietnamese-text/report.json), [độ bền trước](../../ai-evals/runs/catalog-robustness-20261023-baseline/report.json), [sau](../../ai-evals/runs/catalog-robustness-20261023-improved/report.json).

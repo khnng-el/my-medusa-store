@@ -100,6 +100,9 @@ Diễn giải: câu chuẩn không bị giảm; câu không dấu được cải
 
 ## Agent trên catalog thật (pha E)
 
+So sánh ở tầng agent: `CATALOG_ASK_COMPARE=1 scripts/catalog/ask.sh "<câu>" B2` in thêm câu truy vấn agent gửi xuống RAG và 5 ứng viên có và không có cải tiến độ bền (phần chạy lại không gọi model). Kết quả 23/10/2026 ở [results](../report/results.md) 6.6.
+
+
 `RagCatalog` (`src/lib/catalog/rag-catalog.ts`) là một `CatalogProvider`: điều kiện tự do (từ khóa, màu, chất liệu) đi vào RAG để lấy tối đa 20 sản phẩm ứng viên, rồi `MedusaCatalog` lọc lại chính xác theo **danh mục, size**, ngân sách, kênh bán và region; giá và tồn kho vẫn do `MedusaCommerce` và validator quyết định. Agent và prompt không đổi. Màu và chất liệu không lọc chính xác vì dữ liệu gốc ghi tiếng Anh.
 
 ```bash

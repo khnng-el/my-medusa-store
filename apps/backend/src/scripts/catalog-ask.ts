@@ -11,7 +11,7 @@ import { loadE5Local } from "../lib/ai/embeddings/e5-local"
 import { gatewayFromEnv, loadGatewayEnv } from "../lib/ai/gateway-provider"
 import { assertCatalogTarget } from "../lib/catalog/guard"
 import { loadCatalog } from "../lib/catalog/load"
-import { CatalogRetriever } from "../lib/catalog/rag/pipeline"
+import { CatalogRetriever, PLAIN } from "../lib/catalog/rag/pipeline"
 import { ChunkStore } from "../lib/catalog/rag/store"
 import { RagCatalog } from "../lib/catalog/rag-catalog"
 
@@ -35,7 +35,11 @@ export default async function catalogAsk({ container, args }: ExecArgs) {
   const embedding = await loadE5Local()
   try {
     const records = loadCatalog(path.join(repo, "data/catalog/amazon-fashion-subset.jsonl"), path.join(repo, "data/catalog/translations-vi.jsonl"))
-    const retriever = new CatalogRetriever(records, new ChunkStore(process.env.CATALOG_QDRANT_URL ?? "http://127.0.0.1:56333", embedding.model.dimension), embedding)
+    const base = new CatalogRetriever(records, new ChunkStore(process.env.CATALOG_QDRANT_URL ?? "http://127.0.0.1:56333", embedding.model.dimension), embedding)
+    // Records what the agent sends to retrieval, so CATALOG_ASK_COMPARE=1 can replay the same queries without the robustness
+    // improvements (no model calls) and show both candidate lists.
+    const seen: Array<{ query: string; options: Parameters<CatalogRetriever["retrieve"]>[1] }> = []
+    const retriever = { retrieve: (query: string, options: Parameters<CatalogRetriever["retrieve"]>[1]) => { seen.push({ query, options }); return base.retrieve(query, options) } }
     // Warm up the local embedding model so its first, slow inference is not charged to the turn deadline.
     await embedding.embed(["khởi động"], "query")
     const env = { ...process.env, ...loadGatewayEnv(path.join(process.cwd(), ".env.gateway")) }
@@ -48,6 +52,14 @@ export default async function catalogAsk({ container, args }: ExecArgs) {
       // Sanitized trace only: stage, agent, status, duration and safe error codes; no prompts or replies.
       console.log(`[lỗi: ${outcome.errorCode}]`)
       for (const e of outcome.trace) { console.log(`  ${e.stage} ${e.agent ?? ""} ${e.status} ${e.durationMs}ms ${e.code ?? ""}`) }
+    }
+    if (process.env.CATALOG_ASK_COMPARE === "1") {
+      for (const { query, options } of seen) {
+        const [now, before] = [await base.retrieve(query, options), await base.retrieve(query, { ...options, robustness: PLAIN })]
+        console.log(`\nTruy vấn agent gửi xuống RAG: "${query}" ${JSON.stringify(options?.filter ?? {})}`)
+        console.log("  Cải tiến:", now.slice(0, 5).map((h) => h.title.slice(0, 40)).join(" | "))
+        console.log("  Trước   :", before.slice(0, 5).map((h) => h.title.slice(0, 40)).join(" | "))
+      }
     }
   } finally { await embedding.dispose() }
   // onnxruntime can abort while tearing down its threads at normal exit; leave explicitly once output is flushed.
