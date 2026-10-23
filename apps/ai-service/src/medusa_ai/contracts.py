@@ -2,7 +2,16 @@ import re
 from datetime import datetime
 from typing import Annotated, Any, Literal, Self
 
-from pydantic import AfterValidator, BaseModel, BeforeValidator, ConfigDict, Field, model_validator
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    SerializerFunctionWrapHandler,
+    model_serializer,
+    model_validator,
+)
 from pydantic.alias_generators import to_camel
 
 
@@ -59,22 +68,60 @@ class SalesContext(WireModel):
     currency: Currency
 
 
-class ProductQuery(WireModel):
-    terms: Annotated[
-        list[
-            Annotated[
-                str,
-                BeforeValidator(lambda v: v.strip() if isinstance(v, str) else v),
-                Field(min_length=1, max_length=128),
-            ]
-        ],
-        Field(max_length=8),
-    ]
+QueryTerms = Annotated[
+    list[
+        Annotated[
+            str,
+            BeforeValidator(lambda v: v.strip() if isinstance(v, str) else v),
+            Field(min_length=1, max_length=128),
+        ]
+    ],
+    Field(max_length=8),
+]
+
+
+class QueryAlternative(WireModel):
+    """One product of a multi-product request; mirrors QueryAlternativeSchema in apps/backend/src/lib/ai/contracts.ts."""
+
+    terms: QueryTerms
     attributes: dict[str, list[Trimmed]]
+
+    @model_validator(mode="after")
+    def bounds(self) -> Self:
+        validate_attributes(self.attributes, filters=True)
+        if any(key in {"__proto__", "constructor", "prototype"} for key in self.attributes):
+            raise ValueError("Reserved attribute")
+        if not self.terms and not self.attributes:
+            raise ValueError("Empty alternative")
+        return self
+
+
+class ProductQuery(WireModel):
+    terms: QueryTerms
+    attributes: dict[str, list[Trimmed]]
+    alternatives: Annotated[list[QueryAlternative], Field(min_length=1, max_length=3)] | None = None
     max_budget: Budget | None
     quantity: Quantity | None = None
     product_ids: Ids
     limit: Annotated[int, Field(ge=1, le=20)]
+
+    @model_serializer(mode="wrap")
+    def omit_absent_alternatives(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        # Medusa's schema has no null for alternatives, and native checkpoints return results through model_dump()
+        # (not wire()), so an absent value must never be written as null.
+        data: dict[str, Any] = handler(self)
+        if self.alternatives is None:
+            data.pop("alternatives", None)
+        return data
+
+    @model_validator(mode="before")
+    @classmethod
+    def absent_alternatives(cls, value: Any) -> Any:
+        # Checkpoints round-trip state through model_dump(), which writes alternatives=None; treat it as absent so the
+        # wire form (sent to Medusa, whose schema has no null here) still omits the key.
+        if isinstance(value, dict) and "alternatives" in value and value["alternatives"] is None:
+            return {k: v for k, v in value.items() if k != "alternatives"}
+        return value
 
     @model_validator(mode="after")
     def bounds(self) -> Self:
@@ -87,6 +134,13 @@ class ProductQuery(WireModel):
         if self.max_budget and self.max_budget.scope == "total" and self.quantity is None:
             raise ValueError("Total budget requires quantity")
         return self
+
+
+def query_branches(query: ProductQuery) -> list[tuple[list[str], dict[str, list[str]]]]:
+    """Each entry is a complete conjunctive filter; a product matches the query when it matches any entry."""
+    if not query.alternatives:
+        return [(list(query.terms), dict(query.attributes))]
+    return [([*query.terms, *a.terms], {**query.attributes, **a.attributes}) for a in query.alternatives]
 
 
 def validate_attributes(values: dict[str, Any], filters: bool = False) -> None:
@@ -285,6 +339,7 @@ class ProductEvidence(WireModel):
 class ConditionsUpdate(WireModel):
     terms: list[Trimmed] | None = None
     attributes: dict[str, list[Trimmed] | None] | None = None
+    alternatives: Annotated[list[QueryAlternative], Field(max_length=3)] | None = None
     max_budget: Budget | None = None
     product_ids: Ids | None = None
     limit: Annotated[int, Field(ge=1, le=20)] | None = None

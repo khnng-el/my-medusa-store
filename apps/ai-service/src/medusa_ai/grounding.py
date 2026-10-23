@@ -16,6 +16,7 @@ from .contracts import (
     SupportEvidence,
     VariantQuote,
     WireModel,
+    query_branches,
 )
 from .errors import AiError, ErrorCode
 from .money import within_budget
@@ -154,15 +155,18 @@ def prepare_advisor(value: Any, conditions: Any, sales: Any, sources: Any) -> Pr
 def eligible(fact: ProductFact, quote: VariantQuote, query: ProductQuery) -> bool:
     if query.max_budget and not within_budget(quote.amount, quote.quantity, query.max_budget):
         return False
-    for key, values in query.attributes.items():
-        value = fact.attributes.get(key)
-        if (
-            value
-            and value.strip()
-            and not any(normalize_text(candidate) == normalize_text(value) for candidate in values)
-        ):
-            return False
-    return True
+    def fits(attributes: dict[str, list[str]]) -> bool:
+        for key, values in attributes.items():
+            value = fact.attributes.get(key)
+            if (
+                value
+                and value.strip()
+                and not any(normalize_text(candidate) == normalize_text(value) for candidate in values)
+            ):
+                return False
+        return True
+
+    return any(fits(attributes) for _, attributes in query_branches(query))
 
 
 def known_attribute(fact: ProductFact, key: str) -> str | None:
@@ -211,7 +215,7 @@ def render_advisor(value: Any, prepared: PreparedAdvice, policy_requested: bool)
     if selections:
         cards = []
         for index, (fact, quote) in enumerate(selections, 1):
-            keys = sorted(set(fact.attributes) | set(query.attributes))
+            keys = sorted(set(fact.attributes) | {k for _, a in query_branches(query) for k in a})
             attrs = "; ".join(
                 f"{key}: {known_attribute(fact, key) or 'chưa có dữ liệu'}" for key in keys
             )

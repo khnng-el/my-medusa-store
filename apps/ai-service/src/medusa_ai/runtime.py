@@ -1,5 +1,6 @@
 import asyncio
 import json
+import re
 import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
@@ -232,9 +233,20 @@ async def call_model(request: ModelRequest, context: RunContext) -> ModelRespons
     raise AiError("invalid_response")
 
 
+FENCE = re.compile(r"^```(?:json)?[ \t]*\r?\n([\s\S]*?)\r?\n```$")
+
+
+def unwrap_json_fence(content: str | None) -> str | None:
+    """Accepts exactly one ``` or ```json fence around agent JSON (mirrors unwrapJsonFence in agent-model.ts)."""
+    if content is None:
+        return None
+    match = FENCE.match(content.strip())
+    return match.group(1) if match and "```" not in match.group(1) else content
+
+
 def require_final(result: ModelResponse) -> dict[str, Any]:
     if result.tool_calls:
         raise AiError("invalid_tool")
     if result.finish_reason != "stop":
         raise AiError("invalid_output")
-    return parse_json(result.content)
+    return parse_json(unwrap_json_fence(result.content))

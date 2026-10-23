@@ -99,6 +99,7 @@ class Handoff(WireModel):
                         plan.conditions.terms
                         or plan.conditions.attributes
                         or plan.conditions.product_ids
+                        or plan.conditions.alternatives
                     )
                 )
             )

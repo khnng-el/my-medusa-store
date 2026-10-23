@@ -1,4 +1,5 @@
 import json
+from typing import Any
 
 from ..contracts import ChatRequest, CoordinatorOutput, CoordinatorPlan, ProductQuery
 from ..errors import AiError
@@ -6,6 +7,22 @@ from ..grounding import parse
 from ..ports import ModelRequest
 from ..prompts import PROMPT_VERSIONS, PROMPTS
 from ..runtime import RunContext, call_model, require_final
+
+NULLABLE_PLACEHOLDERS = {"terms", "attributes", "alternatives", "productIds", "limit"}
+
+
+def normalize_coordinator_output(raw: dict[str, Any]) -> dict[str, Any]:
+    """Models often fill every key of the output schema with null. For the optional update fields null means "no change",
+    exactly like omission, so it is dropped; maxBudget keeps null (it removes the budget). Mirrors normalizeCoordinatorOutput."""
+    output = dict(raw)
+    if output.get("conditionsUpdate", {}) is None:
+        output["conditionsUpdate"] = {}
+    if output.get("resetConditions", False) is None:
+        output["resetConditions"] = False
+    update = output.get("conditionsUpdate")
+    if isinstance(update, dict):
+        output["conditionsUpdate"] = {k: v for k, v in update.items() if v is not None or k not in NULLABLE_PLACEHOLDERS}
+    return output
 
 
 async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPlan:
@@ -49,7 +66,7 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         ),
         context,
     )
-    output = parse(CoordinatorOutput, require_final(response))
+    output = parse(CoordinatorOutput, normalize_coordinator_output(require_final(response)))
     previous = request.state.conditions
     previous_quantity = previous.quantity or 1 if previous else 1
     if (
@@ -65,6 +82,9 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
     )
     base = None if output.reset_conditions else previous
     update = output.conditions_update.wire()
+    updated_alternatives = update.pop("alternatives", None)
+    alternatives = (updated_alternatives if "alternatives" in output.conditions_update.model_fields_set
+                    else ([a.wire() for a in base.alternatives] if base and base.alternatives else None))
     conditions = None
     if base or update or quantity != 1:
         attrs = dict(base.attributes) if base else {}
@@ -80,6 +100,7 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
             "limit": base.limit if base else 5,
             **update,
             "attributes": attrs,
+            **({"alternatives": alternatives} if alternatives else {}),
         }
         if (
             quantity != 1
@@ -100,7 +121,7 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
     )
     if plan.branch in {"product", "combined"}:
         if conditions is None or not (
-            conditions.terms or conditions.attributes or conditions.product_ids
+            conditions.terms or conditions.attributes or conditions.product_ids or conditions.alternatives
         ):
             raise AiError("invalid_output")
         if conditions.max_budget and conditions.max_budget.currency != request.sales.currency:

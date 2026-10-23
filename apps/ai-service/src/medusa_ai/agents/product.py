@@ -69,8 +69,8 @@ async def product_task(
             ModelRequest("product", PROMPT_VERSIONS["product"], messages, TOOLS), context
         )
         if not response.tool_calls:
-            done = parse_json(response.content)
-            if set(done) != {"done"} or done["done"] is not True:
+            # The final message only signals "enough evidence"; its content is never used, so its format does not matter.
+            if response.finish_reason != "stop":
                 raise AiError("invalid_output")
             break
         # Validate the whole batch against facts from earlier rounds, before executing any call.
@@ -82,14 +82,15 @@ async def product_task(
             seen.add(call.id)
             parse_json(json.dumps(call.arguments))
             if call.name == "catalog_search":
-                args = parse(ProductQuery, call.arguments, "invalid_input")
-                if args.wire() != query.wire():
-                    raise AiError("invalid_input")
+                # The server, not the model, fills catalog_search arguments with the trusted query (below): the model
+                # only decides to search, so formulation drift can no longer fail the turn. Mirrors agents/product.ts.
+                pass
             elif call.name == "catalog_get":
                 ids = parse(CatalogGet, call.arguments, "invalid_input").product_ids
                 if (
                     query.terms
                     or query.attributes
+                    or query.alternatives
                     or query.max_budget
                     or any(i not in query.product_ids for i in ids)
                 ):
@@ -101,13 +102,11 @@ async def product_task(
                     for v in quote_args.variant_ids
                 ):
                     raise AiError("invalid_input")
-        messages.append(
-            {
-                "role": "assistant",
-                "content": response.content,
-                "toolCalls": [c.wire() for c in response.tool_calls],
-            }
-        )
+        calls = [
+            c.wire() if c.name != "catalog_search" else {**c.wire(), "arguments": query.wire()}
+            for c in response.tool_calls
+        ]
+        messages.append({"role": "assistant", "content": response.content, "toolCalls": calls})
         for call in response.tool_calls:
             start = time.monotonic()
             await context.reserve("tool")
