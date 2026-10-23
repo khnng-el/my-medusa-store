@@ -69,3 +69,6 @@ apps/ai-service/.cache/
 
 # Real catalog data (downloaded by scripts/catalog, never committed)
 /data/catalog/
+
+# Output of scripts/ci/db-python.sh when run locally (CI runners are ephemeral); never commit it
+/docs/evidence/logs/2026-10-13-pl09-s1/ci/
