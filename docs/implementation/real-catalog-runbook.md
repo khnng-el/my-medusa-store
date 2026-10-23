@@ -129,6 +129,18 @@ Phát hiện: với catalog 600 sản phẩm, `MedusaCatalog` cũ dừng an toà
 
 Còn lại để demo trên giao diện: chạy Medusa (cờ bật, database demo), service Python với `AI_PROVIDER=openai-compatible` và storefront trỏ vào kênh bán/region của catalog demo; cần nâng trần gọi model để kiểm chứng.
 
+## Giao diện chat trên catalog thật (bước 3, 23/10/2026)
+
+```bash
+scripts/catalog/demo-ui.sh up        # service Python (gateway, B2) :9100, Medusa (database demo, RAG) :9000, storefront :8000
+scripts/catalog/demo-ui.sh status    # readyz / health / trang /us/assistant
+scripts/catalog/demo-ui.sh down
+```
+
+Token nội bộ, khóa cookie và file chính sách sinh mới mỗi lần `up` trong `data/catalog/demo-ui/` (gitignore, quyền 600), không in ra; key gateway đọc từ `apps/backend/.env.gateway` và chỉ truyền cho service Python; storefront dùng publishable key và kênh bán của catalog demo, region `us`.
+
+Kiểm chứng: cả ba thành phần trả 200, tạo phiên chat qua API công khai thành công. **Lượt hỏi đầu tiên thất bại** (`invalid_output` ở Coordinator sau 1 lần gọi model): đường Python còn dùng prompt `coordinator-v2`/`product-v2` và **chưa có** các bản sửa của pilot đã làm ở TypeScript (coi `null` của khóa tùy chọn là không đổi, server tự điền tham số `catalog_search`, chấp nhận một cặp ``` quanh JSON, thuộc tính dạng mảng, nhiều sản phẩm một lượt). Cần port các bản sửa này sang Python trước khi demo giao diện.
+
 ## Giới hạn
 
 Size và tồn kho là **tổng hợp** (`metadata.ai_synthetic_inventory`); mô tả, giá, ảnh là dữ liệu thật nhưng còn nhiễu (một số mặt hàng không điển hình). Ảnh dùng URL gốc của Amazon, không tải về. Agent dùng chỉ mục này qua `RagCatalog` (pha E); mới có một lượt hỏi thành công với model thật, chưa có đánh giá trên catalog thật. Seed mặc định của starter (Medusa T-Shirt, kênh bán mặc định) cũng nằm trong database demo do migration chạy; agent chỉ thấy sản phẩm trong kênh "Catalog demo channel".
