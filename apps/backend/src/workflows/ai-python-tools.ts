@@ -1,7 +1,7 @@
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
-import { MedusaCatalog } from "../lib/ai/adapters/medusa-catalog"
 import { MedusaCommerce } from "../lib/ai/adapters/medusa-commerce"
 import { AiError } from "../lib/ai/errors"
+import { catalogFor } from "../lib/catalog/runtime"
 import { ToolRequestSchema, sameWireValue } from "../lib/ai/python-bridge/contracts"
 import type { ToolRequest } from "../lib/ai/python-bridge/contracts"
 import { assertToolAuthority } from "../lib/ai/python-bridge/lease"
@@ -42,7 +42,8 @@ const readPythonToolStep = createStep("read-python-tool", async (value: ToolRequ
       items = await new MedusaCommerce(container).quote(input.arguments.variantIds, lease.sales, input.arguments.quantity)
       lease.quotes = [...new Map([...lease.quotes, ...items].map((q) => [q.variantId, q])).values()]
     } else {
-      const catalog = new MedusaCatalog(container)
+      // Plain Medusa catalog unless the real-catalog RAG is switched on (AI_CATALOG_RAG=on); Medusa still decides every fact.
+      const catalog = await catalogFor(container)
       items = input.tool === "catalog_search" ? await catalog.search(input.arguments, lease.sales) :
         await catalog.search({ ...input.arguments.trustedQuery, productIds: input.arguments.productIds, limit: 20 }, lease.sales)
       lease.facts = [...new Map([...lease.facts, ...items].map((f) => [f.productId, f])).values()]
