@@ -25,3 +25,5 @@ Cập nhật 22/10/2026. Đề tài: *Design and Evaluation of a Tool-Grounded M
 
 
 Phạm vi và phần dành cho đồ án tốt nghiệp: [scope](scope.md).
+
+Bổ sung 23/10/2026: catalog thật và RAG sản phẩm nằm ở [design](design.md) 3.7, [implementation](implementation.md) 4.2, [results](results.md) 6.6, [limitations](limitations.md), [related-work](related-work.md) 2.1, [conclusion](conclusion.md), [demo](../demo/script.md).

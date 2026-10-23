@@ -69,6 +69,30 @@ Cả ba dùng chung công cụ, dữ liệu, model, retrieval, trần ngân sác
 
 Trace đã làm sạch (không lưu nội dung) xuất ra Langfuse loopback khi bật ([observability](../implementation/observability.md)); container staging local với gateway TLS, Postgres, Redis, Qdrant; sao lưu/khôi phục và rollback đã thử cục bộ ([container-runbook](../implementation/container-runbook.md)); CI trên GitHub chạy unit, kiểu, lint, các suite DB và các suite khởi động service Python ([ci-runbook](../implementation/ci-runbook.md)).
 
-## 3.7 Điều chưa chứng minh
+## 3.7 Catalog thật và RAG sản phẩm (bổ sung 23/10/2026)
 
-Thiết kế mô tả hành vi đã kiểm bằng test và chạy cục bộ. Chưa có bằng chứng về chất lượng trên dữ liệu thật, trên model khác, hay về triển khai thật ngoài máy phát triển; xem [limitations](limitations.md).
+Ngoài fixture 24 sản phẩm dùng cho đánh giá B0/B1/B2, hệ thống có một catalog thời trang thật: 600 sản phẩm lấy từ Amazon Reviews 2023, mục Amazon_Fashion (Hou và cộng sự, 2024), 572 sản phẩm được dịch sang tiếng Việt, nạp vào một database Medusa demo riêng. Size và tồn kho là dữ liệu tổng hợp có gắn nhãn. Chi tiết: [real-catalog-plan](../implementation/real-catalog-plan.md), [runbook](../implementation/real-catalog-runbook.md).
+
+```text
+Khách hỏi ──► Coordinator (LLM) rút điều kiện ──► Product agent gọi catalog_search
+                                                   │
+                         RagCatalog ◄──────────────┘
+                           1. RAG: câu truy vấn (từ khóa, màu, chất liệu) ──► 20 sản phẩm ứng viên
+                              chia đoạn theo trường ─ embedding E5 ─ Qdrant (vector) + BM25 ─ gộp RRF
+                           2. Medusa lọc lại chính xác: danh mục, size, ngân sách, kênh bán, region
+                         MedusaCommerce: giá và tồn kho ──► validator ──► câu trả lời có nguồn
+```
+
+Ranh giới tin cậy giữ nguyên nguyên tắc ở 3.1: **RAG chỉ đề xuất ứng viên, Medusa quyết định dữ kiện** (giá, tồn kho, thuộc tính được lọc), và mọi dữ kiện vẫn qua validator. Vì `RagCatalog` cài đúng giao diện `CatalogProvider`, agent và prompt không phải đổi.
+
+Quy trình RAG:
+
+- **Chia đoạn theo trường**: một đoạn tóm tắt (tên, danh mục, chất liệu, màu, thương hiệu), các đoạn mô tả gom theo câu (khoảng 450 ký tự, tối đa 600, chồng lấp một câu ngắn), các đoạn đặc điểm; mỗi đoạn có **tiêu đề ngữ cảnh** "tên sản phẩm (danh mục): " để đoạn đứng riêng vẫn biết thuộc sản phẩm nào.
+- **Embedding**: `multilingual-e5-small` chạy cục bộ (Wang và cộng sự, 2024), không gửi dữ liệu ra ngoài.
+- **Chỉ mục có phiên bản**: mỗi lần build tạo collection mới có tên là hash của bộ chia đoạn, model và nội dung; kiểm số điểm rồi mới đổi alias sang bản mới, nên chạy lại cho đúng cùng hash (tái lập được) và không có lúc chỉ mục dở dang.
+- **Truy xuất lai**: vector và BM25 (bỏ dấu tiếng Việt), gộp bằng Reciprocal Rank Fusion (Cormack và cộng sự, 2009), gom đoạn về sản phẩm, trả kèm đoạn bằng chứng.
+- **Độ bền với cách gõ của người dùng**: câu không dấu làm giảm trọng số của danh sách vector; từ không có trong catalog được sửa chính tả theo từ vựng catalog; từ địa phương ("bóp", "nón kết", "quần bò") được mở rộng sang cách gọi trong catalog.
+
+## 3.8 Điều chưa chứng minh
+
+Thiết kế mô tả hành vi đã kiểm bằng test và chạy cục bộ. Catalog thật mới có đánh giá ở tầng truy xuất và một lượt hỏi qua agent; chưa có bằng chứng về chất lượng câu trả lời của agent trên dữ liệu thật, trên model khác, hay về triển khai thật ngoài máy phát triển; xem [limitations](limitations.md).

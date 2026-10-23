@@ -15,6 +15,7 @@ Catalog, variant, giá theo region và tồn kho, giỏ hàng, thanh toán (Stri
 | Hội thoại và API | `apps/backend/src/modules/ai-conversation`, `workflows/ai-*`, `api/store/ai`, `api/internal`, `jobs/ai-*` | Module phiên/tin nhắn/sở thích, workflow phiên và lượt (đặt trước, replay, cam kết), route công khai và nội bộ, job dọn dẹp | ~2,2 nghìn dòng |
 | Giao diện | `apps/storefront/src/modules/chat`, `lib/ai-ui`, `lib/data/ai-chat.ts`, trang `(assistant)`, `e2e`, `tests` | Chat, thẻ sản phẩm, nguồn, cài đặt sở thích, E2E trình duyệt | ~1,9 nghìn dòng |
 | Tích hợp và đánh giá | `apps/backend/integration-tests`, `ai-evals` | Suite tích hợp trên Medusa + PostgreSQL (+ Python), bộ 120 kịch bản + 23 case memory, manifest, protocol | ~7,4 nghìn dòng test tích hợp; 60/60/23 case |
+| Catalog thật và RAG sản phẩm (bổ sung 23/10/2026) | `apps/backend/src/lib/catalog`, `src/scripts/catalog-*.ts`, `scripts/catalog`, `infra/catalog`, `ai-evals/cases/catalog-retrieval-*.json` | Tải và lọc Amazon Fashion, dịch có kiểm tra từng sản phẩm, nạp vào Medusa demo có chốt chặn, chia đoạn, chỉ mục Qdrant có phiên bản, truy xuất lai và độ bền, `RagCatalog` cho agent, đánh giá truy xuất | ~1,2 nghìn dòng; test ~0,4 nghìn dòng (5 file) |
 | Vận hành | `infra`, `scripts/ci`, `.github/workflows/ci.yaml`, `apps/*/Dockerfile` | Compose staging, observability, sao lưu/khôi phục, CI và công cụ chạy an toàn | ~2,7 nghìn dòng |
 | Tài liệu | `docs` | Thiết kế, runbook, evidence, báo cáo | 200+ file Markdown |
 

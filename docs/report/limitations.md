@@ -5,6 +5,8 @@ Bản nháp 20/10/2026; cập nhật khi có kết quả P05. Xếp theo mức �
 ## Dữ liệu và phạm vi
 
 - Catalog là **fixture demo 24 sản phẩm** và chính sách là tài liệu giả lập có nhãn demo, không phải cam kết thương mại. Kết quả không chứng minh hiệu quả trên khách hàng thật, cá nhân hóa hay tăng doanh thu.
+- Catalog thật (bổ sung 23/10/2026): 600 sản phẩm Amazon Fashion, nguồn **không nêu giấy phép** nên chỉ dùng cho nghiên cứu, dữ liệu không đưa vào repo; size và tồn kho là **tổng hợp**; dữ liệu gốc còn nhiễu (câu quảng cáo của người bán, một số mặt hàng không phải thời trang) và thường thiếu chất liệu, màu; bản tiếng Việt do model dịch (572/600, 28 sản phẩm giữ tiếng Anh, mô tả cắt ở 700 ký tự) chưa được người kiểm. Chỉ danh mục và size được lọc chính xác; màu và chất liệu chỉ tìm theo ngữ nghĩa.
+- Đánh giá truy xuất trên catalog thật dùng 30 truy vấn với nhãn bằng từ khóa, một lần chạy; câu diễn đạt khác và từ điển từ địa phương do cùng một người viết. Agent trên catalog thật mới có một lượt hỏi thành công, chưa có đánh giá.
 - Tập đánh giá chỉ 120 kịch bản, 10 family mỗi split; các kịch bản trong một family tương quan nên khoảng tin cậy sẽ rộng. Chưa thể nói về tổng quát hóa sang ngành hàng khác.
 - Bộ nhớ sở thích chỉ nhận qua cài đặt (hệ thống chưa tự trích sở thích từ hội thoại), từ vựng sở thích chưa ánh xạ sang catalog nên tác động lên xếp hạng chưa được đo ([memory-study](../implementation/memory-study.md)).
 
