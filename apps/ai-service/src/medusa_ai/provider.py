@@ -1,4 +1,4 @@
-"""Bounded DeepSeek HTTP port. Retry/deadline authority belongs to RunContext."""
+"""Bounded chat-completions HTTP ports (DeepSeek, OpenAI-compatible gateway). Retry/deadline authority belongs to RunContext."""
 
 import json
 import re
@@ -54,14 +54,18 @@ class Response(ProviderWire):
     usage: Usage | None = None
 
 
-class DeepSeekProvider:
-    def __init__(
-        self, api_key: str, model: str,
-        *, transport: httpx.AsyncBaseTransport | None = None,
-    ) -> None:
-        if (model not in MODELS or not 1 <= len(api_key) <= 512
-                or not all(33 <= ord(c) <= 126 for c in api_key)):
-            raise AiError("configuration")
+def valid_key(api_key: str) -> bool:
+    return 1 <= len(api_key) <= 512 and all(33 <= ord(c) <= 126 for c in api_key)
+
+
+class ChatCompletionsProvider:
+    """One fixed endpoint and model; `extra` adds provider-specific body fields and `reported` checks the served model."""
+
+    endpoint: str
+    extra: dict[str, Any] = {}
+    reported = re.compile(r"deepseek-[a-zA-Z0-9.-]{1,119}")
+
+    def __init__(self, api_key: str, model: str, *, transport: httpx.AsyncBaseTransport | None = None) -> None:
         self.model = model
         self._client = httpx.AsyncClient(
             headers={"Authorization": f"Bearer {api_key}"}, trust_env=False,
@@ -70,6 +74,9 @@ class DeepSeekProvider:
 
     async def aclose(self) -> None:
         await self._client.aclose()
+
+    def before_call(self) -> None:
+        """Hook run before every attempt (the gateway counts it in its ledger)."""
 
     async def complete(self, request: ModelRequest) -> dict[str, Any]:
         try:
@@ -91,16 +98,15 @@ class DeepSeekProvider:
                     } for call in message["toolCalls"]]
                 messages.append(wire)
             body = {
-                "model": self.model, "thinking": {"type": "disabled"}, "temperature": 0.2,
+                "model": self.model, **self.extra, "temperature": 0.2,
                 "max_tokens": 1536, "stream": False, "response_format": {"type": "json_object"},
                 "tool_choice": "auto" if names else "none", "messages": messages,
             }
             if names:
                 body["tools"] = [{"type": "function", "function": {**t, "strict": False}}
                                  for t in request.tools]
-            async with self._client.stream(
-                "POST", "https://api.deepseek.com/chat/completions", json=body,
-            ) as response:
+            self.before_call()
+            async with self._client.stream("POST", self.endpoint, json=body) as response:
                 if response.status_code != 200:
                     code: ErrorCode = ("auth" if response.status_code in {401, 403} else
                             "rate_limit" if response.status_code == 429 else "upstream")
@@ -114,9 +120,7 @@ class DeepSeekProvider:
             choice = raw.choices[0]
             if choice.finish_reason == "length":
                 raise AiError("truncated")
-            if choice.finish_reason not in {"stop", "tool_calls"} or not re.fullmatch(
-                r"deepseek-[a-zA-Z0-9.-]{1,119}", raw.model,
-            ):
+            if choice.finish_reason not in {"stop", "tool_calls"} or not self.reported.fullmatch(raw.model):
                 raise AiError("invalid_response")
             calls = []
             for call in choice.message.tool_calls:
@@ -124,8 +128,9 @@ class DeepSeekProvider:
                     raise AiError("invalid_response")
                 calls.append(ToolCall(id=call.id, name=call.function.name,
                                       arguments=parse_json(call.function.arguments, 12000)))
+            self.served(raw.model)
             return ModelResponse.model_validate({
-                "model": raw.model, "content": choice.message.content,
+                "model": self.reported_as(raw.model), "content": choice.message.content,
                 "toolCalls": [c.wire() for c in calls], "finishReason": choice.finish_reason,
                 "usage": {"inputTokens": raw.usage.prompt_tokens if raw.usage else None,
                           "outputTokens": raw.usage.completion_tokens if raw.usage else None},
@@ -140,3 +145,19 @@ class DeepSeekProvider:
             raise AiError("network") from None
         except Exception:
             raise AiError("invalid_response") from None
+
+    def served(self, model: str) -> None:
+        """Hook receiving the model the upstream says it served."""
+
+    def reported_as(self, model: str) -> str:
+        return model
+
+
+class DeepSeekProvider(ChatCompletionsProvider):
+    endpoint = "https://api.deepseek.com/chat/completions"
+    extra = {"thinking": {"type": "disabled"}}
+
+    def __init__(self, api_key: str, model: str, *, transport: httpx.AsyncBaseTransport | None = None) -> None:
+        if model not in MODELS or not valid_key(api_key):
+            raise AiError("configuration")
+        super().__init__(api_key, model, transport=transport)

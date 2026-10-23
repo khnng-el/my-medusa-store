@@ -22,7 +22,9 @@ Chưa cài key hoặc token trong đợt này. Khi user cấu hình, inject proc
 | AI_MEDUSA_TOOL_TOKEN | Medusa và Python | Printable ASCII32–512, khác service token |
 | AI_PYTHON_URL | Medusa | Fixed origin của Python, HTTP loopback hoặc HTTPS |
 | AI_MEDUSA_TOOL_URL | Python | Fixed origin Medusa, không path/query/userinfo/fragment |
-| AI_PROVIDER / AI_MODEL | Python | deepseek; candidate deepseek-flash hoặc deepseek-v4-pro |
+| AI_PROVIDER / AI_MODEL | Python | `deepseek` (deepseek-flash hoặc deepseek-v4-pro) hoặc `openai-compatible` (gateway, từ 23/10/2026; model thuộc danh sách đã duyệt: alitp-intl/deepseek-v4.1-flash, cx/gpt-6.1-sol, ag/gemini-3.8-flash-high) |
+| AI_GATEWAY_BASE_URL / AI_GATEWAY_API_KEY | Python, chỉ khi `openai-compatible` | URL https tên miền DNS, đúng path `/v1`, không credential, port, query, IP hay localhost; không theo chuyển hướng. Key chỉ lấy từ biến môi trường của process, không đọc file |
+| AI_GATEWAY_MAX_MODEL_CALLS / AI_GATEWAY_LEDGER | Python, chỉ khi `openai-compatible` | Trần bắt buộc và đường dẫn tuyệt đối tới sổ đếm; dùng **chung** sổ `ai-evals/budget/gateway-ledger.jsonl` với runner TypeScript để một trần áp cho mọi đường gọi. Mỗi lần thử ghi `{ts, model}` dưới khóa file độc quyền **trước** khi gọi; chạm trần thì dừng trước mạng (`budget_exceeded`) |
 | DEEPSEEK_API_KEY | Python | Header-safe server credential; candidate còn live pilot pending |
 | AI_POLICY_DOCUMENTS | Cả hai server | Absolute JSON file, cùng content/version/scopes; không `.env` hoặc symlink |
 
