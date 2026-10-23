@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Download a small, balanced subset of the Kaggle "Fashion Product Images Dataset" (paramaggarwal, licence "MIT" on the
+Kaggle listing; the photos originate from Myntra). Only the chosen products' metadata and images are fetched, not the
+15.7 GB archive. Credentials come from ~/.kaggle/access_token (or kaggle.json) and are never printed. Standard library plus macOS `sips`.
+
+Usage: python3 -I scripts/catalog/prepare_fashion_product_images.py [--limit 400] [--seed fpi-v1]
+Output (git-ignored): data/catalog/fpi/{styles.csv, styles/<id>.json, raw-images/<id>.jpg, subset.jsonl}
+"""
+import argparse
+import html
+import re
+import base64
+import csv
+import hashlib
+import io
+import json
+import shutil
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+DATASET = "paramaggarwal/fashion-product-images-dataset"
+PREFIX = "fashion-dataset/fashion-dataset"  # images/<id>.jpg and styles/<id>.json; styles.csv sits one level up
+STYLES_CSV = "fashion-dataset/styles.csv"
+# Fixed conversion for display only (prices are INR in the source); documented as "giá quy đổi", not a market rate.
+INR_PER_USD = 83.0
+ROOT = Path(__file__).resolve().parents[2]
+# Images are served by Medusa from apps/backend/static (local file provider) during the demo.
+IMAGE_BASE = "http://localhost:9000/static/catalog"
+OUT = ROOT / "data" / "catalog" / "fpi"
+KEEP = {"Apparel", "Footwear", "Accessories"}
+DROP_SUB = {"Free Gifts", "Fragrance", "Lips", "Skin Care", "Makeup", "Nails", "Bath and Body", "Water Bottle", "Umbrellas",
+            "Sports Equipment", "Home Furnishing", "Vouchers", "Perfumes", "Cufflinks", "Accessories"}
+
+
+def auth_header() -> str:
+    """New-style access token (~/.kaggle/access_token, "KGAT_...") as Bearer, or the legacy kaggle.json as Basic."""
+    token = Path.home() / ".kaggle" / "access_token"
+    if token.exists():
+        return "Bearer " + token.read_text().strip()
+    path = Path.home() / ".kaggle" / "kaggle.json"
+    if not path.exists():
+        sys.exit("missing ~/.kaggle/access_token or ~/.kaggle/kaggle.json (create an API token on kaggle.com > Settings > API)")
+    creds = json.loads(path.read_text())
+    return "Basic " + base64.b64encode(f"{creds['username']}:{creds['key']}".encode()).decode()
+
+
+def download(file: str, auth: str, attempts: int = 12) -> bytes:
+    # The file name is one path segment: its slashes must be encoded, otherwise the API answers 404.
+    url = f"https://www.kaggle.com/api/v1/datasets/download/{DATASET}/{urllib.parse.quote(file, safe='')}"
+    for attempt in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers={"Authorization": auth, "User-Agent": "catalog-prep/1"})
+            with urllib.request.urlopen(req, timeout=60) as response:  # noqa: S310 (fixed https host)
+                data = response.read()
+            if data[:2] == b"PK":  # single files may arrive zipped
+                with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                    data = archive.read(archive.namelist()[0])
+            return data
+        except urllib.error.HTTPError as error:
+            if error.code in {401, 403}:
+                sys.exit(f"Kaggle refused the credentials (HTTP {error.code})")
+            if error.code == 404:
+                raise
+            if error.code == 429:  # Kaggle rate limit: wait as long as it asks, then retry
+                time.sleep(int(error.headers.get("Retry-After") or 60) + 1)
+                continue
+        except (urllib.error.URLError, TimeoutError):
+            pass
+        time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"download failed: {file}")
+
+
+def cdn_image(url: str, attempts: int = 4) -> bytes:
+    """Product photos come from the CDN links in the dataset's images.csv (Kaggle rate-limits per-file downloads)."""
+    url = url.replace("http://", "https://", 1)
+    if not url.startswith("https://assets.myntassets.com/"):
+        raise RuntimeError("unexpected image host")
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "catalog-prep/1"}), timeout=60) as r:  # noqa: S310
+                data = r.read()
+            if data[:3] == b"\xff\xd8\xff":
+                return data
+        except (urllib.error.URLError, TimeoutError):
+            pass
+        time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"image download failed: {url}")
+
+
+def choose(rows: list[dict], limit: int, seed: str) -> list[dict]:
+    """Balanced by article type: the most common types in the kept categories, an equal quota each, seeded order."""
+    rows = [r for r in rows if r["masterCategory"] in KEEP and r["subCategory"] not in DROP_SUB and r["productDisplayName"].strip()]
+    by_type: dict[str, list[dict]] = {}
+    for r in rows:
+        by_type.setdefault(r["articleType"], []).append(r)
+    types = sorted(by_type, key=lambda t: (-len(by_type[t]), t))[:32]
+    quota = max(1, limit // len(types))
+    chosen = []
+    for t in types:
+        ranked = sorted(by_type[t], key=lambda r: hashlib.sha256(f"{seed}|{r['id']}".encode()).hexdigest())
+        chosen.extend(ranked[:quota])
+    return chosen[:limit]
+
+
+def clean(text: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(text or ""))).strip()
+
+
+def category_of(master: str, sub: str) -> str:
+    if master == "Apparel":
+        return "clothing"
+    if master == "Footwear":
+        return "shoes"
+    return {"Bags": "bags", "Wallets": "bags", "Watches": "watches", "Jewellery": "jewelry"}.get(sub, "accessories")
+
+
+def department(gender: str) -> str:
+    return {"Men": "mens", "Women": "womens", "Boys": "boys", "Girls": "girls", "Unisex": "unisex"}.get(gender, "")
+
+
+def record(row: dict, meta: dict, seed: str) -> dict:
+    """Same shape as the Amazon subset records, so import, RAG, translation and the agent work unchanged."""
+    d = meta["data"]
+    attributes = {k: str(v) for k, v in (d.get("articleAttributes") or {}).items()
+                  if v and len(str(v)) <= 60 and k not in {"Body or Garment Size", "Product Body Measurement"}}
+    features = [f"{k}: {v}" for k, v in attributes.items()][:6] + [f"Colour: {row['baseColour']}", f"Usage: {row['usage']}"]
+    description = clean((d.get("productDescriptors") or {}).get("description", {}).get("value", ""))
+    if len(description) < 40:
+        description = (f"{row['productDisplayName']} by {d.get('brandName', '')}. {row['articleType']} in {row['baseColour'].lower()} "
+                       f"for {row['gender'].lower()}, {row['usage'].lower()} wear, {row['season'].lower()} season.")
+    price_inr = d.get("discountedPrice") or d.get("price")
+    h = int(hashlib.sha256(f"{seed}|{row['id']}".encode()).hexdigest(), 16)
+    sizes = [o for o in (d.get("styleOptions") or []) if o.get("name") == "Size" and o.get("value")][:8]
+    # Sizes are real; stock is synthetic. The source availability is a 2019 snapshot (most sizes sold out), so it is not
+    # used: each size gets 3-20 units, and about one in seven is out of stock.
+    variants = [{"size": str(o["value"])[:12], "stock": 0 if (h >> (i * 7)) % 7 == 0 else 3 + (h >> (i * 5)) % 18} for i, o in enumerate(sizes)]
+    if not variants:
+        variants = [{"size": "one-size", "stock": 3 + h % 18}]
+    return {
+        "sourceId": f"FPI{int(row['id']):06d}", "title": row["productDisplayName"].strip()[:200], "description": description[:1400],
+        "features": [f[:300] for f in features if f.strip()][:8], "priceUsd": round(float(price_inr) / INR_PER_USD, 2),
+        "store": str(d.get("brandName", ""))[:80], "image": f"{IMAGE_BASE}/{row['id']}.jpg",
+        "details": {k: v for k, v in {"Department": department(row["gender"]), "Color": row["baseColour"], "Brand": d.get("brandName", ""),
+                                       "Style": row["usage"], "Season": row["season"]}.items() if v},
+        "category": category_of(row["masterCategory"], row["subCategory"]), "sizeKind": "onesize" if variants[0]["size"] == "one-size" else "clothing",
+        "inventory": {"kind": "onesize" if variants[0]["size"] == "one-size" else "clothing", "variants": variants, "synthetic": True},
+        "taxonomy": {"master": row["masterCategory"], "sub": row["subCategory"], "article": row["articleType"]},
+        "source": "fashion-product-images", "priceInr": float(price_inr),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--limit", type=int, default=400)
+    parser.add_argument("--seed", default="fpi-v1")
+    args = parser.parse_args()
+    auth = auth_header()
+    for d in ("styles", "raw-images", "images"):
+        (OUT / d).mkdir(parents=True, exist_ok=True)
+    styles_csv = OUT / "styles.csv"
+    if not styles_csv.exists():
+        styles_csv.write_bytes(download(STYLES_CSV, auth))
+    text = styles_csv.read_text("utf-8", errors="replace")
+    rows = list(csv.DictReader(io.StringIO(text), restkey="extra"))
+    chosen = choose(rows, args.limit, args.seed)
+    links_csv = OUT / "images.csv"
+    if not links_csv.exists():
+        links_csv.write_bytes(download("fashion-dataset/images.csv", auth))
+    links = {row["filename"].split(".")[0]: row["link"] for row in csv.DictReader(io.StringIO(links_csv.read_text("utf-8")))}
+
+    def image(row: dict) -> bool:
+        pid = row["id"]
+        raw, small = OUT / "raw-images" / f"{pid}.jpg", OUT / "images" / f"{pid}.jpg"
+        try:
+            if not raw.exists():
+                raw.write_bytes(cdn_image(links[pid]))
+        except (KeyError, RuntimeError):
+            return False
+        if not small.exists() and shutil.which("sips"):
+            subprocess.run(["sips", "-Z", "1000", str(raw), "--out", str(small)], check=True, capture_output=True)
+        return True
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        images = list(pool.map(image, chosen))
+    # Metadata stays on Kaggle: one request at a time, honouring its Retry-After.
+    missing = images.count(False)
+    for i, row in enumerate(chosen, 1):
+        meta = OUT / "styles" / f"{row['id']}.json"
+        if not meta.exists():
+            try:
+                meta.write_bytes(download(f"{PREFIX}/styles/{row['id']}.json", auth))
+            except (urllib.error.HTTPError, RuntimeError):
+                missing += 1
+        if i % 50 == 0:
+            print(f"metadata {i}/{len(chosen)}", flush=True)
+    records = []
+    for row in chosen:
+        meta = OUT / "styles" / f"{row['id']}.json"
+        if meta.exists() and (OUT / "images" / f"{row['id']}.jpg").exists():
+            records.append(record(row, json.loads(meta.read_text()), args.seed))
+    (OUT / "subset.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), encoding="utf-8")
+    static = ROOT / "apps" / "backend" / "static" / "catalog"
+    static.mkdir(parents=True, exist_ok=True)
+    for r in records:
+        pid = str(int(r["sourceId"][3:]))
+        shutil.copyfile(OUT / "images" / f"{pid}.jpg", static / f"{pid}.jpg")
+    (OUT / "chosen.json").write_text(json.dumps([r["id"] for r in chosen]))
+    print(json.dumps({"rows": len(rows), "chosen": len(chosen), "records": len(records), "missing": missing,
+                      "types": sorted({r["articleType"] for r in chosen})}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

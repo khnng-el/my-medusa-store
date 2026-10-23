@@ -58,9 +58,11 @@ export function toProductInput(record: CatalogRecord, ids: { salesChannelId: str
     ...(categoryIds.length ? { category_ids: categoryIds } : {}),
     ...(collectionId ? { collection_id: collectionId } : {}),
     metadata: {
-      ai_source: CATALOG_SOURCE, ai_synthetic_inventory: true, ai_attributes: aiAttributes(record),
+      ai_source: record.source ?? CATALOG_SOURCE, ai_synthetic_inventory: true, ai_attributes: aiAttributes(record),
       source_id: record.sourceId, features: text.features, translated: Boolean(record.vi), title_full: text.title,
       title_en: record.title, description_en: record.description, features_en: record.features,
+      ...(record.priceInr ? { price_inr: record.priceInr, price_note: "giá quy đổi từ INR theo tỷ giá cố định" } : {}),
+      ...(record.taxonomy ? { source_taxonomy: record.taxonomy } : {}),
     },
   }
 }

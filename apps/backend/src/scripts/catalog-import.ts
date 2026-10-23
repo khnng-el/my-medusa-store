@@ -50,7 +50,7 @@ export default async function catalogImport({ container }: ExecArgs) {
 
   // Store taxonomy (display): product-type category tree and audience collections, created before the products.
   const categoryIds = new Map<string, string>()
-  const tree = categoryTree()
+  const tree = categoryTree(records)
   for (const level of [tree.filter((c) => !c.parent), tree.filter((c) => c.parent)]) {
     const { result } = await createProductCategoriesWorkflow(container).run({ input: { product_categories: level.map((c) => ({
       name: c.name, handle: c.handle, is_active: true, is_internal: false,
