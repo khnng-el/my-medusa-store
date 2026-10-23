@@ -77,6 +77,27 @@ Truy vấn tiếng Việt cải thiện rõ (hit@5 từ 0,43-0,60 lên 0,97-1,00
 
 Diễn giải thận trọng: nhãn đúng/sai định nghĩa bằng từ khóa nên thiên về truy xuất từ vựng và làm các hệ thống tiếng Anh chạm trần (không phân biệt được); chỉ phần tiếng Việt là phép thử có ý nghĩa, và ở đó chia đoạn cải thiện so với một vector cho cả sản phẩm (hit@5 0,60 so với 0,50), lai cho MRR tốt nhất (0,45), nhưng với 30 truy vấn chênh lệch này chưa đủ để kết luận. Truy vấn tiếng Việt trên mô tả tiếng Anh vẫn yếu: cần bản dịch (pha B) rồi chạy lại cùng lệnh `eval` để so sánh.
 
+## Độ bền với câu nhắn nhầm và cách hỏi khác (23/10/2026)
+
+Khách thường gõ không dấu, gõ sai một chữ hoặc dùng từ địa phương ("bóp" thay "ví", "nón kết", "quần bò", "đầm"). Bộ biến thể `ai-evals/cases/catalog-retrieval-robustness.json` dùng lại 30 truy vấn và nhãn của `catalog-retrieval-dev-v1`: **không dấu** và **sai một chữ** sinh tự động, có seed (`rag/variants.ts`); **diễn đạt khác** viết tay. Lệnh: `pnpm run catalog:rag -- robustness --out ...` (không gọi LLM).
+
+Ba cải tiến, đều có thể bật/tắt (`Robustness` trong `rag/pipeline.ts`, mặc định bật khi agent tìm kiếm):
+
+1. **Câu không dấu**: giảm trọng số danh sách vector còn 0,5 trong RRF khi câu không có dấu, vì vector chịu ảnh hưởng nặng nhất (BM25 đã bỏ dấu).
+2. **Sửa chính tả theo từ vựng catalog** (`rag/spelling.ts`): từ không có trong catalog, dài từ 4 chữ, được sửa thành từ phổ biến nhất trong khoảng cách chỉnh sửa 1 (2 với từ dài từ 8 chữ); chỉ áp cho BM25 vì vector vốn chịu lỗi gõ.
+3. **Từ điển từ địa phương và khẩu ngữ** (`rag/synonyms.ts`, `vi-fashion-synonyms-v1`): thêm cách gọi trong catalog vào cả hai truy vấn; tránh khóa một âm tiết dễ trùng sau khi bỏ dấu ("vo": vớ/vỏ, "gio": giỏ/giờ).
+
+Kết quả (hit@5 / MRR@10, 30 truy vấn, một lần chạy; [trước](../../ai-evals/runs/catalog-robustness-20261023-baseline/report.json), [sau](../../ai-evals/runs/catalog-robustness-20261023-improved/report.json)):
+
+| Biến thể | Vector | BM25 | Lai | Lai + không dấu | + chính tả | + từ điển (tất cả) |
+|---|---|---|---|---|---|---|
+| Tiếng Việt chuẩn | 1,00 / 0,97 | 0,97 / 0,88 | 1,00 / 0,95 | 1,00 / 0,95 | 1,00 / 0,95 | 1,00 / 0,95 |
+| Không dấu | 0,67 / 0,51 | 0,97 / 0,88 | 0,90 / 0,83 | 0,97 / 0,89 | 0,97 / 0,89 | 0,97 / 0,89 |
+| Sai một chữ | 1,00 / 0,90 | 0,87 / 0,75 | 0,97 / 0,85 | 0,97 / 0,85 | 0,97 / 0,88 | 0,97 / 0,88 |
+| Diễn đạt khác | 0,77 / 0,55 | 0,73 / 0,58 | 0,77 / 0,62 | 0,77 / 0,62 | 0,77 / 0,62 | 0,90 / 0,80 |
+
+Diễn giải: câu chuẩn không bị giảm; câu không dấu được cải thiện rõ nhờ điều chỉnh trọng số; sửa chính tả chỉ tăng nhẹ vì vector đã bù lỗi gõ; **con số "diễn đạt khác" với từ điển là lạc quan** vì từ điển và câu diễn đạt do cùng một người viết cùng lúc. Muốn đo khách quan cần câu hỏi do người khác viết hoặc lấy từ log thật. Truy vấn tiếng Anh cũng không có dấu nên cũng bị giảm trọng số vector; cửa hàng hướng tới khách Việt nên chấp nhận. Ở tầng agent, Coordinator (LLM) vẫn đọc nguyên câu; lỗi gõ trong từ khóa nó rút ra được bước truy xuất ở trên xử lý.
+
 ## Agent trên catalog thật (pha E)
 
 `RagCatalog` (`src/lib/catalog/rag-catalog.ts`) là một `CatalogProvider`: điều kiện tự do (từ khóa, màu, chất liệu) đi vào RAG để lấy tối đa 20 sản phẩm ứng viên, rồi `MedusaCatalog` lọc lại chính xác theo **danh mục, size**, ngân sách, kênh bán và region; giá và tồn kho vẫn do `MedusaCommerce` và validator quyết định. Agent và prompt không đổi. Màu và chất liệu không lọc chính xác vì dữ liệu gốc ghi tiếng Anh.
