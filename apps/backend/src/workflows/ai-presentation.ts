@@ -1,8 +1,9 @@
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import type { AssistantAnswer } from "../lib/ai/contracts"
 import { MedusaCatalog } from "../lib/ai/adapters/medusa-catalog"
 import { MedusaCommerce } from "../lib/ai/adapters/medusa-commerce"
-import { presentationQuery, projectPresentation } from "../lib/ai/presentation"
+import { displayOf, presentationQuery, projectPresentation } from "../lib/ai/presentation"
 import { catalogRagConfig } from "../lib/catalog/runtime"
 import { loadPolicySnapshot } from "../lib/ai/python-bridge/policy-snapshot"
 import { readAiSessionWorkflow } from "./ai-session"
@@ -26,6 +27,12 @@ const aiReadPresentation = createStep("ai-read-presentation", async (input: Inpu
         session.sales,
       )
     : []
+  // Display only (link, image, size label) for products the scoped search above already returned.
+  const display = facts.length
+    ? displayOf((await container.resolve(ContainerRegistrationKeys.QUERY).graph({ entity: "product",
+        fields: ["id", "handle", "thumbnail", "variants.id", "variants.title", "variants.options.value", "variants.options.option.title"],
+        filters: { id: facts.map((f) => f.productId) } })).data as Parameters<typeof displayOf>[0])
+    : new Map()
   const quotes = await new MedusaCommerce(container).quote(
     facts.flatMap((f) => f.variantIds).slice(0, 20),
     session.sales,
@@ -39,7 +46,7 @@ const aiReadPresentation = createStep("ai-read-presentation", async (input: Inpu
     result: { session: current },
   } = await readAiSessionWorkflow(container).run({ input })
   if (current.revision !== session.revision) throw new SessionError("SESSION_REVISION_CONFLICT")
-  return new StepResponse(projectPresentation(input, facts, quotes, passages))
+  return new StepResponse(projectPresentation(input, facts, quotes, passages, display))
 })
 export const aiPresentationWorkflow = createWorkflow(
   { name: "ai-presentation-workflow", store: false },

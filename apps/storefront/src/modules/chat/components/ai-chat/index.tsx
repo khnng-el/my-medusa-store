@@ -4,17 +4,67 @@ import { useEffect, useState } from "react"
 import { deleteChat, forgetUnavailableChat, reloadChat, sendChat, startChat } from "@lib/data/ai-chat"
 import type { Outcome, Pending, Presentation, Session, UiError } from "@lib/ai-ui/contracts"
 import { readPending } from "@lib/ai-ui/client-state"
+import { summarizeReply } from "@lib/ai-ui/reply"
 import { errorText } from "../ui-error"
+import ProductCards from "../product-cards"
 
 const STORAGE = "ai-ui-pending-v1"
 const button =
   "rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed"
+const SUGGESTIONS = [
+  "Áo sơ mi nam kẻ caro size M dưới 30 đô",
+  "Đầm nữ màu đen đi tiệc",
+  "Quần jeans nữ size 28",
+  "Chính sách đổi trả thế nào?",
+]
+const STOCK = { in: "còn hàng", out: "hết hàng", unknown: "chưa rõ tồn kho" }
 
-export default function AiChat({ country, initial }: { country: string; initial: Outcome<Session | null> }) {
+/** Assistant text: product replies in the server's fixed format become a short list; the full text stays one click away. */
+function AssistantText({ content }: { content: string }) {
+  const summary = summarizeReply(content)
+  if (!summary) return <p className="whitespace-pre-wrap break-words text-sm leading-6">{content}</p>
+  return (
+    <div className="text-sm leading-6 space-y-2">
+      <p>
+        {summary.compare
+          ? `So sánh ${summary.items.length} sản phẩm:`
+          : `Mình tìm được ${summary.items.length} lựa chọn phù hợp:`}
+      </p>
+      <ol className="space-y-1">
+        {summary.items.map((item, i) => (
+          <li key={i}>
+            <span className="font-medium">
+              {i + 1}. {item.title}
+            </span>
+            <span className="block text-xs text-slate-600">
+              {[item.price, item.size && `size ${item.size}`, STOCK[item.stock]].filter(Boolean).join(" · ")}
+            </span>
+          </li>
+        ))}
+      </ol>
+      {summary.rest && <p className="whitespace-pre-wrap break-words">{summary.rest}</p>}
+      {summary.note && <p className="text-xs text-slate-500">Giá theo từng sản phẩm, chưa phải tổng giỏ hàng.</p>}
+      <details className="text-xs text-slate-500">
+        <summary className="cursor-pointer">Xem chi tiết từ nguồn</summary>
+        <p className="whitespace-pre-wrap break-words mt-1">{content}</p>
+      </details>
+    </div>
+  )
+}
+
+export default function AiChat({
+  country,
+  initial,
+  prefill = "",
+}: {
+  country: string
+  initial: Outcome<Session | null>
+  prefill?: string
+}) {
   const [session, setSession] = useState<Session | null>(initial.ok ? initial.data : null)
   const [error, setError] = useState<UiError | null>(initial.ok ? null : initial)
   const [pending, setPending] = useState<Pending | null>(null)
-  const [message, setMessage] = useState("")
+  const [message, setMessage] = useState(prefill.slice(0, 4000))
   const [busy, setBusy] = useState(false)
   const [hydrated, setHydrated] = useState(false)
   const [needsReload, setNeedsReload] = useState(false)
@@ -143,9 +193,23 @@ export default function AiChat({ country, initial }: { country: string; initial:
           </div>
         )}
         {session?.history.length === 0 && (
-          <p className="text-sm text-slate-500">
-            Phiên mới sẵn sàng. Hãy mô tả nhu cầu, kích cỡ hoặc ngân sách của bạn.
-          </p>
+          <div className="space-y-3">
+            <p className="text-sm text-slate-500">
+              Phiên mới sẵn sàng. Hãy mô tả nhu cầu, kích cỡ hoặc ngân sách của bạn.
+            </p>
+            <div className="flex flex-wrap gap-2" aria-label="Gợi ý câu hỏi">
+              {SUGGESTIONS.map((text) => (
+                <button
+                  key={text}
+                  type="button"
+                  className="rounded-full border border-slate-300 px-3 py-1 text-xs hover:bg-slate-100"
+                  onClick={() => setMessage(text)}
+                >
+                  {text}
+                </button>
+              ))}
+            </div>
+          </div>
         )}
         <ol aria-label="Lịch sử trò chuyện" className="space-y-4">
           {session?.history.map((row, i) => (
@@ -154,7 +218,11 @@ export default function AiChat({ country, initial }: { country: string; initial:
               className={row.role === "user" ? "ml-8 rounded-xl bg-slate-100 p-4" : "mr-8 rounded-xl bg-emerald-50 p-4"}
             >
               <p className="text-xs font-semibold text-slate-500 mb-2">{row.role === "user" ? "Bạn" : "Trợ lý"}</p>
-              <p className="whitespace-pre-wrap break-words text-sm leading-6">{row.content}</p>
+              {row.role === "assistant" ? (
+                <AssistantText content={row.content} />
+              ) : (
+                <p className="whitespace-pre-wrap break-words text-sm leading-6">{row.content}</p>
+              )}
             </li>
           ))}
         </ol>
@@ -165,9 +233,11 @@ export default function AiChat({ country, initial }: { country: string; initial:
           </div>
         )}
         {busy && (
-          <p role="status" className="text-sm text-slate-600">
-            Đang xử lý…
-          </p>
+          <div className="flex items-center gap-2 text-sm text-slate-600">
+            <span className="h-3 w-3 animate-spin rounded-full border-2 border-slate-300 border-t-slate-700" aria-hidden />
+            <p role="status">Đang xử lý…</p>
+            <span className="text-xs text-slate-400">tìm sản phẩm và kiểm tra giá, tồn kho</span>
+          </div>
         )}
         {notice && (
           <p role="status" className="text-sm text-emerald-800">
@@ -177,7 +247,7 @@ export default function AiChat({ country, initial }: { country: string; initial:
         {error && (
           <div role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-800">
             <p>{errorText(error.code)}</p>
-            <p className="text-xs mt-1">{error.code}</p>
+            <p className="text-[11px] mt-1 text-red-400">{error.code}</p>
           </div>
         )}
         {!session && error && !invalid && (
@@ -224,6 +294,8 @@ export default function AiChat({ country, initial }: { country: string; initial:
                 className={button}
                 onClick={() => {
                   if (window.confirm("Bỏ lượt đã báo lỗi? Hãy tải lại phiên để kiểm tra trước khi gửi nội dung mới.")) {
+                    // The question goes back into the box, so it can be sent again after the reload.
+                    setMessage(pending.message)
                     store(null)
                     setNeedsReload(true)
                     setError(null)
@@ -238,11 +310,8 @@ export default function AiChat({ country, initial }: { country: string; initial:
         )}
         {presentation && (
           <div aria-label="Dữ liệu đã đọc lại từ Medusa" className="border-t pt-4 space-y-3">
-            <h3 className="font-medium text-sm">Sản phẩm và nguồn hiện tại</h3>
-            <p className="text-xs text-slate-500">
-              Thẻ được đọc lại theo vùng bán hàng và điều kiện của phiên. Câu tư vấn ở trên không chứng nhận mọi diễn
-              giải của mô hình.
-            </p>
+            <h3 className="font-medium text-sm">Sản phẩm gợi ý</h3>
+            <p className="text-xs text-slate-500">Giá, size và tồn kho vừa được kiểm tra lại với cửa hàng.</p>
             {!presentation.ok ? (
               <p className="text-sm">Chưa đọc được thẻ/nguồn. Lượt trò chuyện đã lưu; bạn có thể tải lại phiên.</p>
             ) : (
@@ -250,32 +319,7 @@ export default function AiChat({ country, initial }: { country: string; initial:
                 {presentation.data.cards.length === 0 && (
                   <p className="text-sm text-slate-500">Không có sản phẩm để hiển thị cho lượt này.</p>
                 )}
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {presentation.data.cards.map((card) => (
-                    <article key={card.productId} className="rounded-xl border p-4" data-testid="product-card">
-                      <h4 className="font-semibold break-words">{card.title}</h4>
-                      {card.demo && <p className="text-xs text-amber-800 mt-1">Dữ liệu minh họa</p>}
-                      {card.quotes.length === 0 && <p className="text-sm">Chưa có báo giá hiện tại.</p>}
-                      {card.quotes.map((q) => (
-                        <div key={q.variantId} className="text-sm mt-3 space-y-1">
-                          <p>
-                            Tổng cho {q.quantity}: {q.amount === null ? "Chưa có giá" : `${q.amount} ${q.currency}`}
-                          </p>
-                          <p>
-                            {q.availability === "available"
-                              ? "Đủ hàng cho số lượng này"
-                              : q.availability === "unavailable"
-                                ? "Không đủ hàng"
-                                : "Chưa xác định tình trạng hàng"}
-                          </p>
-                          <p className="text-xs text-slate-500">
-                            Đọc lúc {new Date(q.observedAt).toLocaleTimeString("vi-VN")}
-                          </p>
-                        </div>
-                      ))}
-                    </article>
-                  ))}
-                </div>
+                <ProductCards cards={presentation.data.cards} country={country} />
                 {presentation.data.sources.map((source) => (
                   <details key={source.passageId} className="rounded-lg border p-3" open>
                     <summary className="text-sm font-medium">
@@ -286,9 +330,13 @@ export default function AiChat({ country, initial }: { country: string; initial:
                   </details>
                 ))}
                 {(presentation.data.missingProducts > 0 || presentation.data.missingSources > 0) && (
-                  <p className="text-sm text-amber-800">Một số sản phẩm hoặc nguồn không còn khớp dữ liệu hiện tại.</p>
+                  <p className="text-sm text-amber-800">
+                    Một vài sản phẩm hoặc nguồn vừa thay đổi (giá, tồn kho) nên không còn hiển thị.
+                  </p>
                 )}
-                {presentation.data.truncated && <p className="text-xs">Chỉ hiển thị tối đa20 báo giá biến thể.</p>}
+                {presentation.data.truncated && (
+                  <p className="text-xs text-slate-500">Một số size khác không hiển thị ở đây; xem đủ trên trang sản phẩm.</p>
+                )}
               </>
             )}
           </div>

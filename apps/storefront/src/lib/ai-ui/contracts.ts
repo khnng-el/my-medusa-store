@@ -14,8 +14,12 @@ export type Presentation = {
     productId: string
     title: string
     demo: boolean
+    /** Product page slug, image URL and per-variant size label; null when Medusa has none or it is not safe. */
+    handle: string | null
+    thumbnail: string | null
     quotes: {
       variantId: string
+      label: string | null
       amount: string | null
       currency: string
       quantity: number
@@ -170,6 +174,29 @@ export function projectTurn(value: unknown) {
     throw new Error("UI_INVALID_RESPONSE")
   return { revision: revision(v.revision, 60), replayed: v.replayed, reply: r.reply, productIds, citations }
 }
+const HANDLE = /^[a-z0-9][a-z0-9-]{0,199}$/
+function optionalHandle(value: unknown): string | null {
+  if (value === undefined || value === null) return null
+  if (typeof value !== "string" || !HANDLE.test(value)) throw new Error("UI_INVALID_RESPONSE")
+  return value
+}
+function optionalImage(value: unknown): string | null {
+  if (value === undefined || value === null) return null
+  if (typeof value !== "string" || value.length > 500) throw new Error("UI_INVALID_RESPONSE")
+  let url: URL
+  try {
+    url = new URL(value)
+  } catch {
+    throw new Error("UI_INVALID_RESPONSE")
+  }
+  if (!["http:", "https:"].includes(url.protocol)) throw new Error("UI_INVALID_RESPONSE")
+  return value
+}
+function optionalLabel(value: unknown): string | null {
+  if (value === undefined || value === null) return null
+  if (typeof value !== "string" || !value.trim() || value.length > 40) throw new Error("UI_INVALID_RESPONSE")
+  return value
+}
 export function projectPresentation(
   value: unknown,
   ids: string[],
@@ -212,6 +239,7 @@ export function projectPresentation(
       if (!quantity || ++quoteCount > 20) throw new Error("UI_INVALID_RESPONSE")
       return {
         variantId: id(q.variantId),
+        label: optionalLabel(q.label),
         amount: q.amount as string | null,
         currency: q.currency,
         quantity,
@@ -219,7 +247,7 @@ export function projectPresentation(
         observedAt: q.observedAt,
       }
     })
-    return { productId, title: c.title, demo: c.demo, quotes }
+    return { productId, title: c.title, demo: c.demo, handle: optionalHandle(c.handle), thumbnail: optionalImage(c.thumbnail), quotes }
   })
   const sources = v.sources.map((item) => {
     const s = record(item),

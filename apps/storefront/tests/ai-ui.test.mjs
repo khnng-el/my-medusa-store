@@ -155,3 +155,54 @@ test("presentation projection drops private extras and rejects invented prices/l
     ),
   )
 })
+test("cards keep a slug link, an http(s) image and short size labels; anything else fails closed", () => {
+  const card = {
+    productId: "p1",
+    title: "Áo sơ mi nam",
+    demo: false,
+    handle: "p-fpi017172",
+    thumbnail: "http://localhost:9000/static/catalog/17172.jpg",
+    quotes: [
+      { variantId: "v1", label: "M", amount: "24.08", currency: "USD", quantity: 1, availability: "available", observedAt: "2026-10-24T00:00:00Z" },
+    ],
+  }
+  const v = { cards: [card], sources: [], missingProducts: 0, missingSources: 0, truncated: false }
+  const shown = projectPresentation(v, ["p1"], []).cards[0]
+  assert.equal(shown.handle, "p-fpi017172")
+  assert.equal(shown.thumbnail, card.thumbnail)
+  assert.equal(shown.quotes[0].label, "M")
+  const legacy = projectPresentation({ ...v, cards: [{ ...card, handle: undefined, thumbnail: undefined, quotes: [{ ...card.quotes[0], label: undefined }] }] }, ["p1"], []).cards[0]
+  assert.deepEqual([legacy.handle, legacy.thumbnail, legacy.quotes[0].label], [null, null, null])
+  for (const bad of [
+    { handle: "../admin" },
+    { handle: "Ao So Mi" },
+    { thumbnail: "javascript:alert(1)" },
+    { thumbnail: "data:image/png;base64,AAAA" },
+    { thumbnail: "not a url" },
+    { quotes: [{ ...card.quotes[0], label: "x".repeat(41) }] },
+    { quotes: [{ ...card.quotes[0], label: "  " }] },
+  ]) {
+    assert.throws(() => projectPresentation({ ...v, cards: [{ ...card, ...bad }] }, ["p1"], []))
+  }
+})
+test("product replies are summarised from the server's fixed format; anything else is left as is", async () => {
+  const { summarizeReply } = await import("../src/lib/ai-ui/reply.ts")
+  const reply = "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n" + [
+    "1. Áo sơ mi nam Highlander caro xanh trắng\nThuộc tính từ nguồn: brand: HIGHLANDER; category: quần áo; color: xanh dương; size: M\nBáo giá: 6.25 USD (tổng cho 1 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn",
+    "2. Đầm mẫu (dữ liệu demo)\nThuộc tính: chưa có dữ liệu\nGiá: chưa có dữ liệu\nTồn kho: không đủ số lượng theo dữ liệu nguồn",
+    "Mỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối.",
+    "Thông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày.",
+  ].join("\n\n")
+  const summary = summarizeReply(reply)
+  assert.deepEqual(summary.items, [
+    { title: "Áo sơ mi nam Highlander caro xanh trắng", price: "6.25 USD", size: "M", stock: "in" },
+    { title: "Đầm mẫu", price: null, size: null, stock: "out" },
+  ])
+  assert.equal(summary.compare, false)
+  assert.ok(summary.note)
+  assert.equal(summary.rest, "Thông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày.")
+  for (const other of ["Chưa tìm thấy lựa chọn có báo giá đáp ứng điều kiện hiện tại.", "Bạn cần tìm sản phẩm gì?",
+    "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n<img src=x>"]) {
+    assert.equal(summarizeReply(other), null)
+  }
+})

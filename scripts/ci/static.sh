@@ -10,7 +10,7 @@ rc=0
 # Gate: project-owned storefront paths. The full `next lint` is red on pre-existing upstream
 # starter code (cart.ts, language-select, ...), so it runs informationally and never fails the job.
 ( cd apps/storefront && run storefront-lint-ai pnpm exec next lint \
-    --dir src/lib/ai-ui --dir src/modules/chat --dir "src/app/[countryCode]/(assistant)" \
+    --dir src/lib/ai-ui --dir src/modules/chat --dir "src/app/[countryCode]/(main)/assistant" \
     --file src/lib/data/ai-chat.ts --file src/modules/layout/templates/nav/index.tsx ) || rc=1
 ( cd apps/storefront && run storefront-lint-full-INFORMATIONAL pnpm run lint ) || echo "INFO: upstream storefront lint findings are known and not gated"
 exit "$rc"

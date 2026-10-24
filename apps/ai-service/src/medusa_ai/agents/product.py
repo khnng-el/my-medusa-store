@@ -40,9 +40,136 @@ TOOLS = [
 ]
 
 
+async def execute(
+    name: str,
+    arguments: Any,
+    plan: CoordinatorPlan,
+    request: ChatRequest,
+    context: RunContext,
+    facts: dict[str, ProductFact],
+    quotes: dict[str, VariantQuote],
+) -> list[dict[str, Any]]:
+    """Runs one validated tool call against Medusa and checks its result; shared by both selection modes."""
+    query = plan.conditions
+    assert query is not None
+    start = time.monotonic()
+    await context.reserve("tool")
+    try:
+        if name in {"catalog_search", "catalog_get"}:
+            if name == "catalog_search":
+                raw = await context.catalog.search(
+                    query.model_copy(deep=True), request.sales.model_copy(deep=True)
+                )
+                maximum = query.limit
+                allowed_ids = query.product_ids
+            else:
+                ids = parse(CatalogGet, arguments, "invalid_input").product_ids
+                raw = await context.catalog.get_products(
+                    ids, request.sales.model_copy(deep=True), query.model_copy(deep=True)
+                )
+                maximum, allowed_ids = 20, ids
+            result_facts = TypeAdapter(list[ProductFact]).validate_python(raw, strict=True)
+            if (
+                len(result_facts) > maximum
+                or len({f.product_id for f in result_facts}) != len(result_facts)
+                or (allowed_ids and any(f.product_id not in allowed_ids for f in result_facts))
+            ):
+                raise AiError("invalid_output")
+            facts.update({f.product_id: f for f in result_facts})
+            output = [f.wire() for f in result_facts]
+        else:
+            quote_args = parse(CommerceQuote, arguments, "invalid_input")
+            raw = await context.commerce.quote(
+                quote_args.variant_ids,
+                request.sales.model_copy(deep=True),
+                quote_args.quantity,
+            )
+            result_quotes = TypeAdapter(list[VariantQuote]).validate_python(raw, strict=True)
+            if (
+                len(result_quotes) > 20
+                or len({q.variant_id for q in result_quotes}) != len(result_quotes)
+                or any(
+                    q.variant_id not in quote_args.variant_ids
+                    or q.quantity != plan.quantity
+                    or q.currency != request.sales.currency
+                    or not any(
+                        f.product_id == q.product_id and q.variant_id in f.variant_ids
+                        for f in facts.values()
+                    )
+                    for q in result_quotes
+                )
+            ):
+                raise AiError("invalid_output")
+            quotes.update({q.variant_id: q for q in result_quotes})
+            output = [q.wire() for q in result_quotes]
+        context.record(
+            "tool",
+            "product",
+            PROMPT_VERSIONS["product"],
+            status="ok",
+            durationMs=(time.monotonic() - start) * 1000,
+            tool=name,
+        )
+        return output
+    except Exception as error:
+        safe = error if isinstance(error, AiError) else AiError("invalid_output")
+        context.record(
+            "tool",
+            "product",
+            PROMPT_VERSIONS["product"],
+            status="error",
+            durationMs=(time.monotonic() - start) * 1000,
+            tool=name,
+            code=safe.code,
+        )
+        raise safe from None
+
+
+def lookup_only(query: ProductQuery) -> bool:
+    """Explicit product ids without any filter are read with catalog_get; everything else is a search."""
+    return bool(query.product_ids) and not (
+        query.terms or query.attributes or query.alternatives or query.max_budget
+    )
+
+
+def spread_variants(facts: list[ProductFact], limit: int = 20) -> list[str]:
+    """Up to `limit` variants taken round-robin across products, so every product gets a quote before any gets two."""
+    chosen: list[str] = []
+    for depth in range(max((len(f.variant_ids) for f in facts), default=0)):
+        for fact in facts:
+            if depth < len(fact.variant_ids) and len(chosen) < limit:
+                chosen.append(fact.variant_ids[depth])
+    return chosen
+
+
+async def product_task_server(
+    plan: CoordinatorPlan, request: ChatRequest, context: RunContext
+) -> ProductEvidence:
+    """Server tool selection: the same search-then-quote the Product agent performs, without its two model calls.
+    The Product agent only decided to search (arguments were already server-filled) and to quote the found variants."""
+    query = plan.conditions
+    if query is None or plan.branch not in {"product", "combined"}:
+        raise AiError("invalid_input")
+    facts: dict[str, ProductFact] = {}
+    quotes: dict[str, VariantQuote] = {}
+    if lookup_only(query):
+        await execute("catalog_get", {"productIds": query.product_ids}, plan, request, context, facts, quotes)
+    else:
+        await execute("catalog_search", query.wire(), plan, request, context, facts, quotes)
+    variants = spread_variants(list(facts.values()))
+    if variants:
+        arguments = {"variantIds": variants, "quantity": plan.quantity}
+        await execute("commerce_quote", arguments, plan, request, context, facts, quotes)
+    evidence = ProductEvidence(facts=list(facts.values()), quotes=list(quotes.values()))
+    prepare_advisor(evidence, query, request.sales, [])
+    return evidence
+
+
 async def product_task(
     plan: CoordinatorPlan, request: ChatRequest, context: RunContext
 ) -> ProductEvidence:
+    if context.tool_selection == "server":
+        return await product_task_server(plan, request, context)
     query = plan.conditions
     if query is None or plan.branch not in {"product", "combined"}:
         raise AiError("invalid_input")
@@ -108,88 +235,14 @@ async def product_task(
         ]
         messages.append({"role": "assistant", "content": response.content, "toolCalls": calls})
         for call in response.tool_calls:
-            start = time.monotonic()
-            await context.reserve("tool")
-            try:
-                if call.name in {"catalog_search", "catalog_get"}:
-                    if call.name == "catalog_search":
-                        raw = await context.catalog.search(
-                            query.model_copy(deep=True), request.sales.model_copy(deep=True)
-                        )
-                        maximum = query.limit
-                        allowed_ids = query.product_ids
-                    else:
-                        ids = parse(CatalogGet, call.arguments, "invalid_input").product_ids
-                        raw = await context.catalog.get_products(
-                            ids, request.sales.model_copy(deep=True), query.model_copy(deep=True)
-                        )
-                        maximum, allowed_ids = 20, ids
-                    result_facts = TypeAdapter(list[ProductFact]).validate_python(raw, strict=True)
-                    if (
-                        len(result_facts) > maximum
-                        or len({f.product_id for f in result_facts}) != len(result_facts)
-                        or (
-                            allowed_ids
-                            and any(f.product_id not in allowed_ids for f in result_facts)
-                        )
-                    ):
-                        raise AiError("invalid_output")
-                    facts.update({f.product_id: f for f in result_facts})
-                    output = [f.wire() for f in result_facts]
-                else:
-                    quote_args = parse(CommerceQuote, call.arguments, "invalid_input")
-                    raw = await context.commerce.quote(
-                        quote_args.variant_ids,
-                        request.sales.model_copy(deep=True),
-                        quote_args.quantity,
-                    )
-                    result_quotes = TypeAdapter(list[VariantQuote]).validate_python(
-                        raw, strict=True
-                    )
-                    if (
-                        len(result_quotes) > 20
-                        or len({q.variant_id for q in result_quotes}) != len(result_quotes)
-                        or any(
-                            q.variant_id not in quote_args.variant_ids
-                            or q.quantity != plan.quantity
-                            or q.currency != request.sales.currency
-                            or not any(
-                                f.product_id == q.product_id and q.variant_id in f.variant_ids
-                                for f in facts.values()
-                            )
-                            for q in result_quotes
-                        )
-                    ):
-                        raise AiError("invalid_output")
-                    quotes.update({q.variant_id: q for q in result_quotes})
-                    output = [q.wire() for q in result_quotes]
-                context.record(
-                    "tool",
-                    "product",
-                    PROMPT_VERSIONS["product"],
-                    status="ok",
-                    durationMs=(time.monotonic() - start) * 1000,
-                    tool=call.name,
-                )
-                messages.append(
-                    {
-                        "role": "tool",
-                        "toolCallId": call.id,
-                        "content": json.dumps(output, ensure_ascii=False),
-                    }
-                )
-            except Exception as error:
-                safe = error if isinstance(error, AiError) else AiError("invalid_output")
-                context.record(
-                    "tool",
-                    "product",
-                    PROMPT_VERSIONS["product"],
-                    status="error",
-                    durationMs=(time.monotonic() - start) * 1000,
-                    tool=call.name,
-                    code=safe.code,
-                )
-                raise safe from None
+            output = await execute(call.name, call.arguments, plan, request, context, facts, quotes)
+            messages.append(
+                {
+                    "role": "tool",
+                    "toolCallId": call.id,
+                    "content": json.dumps(output, ensure_ascii=False),
+                }
+            )
     evidence = ProductEvidence(facts=list(facts.values()), quotes=list(quotes.values()))
     prepare_advisor(evidence, query, request.sales, [])
     return evidence

@@ -82,6 +82,7 @@ class ProductionConfig:
     gateway_url: str = ""
     ledger: Path = Path()
     cap: int = 0
+    tool_selection: Literal["model", "server"] = "model"
 
     @classmethod
     def load(cls, env: Mapping[str, str]) -> "ProductionConfig":
@@ -119,13 +120,14 @@ class ProductionConfig:
                 or any(not 32 <= len(t) <= 512 or not all(33 <= ord(c) <= 126 for c in t) for t in [service, tool])):
             raise AiError("configuration")
         configuration = env.get("AI_PYTHON_CONFIGURATION", "B1")
-        if configuration not in {"B1", "B2"}:
+        selection = env.get("AI_PYTHON_TOOL_SELECTION", "model")
+        if configuration not in {"B1", "B2"} or selection not in {"model", "server"}:
             raise AiError("configuration")
         return cls(service, tool, key, fixed_base_url(env.get("AI_MEDUSA_TOOL_URL", "")), path,
                    model, mode,
                    env.get("AI_PYTHON_QDRANT_URL", ""), env.get("AI_PYTHON_QDRANT_COLLECTION", ""), cache, lock_root, threshold, memory_mode(env),
                    cast(Literal["B1", "B2"], configuration), cast(Literal["deepseek", "openai-compatible"], kind),
-                   gateway_url, ledger, int(cap) if gateway else 0)
+                   gateway_url, ledger, int(cap) if gateway else 0, cast(Literal["model", "server"], selection))
 
 
 def create_production_app(
@@ -245,7 +247,7 @@ def create_production_app(
                               close_callback=close, execution=native,
                               memory=request.memory.model_copy(deep=True) if request.memory else None,
                               authorize_callback=tools.authorize_memory if request.memory and not native else None,
-                              configuration_id=config.configuration)
+                              configuration_id=config.configuration, tool_selection=config.tool_selection)
             if native:
                 runtime.budget = native.budget
             return runtime

@@ -119,9 +119,10 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         ):
             raw["quantity"] = quantity
         conditions = parse(ProductQuery, raw)
-        # Only adds back words the model dropped; an empty product query stays invalid below.
-        searchable = conditions.terms or conditions.attributes or conditions.product_ids or conditions.alternatives
-        if output.branch in {"product", "combined"} and searchable:
+        # Only adds back words the model dropped: an empty product query stays invalid below, and explicit products
+        # (comparisons, "cái này") are read by id, not narrowed by words.
+        searchable = conditions.terms or conditions.attributes or conditions.alternatives
+        if output.branch in {"product", "combined"} and searchable and not conditions.product_ids:
             terms = keep_shopper_words(conditions.terms, request.message)
             if terms != conditions.terms:
                 conditions = parse(ProductQuery, {**conditions.wire(), "terms": terms})

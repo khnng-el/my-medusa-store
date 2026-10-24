@@ -46,6 +46,12 @@ describe("Coordinator routing and trusted state", () => {
     expect((await coordinate("áo sơ mi có được đổi trả không", kind)).conditions).toEqual(kind.state.conditions)
   })
 
+  it("reads explicit products by id without narrowing them by the shopper's words", async () => {
+    const ctx = context([jsonResponse({ ...route, conditionsUpdate: { productIds: ["fixture-product-001", "fixture-product-002"] } })])
+    const result = await coordinate("so sánh hai áo nam này", ctx)
+    expect(result.conditions).toMatchObject({ terms: [], productIds: ["fixture-product-001", "fixture-product-002"] })
+  })
+
   it("drops the previous kind's colour when the shopper moves to another kind, keeping size and budget", async () => {
     const ctx = context([jsonResponse({ ...route, conditionsUpdate: { terms: ["áo sơ mi"] } })])
     ctx.state.conditions = { ...query, terms: ["đầm nữ"], attributes: { color: ["đen"], size: ["M"] } }

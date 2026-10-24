@@ -203,6 +203,22 @@ Bộ truy xuất bỏ qua loại hàng mà catalog đang nạp không có (cây 
 
 Kiểm chứng không gọi model trên chỉ mục thật: "quần bò nữ" ra 5 quần jeans nữ, "áo xanh đậm" ra áo (không còn đầm), "quần short nam", "áo khoác nam có mũ", "quần tây công sở", "ao phong nam" đều đúng loại. "áo thun nữ" chỉ ra 1 sản phẩm vì catalog chỉ có 1 áo thun nữ (24 áo thun nam): bước chọn dữ liệu chia hạn ngạch theo loại, chưa theo giới tính. Chưa chạy lại trên giao diện vì sổ gọi model còn 2/1380.
 
+## Một trợ lý cho người dùng: nhanh hơn, trả lời giống cửa hàng (24/10/2026)
+
+Chủ dự án chọn tập trung làm tốt **một trợ lý**: cấu hình B2 (Coordinator + Product + Support, không có Advisor) là trợ lý chính thức của demo; B0/B1 giữ làm đối chứng trong báo cáo, Advisor để cho đồ án tốt nghiệp.
+
+**Ít lần gọi model hơn** (`AI_PYTHON_TOOL_SELECTION=server`, chỉ runtime Python phục vụ giao diện; mặc định `model` nên các cấu hình đã đo không đổi): hai lần gọi của Product agent chỉ quyết định "tìm" rồi "báo giá các biến thể vừa tìm", tham số tìm kiếm vốn do máy chủ điền, nên máy chủ tự chạy đúng hai công cụ đó (`product_task_server`, cùng hàm `execute` và cùng kiểm tra kết quả như đường có model; biến thể được báo giá xoay vòng giữa các sản phẩm, tối đa 20). Support tự truy xuất chính sách theo câu hỏi Coordinator đã tách rồi gọi model một lần để trả lời. Lượt sản phẩm: 3 lần gọi còn 1; lượt chính sách: 3 còn 2. `demo-ui.sh` bật chế độ này. Đo trên giao diện: hai lượt sản phẩm, mỗi lượt đúng 1 lần gọi, 9,8-11,4 giây phía máy chủ: thời gian gần như toàn bộ là lần gọi Coordinator qua gateway, nên muốn nhanh hơn nữa cần model hoặc gateway nhanh hơn, hoặc prompt Coordinator ngắn hơn.
+
+**Trả lời giống cửa hàng** (storefront):
+- Thẻ sản phẩm có ảnh, link trang sản phẩm, giá thấp nhất, các size (size hết hàng gạch ngang), tổng tiền và tồn kho đọc lại, nút "Thêm vào giỏ" (server action `addToCart` của starter). Backend thêm `handle`, `thumbnail` và nhãn size mỗi biến thể vào dữ liệu trình bày (`displayOf`: chỉ handle dạng slug, ảnh http(s), nhãn ≤ 40 ký tự); storefront kiểm tra lại cùng các điều kiện, sai thì từ chối cả phản hồi.
+- Lời trả lời sản phẩm (định dạng cố định do máy chủ dựng) hiện thành danh sách ngắn "tên · giá · size · còn hàng", chi tiết nguồn mở bằng một cú bấm; lịch sử chat vẫn chỉ là văn bản (không link, không ảnh).
+- Gợi ý câu hỏi khi bắt đầu, lỗi có lời giải thích tiếng Việt (mã lỗi vẫn hiện nhỏ), bỏ lượt lỗi thì câu hỏi được điền lại vào ô nhập.
+- Trang trợ lý dùng chung khung cửa hàng (header, thanh danh mục, giỏ hàng); nút nổi "Hỏi trợ lý" trên mọi trang (trừ trang trợ lý và thanh toán); `?q=` điền sẵn câu hỏi. Chân trang chỉ liệt kê danh mục của cửa hàng (cùng quy tắc `nav_order` với thanh danh mục).
+
+Chưa bấm thử "Thêm vào giỏ" trên giao diện thật vì thẻ chỉ có sau một lượt chat và sổ gọi model đã hết (1380/1380).
+
+**Đánh giá trên catalog thật** (`ai-evals/cases/catalog-ui-fpi-v1.json`, `scripts/catalog/eval-ui.mjs`): 23 lượt (16 câu đơn và 3 hội thoại ngắn) đi qua đúng API công khai của giao diện; mỗi sản phẩm trả về được đọc lại từ Medusa và so với kỳ vọng (loại hàng theo danh mục, nam/nữ theo bộ sưu tập, màu, size, giá, có trích nguồn với câu chính sách); báo cáo tỉ lệ đạt, độ chính xác điều kiện, thời gian p50/p95, số lần gọi model. `--dry-run` không gọi model (đã chạy: kết nối và bộ chấm đạt); `--max-calls` dừng trước khi vượt hạn mức. Ước tính khoảng 25 lần gọi model mỗi lượt đo.
+
 ## Phân loại như cửa hàng (23/10/2026)
 
 `src/lib/catalog/taxonomy.ts` xếp 600 sản phẩm vào cây danh mục Medusa theo loại sản phẩm, bằng quy tắc từ khóa có thứ tự trên tên tiếng Anh (không gọi model): Quần áo (Áo, Quần, Váy & đầm, Đồ ngủ & đồ lót, Đồ bơi), Giày dép (Giày thể thao, Bốt, Sandal & dép, Giày cao gót, Giày khác), Túi & ví (Ví, Balo, Túi tote, Túi xách & túi đeo), Đồng hồ, Trang sức (Nhẫn, Ghim & trâm cài, Bông tai, Vòng tay, Dây chuyền), Phụ kiện (Kính mát, Cà vạt, Găng tay, Thắt lưng, Khăn, Mũ) và Khác. Mỗi sản phẩm thuộc cả danh mục con lẫn danh mục cha để trang danh mục lớn liệt kê đủ cây con. Bộ sưu tập Nam (130), Nữ (242), Trẻ em (50), Unisex (82) lấy từ trường "Department" (96 sản phẩm không có).
