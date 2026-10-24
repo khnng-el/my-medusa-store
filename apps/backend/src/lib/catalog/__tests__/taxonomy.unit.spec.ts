@@ -53,9 +53,12 @@ describe("store taxonomy", () => {
   it("uses the source taxonomy of Fashion Product Images when present, with a Khác fallback per top category", () => {
     const fpi = (article: string, category: CatalogRecord["category"] = "clothing") => placeProduct({ ...make("Any title"), category,
       taxonomy: { master: "Apparel", sub: "Topwear", article }, source: "fashion-product-images" })
-    expect(fpi("Tshirts")).toMatchObject({ top: { name: "Quần áo" }, sub: { name: "Áo thun" } })
-    expect(fpi("Formal Shoes", "shoes")).toMatchObject({ top: { name: "Giày dép" }, sub: { name: "Giày tây" } })
-    expect(fpi("Watches", "watches")).toMatchObject({ top: { name: "Đồng hồ" }, sub: null })
-    expect(fpi("Unknown Thing", "accessories")).toMatchObject({ top: { name: "Phụ kiện" }, sub: { handle: "phu-kien-khac", name: "Khác" } })
+    expect(fpi("Tshirts")).toMatchObject({ top: { name: "Áo" }, sub: { name: "Áo thun" } })
+    expect(fpi("Jeans")).toMatchObject({ top: { name: "Quần" }, sub: { name: "Quần jeans" } })
+    expect(fpi("Dresses")).toMatchObject({ top: { name: "Váy & đầm" }, sub: { name: "Đầm" } })
+    expect(fpi("Sarees")).toMatchObject({ top: { name: "Trang phục truyền thống" }, sub: { name: "Sari" } })
+    expect(fpi("Briefs")).toMatchObject({ top: { name: "Quần áo" }, sub: { handle: "quan-ao-khac", name: "Khác" } })
+    const tree = categoryTree([fpi("Tshirts"), fpi("Jeans")].map(() => ({ ...make("x"), taxonomy: { master: "Apparel", sub: "Topwear", article: "Tshirts" } })))
+    expect(tree.map((c) => c.handle)).toEqual(["ao", "ao-thun"])
   })
 })

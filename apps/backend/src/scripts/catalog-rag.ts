@@ -11,7 +11,7 @@ import type { QuerySpec } from "../lib/catalog/rag/eval"
 import { loadCatalog } from "../lib/catalog/load"
 
 // Catalog RAG over Qdrant (chunked, local E5, hybrid with BM25). No LLM calls.
-//   index  [--file f] [--translations f | --english] [--url http://127.0.0.1:56333]
+//   index  [--file f] [--translations f | --english] [--url http://127.0.0.1:56333]   (defaults: $CATALOG_FILE, $CATALOG_TRANSLATIONS, else Amazon)
 //   search "<query>" [--limit 5] [--mode dense|sparse|hybrid] [--category quần áo] [--max-price 30]
 //   eval   [--file f] [--out dir]    compares whole-product dense, chunk dense, BM25 and hybrid on ai-evals/cases/catalog-retrieval-dev.json
 const repo = path.resolve(process.cwd(), "../..")
@@ -23,11 +23,11 @@ async function main() {
   const args = process.argv.slice(2).filter((a) => a !== "--")
   const [command, ...rest] = args
   const url = flag(args, "--url", "http://127.0.0.1:56333")!
-  const file = flag(args, "--file", path.join(repo, "data/catalog/amazon-fashion-subset.jsonl"))!
+  const file = flag(args, "--file", process.env.CATALOG_FILE || path.join(repo, "data/catalog/amazon-fashion-subset.jsonl"))!
   const embedding = await loadE5Local()
   try {
     const store = new ChunkStore(url, embedding.model.dimension)
-    const translations = flag(args, "--translations", path.join(repo, "data/catalog/translations-vi.jsonl"))!
+    const translations = flag(args, "--translations", process.env.CATALOG_TRANSLATIONS || path.join(repo, "data/catalog/translations-vi.jsonl"))!
     const records = args.includes("--english") ? loadCatalog(file) : loadCatalog(file, translations)
     if (command === "index") {
       console.log(JSON.stringify({ ...(await buildIndex(store, embedding, records)), llmCalls: 0 }))

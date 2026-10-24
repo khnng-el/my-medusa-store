@@ -3,7 +3,14 @@
 Kaggle listing; the photos originate from Myntra). Only the chosen products' metadata and images are fetched, not the
 15.7 GB archive. Credentials come from ~/.kaggle/access_token (or kaggle.json) and are never printed. Standard library plus macOS `sips`.
 
-Usage: python3 -I scripts/catalog/prepare_fashion_product_images.py [--limit 400] [--seed fpi-v1]
+Selection (owner's request, 24/10/2026): only adult apparel photographed on a model, so every product photo looks the
+same; no footwear, bags, watches, jewellery or accessories (product-only shots), no underwear, nightwear, swimwear or
+kidswear. A photo counts as "worn" when OpenCV finds a face, or, for bottomwear (often shot from the waist down), when
+the garment area spans at least 80% of the image height and skin covers at least 3% of the non-white pixels; the rules
+were calibrated on labelled contact sheets. Needs OpenCV,
+Pillow and NumPy (system Python).
+
+Usage: python3 scripts/catalog/prepare_fashion_product_images.py [--seed fpi-v2]
 Output (git-ignored): data/catalog/fpi/{styles.csv, styles/<id>.json, raw-images/<id>.jpg, subset.jsonl}
 """
 import argparse
@@ -94,19 +101,48 @@ def cdn_image(url: str, attempts: int = 4) -> bytes:
     raise RuntimeError(f"image download failed: {url}")
 
 
-def choose(rows: list[dict], limit: int, seed: str) -> list[dict]:
-    """Balanced by article type: the most common types in the kept categories, an equal quota each, seeded order."""
-    rows = [r for r in rows if r["masterCategory"] in KEEP and r["subCategory"] not in DROP_SUB and r["productDisplayName"].strip()]
-    by_type: dict[str, list[dict]] = {}
-    for r in rows:
-        by_type.setdefault(r["articleType"], []).append(r)
-    types = sorted(by_type, key=lambda t: (-len(by_type[t]), t))[:32]
-    quota = max(1, limit // len(types))
-    chosen = []
-    for t in types:
-        ranked = sorted(by_type[t], key=lambda r: hashlib.sha256(f"{seed}|{r['id']}".encode()).hexdigest())
-        chosen.extend(ranked[:quota])
-    return chosen[:limit]
+# Article type -> number of products. Allowlist: anything not listed (underwear, nightwear, swimwear, footwear,
+# accessories, track pants that rarely show skin) is never selected.
+QUOTAS = {"Tshirts": 25, "Shirts": 25, "Tops": 20, "Tunics": 10, "Sweatshirts": 15, "Jackets": 15,
+          "Jeans": 20, "Trousers": 20, "Shorts": 15, "Dresses": 25, "Skirts": 15, "Kurtas": 20, "Sarees": 15}
+BOTTOMWEAR = {"Jeans", "Trousers", "Shorts", "Skirts"}
+ADULT = {"Men", "Women", "Unisex"}
+
+
+def candidates(rows: list[dict], seed: str, links: dict) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    for article in QUOTAS:
+        pool = [r for r in rows if r["articleType"] == article and r["masterCategory"] == "Apparel" and r["gender"] in ADULT
+                and r["productDisplayName"].strip() and r["id"] in links]
+        # Products whose metadata is already here come first: fewer rate-limited Kaggle requests and titles already translated.
+        pool.sort(key=lambda r: (not (OUT / "styles" / f"{r['id']}.json").exists(), hashlib.sha256(f"{seed}|{r['id']}".encode()).hexdigest()))
+        out[article] = pool[: QUOTAS[article] * 3]
+    return out
+
+
+def worn(path: Path, article: str) -> bool:
+    import cv2  # local import: only this step needs OpenCV
+    import numpy as np
+    from PIL import Image
+    image = cv2.imread(str(path))
+    if image is None:
+        return False
+    gray = cv2.cvtColor(cv2.resize(image, (300, int(300 * image.shape[0] / image.shape[1]))), cv2.COLOR_BGR2GRAY)
+    detector = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+    if len(detector.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(20, 20))):
+        return True
+    if article not in BOTTOMWEAR:
+        return False
+    a = np.asarray(Image.open(path).convert("YCbCr").resize((150, 200))).astype(int)
+    y, cb, cr = a[..., 0], a[..., 1], a[..., 2]
+    nonwhite = y < 235
+    # Waist-down shots run from the top edge to the feet; flat lays sit in a small box
+    # (beige garments otherwise pass the skin test).
+    rows = np.where(nonwhite.sum(1) > 2)[0]
+    if not len(rows) or (rows.max() - rows.min() + 1) / nonwhite.shape[0] < 0.8:
+        return False
+    skin = (cb >= 77) & (cb <= 127) & (cr >= 138) & (cr <= 173) & (y > 60) & nonwhite
+    return skin.sum() / max(1, nonwhite.sum()) >= 0.03
 
 
 def clean(text: str) -> str:
@@ -158,8 +194,8 @@ def record(row: dict, meta: dict, seed: str) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--limit", type=int, default=400)
-    parser.add_argument("--seed", default="fpi-v1")
+    parser.add_argument("--limit", type=int, default=0, help="ignored; quotas per article type decide the size")
+    parser.add_argument("--seed", default="fpi-v2")
     args = parser.parse_args()
     auth = auth_header()
     for d in ("styles", "raw-images", "images"):
@@ -169,28 +205,34 @@ def main() -> int:
         styles_csv.write_bytes(download(STYLES_CSV, auth))
     text = styles_csv.read_text("utf-8", errors="replace")
     rows = list(csv.DictReader(io.StringIO(text), restkey="extra"))
-    chosen = choose(rows, args.limit, args.seed)
     links_csv = OUT / "images.csv"
     if not links_csv.exists():
         links_csv.write_bytes(download("fashion-dataset/images.csv", auth))
     links = {row["filename"].split(".")[0]: row["link"] for row in csv.DictReader(io.StringIO(links_csv.read_text("utf-8")))}
+    pools = candidates(rows, args.seed, links)
 
     def image(row: dict) -> bool:
-        pid = row["id"]
-        raw, small = OUT / "raw-images" / f"{pid}.jpg", OUT / "images" / f"{pid}.jpg"
+        raw = OUT / "raw-images" / f"{row['id']}.jpg"
         try:
             if not raw.exists():
-                raw.write_bytes(cdn_image(links[pid]))
+                raw.write_bytes(cdn_image(links[row["id"]]))
         except (KeyError, RuntimeError):
             return False
-        if not small.exists() and shutil.which("sips"):
-            subprocess.run(["sips", "-Z", "1000", str(raw), "--out", str(small)], check=True, capture_output=True)
         return True
 
     with ThreadPoolExecutor(max_workers=6) as pool:
-        images = list(pool.map(image, chosen))
+        list(pool.map(image, [r for rs in pools.values() for r in rs]))
+    chosen, rejected = [], 0
+    for article, rs in pools.items():
+        kept = [r for r in rs if (OUT / "raw-images" / f"{r['id']}.jpg").exists() and worn(OUT / "raw-images" / f"{r['id']}.jpg", article)]
+        rejected += len(rs) - len(kept)
+        chosen.extend(kept[: QUOTAS[article]])
+    for row in chosen:
+        small = OUT / "images" / f"{row['id']}.jpg"
+        if not small.exists() and shutil.which("sips"):
+            subprocess.run(["sips", "-Z", "1000", str(OUT / "raw-images" / f"{row['id']}.jpg"), "--out", str(small)], check=True, capture_output=True)
     # Metadata stays on Kaggle: one request at a time, honouring its Retry-After.
-    missing = images.count(False)
+    missing = 0
     for i, row in enumerate(chosen, 1):
         meta = OUT / "styles" / f"{row['id']}.json"
         if not meta.exists():
@@ -207,12 +249,14 @@ def main() -> int:
             records.append(record(row, json.loads(meta.read_text()), args.seed))
     (OUT / "subset.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), encoding="utf-8")
     static = ROOT / "apps" / "backend" / "static" / "catalog"
+    if static.exists():
+        shutil.rmtree(static)  # only images of the current subset are served
     static.mkdir(parents=True, exist_ok=True)
     for r in records:
         pid = str(int(r["sourceId"][3:]))
         shutil.copyfile(OUT / "images" / f"{pid}.jpg", static / f"{pid}.jpg")
     (OUT / "chosen.json").write_text(json.dumps([r["id"] for r in chosen]))
-    print(json.dumps({"rows": len(rows), "chosen": len(chosen), "records": len(records), "missing": missing,
+    print(json.dumps({"rows": len(rows), "chosen": len(chosen), "records": len(records), "missing": missing, "rejectedNotWorn": rejected,
                       "types": sorted({r["articleType"] for r in chosen})}, ensure_ascii=False))
     return 0
 
