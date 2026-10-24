@@ -2,7 +2,8 @@ import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@med
 import type { AssistantAnswer } from "../lib/ai/contracts"
 import { MedusaCatalog } from "../lib/ai/adapters/medusa-catalog"
 import { MedusaCommerce } from "../lib/ai/adapters/medusa-commerce"
-import { projectPresentation } from "../lib/ai/presentation"
+import { presentationQuery, projectPresentation } from "../lib/ai/presentation"
+import { catalogRagConfig } from "../lib/catalog/runtime"
 import { loadPolicySnapshot } from "../lib/ai/python-bridge/policy-snapshot"
 import { readAiSessionWorkflow } from "./ai-session"
 import { SessionError } from "../modules/ai-conversation/contracts"
@@ -21,11 +22,7 @@ const aiReadPresentation = createStep("ai-read-presentation", async (input: Inpu
   const selected = input.productIds.filter((id) => !conditions?.productIds.length || conditions.productIds.includes(id))
   const facts = selected.length
     ? await new MedusaCatalog(container).search(
-        {
-          ...(conditions ?? { terms: [], attributes: {}, maxBudget: null, productIds: [], limit: 10 }),
-          productIds: selected,
-          limit: 10,
-        },
+        presentationQuery(conditions, selected, catalogRagConfig(process.env) !== null),
         session.sales,
       )
     : []

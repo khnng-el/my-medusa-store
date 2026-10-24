@@ -21,7 +21,11 @@ def normalize_coordinator_output(raw: dict[str, Any]) -> dict[str, Any]:
         output["resetConditions"] = False
     update = output.get("conditionsUpdate")
     if isinstance(update, dict):
-        output["conditionsUpdate"] = {k: v for k, v in update.items() if v is not None or k not in NULLABLE_PLACEHOLDERS}
+        # A policy turn never changes conditions, so there even maxBudget: null is only a placeholder.
+        policy = output.get("branch") == "policy"
+        output["conditionsUpdate"] = {
+            k: v for k, v in update.items() if v is not None or (not policy and k not in NULLABLE_PLACEHOLDERS)
+        }
     return output
 
 

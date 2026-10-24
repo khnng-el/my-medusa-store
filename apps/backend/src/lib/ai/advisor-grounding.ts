@@ -5,7 +5,7 @@ import { AssistantAnswerSchema, EvidenceRefSchema, IdSchema, ProductFactSchema, 
 import type { ProductQuery, SalesContext, PolicyPassage, ProductFact, VariantQuote } from "./contracts"
 import type { ProductTaskResult } from "./agent-contracts"
 import { withinBudget } from "./commerce-semantics"
-import { normalizeText } from "./adapters/fixture-common"
+import { attributeMatches } from "./adapters/fixture-common"
 import { AiError } from "./errors"
 import { assertPolicyPassages, renderSupportEvidence, SupportEvidenceSchema } from "./policy-grounding"
 
@@ -51,7 +51,7 @@ export function eligible(fact: ProductFact, quote: VariantQuote, conditions: Pro
   return (!conditions.maxBudget || withinBudget(quote.amount, quote.quantity, conditions.maxBudget)) &&
     queryBranches(conditions).some((branch) => Object.entries(branch.attributes).every(([key, values]) => {
       const value = Object.prototype.hasOwnProperty.call(fact.attributes, key) ? fact.attributes[key] : null
-      return value === null || !value.trim() || values.some((candidate) => normalizeText(candidate) === normalizeText(value))
+      return value === null || !value.trim() || values.some((candidate) => attributeMatches(candidate, value))
     }))
 }
 

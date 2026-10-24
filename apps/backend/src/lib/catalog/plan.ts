@@ -17,11 +17,26 @@ export function skuOf(record: CatalogRecord, size: string): string {
   return `${record.sourceId}-${size}`.toUpperCase().replace(/[^A-Z0-9-]/g, "")
 }
 
+/**
+ * Source colours (English) as a Vietnamese shopper says them, so a request like {"color":["đen"]} matches; the general
+ * word comes first ("xanh navy") so "xanh" also matches. Unlisted colours keep the source value.
+ */
+export const COLORS_VI: Readonly<Record<string, string>> = {
+  black: "đen", white: "trắng", "off white": "trắng ngà", grey: "xám", "grey melange": "xám melange", charcoal: "xám than",
+  silver: "bạc", blue: "xanh dương", "navy blue": "xanh navy", "turquoise blue": "xanh ngọc", teal: "xanh mòng két",
+  green: "xanh lá", "sea green": "xanh lá biển", "lime green": "xanh lá chanh", olive: "xanh ô liu", red: "đỏ",
+  maroon: "đỏ đô", burgundy: "đỏ rượu vang", rust: "đỏ gạch", pink: "hồng", magenta: "hồng sẫm", peach: "hồng đào",
+  rose: "hồng phấn", purple: "tím", lavender: "tím oải hương", mauve: "tím hoa cà", yellow: "vàng", mustard: "vàng mù tạt",
+  gold: "vàng ánh kim", orange: "cam", brown: "nâu", "coffee brown": "nâu cà phê", tan: "nâu nhạt", beige: "be",
+  cream: "kem", khaki: "kaki", nude: "màu da", multi: "nhiều màu",
+}
+
 /** Attributes the AI catalog adapter reads from `metadata.ai_attributes` (string values only, keys lower-case). */
 export function aiAttributes(record: CatalogRecord): Record<string, string> {
   const out: Record<string, string> = { category: CATEGORY_LABELS[record.category] }
   const material = short(record.details.Material ?? record.details["Fabric type"])
-  const color = short(record.details.Color, 40)
+  const source = short(record.details.Color, 40)
+  const color = source && (COLORS_VI[source.toLowerCase()] ?? source)
   const brand = short(record.details.Brand ?? record.store, 60)
   if (material) { out.material = material }
   if (color) { out.color = color }

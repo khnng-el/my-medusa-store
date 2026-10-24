@@ -2,6 +2,7 @@ import { FixtureCatalog } from "../adapters/fixture-catalog"
 import { mergeConditions } from "../agent-contracts"
 import { ProductQuerySchema, queryBranches } from "../contracts"
 import { eligible } from "../advisor-grounding"
+import { attributeMatches } from "../adapters/fixture-common"
 
 const sales = { regionId: "fixture-region", salesChannelId: "fixture-channel", currency: "USD" }
 const base = { terms: [], attributes: {}, maxBudget: null, productIds: [], limit: 20 }
@@ -55,6 +56,14 @@ describe("D2: a query may carry alternatives, a product matches when any alterna
     expect(eligible(fact, quote, query)).toBe(true)
     expect(eligible({ ...fact, attributes: { color: "đỏ" } }, quote, query)).toBe(false)
   })
+
+  it("lets a general value match a more specific one, never the reverse", () => {
+    expect(attributeMatches("xanh", "xanh navy")).toBe(true)
+    expect(attributeMatches("Xanh dương", "xanh duong")).toBe(true)
+    for (const [wanted, actual] of [["xanh navy", "xanh"], ["x", "xl"], ["xan", "xanh navy"], ["", "đen"]]) {
+      expect(attributeMatches(wanted, actual)).toBe(false)
+    }
+  })
 })
 
 import { CoordinatorOutputSchema, normalizeCoordinatorOutput } from "../agent-contracts"
@@ -70,6 +79,14 @@ describe("null placeholders for optional update fields mean no change", () => {
       conditionsUpdate: null, resetConditions: null, policyQuery: "đổi trả?" }))
     expect(policy.conditionsUpdate).toEqual({})
     expect(policy.resetConditions).toBe(false)
+  })
+  it("treats every null as a placeholder on a policy turn (live UI 24/10: all-null update incl. maxBudget)", () => {
+    const allNull = { terms: null, attributes: null, alternatives: null, maxBudget: null, productIds: null, limit: null }
+    const policy = CoordinatorOutputSchema.parse(normalizeCoordinatorOutput({ ...plan, branch: "policy",
+      conditionsUpdate: allNull, policyQuery: "chính sách đổi trả thế nào" }))
+    expect(policy.conditionsUpdate).toEqual({})
+    expect(CoordinatorOutputSchema.safeParse(normalizeCoordinatorOutput({ ...plan, branch: "policy",
+      conditionsUpdate: { terms: ["áo"] }, policyQuery: "đổi trả?" })).success).toBe(false)
   })
   it("still rejects unknown keys and non-null wrong types", () => {
     expect(CoordinatorOutputSchema.safeParse(normalizeCoordinatorOutput({ ...plan, conditionsUpdate: { limit: "5" } })).success).toBe(false)
