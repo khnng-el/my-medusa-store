@@ -179,6 +179,20 @@ Sau khi sửa (cùng bốn câu, một phiên): cả bốn lượt `committed` t
 
 Các lượt held-out vòng 1 đo trên runtime trước các sửa này; protocol đóng băng ghi phiên bản, prompt và dữ liệu, không ghi mã nguồn, nên không đổi.
 
+## Lọc nam/nữ và đầm/chân váy (24/10/2026)
+
+Hai lỗi còn lại của lần chạy thử trước: câu "áo sơ mi nam" có một áo nữ; "đầm đi tiệc" trả cả chân váy. Nguyên nhân đọc từ `ai_conversation.state` của database demo: Coordinator bỏ từ "nam"/"nữ" khỏi `terms` (còn `["áo sơ mi"]`), và RAG chỉ xếp hạng theo nghĩa nên giới tính hay loại hàng không phải điều kiện bắt buộc. Thêm nữa, bản dịch tên gọi cả đầm lẫn chân váy là "Váy", và từ điển khẩu ngữ mở rộng "dam" thành "váy" kể cả khi đó là "đậm" ("xanh đậm").
+
+Sửa, đều tất định, không gọi model, không đổi prompt:
+
+- **Đọc ý người mua** (`rag/intent.ts`, `vi-intent-v1`; bản Python `medusa_ai/intent.py`, cùng bộ ca kiểm thử): giới tính từ "nam/nữ, đàn ông, phụ nữ, con trai, con gái"; "chân váy" là chân váy, "đầm"/"váy liền" là đầm, "váy" đứng một mình là cả hai. Từ có dấu phải khớp đúng ("năm" không phải "nam", "đậm" không phải "đầm"); từ gõ không dấu khớp dạng không dấu, "dam" sau một từ chỉ màu được hiểu là "đậm".
+- **Giữ từ của người mua** (`keepShopperWords` / `keep_shopper_words`): sau Coordinator, ở lượt sản phẩm, nếu tin nhắn có giới tính hay đầm/chân váy mà `terms` không còn thì thêm lại; giới tính mới thay giới tính cũ đứng riêng.
+- **Lọc cứng khi truy xuất**: `RagCatalog` chuyển ý đọc được thành bộ lọc; `CatalogRetriever` chỉ giữ sản phẩm có `Department` khớp (unisex và sản phẩm không ghi vẫn giữ) và danh mục con khớp, ở cả BM25 lẫn vector (vector lấy rộng 160 đoạn rồi lọc vì Qdrant không lưu hai trường này). `catalog:rag search` dùng cùng bộ lọc.
+- **Tên**: khi nạp, sản phẩm nguồn `Dresses` đổi "Váy" thành "Đầm", `Skirts` đổi "Váy" thành "Chân váy" (`kindTitle` trong `load.ts`); 25/25 đầm và 15/15 chân váy giờ đọc đúng loại.
+- **Từ điển** `vi-fashion-synonyms-v2`: chỉ mở rộng "dam" khi nó được đọc là đầm.
+
+Kiểm chứng: tìm kiếm không gọi model "áo sơ mi nam kẻ caro" ra 5 áo nam, "đầm nữ màu đen đi tiệc" và bản không dấu ra 5 đầm, "chân váy đen công sở" ra 5 chân váy. Trên giao diện: "tìm áo sơ mi nam kẻ caro size M dưới 30 đô" ra 5 áo sơ mi nam (điều kiện lưu `terms: ["áo sơ mi", "nam", "kẻ caro"]`, 9,1 giây), "dam nu mau den di tiec" ra 5 đầm đen (15,6 giây); một lượt quá hạn 20 giây vì gateway chậm. Sổ gọi model 1378/1380.
+
 ## Phân loại như cửa hàng (23/10/2026)
 
 `src/lib/catalog/taxonomy.ts` xếp 600 sản phẩm vào cây danh mục Medusa theo loại sản phẩm, bằng quy tắc từ khóa có thứ tự trên tên tiếng Anh (không gọi model): Quần áo (Áo, Quần, Váy & đầm, Đồ ngủ & đồ lót, Đồ bơi), Giày dép (Giày thể thao, Bốt, Sandal & dép, Giày cao gót, Giày khác), Túi & ví (Ví, Balo, Túi tote, Túi xách & túi đeo), Đồng hồ, Trang sức (Nhẫn, Ghim & trâm cài, Bông tai, Vòng tay, Dây chuyền), Phụ kiện (Kính mát, Cà vạt, Găng tay, Thắt lưng, Khăn, Mũ) và Khác. Mỗi sản phẩm thuộc cả danh mục con lẫn danh mục cha để trang danh mục lớn liệt kê đủ cây con. Bộ sưu tập Nam (130), Nữ (242), Trẻ em (50), Unisex (82) lấy từ trường "Department" (96 sản phẩm không có).

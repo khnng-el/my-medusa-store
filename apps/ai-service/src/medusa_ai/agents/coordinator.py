@@ -4,6 +4,7 @@ from typing import Any
 from ..contracts import ChatRequest, CoordinatorOutput, CoordinatorPlan, ProductQuery
 from ..errors import AiError
 from ..grounding import parse
+from ..intent import keep_shopper_words
 from ..ports import ModelRequest
 from ..prompts import PROMPT_VERSIONS, PROMPTS
 from ..runtime import RunContext, call_model, require_final
@@ -116,6 +117,10 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         ):
             raw["quantity"] = quantity
         conditions = parse(ProductQuery, raw)
+        if output.branch in {"product", "combined"}:
+            terms = keep_shopper_words(conditions.terms, request.message)
+            if terms != conditions.terms:
+                conditions = parse(ProductQuery, {**conditions.wire(), "terms": terms})
     plan = CoordinatorPlan(
         branch=output.branch,
         conditions=conditions,

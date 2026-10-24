@@ -138,6 +138,25 @@ describe("index build and hybrid retrieval over a fake Qdrant", () => {
     expect(await retriever.retrieve("wallet", { filter: { maxPriceUsd: 5 } })).toEqual([])
   })
 
+  it("keeps only the asked audience (plus unisex) and the asked dress or skirt kind", async () => {
+    const wear = (sourceId: string, title: string, article: string, department: string) => CatalogRecordSchema.parse({
+      ...make(sourceId, title, `${title} in black cotton.`), category: "clothing", details: { Color: "Black", Department: department },
+      taxonomy: { master: "Apparel", sub: article === "Skirts" ? "Bottomwear" : article === "Dresses" ? "Dress" : "Topwear", article } })
+    const apparel = [wear("BBBBBB1", "Black party dress", "Dresses", "womens"), wear("BBBBBB2", "Black office skirt", "Skirts", "womens"),
+      wear("BBBBBB3", "Black check shirt", "Shirts", "mens"), wear("BBBBBB4", "Black check shirt", "Shirts", "womens"),
+      wear("BBBBBB5", "Black check shirt", "Shirts", "unisex")]
+    const { fetcher } = fakeQdrant()
+    const store = new ChunkStore("http://127.0.0.1:56333", 3, fetcher)
+    await buildIndex(store, embedding, apparel)
+    const retriever = new CatalogRetriever(apparel, store, embedding)
+    const ids = async (q: string, filter: object, mode?: "dense") => (await retriever.retrieve(q, { limit: 10, filter, mode })).map((h) => h.sourceId).sort()
+    expect(await ids("black", { subcategories: ["dam"] })).toEqual(["BBBBBB1"])
+    expect(await ids("black", { subcategories: ["dam", "chan-vay"] })).toEqual(["BBBBBB1", "BBBBBB2"])
+    expect(await ids("check shirt", { audience: "nam" })).toEqual(["BBBBBB3", "BBBBBB5"])
+    expect(await ids("check shirt", { audience: "nu" }, "dense")).toEqual(["BBBBBB1", "BBBBBB2", "BBBBBB4", "BBBBBB5"])
+    expect(await ids("check shirt", { audience: "nu" })).not.toContain("BBBBBB3")
+  })
+
   it("only talks to a loopback Qdrant and shortens text the token limit rejects", async () => {
     for (const url of ["http://example.com:6333", "https://127.0.0.1:6333", "http://127.0.0.1", "http://u:p@127.0.0.1:6333", "nope"]) {
       expect(() => new ChunkStore(url, 3)).toThrow("configuration")

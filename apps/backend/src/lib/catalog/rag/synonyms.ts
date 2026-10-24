@@ -1,6 +1,7 @@
 import { normalizeVietnamese } from "../../ai/retrieval/normalize"
+import { readIntent } from "./intent"
 
-export const SYNONYMS_VERSION = "vi-fashion-synonyms-v1"
+export const SYNONYMS_VERSION = "vi-fashion-synonyms-v2"
 
 /**
  * Common regional (Northern/Southern) and colloquial Vietnamese fashion words mapped to the wording used in the catalog
@@ -25,6 +26,8 @@ export function expansions(query: string): string[] {
   let text = ` ${normalizeVietnamese(query)} `
   const found: string[] = []
   for (const [from, to] of TABLE) {
+    // v2: "dam" expands only when it reads as đầm (dress), not đậm (dark) as in "xanh đậm".
+    if (from === "dam" && !readIntent(query).subcategories?.includes("dam")) { continue }
     if (text.includes(` ${from} `)) { found.push(to); text = text.replace(` ${from} `, " ") }
   }
   return [...new Set(found)]

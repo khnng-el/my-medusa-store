@@ -7,6 +7,7 @@ import type { RunContext } from "../contracts"
 import { AiError } from "../errors"
 import { COMMERCE_SEMANTICS_VERSION } from "../commerce-semantics"
 import { COORDINATOR_PROMPT, COORDINATOR_PROMPT_VERSION } from "../prompts/coordinator"
+import { keepShopperWords } from "../../catalog/rag/intent"
 
 export async function coordinate(message: string, context: RunContext): Promise<CoordinatorPlan> {
   const input = z.string().trim().min(1).max(2000).safeParse(message)
@@ -35,6 +36,7 @@ export async function coordinate(message: string, context: RunContext): Promise<
   let conditions
   try { conditions = mergeConditions(state.data.conditions, output.conditionsUpdate, output.resetConditions, quantity) }
   catch { throw new AiError("invalid_output") }
+  if (conditions && ["product", "combined"].includes(output.branch)) { conditions = keepShopperWords(conditions, input.data) }
   let plan: CoordinatorPlan = { branch: output.branch, conditions, quantity,
     policyQuery: output.policyQuery, clarification: output.clarification }
   if (["product", "combined"].includes(plan.branch)) {

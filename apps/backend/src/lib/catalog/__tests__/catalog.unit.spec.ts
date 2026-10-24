@@ -1,6 +1,7 @@
 import { assertCatalogTarget } from "../guard"
 import { aiAttributes, shortTitle, skuOf, stockBySku, toProductInput } from "../plan"
 import { CatalogRecordSchema } from "../schema"
+import { kindTitle } from "../load"
 
 const record = CatalogRecordSchema.parse({
   sourceId: "B0811M2JG9", title: "Mento Streamtail sandal", description: "Slip on the sandal and hit the beach with a soft lining.",
@@ -60,5 +61,16 @@ describe("catalog import target guard", () => {
       { ...ok, databaseUrl: "postgres://db.example.com:5432/medusa_catalog_demo" },
       { ...ok, marker: null }, { ...ok, marker: "catalog-demo:other" }, { ...ok, owner: "dev" }, { ...ok, databaseUrl: "not a url" },
     ]) { expect(() => assertCatalogTarget(bad)).toThrow("refused") }
+  })
+})
+
+describe("dress and skirt titles", () => {
+  it("calls a source dress đầm and a source skirt chân váy, leaving other words alone", () => {
+    expect(kindTitle("French Connection Váy đen nữ", "Dresses")).toBe("French Connection Đầm đen nữ")
+    expect(kindTitle("váy liền thân", "Dresses")).toBe("đầm liền thân")
+    expect(kindTitle("Váy ngắn đen nữ Forever New", "Skirts")).toBe("Chân váy ngắn đen nữ Forever New")
+    expect(kindTitle("Chân váy Elle nữ màu đen", "Skirts")).toBe("Chân váy Elle nữ màu đen")
+    expect(kindTitle("Váyxx", "Dresses")).toBe("Váyxx")
+    expect(kindTitle("Váy đen", "Shirts")).toBe("Váy đen")
   })
 })
