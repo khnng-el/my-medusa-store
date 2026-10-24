@@ -2,12 +2,33 @@ import { normalizeVietnamese } from "../../ai/retrieval/normalize"
 
 export const INTENT_VERSION = "vi-intent-v1"
 
-/** Hard constraints read from a shopper's words: who the product is for and, for dresses and skirts, which kind. */
+/** Hard constraints read from a shopper's words: who the product is for and which kinds (store sub category handles). */
 export type Intent = { audience?: "nam" | "nu"; subcategories?: string[] }
 
 const MEN = ["nam", "đàn ông", "con trai", "men"]
 const WOMEN = ["nữ", "phụ nữ", "con gái", "women", "ladies"]
 const COLOR_WORDS = new Set(["xanh", "do", "den", "tim", "nau", "vang", "hong", "xam", "mau", "cam", "be"])
+
+/** Specific words per store sub category, in a fixed order; the first phrase is the canonical one added to the terms. */
+export const KINDS: ReadonlyArray<readonly [string, readonly string[]]> = [
+  ["chan-vay", ["chân váy"]],
+  ["dam", ["đầm", "váy liền", "váy đầm"]],
+  ["ao-thun", ["áo thun", "áo phông", "áo pull", "t shirt", "tshirt"]],
+  ["ao-so-mi", ["áo sơ mi", "sơ mi", "somi"]],
+  ["ao-kieu", ["áo kiểu", "áo blouse", "blouse", "tunic", "áo hai dây", "áo ba lỗ", "croptop"]],
+  ["ao-khoac-ao-ni", ["áo khoác", "áo nỉ", "hoodie", "áo len", "sweater", "jacket", "áo gió"]],
+  ["quan-jeans", ["quần jeans", "quần jean", "quần bò", "jeans", "jean"]],
+  ["quan-dai", ["quần dài", "quần tây", "quần âu", "quần kaki", "quần vải"]],
+  ["quan-short", ["quần short", "quần shorts", "quần sooc", "quần soóc", "quần đùi", "short", "shorts"]],
+  ["kurta", ["kurta"]],
+  ["sari", ["sari", "saree"]],
+]
+/** Generic words, used only when no specific kind is named; "quần áo" (clothes) and common "quan ..." words name no kind. */
+const GENERIC: ReadonlyArray<readonly [string, readonly string[]]> = [
+  ["áo", ["ao-thun", "ao-so-mi", "ao-kieu", "ao-khoac-ao-ni"]],
+  ["quần", ["quan-jeans", "quan-dai", "quan-short"]],
+  ["váy", ["dam", "chan-vay"]],
+]
 
 const words = (text: string) => text.normalize("NFC").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 const plain = (word: string) => normalizeVietnamese(word)
@@ -17,40 +38,57 @@ const plain = (word: string) => normalizeVietnamese(word)
  * "đầm"); a word typed without them matches the unaccented form, which is why "dam" after a colour word is read as
  * "đậm" (dark) rather than "đầm" (dress).
  */
-function find(tokens: string[], phrase: string): number {
+function find(tokens: string[], phrase: string, from = 0): number {
   const parts = words(phrase)
-  for (let i = 0; i + parts.length <= tokens.length; i++) {
+  for (let i = from; i + parts.length <= tokens.length; i++) {
     if (parts.every((p, j) => tokens[i + j] === p || (tokens[i + j] === plain(tokens[i + j]) && tokens[i + j] === plain(p)))) { return i }
   }
   return -1
 }
-const has = (tokens: string[], phrases: string[]) => phrases.some((p) => find(tokens, p) >= 0)
+const has = (tokens: string[], phrases: readonly string[]) => phrases.some((p) => find(tokens, p) >= 0)
+const without = (tokens: string[], phrase: string) => {
+  const n = words(phrase).length
+  let out = tokens, i = find(out, phrase)
+  while (i >= 0) { out = [...out.slice(0, i), ...out.slice(i + n)]; i = find(out, phrase, i) }
+  return out
+}
+/** "dam" right after a colour word, typed without diacritics, is "đậm" (dark). */
+const dressWord = (tokens: string[]) => {
+  for (let i = find(tokens, "đầm"); i >= 0; i = find(tokens, "đầm", i + 1)) {
+    if (tokens[i] === "đầm" || i === 0 || !COLOR_WORDS.has(plain(tokens[i - 1]))) { return true }
+  }
+  return false
+}
 
-/**
- * Deterministic reading, no model call. "chân váy" is a skirt; "đầm", "váy liền" or "váy đầm" a dress; "váy" alone may be
- * either, so it keeps both. Asking for both men and women sets no audience.
- */
+const NOT_KINDS = ["quần áo", "quan tâm", "quan trọng", "liên quan"]
+
+/** Specific kinds named in the words, else the generic words found (with the kinds they stand for). */
+function kindsOf(tokens: string[]): { specific: string[]; generic: string[]; subs: string[] } {
+  // "chân váy" is removed first so its "váy" does not also read as a dress.
+  const rest = without(tokens, "chân váy")
+  const specific = KINDS.filter(([sub, phrases]) => sub === "chan-vay" ? rest.length !== tokens.length
+    : sub === "dam" ? has(rest, phrases.slice(1)) || dressWord(rest) : has(rest, phrases)).map(([sub]) => sub)
+  if (specific.length) { return { specific, generic: [], subs: specific } }
+  const plainRest = NOT_KINDS.reduce(without, rest)
+  const generic = GENERIC.filter(([word]) => find(plainRest, word) >= 0)
+  return { specific, generic: generic.map(([word]) => word), subs: [...new Set(generic.flatMap(([, subs]) => subs))] }
+}
+
+/** Deterministic reading, no model call. Asking for both men and women sets no audience. */
 export function readIntent(text: string): Intent {
   const tokens = words(text)
   const men = has(tokens, MEN), women = has(tokens, WOMEN)
   const intent: Intent = {}
   if (men !== women) { intent.audience = men ? "nam" : "nu" }
-  const skirt = find(tokens, "chân váy")
-  const rest = skirt >= 0 ? [...tokens.slice(0, skirt), ...tokens.slice(skirt + 2)] : tokens
-  const d = find(rest, "đầm")
-  const dress = has(rest, ["váy liền", "váy đầm"]) || (d >= 0 && !(rest[d] !== "đầm" && d > 0 && COLOR_WORDS.has(plain(rest[d - 1]))))
-  const subcategories = new Set<string>()
-  if (skirt >= 0) { subcategories.add("chan-vay") }
-  if (dress) { subcategories.add("dam") }
-  if (!subcategories.size && find(rest, "váy") >= 0) { subcategories.add("dam").add("chan-vay") }
-  if (subcategories.size) { intent.subcategories = [...subcategories] }
+  const { subs } = kindsOf(tokens)
+  if (subs.length) { intent.subcategories = subs }
   return intent
 }
 
 const AUDIENCE_WORDS = new Set(["nam", "nu"])
 
 /**
- * The Coordinator often drops "nam"/"nữ" (and sometimes the dress or skirt word) from the search terms. When the
+ * The Coordinator often drops "nam"/"nữ" (and sometimes the kind of product) from the search terms. When the
  * shopper's own message names them and the terms do not, they are added back; a newly named audience replaces a bare
  * audience term from an earlier turn. Deterministic, no model call; mirrored in Python (`intent.py`).
  */
@@ -62,10 +100,31 @@ export function keepShopperWords<T extends { terms: string[] }>(conditions: T, m
     terms = terms.filter((t) => !AUDIENCE_WORDS.has(plain(t.trim())))
     if (current().audience !== wanted.audience) { terms.push(wanted.audience === "nam" ? "nam" : "nữ") }
   }
-  for (const [sub, word] of [["dam", "đầm"], ["chan-vay", "chân váy"]] as const) {
-    const now = current().subcategories ?? []
-    if (wanted.subcategories?.length === 1 && wanted.subcategories[0] === sub && !(now.length === 1 && now[0] === sub)) { terms.push(word) }
+  // Kinds: unless the terms already name the same or a narrower set of kinds, the shopper's words are added: the
+  // canonical name of each specific kind, or the generic word itself ("áo") when only that was said.
+  const { specific, generic, subs } = kindsOf(words(message)), now = current().subcategories ?? []
+  if (subs.length && !(now.length && now.every((k) => subs.includes(k)))) {
+    const named = kindsOf(words(terms.join(" ")))
+    for (const [sub, phrases] of KINDS) { if (specific.includes(sub) && !named.specific.includes(sub)) { terms.push(phrases[0]) } }
+    terms.push(...generic.filter((word) => !named.generic.includes(word)))
   }
   return terms.length > 8 || terms.length === conditions.terms.length && terms.every((t, i) => t === conditions.terms[i])
     ? conditions : { ...conditions, terms }
+}
+
+/**
+ * When the shopper moves to a kind of product disjoint from the previous search ("áo sơ mi" after "đầm đen"), filters
+ * that described the old kind no longer apply: the previous terms (except the audience), descriptive attributes,
+ * product ids and alternatives are dropped before the Coordinator's update is merged. Size, budget and quantity stay.
+ */
+export function forNewKind<T extends { terms: string[]; attributes: Record<string, string[]>; productIds: string[];
+  alternatives?: Array<{ terms: string[] }> }>(previous: T | null, message: string): T | null {
+  if (!previous) { return previous }
+  const before = readIntent([...previous.terms, ...(previous.alternatives ?? []).flatMap((a) => a.terms)].join(" "))
+  const wanted = readIntent(message).subcategories ?? [], had = before.subcategories ?? []
+  if (!wanted.length || !had.length || wanted.some((k) => had.includes(k))) { return previous }
+  const trimmed: T = { ...previous, terms: before.audience ? [before.audience === "nam" ? "nam" : "nữ"] : [],
+    attributes: previous.attributes.size ? { size: previous.attributes.size } : {}, productIds: [] }
+  delete trimmed.alternatives
+  return trimmed
 }

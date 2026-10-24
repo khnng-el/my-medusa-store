@@ -43,14 +43,15 @@ describe("RAG-backed catalog provider", () => {
     await catalog.search({ ...base, terms: ["áo sơ mi nam"], attributes: {} }, sales)
     expect(calls.retrieve.map((r) => r.filter)).toEqual([
       { category: undefined, maxPriceUsd: undefined, audience: "nu", subcategories: ["dam"] },
-      { category: undefined, maxPriceUsd: undefined, audience: "nam" }])
+      { category: undefined, maxPriceUsd: undefined, audience: "nam", subcategories: ["ao-so-mi"] }])
   })
 
   it("does not send a total budget or an unknown category to the retriever and respects the limit", async () => {
     const { catalog, calls } = setup(["p-a", "p-b", "p-c"])
     const facts = await catalog.search({ ...base, limit: 2, quantity: 2, terms: ["áo"], attributes: { category: ["khác"] },
       maxBudget: { amount: "50", currency: "USD", operator: "lte", scope: "total" } }, sales)
-    expect(calls.retrieve[0].filter).toEqual({ category: undefined, maxPriceUsd: undefined })
+    expect(calls.retrieve[0].filter).toEqual({ category: undefined, maxPriceUsd: undefined,
+      subcategories: ["ao-thun", "ao-so-mi", "ao-kieu", "ao-khoac-ao-ni"] })
     expect(facts).toHaveLength(2)
     await expect(catalog.search({ ...base, limit: 99 } as ProductQuery, sales)).rejects.toMatchObject({ code: "invalid_input" })
   })

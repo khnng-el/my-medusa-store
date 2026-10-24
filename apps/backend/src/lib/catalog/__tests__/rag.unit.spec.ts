@@ -155,6 +155,11 @@ describe("index build and hybrid retrieval over a fake Qdrant", () => {
     expect(await ids("check shirt", { audience: "nam" })).toEqual(["BBBBBB3", "BBBBBB5"])
     expect(await ids("check shirt", { audience: "nu" }, "dense")).toEqual(["BBBBBB1", "BBBBBB2", "BBBBBB4", "BBBBBB5"])
     expect(await ids("check shirt", { audience: "nu" })).not.toContain("BBBBBB3")
+    expect(await ids("black", { subcategories: ["quan-jeans", "chan-vay"] })).toEqual(["BBBBBB2"])
+    const otherStore = new ChunkStore("http://127.0.0.1:56333", 3, fakeQdrant().fetcher)
+    await buildIndex(otherStore, embedding, records)
+    const other = new CatalogRetriever(records, otherStore, embedding)
+    expect((await other.retrieve("wallet", { filter: { subcategories: ["dam"] } })).length).toBeGreaterThan(0)
   })
 
   it("only talks to a loopback Qdrant and shortens text the token limit rejects", async () => {

@@ -7,7 +7,7 @@ import type { RunContext } from "../contracts"
 import { AiError } from "../errors"
 import { COMMERCE_SEMANTICS_VERSION } from "../commerce-semantics"
 import { COORDINATOR_PROMPT, COORDINATOR_PROMPT_VERSION } from "../prompts/coordinator"
-import { keepShopperWords } from "../../catalog/rag/intent"
+import { forNewKind, keepShopperWords } from "../../catalog/rag/intent"
 
 export async function coordinate(message: string, context: RunContext): Promise<CoordinatorPlan> {
   const input = z.string().trim().min(1).max(2000).safeParse(message)
@@ -34,9 +34,15 @@ export async function coordinate(message: string, context: RunContext): Promise<
   }
   const quantity = output.quantity ?? (output.resetConditions ? 1 : previousQuantity)
   let conditions
-  try { conditions = mergeConditions(state.data.conditions, output.conditionsUpdate, output.resetConditions, quantity) }
+  // A new kind of product drops the old kind's filters; policy and clarify turns never change conditions.
+  const previous = ["product", "combined"].includes(output.branch) ? forNewKind(state.data.conditions, input.data) : state.data.conditions
+  try { conditions = mergeConditions(previous, output.conditionsUpdate, output.resetConditions, quantity) }
   catch { throw new AiError("invalid_output") }
-  if (conditions && ["product", "combined"].includes(output.branch)) { conditions = keepShopperWords(conditions, input.data) }
+  // Only adds back words the model dropped; an empty product query stays invalid below.
+  if (conditions && ["product", "combined"].includes(output.branch) && (conditions.terms.length ||
+    Object.keys(conditions.attributes).length || conditions.productIds.length || conditions.alternatives?.length)) {
+    conditions = keepShopperWords(conditions, input.data)
+  }
   let plan: CoordinatorPlan = { branch: output.branch, conditions, quantity,
     policyQuery: output.policyQuery, clarification: output.clarification }
   if (["product", "combined"].includes(plan.branch)) {
