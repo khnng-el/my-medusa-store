@@ -8,10 +8,10 @@ export CATALOG_OWNER="${CATALOG_OWNER:-catalogdemo1}"
 export CATALOG_PG_PASSWORD="${CATALOG_PG_PASSWORD:-catalogdemo-local}"
 COMPOSE=(docker compose -f "$ROOT/infra/catalog/compose.yaml")
 if [ "${1:-}" = "--down" ]; then "${COMPOSE[@]}" down -v; exit 0; fi
-# Dataset: fpi (Fashion Product Images, default: studio photos, source taxonomy, real sizes) or amazon (Amazon Fashion 2023).
+# Dataset: fpi (Fashion Product Images, default: model-worn adult apparel, source taxonomy, real sizes) or amazon (Amazon Fashion 2023).
 DATASET="${CATALOG_DATASET:-fpi}"
 if [ "$DATASET" = "fpi" ]; then
-  DATA_DIR="$ROOT/data/catalog/fpi"; SUBSET="$DATA_DIR/subset.jsonl"; LIMIT=384
+  DATA_DIR="$ROOT/data/catalog/fpi"; SUBSET="$DATA_DIR/subset.jsonl"; LIMIT=240  # informational: per-type quotas decide the size
   PREPARE=(python3 -I "$ROOT/scripts/catalog/prepare_fashion_product_images.py")
 else
   DATA_DIR="$ROOT/data/catalog"; SUBSET="$DATA_DIR/amazon-fashion-subset.jsonl"; LIMIT=600

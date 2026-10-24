@@ -153,6 +153,18 @@ Kiểm chứng: cả ba thành phần trả 200, tạo phiên chat qua API công
 
 Kết quả: 384 sản phẩm, 1 368 mức tồn kho, 1 473 đoạn trong chỉ mục; 25 danh mục con có sản phẩm; Nam 178, Nữ 161, Unisex 33, Trẻ em 12; giá 1,14-132,47 USD (trung vị 14,45). Trang `/us/store`, `/us/categories/{quan-ao,ao-thun,giay-dep}`, `/us/collections/nu` trả 200 với thanh danh mục, sản phẩm và ảnh `/static/catalog/`; tìm kiếm RAG tiếng Việt ("áo thun nam", "giày thể thao nữ", "ví da nam", "đồng hồ nữ") ra đúng loại. `CATALOG_DATASET=amazon` vẫn dựng lại được catalog Amazon cũ.
 
+### Chỉ ảnh người mặc, bỏ mặt hàng nhạy cảm, gọn danh mục (24/10/2026)
+
+Bộ 384 sản phẩm vẫn trộn ảnh người mặc (quần áo) với ảnh chỉ có sản phẩm (giày, túi, đồng hồ, phụ kiện). Theo yêu cầu của chủ dự án, script giờ chỉ chọn **quần áo người lớn chụp trên người mẫu** (seed `fpi-v2`):
+
+- **Danh sách cho phép** 13 loại có hạn ngạch: Áo thun 25, Áo sơ mi 25, Đầm 25, Áo kiểu (Tops 20, Tunics 10), Áo nỉ 15, Áo khoác 15, Quần jeans 20, Quần dài 20, Quần short 15, Chân váy 15, Kurta 20, Sari 15. Giới tính chỉ Nam, Nữ, Unisex. Không có đồ lót, đồ ngủ, đồ bơi, đồ trẻ em, giày, túi, đồng hồ, trang sức, phụ kiện. Quần thể thao bị loại vì ảnh thường che hết da nên bộ lọc không phân biệt được.
+- **Bộ lọc "có người mặc"** (OpenCV, Pillow, NumPy; không gọi model): ảnh có khuôn mặt (Haar frontal face), hoặc với đồ phần dưới thường chụp từ eo xuống: vùng không trắng cao ít nhất 80% khung ảnh **và** da chiếm ít nhất 3% điểm ảnh không trắng (YCbCr). Ngưỡng hiệu chỉnh trên bảng ảnh thu nhỏ: quy tắc da một mình để lọt 2 ảnh trải phẳng (quần short kaki, chân váy jean, màu gần màu da), chiều cao vùng hàng của chúng là 0,30 và 0,47 so với ít nhất 0,945 ở 68 ảnh người mặc, nên thêm điều kiện 80%.
+- Mỗi loại lấy gấp 3 hạn ngạch ứng viên (ưu tiên sản phẩm đã có file mô tả), lọc, rồi lấy đủ hạn ngạch. Lượt chạy cuối: 240/240 sản phẩm, 80 ảnh bị loại vì không có người mặc; đã xem toàn bộ 240 ảnh trên bảng thu nhỏ.
+
+Cây danh mục còn **4 nhóm** để agent và người mua dễ chọn: Áo (Áo thun, Áo sơ mi, Áo kiểu, Áo khoác & áo nỉ), Quần (Quần jeans, Quần dài, Quần short), Váy & đầm (Đầm, Chân váy), Trang phục truyền thống (Kurta, Sari).
+
+Kết quả: 240 sản phẩm (Nữ 127, Nam 113), 1 048 size (153 hết hàng, tồn kho tổng hợp), 902 đoạn trong chỉ mục; giá 2,40-108,43 USD (trung vị 15,65). Dịch tên: 135 tên mới, 7 lần gọi (20 tên mỗi lần), 135/135; sổ gọi model 1327/1330. `/us/store` và 4 trang danh mục trả 200, mọi ảnh là ảnh người mặc. Tìm kiếm RAG (không gọi model): "áo sơ mi nam caro", "chân váy đen công sở", "áo khoác nỉ có mũ", "sari" ra đúng loại ở cả 3 kết quả đầu; "quần bò nữ" có 2/3 là quần jeans, đứng đầu là một kurta. `catalog:rag` đọc `CATALOG_FILE`/`CATALOG_TRANSLATIONS` như `catalog:ask`.
+
 ## Phân loại như cửa hàng (23/10/2026)
 
 `src/lib/catalog/taxonomy.ts` xếp 600 sản phẩm vào cây danh mục Medusa theo loại sản phẩm, bằng quy tắc từ khóa có thứ tự trên tên tiếng Anh (không gọi model): Quần áo (Áo, Quần, Váy & đầm, Đồ ngủ & đồ lót, Đồ bơi), Giày dép (Giày thể thao, Bốt, Sandal & dép, Giày cao gót, Giày khác), Túi & ví (Ví, Balo, Túi tote, Túi xách & túi đeo), Đồng hồ, Trang sức (Nhẫn, Ghim & trâm cài, Bông tai, Vòng tay, Dây chuyền), Phụ kiện (Kính mát, Cà vạt, Găng tay, Thắt lưng, Khăn, Mũ) và Khác. Mỗi sản phẩm thuộc cả danh mục con lẫn danh mục cha để trang danh mục lớn liệt kê đủ cây con. Bộ sưu tập Nam (130), Nữ (242), Trẻ em (50), Unisex (82) lấy từ trường "Department" (96 sản phẩm không có).

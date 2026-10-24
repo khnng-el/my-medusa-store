@@ -16,6 +16,9 @@ export const TOPS = {
   tuiVi: { handle: "tui-vi", name: "Túi & ví" }, dongHo: { handle: "dong-ho", name: "Đồng hồ" },
   trangSuc: { handle: "trang-suc", name: "Trang sức" }, phuKien: { handle: "phu-kien", name: "Phụ kiện" },
   khac: { handle: "khac", name: "Khác" },
+  // Fashion Product Images tree (model-worn adult apparel only): four groups, kept small so the agent's choices stay clear.
+  ao: { handle: "ao", name: "Áo" }, quan: { handle: "quan", name: "Quần" },
+  vayDam: { handle: "vay-dam", name: "Váy & đầm" }, truyenThong: { handle: "trang-phuc-truyen-thong", name: "Trang phục truyền thống" },
 } as const
 const sub = (handle: string, name: string): Node => ({ handle, name })
 
@@ -54,37 +57,15 @@ export const RULES: Rule[] = [
 
 
 const s = sub
-/** Article types of Fashion Product Images (source taxonomy) mapped straight to the store tree. */
+/** Article types selected from Fashion Product Images (source taxonomy) mapped straight to the store tree. */
 export const ARTICLES: Record<string, Placement> = {
-  Tshirts: { top: TOPS.quanAo, sub: s("ao-thun", "Áo thun") }, Shirts: { top: TOPS.quanAo, sub: s("ao-so-mi", "Áo sơ mi") },
-  Tops: { top: TOPS.quanAo, sub: s("ao-kieu", "Áo kiểu") }, Tunics: { top: TOPS.quanAo, sub: s("ao-kieu", "Áo kiểu") },
-  Sweatshirts: { top: TOPS.quanAo, sub: s("ao-khoac-ao-len", "Áo khoác & áo len") }, Jackets: { top: TOPS.quanAo, sub: s("ao-khoac-ao-len", "Áo khoác & áo len") },
-  Sweaters: { top: TOPS.quanAo, sub: s("ao-khoac-ao-len", "Áo khoác & áo len") },
-  Kurtas: { top: TOPS.quanAo, sub: s("trang-phuc-truyen-thong", "Trang phục truyền thống") }, Kurtis: { top: TOPS.quanAo, sub: s("trang-phuc-truyen-thong", "Trang phục truyền thống") },
-  Sarees: { top: TOPS.quanAo, sub: s("trang-phuc-truyen-thong", "Trang phục truyền thống") }, "Kurta Sets": { top: TOPS.quanAo, sub: s("trang-phuc-truyen-thong", "Trang phục truyền thống") },
-  Jeans: { top: TOPS.quanAo, sub: s("quan-jeans", "Quần jeans") }, Trousers: { top: TOPS.quanAo, sub: s("quan-dai", "Quần dài") },
-  "Track Pants": { top: TOPS.quanAo, sub: s("quan-dai", "Quần dài") }, Leggings: { top: TOPS.quanAo, sub: s("quan-dai", "Quần dài") },
-  Capris: { top: TOPS.quanAo, sub: s("quan-dai", "Quần dài") }, Shorts: { top: TOPS.quanAo, sub: s("quan-short", "Quần short") },
-  Dresses: { top: TOPS.quanAo, sub: s("vay-dam", "Váy & đầm") }, Skirts: { top: TOPS.quanAo, sub: s("vay-dam", "Váy & đầm") },
-  Briefs: { top: TOPS.quanAo, sub: s("do-lot-do-ngu", "Đồ lót & đồ ngủ") }, Bra: { top: TOPS.quanAo, sub: s("do-lot-do-ngu", "Đồ lót & đồ ngủ") },
-  Trunk: { top: TOPS.quanAo, sub: s("do-lot-do-ngu", "Đồ lót & đồ ngủ") }, "Innerwear Vests": { top: TOPS.quanAo, sub: s("do-lot-do-ngu", "Đồ lót & đồ ngủ") },
-  "Night suits": { top: TOPS.quanAo, sub: s("do-lot-do-ngu", "Đồ lót & đồ ngủ") }, Nightdress: { top: TOPS.quanAo, sub: s("do-lot-do-ngu", "Đồ lót & đồ ngủ") },
-  Boxers: { top: TOPS.quanAo, sub: s("do-lot-do-ngu", "Đồ lót & đồ ngủ") },
-  "Casual Shoes": { top: TOPS.giayDep, sub: s("giay-thuong", "Giày thường") }, "Sports Shoes": { top: TOPS.giayDep, sub: s("giay-the-thao", "Giày thể thao") },
-  "Formal Shoes": { top: TOPS.giayDep, sub: s("giay-tay", "Giày tây") }, Heels: { top: TOPS.giayDep, sub: s("giay-cao-got", "Giày cao gót") },
-  Flats: { top: TOPS.giayDep, sub: s("giay-bet", "Giày bệt") }, Sandals: { top: TOPS.giayDep, sub: s("sandal-dep", "Sandal & dép") },
-  "Sports Sandals": { top: TOPS.giayDep, sub: s("sandal-dep", "Sandal & dép") }, "Flip Flops": { top: TOPS.giayDep, sub: s("sandal-dep", "Sandal & dép") },
-  Handbags: { top: TOPS.tuiVi, sub: s("tui-xach", "Túi xách & túi đeo") }, Clutches: { top: TOPS.tuiVi, sub: s("tui-xach", "Túi xách & túi đeo") },
-  "Laptop Bag": { top: TOPS.tuiVi, sub: s("tui-xach", "Túi xách & túi đeo") }, "Duffel Bag": { top: TOPS.tuiVi, sub: s("tui-xach", "Túi xách & túi đeo") },
-  Backpacks: { top: TOPS.tuiVi, sub: s("balo", "Balo") }, Wallets: { top: TOPS.tuiVi, sub: s("vi", "Ví") },
-  Watches: { top: TOPS.dongHo, sub: null },
-  Earrings: { top: TOPS.trangSuc, sub: s("bong-tai", "Bông tai") }, "Necklace and Chains": { top: TOPS.trangSuc, sub: s("day-chuyen", "Dây chuyền") },
-  Pendant: { top: TOPS.trangSuc, sub: s("day-chuyen", "Dây chuyền") }, Bracelet: { top: TOPS.trangSuc, sub: s("vong-tay", "Vòng tay") },
-  Bangle: { top: TOPS.trangSuc, sub: s("vong-tay", "Vòng tay") }, Ring: { top: TOPS.trangSuc, sub: s("nhan", "Nhẫn") },
-  Sunglasses: { top: TOPS.phuKien, sub: s("kinh-mat", "Kính mát") }, Belts: { top: TOPS.phuKien, sub: s("that-lung", "Thắt lưng") },
-  Caps: { top: TOPS.phuKien, sub: s("mu", "Mũ") }, Hat: { top: TOPS.phuKien, sub: s("mu", "Mũ") }, Socks: { top: TOPS.phuKien, sub: s("tat", "Tất") },
-  Ties: { top: TOPS.phuKien, sub: s("ca-vat", "Cà vạt") }, Scarves: { top: TOPS.phuKien, sub: s("khan", "Khăn") },
-  Stoles: { top: TOPS.phuKien, sub: s("khan", "Khăn") }, Mufflers: { top: TOPS.phuKien, sub: s("khan", "Khăn") }, Gloves: { top: TOPS.phuKien, sub: s("gang-tay", "Găng tay") },
+  Tshirts: { top: TOPS.ao, sub: s("ao-thun", "Áo thun") }, Shirts: { top: TOPS.ao, sub: s("ao-so-mi", "Áo sơ mi") },
+  Tops: { top: TOPS.ao, sub: s("ao-kieu", "Áo kiểu") }, Tunics: { top: TOPS.ao, sub: s("ao-kieu", "Áo kiểu") },
+  Sweatshirts: { top: TOPS.ao, sub: s("ao-khoac-ao-ni", "Áo khoác & áo nỉ") }, Jackets: { top: TOPS.ao, sub: s("ao-khoac-ao-ni", "Áo khoác & áo nỉ") },
+  Jeans: { top: TOPS.quan, sub: s("quan-jeans", "Quần jeans") }, Trousers: { top: TOPS.quan, sub: s("quan-dai", "Quần dài") },
+  Shorts: { top: TOPS.quan, sub: s("quan-short", "Quần short") },
+  Dresses: { top: TOPS.vayDam, sub: s("dam", "Đầm") }, Skirts: { top: TOPS.vayDam, sub: s("chan-vay", "Chân váy") },
+  Kurtas: { top: TOPS.truyenThong, sub: s("kurta", "Kurta") }, Sarees: { top: TOPS.truyenThong, sub: s("sari", "Sari") },
 }
 const TOP_OF: Record<CatalogRecord["category"], Node> = { clothing: TOPS.quanAo, shoes: TOPS.giayDep, bags: TOPS.tuiVi,
   watches: TOPS.dongHo, jewelry: TOPS.trangSuc, accessories: TOPS.phuKien }
