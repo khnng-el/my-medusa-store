@@ -9,10 +9,11 @@ import { relevantSet, summarize } from "../lib/catalog/rag/eval"
 import { noAccent, typo } from "../lib/catalog/rag/variants"
 import type { QuerySpec } from "../lib/catalog/rag/eval"
 import { loadCatalog } from "../lib/catalog/load"
+import { readIntent } from "../lib/catalog/rag/intent"
 
 // Catalog RAG over Qdrant (chunked, local E5, hybrid with BM25). No LLM calls.
 //   index  [--file f] [--translations f | --english] [--url http://127.0.0.1:56333]   (defaults: $CATALOG_FILE, $CATALOG_TRANSLATIONS, else Amazon)
-//   search "<query>" [--limit 5] [--mode dense|sparse|hybrid] [--category quần áo] [--max-price 30]
+//   search "<query>" [--limit 5] [--mode dense|sparse|hybrid] [--category quần áo] [--max-price 30]   (gender and dress/skirt words filter, as in the agent)
 //   eval   [--file f] [--out dir]    compares whole-product dense, chunk dense, BM25 and hybrid on ai-evals/cases/catalog-retrieval-dev.json
 const repo = path.resolve(process.cwd(), "../..")
 const flag = (args: string[], name: string, fallback?: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : fallback }
@@ -35,7 +36,7 @@ async function main() {
       const retriever = new CatalogRetriever(records, store, embedding)
       const maxPrice = flag(args, "--max-price")
       const hits = await retriever.retrieve(rest[0], { limit: Number(flag(args, "--limit", "5")), mode: flag(args, "--mode", "hybrid") as Mode,
-        filter: { category: flag(args, "--category"), maxPriceUsd: maxPrice === undefined ? undefined : Number(maxPrice) } })
+        filter: { category: flag(args, "--category"), maxPriceUsd: maxPrice === undefined ? undefined : Number(maxPrice), ...readIntent(rest[0]) } })
       for (const h of hits) {
         console.log(`${h.score.toFixed(4)}  ${h.category.padEnd(10)} ${String(h.priceUsd).padStart(7)} USD  ${h.title.slice(0, 70)}  [${h.handle}]`)
         for (const e of h.evidence) { console.log(`        - ${e.kind}: ${e.text.slice(0, 110).replace(/\s+/g, " ")}`) }

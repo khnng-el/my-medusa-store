@@ -37,6 +37,15 @@ describe("RAG-backed catalog provider", () => {
     expect(two.calls.retrieve.map((r) => r.q)).toEqual(["túi", "balo"])
   })
 
+  it("sends gender and dress-or-skirt words as hard filters, from terms or attribute values", async () => {
+    const { catalog, calls } = setup(["p-a"])
+    await catalog.search({ ...base, terms: ["đầm"], attributes: { color: ["đen"], gender: ["nữ"] } }, sales)
+    await catalog.search({ ...base, terms: ["áo sơ mi nam"], attributes: {} }, sales)
+    expect(calls.retrieve.map((r) => r.filter)).toEqual([
+      { category: undefined, maxPriceUsd: undefined, audience: "nu", subcategories: ["dam"] },
+      { category: undefined, maxPriceUsd: undefined, audience: "nam" }])
+  })
+
   it("does not send a total budget or an unknown category to the retriever and respects the limit", async () => {
     const { catalog, calls } = setup(["p-a", "p-b", "p-c"])
     const facts = await catalog.search({ ...base, limit: 2, quantity: 2, terms: ["áo"], attributes: { category: ["khác"] },

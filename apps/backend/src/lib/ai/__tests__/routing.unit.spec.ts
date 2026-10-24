@@ -35,6 +35,14 @@ describe("Coordinator routing and trusted state", () => {
     expect(ctx.state).toEqual(original)
   })
 
+  it("adds the shopper's gender word back when the model drops it, only on product turns", async () => {
+    const ctx = context([jsonResponse({ ...route, conditionsUpdate: { terms: ["áo sơ mi"] } })])
+    expect((await coordinate("tìm áo sơ mi nam kẻ caro", ctx)).conditions?.terms).toEqual(["áo sơ mi", "nam"])
+    const policy = context([jsonResponse({ ...route, branch: "policy", conditionsUpdate: {}, policyQuery: "đổi trả" })])
+    policy.state.conditions = query
+    expect((await coordinate("đổi trả đồ nữ thế nào", policy)).conditions?.terms).toEqual(query.terms)
+  })
+
   it("clears explicit filters or resets old conditions without prototype pollution", async () => {
     const ctx = context([jsonResponse({ ...route, conditionsUpdate: { attributes: { color: null }, maxBudget: null } })])
     ctx.state.conditions = query

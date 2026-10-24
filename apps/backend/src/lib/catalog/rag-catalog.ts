@@ -1,10 +1,12 @@
 import { ProductQuerySchema, queryBranches } from "../ai/contracts"
 import type { CatalogProvider, ProductFact, ProductQuery, SalesContext } from "../ai/contracts"
 import { AiError } from "../ai/errors"
+import { readIntent } from "./rag/intent"
+import type { Intent } from "./rag/intent"
 import { CATEGORY_LABELS } from "./schema"
 
 export type CandidateRetriever = {
-  retrieve(query: string, options: { limit: number; filter?: { category?: string; maxPriceUsd?: number } }): Promise<Array<{ handle: string }>>
+  retrieve(query: string, options: { limit: number; filter?: { category?: string; maxPriceUsd?: number } & Intent }): Promise<Array<{ handle: string }>>
 }
 export type HandleResolver = (handles: string[]) => Promise<Map<string, string>>
 
@@ -31,7 +33,8 @@ export class RagCatalog implements CatalogProvider {
       const category = branch.attributes.category?.length === 1 && CATEGORIES.has(branch.attributes.category[0]) ? branch.attributes.category[0] : undefined
       if (!text && !category) { continue }
       const budget = query.maxBudget && query.maxBudget.currency === "USD" && query.maxBudget.scope !== "total" ? Number(query.maxBudget.amount) : undefined
-      const hits = await this.retriever.retrieve(text || category!, { limit: CANDIDATES, filter: { category, maxPriceUsd: budget } })
+      // Gender and dress-or-skirt words are hard constraints, so they filter candidates instead of only ranking them.
+      const hits = await this.retriever.retrieve(text || category!, { limit: CANDIDATES, filter: { category, maxPriceUsd: budget, ...readIntent(text) } })
       const ids = await this.resolve(hits.map((h) => h.handle))
       const ranked = hits.map((h) => ids.get(h.handle)).filter((id): id is string => Boolean(id))
       if (!ranked.length) { continue }
