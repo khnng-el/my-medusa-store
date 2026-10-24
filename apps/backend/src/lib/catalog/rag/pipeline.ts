@@ -78,6 +78,7 @@ export class CatalogRetriever {
   private readonly records: Map<string, CatalogRecord>
   private readonly speller: SpellCorrector
   private readonly placement: Map<string, { audience: string | null; sub: string | null }>
+  private readonly knownSubs: Set<string>
   constructor(records: readonly CatalogRecord[], private readonly store: ChunkStore, private readonly embedding: EmbeddingProvider) {
     const chunks = chunkCatalog(records)
     this.chunks = new Map(chunks.map((c) => [c.chunkId, c]))
@@ -85,17 +86,20 @@ export class CatalogRetriever {
     this.records = new Map(records.map((r) => [r.sourceId, r]))
     this.speller = new SpellCorrector(chunks.map((c) => c.indexText))
     this.placement = new Map(records.map((r) => [r.sourceId, { audience: audienceOf(r), sub: placeProduct(r).sub?.handle ?? null }]))
+    this.knownSubs = new Set([...this.placement.values()].flatMap((p) => (p.sub ? [p.sub] : [])))
   }
 
   async retrieve(query: string, options: { limit?: number; mode?: Mode; filter?: RetrieveFilter; robustness?: Robustness } = {}): Promise<Retrieved[]> {
     const limit = Math.min(Math.max(options.limit ?? 5, 1), 20), mode = options.mode ?? "hybrid", filter = options.filter
-    // Unisex and products without a department stay visible to both audiences.
+    // Unisex and products without a department stay visible to both audiences. Kinds this catalog does not have (another
+    // dataset's tree) are ignored rather than emptying the result.
+    const subs = filter?.subcategories?.filter((s) => this.knownSubs.has(s)) ?? []
     const fits = (sourceId: string) => {
       const p = this.placement.get(sourceId)
       return (!filter?.audience || !p?.audience || p.audience === filter.audience || p.audience === "unisex") &&
-        (!filter?.subcategories?.length || (p?.sub != null && filter.subcategories.includes(p.sub)))
+        (!subs.length || (p?.sub != null && subs.includes(p.sub)))
     }
-    const narrowed = Boolean(filter?.audience || filter?.subcategories?.length)
+    const narrowed = Boolean(filter?.audience || subs.length)
     // Qdrant does not hold audience or sub category, so the dense ranking fetches more and is filtered here.
     const pool = 40, densePool = narrowed ? 160 : pool
     const allow = (id: string) => {

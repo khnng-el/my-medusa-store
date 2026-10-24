@@ -193,6 +193,16 @@ Sửa, đều tất định, không gọi model, không đổi prompt:
 
 Kiểm chứng: tìm kiếm không gọi model "áo sơ mi nam kẻ caro" ra 5 áo nam, "đầm nữ màu đen đi tiệc" và bản không dấu ra 5 đầm, "chân váy đen công sở" ra 5 chân váy. Trên giao diện: "tìm áo sơ mi nam kẻ caro size M dưới 30 đô" ra 5 áo sơ mi nam (điều kiện lưu `terms: ["áo sơ mi", "nam", "kẻ caro"]`, 9,1 giây), "dam nu mau den di tiec" ra 5 đầm đen (15,6 giây); một lượt quá hạn 20 giây vì gateway chậm. Sổ gọi model 1378/1380.
 
+## Lọc theo mọi loại hàng và đổi loại giữa chừng (24/10/2026)
+
+Mở rộng `vi-intent-v1` (TS `rag/intent.ts`, Python `intent.py`, cùng ca kiểm thử) từ đầm/chân váy sang cả 11 danh mục con: áo thun (áo phông), áo sơ mi, áo kiểu (tunic, áo hai dây), áo khoác & áo nỉ (hoodie, áo len), quần jeans (quần bò), quần dài (quần tây, quần âu), quần short (quần đùi), kurta, sari. Từ chung ("áo", "quần", "váy") chỉ dùng khi không có từ cụ thể và lọc cả nhóm; "quần áo", "quan tâm", "quan trọng", "liên quan" không phải loại hàng. Khi người mua chỉ nói từ chung, `keepShopperWords` thêm lại đúng từ chung đó, không thêm tên các loại con. Từ đã được thêm lại chỉ khi model đã đưa ra một truy vấn có nội dung; truy vấn sản phẩm rỗng vẫn bị từ chối như trước.
+
+Bộ truy xuất bỏ qua loại hàng mà catalog đang nạp không có (cây danh mục của dữ liệu Amazon khác), nên bộ lọc không làm rỗng kết quả trên catalog khác.
+
+**Đổi loại hàng** (`forNewKind` / `for_new_kind`): ở lượt sản phẩm, nếu tin nhắn nêu loại hàng không trùng loại của lần tìm trước và model không đặt lại điều kiện, các từ khóa cũ (trừ giới tính), thuộc tính mô tả (màu, chất liệu...), danh sách sản phẩm cũ và các phương án thay thế bị bỏ trước khi gộp cập nhật của model; size, ngân sách, số lượng giữ nguyên. Lượt chính sách và lượt hỏi lại không đổi điều kiện. Ví dụ "áo sơ mi nữ đi làm" sau "đầm đen size M": còn `terms: ["áo sơ mi", "nữ"]`, `size: M`, không còn màu đen.
+
+Kiểm chứng không gọi model trên chỉ mục thật: "quần bò nữ" ra 5 quần jeans nữ, "áo xanh đậm" ra áo (không còn đầm), "quần short nam", "áo khoác nam có mũ", "quần tây công sở", "ao phong nam" đều đúng loại. "áo thun nữ" chỉ ra 1 sản phẩm vì catalog chỉ có 1 áo thun nữ (24 áo thun nam): bước chọn dữ liệu chia hạn ngạch theo loại, chưa theo giới tính. Chưa chạy lại trên giao diện vì sổ gọi model còn 2/1380.
+
 ## Phân loại như cửa hàng (23/10/2026)
 
 `src/lib/catalog/taxonomy.ts` xếp 600 sản phẩm vào cây danh mục Medusa theo loại sản phẩm, bằng quy tắc từ khóa có thứ tự trên tên tiếng Anh (không gọi model): Quần áo (Áo, Quần, Váy & đầm, Đồ ngủ & đồ lót, Đồ bơi), Giày dép (Giày thể thao, Bốt, Sandal & dép, Giày cao gót, Giày khác), Túi & ví (Ví, Balo, Túi tote, Túi xách & túi đeo), Đồng hồ, Trang sức (Nhẫn, Ghim & trâm cài, Bông tai, Vòng tay, Dây chuyền), Phụ kiện (Kính mát, Cà vạt, Găng tay, Thắt lưng, Khăn, Mũ) và Khác. Mỗi sản phẩm thuộc cả danh mục con lẫn danh mục cha để trang danh mục lớn liệt kê đủ cây con. Bộ sưu tập Nam (130), Nữ (242), Trẻ em (50), Unisex (82) lấy từ trường "Department" (96 sản phẩm không có).

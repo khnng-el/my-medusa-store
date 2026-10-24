@@ -4,7 +4,7 @@ from typing import Any
 from ..contracts import ChatRequest, CoordinatorOutput, CoordinatorPlan, ProductQuery
 from ..errors import AiError
 from ..grounding import parse
-from ..intent import keep_shopper_words
+from ..intent import for_new_kind, keep_shopper_words
 from ..ports import ModelRequest
 from ..prompts import PROMPT_VERSIONS, PROMPTS
 from ..runtime import RunContext, call_model, require_final
@@ -85,7 +85,9 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         if output.quantity is not None
         else (1 if output.reset_conditions else previous_quantity)
     )
-    base = None if output.reset_conditions else previous
+    # A new kind of product drops the old kind's filters; policy and clarify turns never change conditions.
+    trimmed = for_new_kind(previous, request.message) if output.branch in {"product", "combined"} else previous
+    base = None if output.reset_conditions else (trimmed if trimmed is previous else parse(ProductQuery, trimmed))
     update = output.conditions_update.wire()
     updated_alternatives = update.pop("alternatives", None)
     alternatives = (updated_alternatives if "alternatives" in output.conditions_update.model_fields_set
@@ -117,7 +119,9 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         ):
             raw["quantity"] = quantity
         conditions = parse(ProductQuery, raw)
-        if output.branch in {"product", "combined"}:
+        # Only adds back words the model dropped; an empty product query stays invalid below.
+        searchable = conditions.terms or conditions.attributes or conditions.product_ids or conditions.alternatives
+        if output.branch in {"product", "combined"} and searchable:
             terms = keep_shopper_words(conditions.terms, request.message)
             if terms != conditions.terms:
                 conditions = parse(ProductQuery, {**conditions.wire(), "terms": terms})
