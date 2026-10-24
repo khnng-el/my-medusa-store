@@ -27,6 +27,22 @@ def test_null_placeholders_mean_no_change_but_max_budget_null_still_removes():
     assert policy["conditionsUpdate"] == {} and policy["resetConditions"] is False
 
 
+async def test_policy_turn_after_a_product_turn_accepts_an_all_null_update():
+    """Live UI 24/10: the model filled every update key with null (maxBudget too) on a policy turn."""
+    from medusa_ai.graph import run_chat
+    from medusa_ai.testing import demo_steps
+
+    all_null = dict.fromkeys(["terms", "attributes", "alternatives", "maxBudget", "productIds", "limit"])
+    request = request_data()
+    request["state"]["conditions"] = {"terms": ["đầm"], "attributes": {"color": ["đen"]}, "maxBudget": None,
+                                      "productIds": [], "limit": 5}
+    steps = [response(plan("policy", conditionsUpdate=all_null))] + demo_steps("policy")[1:]
+    result = await run_chat(request, make_runtime("policy", steps=steps))
+    assert result.citations and result.next_state.conditions.terms == ["đầm"]
+    with pytest.raises(AiError, match="invalid_output"):
+        await run_chat(request_data(), make_runtime("policy", steps=[response(plan("policy", conditionsUpdate={"terms": ["ao"]}))]))
+
+
 def test_one_fence_is_accepted_and_nothing_looser():
     assert unwrap_json_fence('```json\n{"a":1}\n```') == '{"a":1}'
     assert unwrap_json_fence('```\n{"a":1}\n```') == '{"a":1}'
@@ -80,6 +96,14 @@ def test_eligibility_accepts_a_fact_matching_any_alternative():
     assert eligible(fact, quote, q)
     other = fact.model_copy(update={"attributes": {"color": "đỏ"}})
     assert not eligible(other, quote, q)
+
+
+def test_a_general_attribute_value_matches_a_more_specific_one_only():
+    from medusa_ai.grounding import attribute_matches
+
+    assert attribute_matches("xanh", "xanh navy") and attribute_matches("Xanh dương", "xanh duong")
+    assert not attribute_matches("xanh navy", "xanh") and not attribute_matches("x", "xl")
+    assert not attribute_matches("xan", "xanh navy") and not attribute_matches("", "đen")
 
 
 async def test_coordinator_keeps_alternatives_across_turns_and_clears_them_with_an_empty_list():

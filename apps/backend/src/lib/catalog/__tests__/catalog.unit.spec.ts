@@ -16,7 +16,7 @@ describe("catalog import planning", () => {
     expect(input.variants[0].prices).toEqual([{ amount: 29.81, currency_code: "usd" }])
     expect(input.options).toEqual([{ title: "Size", values: ["39", "40"] }])
     expect(input.metadata).toMatchObject({ ai_source: "amazon-fashion-2023", ai_synthetic_inventory: true, translated: false,
-      ai_attributes: { category: "giày", material: "Rubber", color: "Black", brand: "Guy Harvey" } })
+      ai_attributes: { category: "giày", material: "Rubber", color: "đen", brand: "Guy Harvey" } })
     expect(stockBySku([record]).get(skuOf(record, "40"))).toBe(0)
   })
 
@@ -42,6 +42,12 @@ describe("catalog import planning", () => {
     expect(CatalogRecordSchema.safeParse({ ...record, priceUsd: -1 }).success).toBe(false)
     expect(CatalogRecordSchema.safeParse({ ...record, unexpected: 1 }).success).toBe(false)
     expect(aiAttributes({ ...record, details: { Color: "x".repeat(80) } })).not.toHaveProperty("color")
+  })
+
+  it("stores colours as a Vietnamese shopper names them and keeps unknown colours", () => {
+    expect(aiAttributes({ ...record, details: { Color: "Navy Blue" } }).color).toBe("xanh navy")
+    expect(aiAttributes({ ...record, details: { Color: "Off White" } }).color).toBe("trắng ngà")
+    expect(aiAttributes({ ...record, details: { Color: "Fluorescent Green" } }).color).toBe("Fluorescent Green")
   })
 })
 

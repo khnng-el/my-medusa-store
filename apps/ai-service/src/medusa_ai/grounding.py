@@ -39,6 +39,12 @@ def normalize_text(value: str) -> str:
     )
 
 
+def attribute_matches(requested: str, actual: str) -> bool:
+    """A requested value matches the product's value or a more specific one ("xanh" matches "xanh navy", not the reverse)."""
+    wanted, value = normalize_text(requested), normalize_text(actual)
+    return value == wanted or (bool(wanted) and value.startswith(f"{wanted} "))
+
+
 def assert_passages(value: Any) -> list[PolicyPassage]:
     try:
         raw = [p.wire() if isinstance(p, PolicyPassage) else p for p in value]
@@ -161,7 +167,7 @@ def eligible(fact: ProductFact, quote: VariantQuote, query: ProductQuery) -> boo
             if (
                 value
                 and value.strip()
-                and not any(normalize_text(candidate) == normalize_text(value) for candidate in values)
+                and not any(attribute_matches(candidate, value) for candidate in values)
             ):
                 return False
         return True

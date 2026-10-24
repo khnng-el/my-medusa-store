@@ -3,7 +3,7 @@ import { IdsSchema, ProductQuerySchema, queryBranches } from "../contracts"
 import type { CatalogProvider, ProductFact, ProductQuery, SalesContext } from "../contracts"
 import { withinBudget } from "../commerce-semantics"
 import { AiError } from "../errors"
-import { normalizeText } from "./fixture-common"
+import { attributeMatches, normalizeText } from "./fixture-common"
 import { MedusaReader, productFact, readMedusa, unitAmount, variantAttributes } from "./medusa-common"
 
 export class MedusaCatalog implements CatalogProvider {
@@ -28,7 +28,7 @@ export class MedusaCatalog implements CatalogProvider {
             return queryBranches(query).some((branch) => branch.terms.every((term) => text.includes(normalizeText(term))) &&
               Object.entries(branch.attributes).every(([key, values]) => {
                 const actual = attributes[normalizeText(key)]
-                return actual != null && values.some((value) => normalizeText(value) === normalizeText(actual))
+                return actual != null && values.some((value) => attributeMatches(value, actual))
               })) && (!query.maxBudget || withinBudget(unitAmount(variant.calculated_price, sales.currency),
                 quantity, query.maxBudget, "unit"))
           })

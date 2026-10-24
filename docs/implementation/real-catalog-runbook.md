@@ -165,6 +165,20 @@ Cây danh mục còn **4 nhóm** để agent và người mua dễ chọn: Áo (
 
 Kết quả: 240 sản phẩm (Nữ 127, Nam 113), 1 048 size (153 hết hàng, tồn kho tổng hợp), 902 đoạn trong chỉ mục; giá 2,40-108,43 USD (trung vị 15,65). Dịch tên: 135 tên mới, 7 lần gọi (20 tên mỗi lần), 135/135; sổ gọi model 1327/1330. `/us/store` và 4 trang danh mục trả 200, mọi ảnh là ảnh người mặc. Tìm kiếm RAG (không gọi model): "áo sơ mi nam caro", "chân váy đen công sở", "áo khoác nỉ có mũ", "sari" ra đúng loại ở cả 3 kết quả đầu; "quần bò nữ" có 2/3 là quần jeans, đứng đầu là một kurta. `catalog:rag` đọc `CATALOG_FILE`/`CATALOG_TRANSLATIONS` như `catalog:ask`.
 
+## Chạy thử chat trên giao diện (24/10/2026)
+
+Chủ dự án nâng trần lên 1380. Bốn câu hỏi gõ vào `/us/assistant` (Playwright điều khiển trình duyệt, cùng phiên): "tìm áo sơ mi nam kẻ caro size M dưới 30 đô", "dam nu mau den di tiec", "chính sách đổi trả thế nào", "chân váy đen công sở size 28 còn hàng không".
+
+Lần đầu lộ ba lỗi, nguyên nhân đọc từ `ai_turn_execution.failure_code` của database demo và từ câu trả lời thô của model (bọc tạm dịch vụ Python bằng script ngoài repo, không sửa code):
+
+1. **Câu chính sách thất bại `invalid_output`.** Model điền `null` cho mọi khóa của `conditionsUpdate`; bộ chuẩn hóa bỏ các `null` nhưng giữ `maxBudget: null` (ở lượt sản phẩm nghĩa là xóa ngân sách), nên lượt chính sách bị coi là đổi điều kiện và bị từ chối. Sửa ở cả TypeScript (`normalizeCoordinatorOutput`) và Python (`normalize_coordinator_output`): ở lượt `policy` mọi `null` chỉ là chỗ trống; giá trị khác `null` vẫn bị từ chối.
+2. **"Đầm đen" không ra sản phẩm.** Coordinator gửi `color: ["đen"]`, dữ liệu nguồn ghi `Black`, kiểm tra điều kiện so khớp đúng nguyên văn nên loại hết. Sửa: khi nạp, màu được ghi bằng tiếng Việt theo bảng cố định `COLORS_VI` trong `plan.ts` (không gọi model; màu ngoài bảng giữ nguyên), và `attributeMatches`/`attribute_matches` cho giá trị chung khớp giá trị cụ thể hơn ("xanh" khớp "xanh navy", không có chiều ngược lại) ở bước kiểm tra điều kiện của cả hai runtime và bộ lọc `MedusaCatalog`.
+3. **Khung "Sản phẩm và nguồn hiện tại" trống** dù câu trả lời có sản phẩm. Khung đọc lại sản phẩm qua `MedusaCatalog`, nơi mọi từ tìm kiếm ("công sở") phải xuất hiện nguyên văn trong mô tả tiếng Anh. Sửa: `presentationQuery` (`lib/ai/presentation.ts`) bỏ phép so từ khi bật RAG (lượt hỏi đã khớp theo nghĩa), vẫn kiểm thuộc tính, ngân sách, kênh bán và vùng trên dữ liệu Medusa hiện tại; tắt RAG thì giữ nguyên như cũ.
+
+Sau khi sửa (cùng bốn câu, một phiên): cả bốn lượt `committed` trong 10,7-12,0 giây, mỗi lượt 3 lần gọi model; đầm/chân váy đen, chính sách đổi trả có trích nguồn, chân váy đen size 28 còn hàng; khung sản phẩm hiện đủ 3 thẻ với giá và tồn kho đọc lại. Một lượt chạy trước đó quá hạn 20 giây vì riêng lần gọi Coordinator mất khoảng 11,5 giây (gateway chậm, không phải lỗi code). Sổ gọi model: 1357/1380.
+
+Các lượt held-out vòng 1 đo trên runtime trước các sửa này; protocol đóng băng ghi phiên bản, prompt và dữ liệu, không ghi mã nguồn, nên không đổi.
+
 ## Phân loại như cửa hàng (23/10/2026)
 
 `src/lib/catalog/taxonomy.ts` xếp 600 sản phẩm vào cây danh mục Medusa theo loại sản phẩm, bằng quy tắc từ khóa có thứ tự trên tên tiếng Anh (không gọi model): Quần áo (Áo, Quần, Váy & đầm, Đồ ngủ & đồ lót, Đồ bơi), Giày dép (Giày thể thao, Bốt, Sandal & dép, Giày cao gót, Giày khác), Túi & ví (Ví, Balo, Túi tote, Túi xách & túi đeo), Đồng hồ, Trang sức (Nhẫn, Ghim & trâm cài, Bông tai, Vòng tay, Dây chuyền), Phụ kiện (Kính mát, Cà vạt, Găng tay, Thắt lưng, Khăn, Mũ) và Khác. Mỗi sản phẩm thuộc cả danh mục con lẫn danh mục cha để trang danh mục lớn liệt kê đủ cây con. Bộ sưu tập Nam (130), Nữ (242), Trẻ em (50), Unisex (82) lấy từ trường "Department" (96 sản phẩm không có).

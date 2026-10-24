@@ -1,4 +1,4 @@
-import { projectPresentation } from "../presentation"
+import { presentationQuery, projectPresentation } from "../presentation"
 import type { ProductFact, VariantQuote, PolicyPassage } from "../contracts"
 const evidence = { sourceId: "source", version: "v1", observedAt: "2026-10-13T00:00:00Z", demo: true }
 const fact: ProductFact = {
@@ -76,5 +76,18 @@ describe("current presentation boundary", () => {
     const result = projectPresentation({ ...answer, productIds: ["p0", "p1"] }, facts, quotes, [])
     expect(result.cards.flatMap((c) => c.quotes)).toHaveLength(20)
     expect(result.truncated).toBe(true)
+  })
+})
+
+describe("presentation re-read query", () => {
+  const conditions = { terms: ["chân váy", "công sở"], attributes: { color: ["đen"], size: ["28"] }, maxBudget: null,
+    productIds: [], limit: 5, alternatives: [{ terms: ["đầm"], attributes: {} }] }
+  it("keeps the literal word check for the plain Medusa catalog", () => {
+    expect(presentationQuery(conditions, ["p1"], false)).toEqual({ ...conditions, productIds: ["p1"], limit: 10 })
+  })
+  it("drops words matched by meaning under RAG but keeps attributes and budget", () => {
+    expect(presentationQuery(conditions, ["p1"], true)).toEqual({ terms: [], attributes: { color: ["đen"], size: ["28"] },
+      maxBudget: null, productIds: ["p1"], limit: 10 })
+    expect(presentationQuery(null, ["p1"], true)).toEqual({ terms: [], attributes: {}, maxBudget: null, productIds: ["p1"], limit: 10 })
   })
 })

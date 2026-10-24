@@ -38,8 +38,9 @@ export function normalizeCoordinatorOutput(raw: unknown): unknown {
   if (output.resetConditions === null) { output.resetConditions = false }
   const update = output.conditionsUpdate
   if (typeof update === "object" && update !== null && !Array.isArray(update)) {
+    // A policy turn never changes conditions, so there even maxBudget: null is only a placeholder.
     output.conditionsUpdate = Object.fromEntries(Object.entries(update).filter(
-      ([key, value]) => value !== null || !NULLABLE_PLACEHOLDERS.has(key)))
+      ([key, value]) => value !== null || (output.branch !== "policy" && !NULLABLE_PLACEHOLDERS.has(key))))
   }
   return output
 }
