@@ -9,7 +9,13 @@ export default async function Footer() {
   const { collections } = await listCollections({
     fields: "*products",
   });
-  const productCategories = await listCategories();
+  // Same rule as the header category bar: store categories marked with metadata.nav_order, so the starter seed's
+  // sample categories stay out; without any marked category every category is listed as before.
+  const allCategories = await listCategories();
+  const marked = allCategories
+    .filter((c) => typeof c.metadata?.nav_order === "number")
+    .sort((a, b) => Number(a.metadata!.nav_order) - Number(b.metadata!.nav_order));
+  const productCategories = marked.length ? marked : allCategories;
 
   return (
     <footer className="border-t border-ui-border-base w-full">

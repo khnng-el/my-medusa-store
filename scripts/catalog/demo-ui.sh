@@ -52,12 +52,12 @@ if [ "${CATALOG_DATASET:-fpi}" = "fpi" ]; then DATA_DIR="$ROOT/data/catalog/fpi"
 else DATA_DIR="$ROOT/data/catalog"; SUBSET="$DATA_DIR/amazon-fashion-subset.jsonl"; fi
 DB="postgres://postgres:${CATALOG_PG_PASSWORD:-catalogdemo-local}@127.0.0.1:55432/medusa_catalog_demo?sslmode=disable"
 
-echo "[1/3] Python AI service on 127.0.0.1:9100 (gateway, B2)"
+echo "[1/3] Python AI service on 127.0.0.1:9100 (gateway, B2, server tool selection: 1 model call per product turn)"
 ( cd "$ROOT/apps/ai-service" && env -i PATH="$PATH" HOME="$HOME" \
     AI_SERVICE_TOKEN="$DEMO_SERVICE" AI_MEDUSA_TOOL_TOKEN="$DEMO_TOOL" AI_MEDUSA_TOOL_URL=http://127.0.0.1:9000 \
     AI_PROVIDER=openai-compatible AI_GATEWAY_BASE_URL="$AI_GATEWAY_BASE_URL" AI_GATEWAY_API_KEY="$AI_GATEWAY_API_KEY" AI_MODEL="$AI_MODEL" \
     AI_GATEWAY_MAX_MODEL_CALLS="$AI_GATEWAY_MAX_MODEL_CALLS" AI_GATEWAY_LEDGER="$ROOT/ai-evals/budget/gateway-ledger.jsonl" \
-    AI_PYTHON_RETRIEVAL_MODE=bm25 AI_POLICY_DOCUMENTS="$POLICY" AI_PYTHON_CONFIGURATION=B2 \
+    AI_PYTHON_RETRIEVAL_MODE=bm25 AI_POLICY_DOCUMENTS="$POLICY" AI_PYTHON_CONFIGURATION=B2 AI_PYTHON_TOOL_SELECTION=server \
     nohup uv run --frozen uvicorn medusa_ai.production:create_production_app --factory --host 127.0.0.1 --port 9100 --no-access-log \
     > "$STATE/logs/python.log" 2>&1 & echo $! >> "$STATE/pids" )
 

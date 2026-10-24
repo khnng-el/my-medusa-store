@@ -7,6 +7,7 @@ from ..contracts import (
     KnowledgeRetrieve,
     PolicyPassage,
     SupportEvidence,
+    ToolCall,
 )
 from ..errors import AiError
 from ..grounding import assert_passages, parse, render_support
@@ -82,14 +83,22 @@ async def answer_policy(
         },
         {"role": "user", "content": query},
     ]
-    response = await call_model(
-        ModelRequest("support", PROMPT_VERSIONS["support"], messages, [TOOL]), context
-    )
-    if any(t.name != "knowledge_retrieve" for t in response.tool_calls):
-        raise AiError("invalid_tool")
-    if len(response.tool_calls) != 1:
-        raise AiError("invalid_response")
-    call = response.tool_calls[0]
+    if context.tool_selection == "server":
+        # Server tool selection: retrieve with the Coordinator's policy query, as combined turns already do.
+        call = ToolCall.model_validate(
+            {"id": "server_knowledge_retrieve", "name": "knowledge_retrieve", "arguments": {"query": query, "limit": 3}}
+        )
+        content: str | None = None
+    else:
+        response = await call_model(
+            ModelRequest("support", PROMPT_VERSIONS["support"], messages, [TOOL]), context
+        )
+        if any(t.name != "knowledge_retrieve" for t in response.tool_calls):
+            raise AiError("invalid_tool")
+        if len(response.tool_calls) != 1:
+            raise AiError("invalid_response")
+        call = response.tool_calls[0]
+        content = response.content
     parse_json(json.dumps(call.arguments))
     passages = await retrieve_policy(call.arguments, request, context)
     if not passages:
@@ -109,7 +118,7 @@ async def answer_policy(
             PROMPT_VERSIONS["support"],
             [
                 *messages,
-                {"role": "assistant", "content": response.content, "toolCalls": [call.wire()]},
+                {"role": "assistant", "content": content, "toolCalls": [call.wire()]},
                 {
                     "role": "tool",
                     "toolCallId": call.id,

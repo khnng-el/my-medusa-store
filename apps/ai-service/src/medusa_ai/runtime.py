@@ -102,6 +102,9 @@ class RunContext:
     authorize_callback: Callable[[], Awaitable[None]] | None = None
     # B1 is the production default; B2 (no separate Advisor call) is selected per deployment, never per request.
     configuration_id: Literal["B1", "B2"] = "B1"
+    # "model" (measured configurations): specialists choose their tools with a model call. "server" (demo deployment):
+    # the server runs the same tools with the trusted arguments, saving the Product agent's two calls and Support's first.
+    tool_selection: Literal["model", "server"] = "model"
 
     async def reserve(self, kind: str) -> None:
         if self.memory:

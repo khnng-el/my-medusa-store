@@ -38,9 +38,10 @@ export async function coordinate(message: string, context: RunContext): Promise<
   const previous = ["product", "combined"].includes(output.branch) ? forNewKind(state.data.conditions, input.data) : state.data.conditions
   try { conditions = mergeConditions(previous, output.conditionsUpdate, output.resetConditions, quantity) }
   catch { throw new AiError("invalid_output") }
-  // Only adds back words the model dropped; an empty product query stays invalid below.
-  if (conditions && ["product", "combined"].includes(output.branch) && (conditions.terms.length ||
-    Object.keys(conditions.attributes).length || conditions.productIds.length || conditions.alternatives?.length)) {
+  // Only adds back words the model dropped: an empty product query stays invalid below, and explicit products
+  // (comparisons, "cái này") are read by id, not narrowed by words.
+  if (conditions && ["product", "combined"].includes(output.branch) && !conditions.productIds.length && (conditions.terms.length ||
+    Object.keys(conditions.attributes).length || conditions.alternatives?.length)) {
     conditions = keepShopperWords(conditions, input.data)
   }
   let plan: CoordinatorPlan = { branch: output.branch, conditions, quantity,
