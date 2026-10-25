@@ -8,7 +8,8 @@ export type Preferences = {
   budget?: { amount: string; currency: string }
 }
 export type Settings = { revision: number; enabled: boolean; expiresAt: number | null; preferences: Preferences | null }
-export type Pending = { marker: string; requestId: string; expectedRevision: number; message: string }
+/** A sent turn kept for an exact retry; `focusProductId` is the product asked about from its page (optional). */
+export type Pending = { marker: string; requestId: string; expectedRevision: number; message: string; focusProductId?: string }
 export type Presentation = {
   cards: {
     productId: string

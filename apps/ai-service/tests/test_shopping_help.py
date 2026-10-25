@@ -113,3 +113,10 @@ async def test_a_model_clarification_for_a_vague_message_uses_the_store_question
     asked = plan("clarify", clarification="Bạn muốn tìm loại sản phẩm nào?", conditionsUpdate={})
     out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(asked)]))
     assert out.branch == "clarify" and out.clarification == CLARIFY_TEXT
+
+
+def test_size_questions_without_measures():
+    from medusa_ai.shopping_help import asks_size
+
+    assert asks_size("Mẫu này còn size nào?") and asks_size("mac size gi") and asks_size("size mấy thì vừa")
+    assert not asks_size("cao 1m6 nặng 50kg mặc size nào") and not asks_size("áo sơ mi size M")

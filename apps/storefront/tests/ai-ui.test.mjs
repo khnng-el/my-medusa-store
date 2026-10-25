@@ -251,3 +251,12 @@ test("turn steps use a fixed vocabulary and whole milliseconds; older turns with
   }
   assert.throws(() => projectTurn(turn({ steps: Array(25).fill(step()) })))
 })
+test("a pending turn may carry the product asked about, with a safe id only", () => {
+  const base = { marker: "aic_1", requestId: "r1", expectedRevision: 0, message: "Mẫu này còn size nào?" }
+  assert.deepEqual(readPending(JSON.stringify({ ...base, focusProductId: "prod_01ABC" }), "aic_1"), { ...base, focusProductId: "prod_01ABC" })
+  assert.deepEqual(readPending(JSON.stringify(base), "aic_1"), base)
+  for (const bad of ["../x", "", "a b", 7]) {
+    assert.equal(readPending(JSON.stringify({ ...base, focusProductId: bad }), "aic_1"), null)
+  }
+  assert.equal(readPending(JSON.stringify({ ...base, extra: 1 }), "aic_1"), null)
+})

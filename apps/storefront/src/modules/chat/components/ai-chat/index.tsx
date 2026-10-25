@@ -60,15 +60,19 @@ export default function AiChat({
   country,
   initial,
   prefill = "",
+  focus = null,
 }: {
   country: string
   initial: Outcome<Session | null>
   prefill?: string
+  focus?: { id: string; title: string } | null
 }) {
   const [session, setSession] = useState<Session | null>(initial.ok ? initial.data : null)
   const [error, setError] = useState<UiError | null>(initial.ok ? null : initial)
   const [pending, setPending] = useState<Pending | null>(null)
   const [message, setMessage] = useState(prefill.slice(0, 4000))
+  // The product asked about from its page; sent with the next question, then the conversation carries it on.
+  const [focused, setFocused] = useState(focus)
   const [busy, setBusy] = useState(false)
   const [hydrated, setHydrated] = useState(false)
   const [needsReload, setNeedsReload] = useState(false)
@@ -131,6 +135,7 @@ export default function AiChat({
     }
     setSession(result.data.session)
     setPresentation(result.data.presentation)
+    setFocused(null)
     setLastTurn({ steps: result.data.steps, usage: result.data.usage })
     store(null)
     setMessage("")
@@ -418,7 +423,8 @@ export default function AiChat({
             if (!message.trim() || !canType) return
             const text = message.trim()
             const ask = (current: Session) => {
-              const v: Pending = { marker: current.marker, requestId: crypto.randomUUID(), expectedRevision: current.revision, message: text }
+              const v: Pending = { marker: current.marker, requestId: crypto.randomUUID(), expectedRevision: current.revision,
+                message: text, ...(focused ? { focusProductId: focused.id } : {}) }
               store(v)
               return send(v)
             }
@@ -432,6 +438,16 @@ export default function AiChat({
             })
           }}
         >
+          {focused && (
+            <p className="flex flex-wrap items-center gap-2 rounded-lg bg-slate-100 px-3 py-2 text-xs text-slate-700">
+              <span>
+                Đang hỏi về: <span className="font-medium">{focused.title}</span>
+              </span>
+              <button type="button" className="ml-auto underline" onClick={() => setFocused(null)}>
+                Bỏ chọn
+              </button>
+            </p>
+          )}
           <label htmlFor="chat-message" className="text-sm font-medium">
             Nhu cầu của bạn
           </label>

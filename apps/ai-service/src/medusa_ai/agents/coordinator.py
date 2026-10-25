@@ -9,7 +9,14 @@ from ..intent import clean_category, for_new_kind, keep_shopper_words
 from ..ports import ModelRequest
 from ..prompts import PROMPT_VERSIONS, PROMPTS
 from ..runtime import RunContext, call_model, require_final
-from ..shopping_help import CLARIFY_TEXT, is_vague, is_vague_message, size_advice
+from ..shopping_help import (
+    CLARIFY_TEXT,
+    SIZE_HINT,
+    asks_size,
+    is_vague,
+    is_vague_message,
+    size_advice,
+)
 
 NULLABLE_PLACEHOLDERS = {"terms", "attributes", "alternatives", "productIds", "limit"}
 
@@ -144,6 +151,10 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
     # màu"). The model cannot know shown ids, so a clarification it asked for such a message becomes a product turn.
     branch, clarification = output.branch, output.clarification
     shown = request.state.shown or []
+    if conditions is None and shown and branch in {"product", "combined", "clarify"} and is_followup(request.message, shown):
+        # A first question about a shown product ("mẫu này còn size nào?") has no conditions yet: start from an empty
+        # query, which the follow-up below turns into the referenced products.
+        conditions = parse(ProductQuery, {"terms": [], "attributes": {}, "maxBudget": None, "productIds": [], "limit": 5})
     if conditions is not None and (
         branch in {"product", "combined"} or (branch == "clarify" and is_followup(request.message, shown))
     ):
@@ -165,6 +176,10 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         rule("size_advice")
     elif advice and branch in {"product", "clarify"}:
         branch, clarification = "clarify", advice["text"] + " Bạn muốn xem loại nào: áo, quần hay váy & đầm?"
+        rule("size_advice")
+    elif branch in {"product", "combined"} and asks_size(request.message):
+        # "Còn size nào?" lists the sizes (cards) and asks for the measures that size advice needs.
+        notice = SIZE_HINT
         rule("size_advice")
     elif branch == "product" and conditions is not None and is_vague(conditions.wire(), request.message):
         branch, clarification = "clarify", CLARIFY_TEXT

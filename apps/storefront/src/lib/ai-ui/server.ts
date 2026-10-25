@@ -255,7 +255,12 @@ export async function sendChat(country: string, value: Pending) {
         await request(`/store/ai/sessions/${c.session.id}/turns`, c.jwt, {
           method: "POST",
           capability: c.session.capability,
-          body: { requestId: pending.requestId, expectedRevision: pending.expectedRevision, message: pending.message },
+          body: {
+            requestId: pending.requestId,
+            expectedRevision: pending.expectedRevision,
+            message: pending.message,
+            ...(pending.focusProductId ? { focusProductId: pending.focusProductId } : {}),
+          },
         })
       ).data,
     )

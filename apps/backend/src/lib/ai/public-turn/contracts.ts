@@ -8,6 +8,8 @@ export const PublicTurnBodySchema = z.strictObject({
   requestId: IdSchema,
   expectedRevision: z.number().int().min(0).max(60),
   message: z.string().trim().min(1).max(4000),
+  // The product the shopper is asking about ("Hỏi trợ lý về sản phẩm này"); verified by Medusa before use.
+  focusProductId: IdSchema.optional(),
 })
 export type PublicTurnBody = z.infer<typeof PublicTurnBodySchema>
 const SessionCode = z.enum([

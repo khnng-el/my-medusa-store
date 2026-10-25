@@ -281,6 +281,18 @@ Lỗi lộ ra khi thử luồng "gõ ngay" (không tốn lượt gọi model):
 
 Kiểm chứng: ảnh chụp trang chủ, trang trợ lý (máy tính, điện thoại), giỏ hàng; gửi câu đầu tiên khi chưa có phiên tạo phiên tự động, giữ câu hỏi, hiện "Trợ lý đã dùng hết lượt xử lý được phép lúc này..." (sổ đang ở trần), không tốn lượt gọi.
 
+## Hỏi về đúng sản phẩm đang xem (25/10/2026)
+
+Chủ dự án thử "Hỏi trợ lý về sản phẩm này" và thấy câu trả lời sai ý: câu điền sẵn khó hiểu ("Mình cao bao nhiêu thì mặc size nào hợp?"), trợ lý không biết đang hỏi sản phẩm nào (chỉ có chữ; model bỏ tên thương hiệu) nên trả 5 áo sơ mi khác nhau, và mỗi dòng ghi "size: chưa có dữ liệu" dù sản phẩm có nhiều size.
+
+Sửa tận gốc:
+- **Sản phẩm đi theo mã, Medusa kiểm chứng**: nút trên trang sản phẩm mở `/assistant?product=<id>&q=Mẫu này còn size nào?`; trang trợ lý đọc tên từ cửa hàng (không lấy chữ từ URL) và hiện "Đang hỏi về: ..."; lượt đầu gửi kèm `focusProductId` (giữ trong lượt chờ để thử lại đúng nguyên yêu cầu). Medusa kiểm tra sản phẩm đã đăng trong kênh bán của phiên, báo giá bằng dữ liệu của mình rồi đặt nó làm sản phẩm `shown` duy nhất trong trạng thái gửi sang Python (context digest bao gồm nó nên thử lại với sản phẩm khác sẽ bị từ chối).
+- **"Mẫu này" trỏ đúng sản phẩm**: luật hỏi tiếp đọc "mẫu này/cái này" khi chỉ có một sản phẩm `shown`; với câu đầu của phiên mới (chưa có điều kiện, model hỏi lại "sản phẩm nào?") máy chủ bắt đầu từ truy vấn rỗng rồi đọc đúng sản phẩm đó theo mã.
+- **Câu hỏi size không có số đo**: thêm câu "Bạn cho mình chiều cao và cân nặng (ví dụ: cao 1m60 nặng 50kg), mình gợi ý size hợp nhé." trước câu trả lời; thẻ sản phẩm hiện đủ các size còn hàng.
+- **Không còn "size: chưa có dữ liệu" gây hiểu lầm**: dòng thuộc tính chỉ liệt kê thuộc tính có giá trị hoặc thuộc tính khách đã yêu cầu.
+
+Kiểm chứng trên giao diện thật: từ trang "Flying Machine Áo Sơ Mi Nữ HS Xanh Dương" bấm nút rồi Gửi: trả đúng 1 sản phẩm đó, thẻ có S/M/L/XL/XXL/XS, kèm câu mời cho chiều cao cân nặng; 1 lần gọi model.
+
 ## Phân loại như cửa hàng (23/10/2026)
 
 `src/lib/catalog/taxonomy.ts` xếp 600 sản phẩm vào cây danh mục Medusa theo loại sản phẩm, bằng quy tắc từ khóa có thứ tự trên tên tiếng Anh (không gọi model): Quần áo (Áo, Quần, Váy & đầm, Đồ ngủ & đồ lót, Đồ bơi), Giày dép (Giày thể thao, Bốt, Sandal & dép, Giày cao gót, Giày khác), Túi & ví (Ví, Balo, Túi tote, Túi xách & túi đeo), Đồng hồ, Trang sức (Nhẫn, Ghim & trâm cài, Bông tai, Vòng tay, Dây chuyền), Phụ kiện (Kính mát, Cà vạt, Găng tay, Thắt lưng, Khăn, Mũ) và Khác. Mỗi sản phẩm thuộc cả danh mục con lẫn danh mục cha để trang danh mục lớn liệt kê đủ cây con. Bộ sưu tập Nam (130), Nữ (242), Trẻ em (50), Unisex (82) lấy từ trường "Department" (96 sản phẩm không có).
