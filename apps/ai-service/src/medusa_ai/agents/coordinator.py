@@ -1,5 +1,6 @@
 import json
-from typing import Any
+from decimal import Decimal
+from typing import Any, Literal
 
 from ..contracts import ChatRequest, CoordinatorOutput, CoordinatorPlan, ProductQuery
 from ..errors import AiError
@@ -10,12 +11,18 @@ from ..ports import ModelRequest
 from ..prompts import PROMPT_VERSIONS, PROMPTS
 from ..runtime import RunContext, call_model, require_final
 from ..shopping_help import (
+    CHEAPEST_NOTICE,
     CLARIFY_TEXT,
     SIZE_HINT,
     asks_size,
     is_vague,
     is_vague_message,
+    out_of_scope,
     size_advice,
+    usd_from_vnd,
+    vnd_budget,
+    vnd_notice,
+    wants_cheapest,
 )
 
 NULLABLE_PLACEHOLDERS = {"terms", "attributes", "alternatives", "productIds", "limit"}
@@ -40,6 +47,15 @@ def normalize_coordinator_output(raw: dict[str, Any]) -> dict[str, Any]:
 
 
 async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPlan:
+    scope = out_of_scope(request.message)
+    if scope:
+        # Shoes, bags, kidswear...: the catalog cannot serve it, so the store's range is the answer and no model is
+        # called. Conditions and quantity stay as they were.
+        kept = request.state.conditions
+        context.record("rule", "coordinator", PROMPT_VERSIONS["coordinator"], status="ok", durationMs=0, rule="out_of_scope")
+        context.record("routing", "coordinator", PROMPT_VERSIONS["coordinator"], status="ok", durationMs=0, branch="clarify")
+        return CoordinatorPlan(branch="clarify", conditions=kept, quantity=(kept.quantity or 1) if kept else 1,
+                               policy_query=None, clarification=scope)
     response = await call_model(
         ModelRequest(
             "coordinator",
@@ -200,6 +216,34 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         # The same question (and quick replies) whether the server or the model noticed the request was too general.
         clarification = CLARIFY_TEXT
         rule("ask_back")
+    # A budget in dong ("dưới 500k") for a store priced in USD: converted at the stated demo rate instead of asking.
+    vnd = vnd_budget(request.message)
+    if vnd is None and conditions and conditions.max_budget and conditions.max_budget.currency == "VND":
+        vnd = (Decimal(conditions.max_budget.amount), conditions.max_budget.operator)
+    def has_query(q: ProductQuery | None) -> bool:
+        return q is not None and bool(q.terms or q.attributes or q.product_ids or q.alternatives)
+
+    # Only the model's own question ("VND hay USD?") is replaced; a question a server rule asked (too vague, size
+    # advice) stays.
+    convertible = branch in {"product", "combined"} or (branch == "clarify" and clarification == output.clarification)
+    if request.sales.currency == "USD" and vnd and convertible and branch == "clarify" and not has_query(conditions):
+        # Models ask the currency and drop the product; the kind and audience the shopper named are kept instead.
+        named = keep_shopper_words(conditions.terms if conditions else [], request.message)
+        if named:
+            base_raw = conditions.wire() if conditions else {"attributes": {}, "maxBudget": None, "productIds": [], "limit": 5}
+            conditions = parse(ProductQuery, {**base_raw, "terms": named})
+    if request.sales.currency == "USD" and vnd and convertible and conditions is not None and has_query(conditions):
+        usd = usd_from_vnd(vnd[0])
+        conditions = parse(ProductQuery, {**conditions.wire(), "maxBudget": {"amount": usd, "currency": "USD",
+                                                                              "operator": vnd[1], "scope": "unit"}})
+        notice = vnd_notice(vnd[0], usd) + (f" {notice}" if notice else "")
+        if branch == "clarify":
+            branch, clarification = "product", None
+        rule("vnd_budget")
+    sort: Literal["price"] | None = "price" if branch in {"product", "combined"} and wants_cheapest(request.message) else None
+    if sort:
+        notice = f"{notice} {CHEAPEST_NOTICE}" if notice else CHEAPEST_NOTICE
+        rule("cheapest")
     plan = CoordinatorPlan(
         branch=branch,
         conditions=conditions,
@@ -208,6 +252,7 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         clarification=clarification,
         notice=notice,
         exclude=exclude,
+        sort=sort,
     )
     if plan.branch in {"product", "combined"}:
         if conditions is None or not (

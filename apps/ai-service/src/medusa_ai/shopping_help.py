@@ -5,10 +5,11 @@ Deterministic, no model call. The size chart is a store reference for Asian fits
 
 import re
 import unicodedata
+from decimal import Decimal
 from typing import Any
 
 from .grounding import normalize_text
-from .intent import find, read_intent, words
+from .intent import find, has, has_exact, read_intent, words
 
 CLARIFY_VERSION = "vi-clarify-v1"
 SIZE_CHART_VERSION = "vi-size-chart-v1"
@@ -143,3 +144,72 @@ def size_advice(message: str, conditions: dict[str, Any] | None, earlier: list[s
         " (có thể chênh tùy dáng sản phẩm)."
     )
     return {"text": text, "size": size, "kinds_known": bool(kinds)}
+
+
+# Requests the store cannot serve (vi-scope-v1): the catalog is adult apparel only. Matched with diacritics only, so
+# "do dep" (đồ đẹp) is not "dép" and "khi nao nhan hang" (nhận hàng) is not "nhẫn".
+STORE_RANGE = ("áo (áo thun, sơ mi, áo kiểu, áo khoác, áo nỉ), quần (jeans, quần dài, quần short), váy & đầm "
+               "và trang phục truyền thống (kurta, sari) cho người lớn")
+NOT_SOLD: dict[str, list[str]] = {
+    "giày dép": ["giày", "dép", "sandal", "sneaker", "bốt", "guốc"],
+    "túi, ví": ["túi xách", "túi đeo", "túi tote", "túi da", "ví da", "cái ví", "bóp", "balo", "ba lô", "cặp sách"],
+    "phụ kiện": ["đồng hồ", "kính mát", "kính râm", "thắt lưng", "dây nịt", "cà vạt", "găng tay", "tất chân", "đôi tất",
+                 "khăn quàng", "mũ lưỡi trai", "nón"],
+    "trang sức": ["nhẫn", "dây chuyền", "bông tai", "vòng tay", "trang sức"],
+    "đồ lót, đồ ngủ, đồ bơi": ["đồ lót", "quần lót", "áo lót", "áo ngực", "đồ ngủ", "đồ bơi", "bikini"],
+    "đồ trẻ em": ["trẻ em", "trẻ con", "con nít", "em bé", "bé trai", "bé gái", "cho bé"],
+}
+# These stay out of scope even next to a kind the store sells ("áo cho bé trai", "áo lót").
+ALWAYS_OUT = {"đồ lót, đồ ngủ, đồ bơi", "đồ trẻ em"}
+
+
+def out_of_scope(message: str) -> str | None:
+    """The answer for a request the catalog cannot serve, or None. A request that names a kind the store sells
+    ("áo khoác có mũ", "quần jeans và giày") is searched as usual."""
+    tokens = words(message)
+    groups = [group for group, phrases in NOT_SOLD.items() if any(has_exact(tokens, p) for p in phrases)]
+    if not groups or (read_intent(message).get("subcategories") and not set(groups) & ALWAYS_OUT):
+        return None
+    return f"Cửa hàng hiện chưa bán {', '.join(groups)}. Mình có thể tư vấn {STORE_RANGE}. Bạn muốn xem loại nào?"
+
+
+# Budgets in Vietnamese dong (vi-budget-vnd-v1): the store prices in USD, so "dưới 500k" is converted at a fixed demo
+# rate that the reply states; it is not a market rate.
+VND_PER_USD = Decimal(25000)
+VND_BUDGET = re.compile(
+    r"(duoi|khong qua|toi da|<=?)\s*(\d+(?:[.,]\d+)*)\s*(k|nghin|ngan|tr|trieu|d|dong|vnd)\b")
+VND_UNIT = {"k": 1000, "nghin": 1000, "ngan": 1000, "tr": 1_000_000, "trieu": 1_000_000}
+
+
+def vnd_budget(message: str) -> tuple[Decimal, str] | None:
+    """(amount in VND, operator) for "dưới 500k", "không quá 1,5 triệu", "tối đa 300.000đ"; None otherwise."""
+    match = VND_BUDGET.search(normalize_text(message))
+    if not match:
+        return None
+    word, number, unit = match.groups()
+    if unit in VND_UNIT:
+        amount = Decimal(number.replace(",", ".")) * VND_UNIT[unit]
+    else:
+        amount = Decimal(re.sub(r"[.,]", "", number))
+    if amount <= 0:
+        return None
+    return amount, "lt" if word in {"duoi", "<"} else "lte"
+
+
+def usd_from_vnd(amount: Decimal) -> str:
+    return str((amount / VND_PER_USD).quantize(Decimal("0.01")))
+
+
+def vnd_notice(amount: Decimal, usd: str) -> str:
+    vnd = f"{int(amount):,}".replace(",", ".")
+    return f"Đã quy đổi {vnd} đ ≈ {usd} USD (tỷ giá quy đổi demo 25.000 đ/USD; giá cửa hàng tính bằng USD)."
+
+
+CHEAPEST = ["rẻ nhất", "giá rẻ nhất", "giá thấp nhất", "giá tốt nhất", "rẻ nhứt"]
+
+
+CHEAPEST_NOTICE = "Sắp xếp theo giá từ thấp đến cao trong các mẫu phù hợp nhất."
+
+
+def wants_cheapest(message: str) -> bool:
+    return has(words(message), CHEAPEST)

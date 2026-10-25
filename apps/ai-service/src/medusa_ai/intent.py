@@ -10,6 +10,9 @@ INTENT_VERSION = "vi-intent-v1"
 
 MEN = ["nam", "đàn ông", "con trai", "men"]
 WOMEN = ["nữ", "phụ nữ", "con gái", "women", "ladies"]
+# Who the gift is for. Matched with diacritics only: unaccented "bo" in "quan bo" (quần bò) is not "bố".
+MEN_FOR = ["chồng", "bố", "bạn trai", "anh trai", "em trai", "ông xã"]
+WOMEN_FOR = ["vợ", "mẹ", "bạn gái", "chị gái", "em gái", "bà xã"]
 COLOR_WORDS = {"xanh", "do", "den", "tim", "nau", "vang", "hong", "xam", "mau", "cam", "be"}
 AUDIENCE_WORDS = {"nam", "nu"}
 # Specific words per store sub category, in a fixed order; the first phrase is the canonical one added to the terms.
@@ -51,6 +54,11 @@ def find(tokens: list[str], phrase: str, start: int = 0) -> int:
         ):
             return i
     return -1
+
+
+def has_exact(tokens: list[str], phrase: str) -> bool:
+    parts = words(phrase)
+    return any(tokens[i : i + len(parts)] == parts for i in range(len(tokens) - len(parts) + 1))
 
 
 def has(tokens: list[str], phrases: list[str]) -> bool:
@@ -97,7 +105,8 @@ def kinds_of(tokens: list[str]) -> tuple[list[str], list[str], list[str]]:
 
 def read_intent(text: str) -> dict[str, Any]:
     tokens = words(text)
-    men, women = has(tokens, MEN), has(tokens, WOMEN)
+    men = has(tokens, MEN) or any(has_exact(tokens, p) for p in MEN_FOR)
+    women = has(tokens, WOMEN) or any(has_exact(tokens, p) for p in WOMEN_FOR)
     intent: dict[str, Any] = {}
     if men != women:
         intent["audience"] = "nam" if men else "nu"

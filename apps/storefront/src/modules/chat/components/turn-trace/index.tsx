@@ -23,6 +23,9 @@ const RULE: Record<string, string> = {
   ask_back: "hỏi lại vì câu còn quá chung",
   similar: "tìm mẫu tương tự (cùng loại, cùng nam/nữ)",
   outfit: "phối đồ cơ bản (áo với quần/chân váy, đầm với áo khoác)",
+  out_of_scope: "cửa hàng không bán loại này: trả lời ngay, không gọi LLM",
+  vnd_budget: "quy đổi ngân sách VND sang USD (tỷ giá demo)",
+  cheapest: "sắp xếp theo giá thấp nhất",
 }
 const ROUTE: Record<string, string> = {
   product: "tìm sản phẩm",

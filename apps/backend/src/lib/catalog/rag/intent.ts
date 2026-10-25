@@ -7,6 +7,9 @@ export type Intent = { audience?: "nam" | "nu"; subcategories?: string[] }
 
 const MEN = ["nam", "đàn ông", "con trai", "men"]
 const WOMEN = ["nữ", "phụ nữ", "con gái", "women", "ladies"]
+// Who the gift is for. Matched with diacritics only: unaccented "bo" in "quan bo" (quần bò) is not "bố".
+const MEN_FOR = ["chồng", "bố", "bạn trai", "anh trai", "em trai", "ông xã"]
+const WOMEN_FOR = ["vợ", "mẹ", "bạn gái", "chị gái", "em gái", "bà xã"]
 const COLOR_WORDS = new Set(["xanh", "do", "den", "tim", "nau", "vang", "hong", "xam", "mau", "cam", "be"])
 
 /** Specific words per store sub category, in a fixed order; the first phrase is the canonical one added to the terms. */
@@ -51,6 +54,10 @@ function find(tokens: string[], phrase: string, from = 0): number {
   return -1
 }
 const has = (tokens: string[], phrases: readonly string[]) => phrases.some((p) => find(tokens, p) >= 0)
+const hasExact = (tokens: string[], phrase: string) => {
+  const parts = words(phrase)
+  return tokens.some((_, i) => parts.every((p, j) => tokens[i + j] === p))
+}
 const without = (tokens: string[], phrase: string) => {
   const n = words(phrase).length
   let out = tokens, i = find(out, phrase)
@@ -83,7 +90,8 @@ function kindsOf(tokens: string[]): { specific: string[]; generic: string[]; sub
 /** Deterministic reading, no model call. Asking for both men and women sets no audience. */
 export function readIntent(text: string): Intent {
   const tokens = words(text)
-  const men = has(tokens, MEN), women = has(tokens, WOMEN)
+  const men = has(tokens, MEN) || MEN_FOR.some((p) => hasExact(tokens, p))
+  const women = has(tokens, WOMEN) || WOMEN_FOR.some((p) => hasExact(tokens, p))
   const intent: Intent = {}
   if (men !== women) { intent.audience = men ? "nam" : "nu" }
   const { subs } = kindsOf(tokens)

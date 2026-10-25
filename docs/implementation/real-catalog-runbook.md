@@ -312,6 +312,17 @@ Tiếp tục làm sâu agent tư vấn sản phẩm (`vi-related-v1` trong `foll
 
 Đánh giá: 5 hội thoại mới trong `catalog-ui-fpi-v1` (size không mang sang, nhớ số đo, hỏi từ trang sản phẩm, mẫu tương tự, phối đồ), 9/9 đạt trên giao diện thật (9 lần gọi; báo cáo mục 6.7).
 
+## Ngoài phạm vi, ngân sách bằng đồng, "rẻ nhất" (25/10/2026)
+
+Ba luật mới trong `shopping_help.py`, không gọi thêm model:
+- **Ngoài phạm vi** (`vi-scope-v1`, `out_of_scope`): catalog chỉ có quần áo người lớn, nên câu hỏi về giày dép, túi ví, phụ kiện, trang sức, đồ lót/đồ ngủ/đồ bơi, đồ trẻ em được trả lời ngay bằng phạm vi cửa hàng, trước Coordinator (0 lần gọi model), giữ nguyên điều kiện cũ. So khớp có dấu, để "do dep" (đồ đẹp) không thành "dép", "nhan hang" không thành "nhẫn". Câu nêu cả loại cửa hàng bán ("quần jeans và giày") vẫn tìm như thường; đồ lót và đồ trẻ em thì luôn ngoài phạm vi ("áo cho bé trai").
+- **Ngân sách bằng đồng** (`vi-budget-vnd-v1`): "dưới 500k", "không quá 1,5 triệu", "tối đa 300.000đ" với cửa hàng tính USD được quy đổi theo tỷ giá demo cố định 25.000 đ/USD và câu trả lời mở đầu bằng dòng quy đổi; trước đây trợ lý hỏi lại "chưa có dữ liệu tỷ giá". Ngân sách VND do model tự ghi cũng được quy đổi. Khi model hỏi lại đơn vị tiền và bỏ điều kiện (gặp khi chạy thật), loại hàng và nam/nữ khách đã nêu được giữ để tìm. Câu hỏi lại do luật của server đặt (câu quá chung, tư vấn size) không bị thay. Cửa hàng tính bằng VND giữ nguyên ngân sách model đọc.
+- **"Rẻ nhất"**: `CoordinatorPlan.sort = "price"`; chế độ `server` xếp sản phẩm theo giá thấp nhất đã báo giá (sản phẩm còn hàng vẫn đứng trước), và câu trả lời ghi rõ chỉ xếp trong các mẫu phù hợp nhất (không phải rẻ nhất toàn cửa hàng).
+- Ý định: "chồng, bố, bạn trai, anh trai, em trai, ông xã" là nam; "vợ, mẹ, bạn gái, chị gái, em gái, bà xã" là nữ (so khớp có dấu, cả `intent.ts` và `intent.py`, ca dùng chung `vi-intent-parity-v1`).
+- Giao diện: nút gợi ý (Áo nữ, Váy & đầm nữ, Áo nam, Quần nam) cho câu "chưa bán"; nút nới điều kiện vẫn hiện khi trước câu "không tìm thấy" có dòng quy đổi; "Hành trình xử lý" có nhãn cho ba luật.
+
+Đánh giá: 3 hội thoại mới trong `catalog-ui-fpi-v1` (bộ chấm thêm `notSold`, `sortedByPrice`), 3/3 đạt (báo cáo mục 6.7).
+
 ## Phân loại như cửa hàng (23/10/2026)
 
 `src/lib/catalog/taxonomy.ts` xếp 600 sản phẩm vào cây danh mục Medusa theo loại sản phẩm, bằng quy tắc từ khóa có thứ tự trên tên tiếng Anh (không gọi model): Quần áo (Áo, Quần, Váy & đầm, Đồ ngủ & đồ lót, Đồ bơi), Giày dép (Giày thể thao, Bốt, Sandal & dép, Giày cao gót, Giày khác), Túi & ví (Ví, Balo, Túi tote, Túi xách & túi đeo), Đồng hồ, Trang sức (Nhẫn, Ghim & trâm cài, Bông tai, Vòng tay, Dây chuyền), Phụ kiện (Kính mát, Cà vạt, Găng tay, Thắt lưng, Khăn, Mũ) và Khác. Mỗi sản phẩm thuộc cả danh mục con lẫn danh mục cha để trang danh mục lớn liệt kê đủ cây con. Bộ sưu tập Nam (130), Nữ (242), Trẻ em (50), Unisex (82) lấy từ trường "Department" (96 sản phẩm không có).

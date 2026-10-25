@@ -142,3 +142,127 @@ async def test_coordinator_uses_measures_given_before_when_the_shopper_names_a_k
     out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(plan(
         quantity=None, conditionsUpdate={"terms": ["quần nam"]}))]))
     assert out.conditions.attributes == {"size": ["28"]} and out.notice.startswith("Với cao 160 cm")
+
+
+@pytest.mark.parametrize(
+    ("message", "group"),
+    [
+        ("giày thể thao nam", "giày dép"),
+        ("có bán túi xách không", "túi, ví"),
+        ("đồng hồ nam đẹp", "phụ kiện"),
+        ("áo cho bé trai 5 tuổi", "đồ trẻ em"),
+        ("áo lót nữ", "đồ lót, đồ ngủ, đồ bơi"),
+    ],
+)
+def test_requests_outside_the_catalog_get_the_store_range(message, group):
+    from medusa_ai.shopping_help import STORE_RANGE, out_of_scope
+
+    text = out_of_scope(message)
+    assert text is not None and f"chưa bán {group}" in text and STORE_RANGE in text
+
+
+@pytest.mark.parametrize(
+    "message",
+    ["tư vấn đồ đẹp", "do dep cho nam", "khi nao nhan hang", "quần jeans và giày", "áo khoác có mũ", "áo sơ mi nam"],
+)
+def test_requests_the_store_can_serve_are_not_out_of_scope(message):
+    from medusa_ai.shopping_help import out_of_scope
+
+    assert out_of_scope(message) is None
+
+
+@pytest.mark.parametrize(
+    ("message", "amount", "operator"),
+    [
+        ("áo sơ mi nam dưới 500k", "500000", "lt"),
+        ("đầm không quá 1,5 triệu", "1500000", "lte"),
+        ("quan jeans toi da 300.000d", "300000", "lte"),
+        ("váy dưới 2tr", "2000000", "lt"),
+    ],
+)
+def test_budgets_in_dong(message, amount, operator):
+    from decimal import Decimal
+
+    from medusa_ai.shopping_help import usd_from_vnd, vnd_budget
+
+    assert vnd_budget(message) == (Decimal(amount), operator)
+    assert usd_from_vnd(Decimal("500000")) == "20.00"
+
+
+def test_budgets_without_a_dong_unit_are_left_to_the_model():
+    from medusa_ai.shopping_help import vnd_budget
+
+    assert vnd_budget("áo dưới 30") is None and vnd_budget("áo dưới 30 USD") is None and vnd_budget("2 áo size M") is None
+
+
+async def test_an_out_of_scope_request_is_answered_without_a_model_call():
+    from medusa_ai.agents.coordinator import coordinate
+    from medusa_ai.contracts import ChatRequest
+    from medusa_ai.graph import run_chat
+
+    request = {**request_data(), "message": "giày thể thao nam"}
+    out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[]))
+    assert out.branch == "clarify" and out.clarification.startswith("Cửa hàng hiện chưa bán giày dép")
+    result = await run_chat(request, make_runtime(steps=[], configuration_id="B2", tool_selection="server"))
+    assert result.usage.model_calls == 0 and result.product_ids == []
+    assert ("coordinator", "rule", "out_of_scope") in [(s.agent, s.kind, s.name) for s in result.steps]
+
+
+async def test_a_dong_budget_is_converted_to_the_store_currency_instead_of_asking():
+    from medusa_ai.agents.coordinator import coordinate
+    from medusa_ai.contracts import ChatRequest
+
+    # The demo store prices in USD; a store priced in dong keeps the budget as the model read it.
+    request = {**request_data(), "message": "áo sơ mi nam dưới 500k"}
+    request["sales"] = {**request["sales"], "currency": "USD"}
+    asked = plan("clarify", clarification="Bạn muốn đặt ngân sách bao nhiêu theo USD?",
+                 conditionsUpdate={"terms": ["áo sơ mi nam"]})
+    out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(asked)]))
+    assert out.branch == "product" and out.clarification is None
+    assert out.conditions.max_budget.wire() == {"amount": "20.00", "currency": "USD", "operator": "lt", "scope": "unit"}
+    assert out.notice.startswith("Đã quy đổi 500.000 đ ≈ 20.00 USD")
+    # Seen live: the model asks which currency and returns no conditions; the shopper's own words are searched.
+    unsure = plan("clarify", clarification="Ngân sách 500k chưa rõ tiền tệ. Bạn muốn tính bằng VND hay USD?")
+    out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(unsure)]))
+    assert out.branch == "product" and sorted(out.conditions.terms) == ["nam", "áo sơ mi"]
+    assert out.conditions.max_budget.amount == "20.00"
+    request["message"] = "đồ dưới 500k"
+    out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(unsure)]))
+    assert out.branch == "clarify"
+    vague = plan(conditionsUpdate={"terms": ["đồ"]})
+    out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(vague)]))
+    assert out.branch == "clarify" and out.clarification == CLARIFY_TEXT  # asking back is not undone by the budget
+    request["message"] = "áo sơ mi nam dưới 500k"
+    # A dong budget the model wrote itself is converted the same way, not refused as a currency mismatch.
+    vnd = plan(conditionsUpdate={"terms": ["áo sơ mi nam"],
+                                 "maxBudget": {"amount": "500000", "currency": "VND", "operator": "lte", "scope": "unit"}})
+    request["message"] = "áo sơ mi nam năm trăm nghìn đổ lại"
+    out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(vnd)]))
+    assert out.branch == "product" and out.conditions.max_budget.amount == "20.00"
+    request["sales"]["currency"] = "VND"
+    out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(vnd)]))
+    assert out.conditions.max_budget.amount == "500000" and out.notice is None
+
+
+async def test_cheapest_orders_the_answer_by_price():
+    from test_graph import base_case
+
+    from medusa_ai.agents.product import in_stock_first
+    from medusa_ai.contracts import ProductFact, VariantQuote
+    from medusa_ai.shopping_help import CHEAPEST_NOTICE, wants_cheapest
+
+    assert wants_cheapest("áo thun nam rẻ nhất") and wants_cheapest("ao thun re nhat") and not wants_cheapest("áo rẻ")
+    ev = base_case()[0]
+    facts = [{**ev["facts"][0], "productId": p, "variantIds": [f"{p}a"]} for p in ("p1", "p2", "p3")]
+    quotes = [{**ev["quotes"][0], "productId": p, "variantId": f"{p}a", "amount": a, "availability": s}
+              for p, a, s in [("p1", "30", "available"), ("p2", "12.5", "available"), ("p3", "5", "unavailable")]]
+    ordered, _ = in_stock_first([ProductFact.model_validate(f) for f in facts],
+                                [VariantQuote.model_validate(q) for q in quotes], by_price=True)
+    assert [f.product_id for f in ordered] == ["p2", "p1", "p3"]
+    from medusa_ai.agents.coordinator import coordinate
+    from medusa_ai.contracts import ChatRequest
+
+    request = {**request_data(), "message": "áo thun nam rẻ nhất"}
+    out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(plan(
+        conditionsUpdate={"terms": ["áo thun nam"]}))]))
+    assert out.sort == "price" and out.notice == CHEAPEST_NOTICE and "sort" not in out.model_copy(update={"sort": None}).wire()

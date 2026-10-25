@@ -1,0 +1,63 @@
+{
+  "cases": "catalog-ui-fpi-v1 (3 conversations added 25/10: not-sold, budget-in-dong, cheapest-first)",
+  "runtime": "B2 Python, AI_PYTHON_TOOL_SELECTION=server",
+  "summary": {
+    "turns": 3,
+    "passed": 3,
+    "modelCalls": 2,
+    "attemptsBeforeFix": 2
+  },
+  "turns": [
+    {
+      "conversation": "not-sold",
+      "message": "giày thể thao nam",
+      "pass": true,
+      "reason": "told what the store sells",
+      "ms": 130,
+      "modelCalls": 0,
+      "products": 0,
+      "precision": null,
+      "note": "answered by vi-scope-v1 before the Coordinator; no model call"
+    },
+    {
+      "conversation": "budget-in-dong",
+      "message": "áo sơ mi nam dưới 500k",
+      "pass": true,
+      "reason": "ok",
+      "ms": 12794,
+      "modelCalls": 1,
+      "products": 5,
+      "precision": 1,
+      "note": "reply starts with the VND to USD conversion line; maxBudget 20.00 USD lt"
+    },
+    {
+      "conversation": "cheapest-first",
+      "message": "áo thun nữ rẻ nhất",
+      "pass": true,
+      "reason": "ok",
+      "ms": 18596,
+      "modelCalls": 1,
+      "products": 1,
+      "precision": 1,
+      "note": "one product returned, so the price order is checked by unit tests only"
+    }
+  ],
+  "attempts": [
+    {
+      "conversation": "budget-in-dong",
+      "pass": false,
+      "reason": "no products",
+      "ms": 8448,
+      "modelCalls": 1,
+      "cause": "the model asked which currency and returned no conditions; fixed by searching the kind and audience the shopper named (test_a_dong_budget_is_converted_to_the_store_currency_instead_of_asking)"
+    },
+    {
+      "conversation": "budget-in-dong",
+      "pass": false,
+      "reason": "timeout",
+      "ms": 20066,
+      "modelCalls": 1,
+      "cause": "turn deadline 20 s reached; the model call began 0.03 s after the turn started, so the time was spent at the gateway; the retry passed"
+    }
+  ]
+}

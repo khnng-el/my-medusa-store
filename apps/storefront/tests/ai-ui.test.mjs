@@ -224,8 +224,10 @@ test("cards accept verified match labels and quick replies follow the reply kind
   assert.deepEqual(quickReplies("Thông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày."), [])
 })
 test("size advice and asking back get their own quick replies; advice before a list stays a lead line", async () => {
-  const { quickReplies, summarizeReply, ASK_BACK } = await import("../src/lib/ai-ui/reply.ts")
+  const { quickReplies, summarizeReply, ASK_BACK, NOT_SOLD, NO_MATCH } = await import("../src/lib/ai-ui/reply.ts")
   assert.deepEqual(quickReplies(ASK_BACK + ": áo, quần?"), ["Áo nữ", "Váy & đầm nữ", "Áo nam", "Quần nam"])
+  assert.deepEqual(quickReplies(NOT_SOLD + " giày dép. Mình có thể tư vấn áo, quần."), ["Áo nữ", "Váy & đầm nữ", "Áo nam", "Quần nam"])
+  assert.deepEqual(quickReplies("Đã quy đổi 500.000 đ ≈ 20.00 USD.\n\n" + NO_MATCH), ["Bỏ điều kiện màu", "Bỏ giới hạn giá", "Bỏ điều kiện size"])
   const advice = "Với cao 170 cm và nặng 65 kg, size gợi ý theo bảng size tham khảo của cửa hàng là nam: áo/đầm size M. Bạn muốn xem loại nào: áo, quần hay váy & đầm?"
   assert.deepEqual(quickReplies(advice), ["Áo nam cao 170 cm nặng 65 kg", "Quần nam cao 170 cm nặng 65 kg",
     "Áo nữ cao 170 cm nặng 65 kg", "Váy & đầm nữ cao 170 cm nặng 65 kg"])

@@ -255,6 +255,53 @@
      "dam"
     ]
    }
+  ],
+  [
+   "áo cho bạn gái",
+   {
+    "audience": "nu",
+    "subcategories": [
+     "ao-thun",
+     "ao-so-mi",
+     "ao-kieu",
+     "ao-khoac-ao-ni"
+    ]
+   }
+  ],
+  [
+   "quà cho bố",
+   {
+    "audience": "nam"
+   }
+  ],
+  [
+   "đầm cho vợ",
+   {
+    "audience": "nu",
+    "subcategories": [
+     "dam"
+    ]
+   }
+  ],
+  [
+   "quan bo nu",
+   {
+    "audience": "nu",
+    "subcategories": [
+     "quan-jeans"
+    ]
+   }
+  ],
+  [
+   "ao cho ban gai",
+   {
+    "subcategories": [
+     "ao-thun",
+     "ao-so-mi",
+     "ao-kieu",
+     "ao-khoac-ao-ni"
+    ]
+   }
   ]
  ],
  "keepShopperWords": [
