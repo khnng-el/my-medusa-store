@@ -56,7 +56,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
           >
             <ProductActionsWrapper id={product.id} region={region} />
           </Suspense>
-          <AskAboutProduct countryCode={countryCode} title={product.title} />
+          <AskAboutProduct title={product.title} />
         </div>
       </div>
       <div

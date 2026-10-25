@@ -84,8 +84,7 @@ def kinds_of(tokens: list[str]) -> tuple[list[str], list[str], list[str]]:
         for sub, phrases in KINDS
         if (len(rest) != len(tokens) if sub == "chan-vay" else (has(rest, phrases[1:]) or dress_word(rest)) if sub == "dam" else has(rest, phrases))
     ]
-    if not specific:
-        specific = [sub for sub, phrases in WEAK if has(rest, phrases)]
+    specific = specific or [sub for sub, phrases in WEAK if has(rest, phrases)]
     if specific:
         return specific, [], specific
     plain_rest = rest

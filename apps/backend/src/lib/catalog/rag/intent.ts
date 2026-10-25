@@ -71,9 +71,9 @@ const NOT_KINDS = ["quần áo", "quan tâm", "quan trọng", "liên quan"]
 function kindsOf(tokens: string[]): { specific: string[]; generic: string[]; subs: string[] } {
   // "chân váy" is removed first so its "váy" does not also read as a dress.
   const rest = without(tokens, "chân váy")
-  const specific = KINDS.filter(([sub, phrases]) => sub === "chan-vay" ? rest.length !== tokens.length
+  const strong = KINDS.filter(([sub, phrases]) => sub === "chan-vay" ? rest.length !== tokens.length
     : sub === "dam" ? has(rest, phrases.slice(1)) || dressWord(rest) : has(rest, phrases)).map(([sub]) => sub)
-  if (!specific.length) { specific.push(...WEAK.filter(([, phrases]) => has(rest, phrases)).map(([sub]) => sub)) }
+  const specific = strong.length ? strong : WEAK.filter(([, phrases]) => has(rest, phrases)).map(([sub]) => sub)
   if (specific.length) { return { specific, generic: [], subs: specific } }
   const plainRest = NOT_KINDS.reduce(without, rest)
   const generic = GENERIC.filter(([word]) => find(plainRest, word) >= 0)
