@@ -1,4 +1,5 @@
 import "server-only"
+import { SHOWN_ERROR_CODES } from "./error-text"
 import { serverCookies, serverHeaders } from "@lib/ai-ui/request-context"
 import { assertOrigin, authFingerprint, openSession, sealSession } from "@lib/ai-ui/session"
 import type { PrivateSession } from "@lib/ai-ui/session"
@@ -26,28 +27,8 @@ class UiFault extends Error {
     this.retryable = retryable
   }
 }
-const ERROR_CODES = new Set([
-  "SESSION_UNAUTHORIZED",
-  "SESSION_EXPIRED",
-  "SESSION_REQUEST_CONFLICT",
-  "SESSION_REVISION_CONFLICT",
-  "SESSION_LIMIT",
-  "TURN_IN_FLIGHT",
-  "TURN_TERMINAL",
-  "TURN_EXPIRED",
-  "TURN_QUOTA",
-  "TURN_RATE_LIMIT",
-  "TURN_INVALID_INPUT",
-  "MEMORY_UNAUTHORIZED",
-  "MEMORY_CONFLICT",
-  "MEMORY_CONSENT_REQUIRED",
-  "MEMORY_UNAVAILABLE",
-  "configuration",
-  "upstream",
-  "timeout",
-  "invalid_output",
-  "auth",
-])
+// Codes passed through to the browser: every code the chat has a message for, plus the generic ones it shows as is.
+const ERROR_CODES = new Set([...SHOWN_ERROR_CODES, "TURN_INVALID_INPUT", "configuration", "upstream", "auth"])
 
 async function outcome<T>(run: () => Promise<T>): Promise<Outcome<T>> {
   try {

@@ -1,7 +1,7 @@
 "use client"
 
 import { useParams, usePathname } from "next/navigation"
-import ChatBubble from "@modules/common/icons/chat-bubble"
+import { ChatBubble } from "@medusajs/icons"
 
 /** Floating "Hỏi trợ lý" button on every store page; hidden on the assistant page itself and during checkout. */
 export default function AssistantLauncher() {

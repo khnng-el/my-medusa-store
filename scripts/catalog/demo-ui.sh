@@ -20,7 +20,20 @@ stop() {
     done
   done
 }
-if [ "$cmd" = "down" ]; then stop; echo "stopped"; exit 0; fi
+# Dev servers left from earlier runs whose parent was lost (medusa develop restarts its server after a code change and
+# takes the port back with stale tokens). Everything this script starts carries CATALOG_DEMO_UI=<repo>; Medusa servers on
+# the demo database are matched too (also from runs before the tag). The owner's own dev servers match neither.
+stray() {
+  local pid top parent
+  for pid in $(pgrep -f "node|python|npm|uv" 2>/dev/null); do
+    ps eww -p "$pid" 2>/dev/null | grep -qF -e "CATALOG_DEMO_UI=$ROOT" -e "@127.0.0.1:55432/medusa_catalog_demo" || continue
+    top=$pid
+    while parent=$(ps -o ppid= -p "$top" 2>/dev/null | tr -d ' ') && [ -n "$parent" ] && [ "$parent" != 1 ] &&
+      ps -o command= -p "$parent" | grep -qE "npm exec|medusa|next|uv run|uvicorn"; do top=$parent; done
+    kill_tree "$top"
+  done
+}
+if [ "$cmd" = "down" ]; then stop; stray; echo "stopped"; exit 0; fi
 if [ "$cmd" = "status" ]; then
   for u in http://127.0.0.1:9100/readyz http://127.0.0.1:9000/health http://127.0.0.1:8000/us/assistant; do
     printf '%-40s %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$u" || echo down)"
@@ -28,7 +41,7 @@ if [ "$cmd" = "status" ]; then
 fi
 [ "$cmd" = "up" ] || { echo "usage: demo-ui.sh up|down|status"; exit 2; }
 [ -f "$ROOT/data/catalog/ids.json" ] || { echo "run scripts/catalog/setup.sh first"; exit 1; }
-stop; mkdir -p "$STATE/logs"; chmod 700 "$STATE"
+stop; stray; mkdir -p "$STATE/logs"; chmod 700 "$STATE"
 
 # Fresh secrets for this run only; never printed.
 python3 -I - "$STATE" "$ROOT" <<'PY'
@@ -53,7 +66,7 @@ else DATA_DIR="$ROOT/data/catalog"; SUBSET="$DATA_DIR/amazon-fashion-subset.json
 DB="postgres://postgres:${CATALOG_PG_PASSWORD:-catalogdemo-local}@127.0.0.1:55432/medusa_catalog_demo?sslmode=disable"
 
 echo "[1/3] Python AI service on 127.0.0.1:9100 (gateway, B2, server tool selection: 1 model call per product turn)"
-( cd "$ROOT/apps/ai-service" && env -i PATH="$PATH" HOME="$HOME" \
+( cd "$ROOT/apps/ai-service" && env -i PATH="$PATH" HOME="$HOME" CATALOG_DEMO_UI="$ROOT" \
     AI_SERVICE_TOKEN="$DEMO_SERVICE" AI_MEDUSA_TOOL_TOKEN="$DEMO_TOOL" AI_MEDUSA_TOOL_URL=http://127.0.0.1:9000 \
     AI_PROVIDER=openai-compatible AI_GATEWAY_BASE_URL="$AI_GATEWAY_BASE_URL" AI_GATEWAY_API_KEY="$AI_GATEWAY_API_KEY" AI_MODEL="$AI_MODEL" \
     AI_GATEWAY_MAX_MODEL_CALLS="$AI_GATEWAY_MAX_MODEL_CALLS" AI_GATEWAY_LEDGER="$ROOT/ai-evals/budget/gateway-ledger.jsonl" \
@@ -62,7 +75,7 @@ echo "[1/3] Python AI service on 127.0.0.1:9100 (gateway, B2, server tool select
     > "$STATE/logs/python.log" 2>&1 & echo $! >> "$STATE/pids" )
 
 echo "[2/3] Medusa on 127.0.0.1:9000 (demo database, RAG catalog)"
-( cd "$ROOT/apps/backend" && env DATABASE_URL="$DB" MEDUSA_DISABLE_TELEMETRY=true \
+( cd "$ROOT/apps/backend" && env CATALOG_DEMO_UI="$ROOT" DATABASE_URL="$DB" MEDUSA_DISABLE_TELEMETRY=true \
     STORE_CORS=http://localhost:8000 AUTH_CORS=http://localhost:8000,http://localhost:9000 ADMIN_CORS=http://localhost:9000 \
     AI_PYTHON_URL=http://127.0.0.1:9100 AI_SERVICE_TOKEN="$DEMO_SERVICE" AI_MEDUSA_TOOL_TOKEN="$DEMO_TOOL" \
     AI_POLICY_DOCUMENTS="$POLICY" AI_PYTHON_RETRIEVAL_MODE=bm25 AI_PYTHON_CHECKPOINT_MODE=off AI_PYTHON_MEMORY_MODE=off AI_TELEMETRY_MODE=off \
@@ -72,7 +85,7 @@ echo "[2/3] Medusa on 127.0.0.1:9000 (demo database, RAG catalog)"
     nohup npx medusa develop > "$STATE/logs/medusa.log" 2>&1 & echo $! >> "$STATE/pids" )
 
 echo "[3/3] Storefront on http://localhost:8000/us/assistant"
-( cd "$ROOT/apps/storefront" && env NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY="$DEMO_KEY" NEXT_PUBLIC_MEDUSA_BACKEND_URL=http://localhost:9000 \
+( cd "$ROOT/apps/storefront" && env CATALOG_DEMO_UI="$ROOT" NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY="$DEMO_KEY" NEXT_PUBLIC_MEDUSA_BACKEND_URL=http://localhost:9000 \
     NEXT_PUBLIC_DEFAULT_REGION=us NEXT_PUBLIC_BASE_URL=http://localhost:8000 AI_UI_ORIGIN=http://localhost:8000 \
     AI_UI_BACKEND_URL=http://localhost:9000 AI_UI_SALES_CHANNEL_ID="$DEMO_CHANNEL" AI_UI_COOKIE_KEY="$DEMO_COOKIE" \
     nohup npx next dev -p 8000 > "$STATE/logs/storefront.log" 2>&1 & echo $! >> "$STATE/pids" )

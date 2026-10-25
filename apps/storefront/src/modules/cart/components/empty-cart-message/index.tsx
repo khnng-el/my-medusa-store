@@ -9,14 +9,14 @@ const EmptyCartMessage = () => {
         level="h1"
         className="flex flex-row text-3xl-regular gap-x-2 items-baseline"
       >
-        Cart
+        Giỏ hàng
       </Heading>
       <Text className="text-base-regular mt-4 mb-6 max-w-[32rem]">
-        You don&apos;t have anything in your cart. Let&apos;s change that, use
-        the link below to start browsing our products.
+        Giỏ hàng đang trống. Xem sản phẩm hoặc hỏi trợ lý để được gợi ý đúng size và ngân sách.
       </Text>
-      <div>
-        <InteractiveLink href="/store">Explore products</InteractiveLink>
+      <div className="flex gap-x-6">
+        <InteractiveLink href="/store">Xem sản phẩm</InteractiveLink>
+        <InteractiveLink href="/assistant">Hỏi trợ lý</InteractiveLink>
       </div>
     </div>
   )

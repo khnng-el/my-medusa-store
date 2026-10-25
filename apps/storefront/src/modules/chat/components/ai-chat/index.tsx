@@ -1,11 +1,11 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { deleteChat, forgetUnavailableChat, reloadChat, sendChat, startChat } from "@lib/data/ai-chat"
 import type { Outcome, Pending, Presentation, Session, TurnStep, TurnUsage, UiError } from "@lib/ai-ui/contracts"
 import { readPending } from "@lib/ai-ui/client-state"
 import { quickReplies, summarizeReply } from "@lib/ai-ui/reply"
-import { errorText } from "../ui-error"
+import { errorText } from "@lib/ai-ui/error-text"
 import ProductCards from "../product-cards"
 import TurnTrace from "../turn-trace"
 
@@ -76,6 +76,14 @@ export default function AiChat({
   const [presentation, setPresentation] = useState<Outcome<Presentation> | null>(null)
   const [lastTurn, setLastTurn] = useState<{ steps: TurnStep[]; usage: TurnUsage | null } | null>(null)
   const [elapsed, setElapsed] = useState(0)
+  // Scroll to the newest message when the conversation grows (not on first load).
+  const latest = useRef<HTMLLIElement | null>(null)
+  const seen = useRef<number | null>(null)
+  const count = session?.history.length ?? 0
+  useEffect(() => {
+    if (seen.current !== null && count > seen.current) latest.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+    seen.current = count
+  }, [count])
   useEffect(() => {
     if (!busy) return
     const started = Date.now()
@@ -130,6 +138,7 @@ export default function AiChat({
   }
   const invalid = error && ["SESSION_UNAUTHORIZED", "SESSION_EXPIRED", "UI_SESSION_INVALID"].includes(error.code)
   const expired = Boolean(session && session.expiresAt <= now)
+  const canType = !busy && !pending && !needsReload && !invalid && !expired && (!session || session.revision < 60)
   return (
     <section
       aria-labelledby="chat-title"
@@ -188,10 +197,10 @@ export default function AiChat({
       </div>
       <div className="p-6 min-h-[280px] space-y-4" aria-busy={busy}>
         {!session && !error && (
-          <div className="py-10 text-center">
-            <p className="text-slate-600 mb-4">Chưa có cuộc trò chuyện. Bạn muốn tìm sản phẩm nào?</p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-slate-600">Bạn muốn tìm sản phẩm nào? Gõ câu hỏi bên dưới hoặc chọn một gợi ý.</p>
             <button
-              className={button + " bg-slate-900 text-white hover:bg-slate-800"}
+              className={button}
               disabled={busy || !hydrated}
               onClick={() =>
                 perform(async () => {
@@ -208,11 +217,13 @@ export default function AiChat({
             </button>
           </div>
         )}
-        {session?.history.length === 0 && (
+        {(session ? session.history.length === 0 : !error) && (
           <div className="space-y-3">
-            <p className="text-sm text-slate-500">
-              Phiên mới sẵn sàng. Hãy mô tả nhu cầu, kích cỡ hoặc ngân sách của bạn.
-            </p>
+            {session && (
+              <p className="text-sm text-slate-500">
+                Phiên mới sẵn sàng. Hãy mô tả nhu cầu, kích cỡ hoặc ngân sách của bạn.
+              </p>
+            )}
             <div className="flex flex-wrap gap-2" aria-label="Gợi ý câu hỏi">
               {SUGGESTIONS.map((text) => (
                 <button
@@ -231,6 +242,7 @@ export default function AiChat({
           {session?.history.map((row, i, rows) => (
             <li
               key={i}
+              ref={i === rows.length - 1 ? latest : undefined}
               className={row.role === "user" ? "ml-8 rounded-xl bg-slate-100 p-4" : "mr-8 rounded-xl bg-emerald-50 p-4"}
             >
               <p className="text-xs font-semibold text-slate-500 mb-2">{row.role === "user" ? "Bạn" : "Trợ lý"}</p>
@@ -258,13 +270,46 @@ export default function AiChat({
             </li>
           ))}
         </ol>
+        {presentation && (
+          <div aria-label="Dữ liệu đã đọc lại từ Medusa" className="space-y-3">
+            <h3 className="font-medium text-sm">Sản phẩm gợi ý</h3>
+            <p className="text-xs text-slate-500">Giá, size và tồn kho vừa được kiểm tra lại với cửa hàng.</p>
+            {!presentation.ok ? (
+              <p className="text-sm">Chưa đọc được thẻ/nguồn. Lượt trò chuyện đã lưu; bạn có thể tải lại phiên.</p>
+            ) : (
+              <>
+                {presentation.data.cards.length === 0 && (
+                  <p className="text-sm text-slate-500">Không có sản phẩm để hiển thị cho lượt này.</p>
+                )}
+                <ProductCards cards={presentation.data.cards} country={country} />
+                {presentation.data.sources.map((source) => (
+                  <details key={source.passageId} className="rounded-lg border p-3" open>
+                    <summary className="text-sm font-medium">
+                      Nguồn {source.sourceId} · {source.version}
+                      {source.demo ? " · Minh họa" : ""}
+                    </summary>
+                    <p className="text-sm whitespace-pre-wrap break-words mt-2">{source.text}</p>
+                  </details>
+                ))}
+                {(presentation.data.missingProducts > 0 || presentation.data.missingSources > 0) && (
+                  <p className="text-sm text-amber-800">
+                    Một vài sản phẩm hoặc nguồn vừa thay đổi (giá, tồn kho) nên không còn hiển thị.
+                  </p>
+                )}
+                {presentation.data.truncated && (
+                  <p className="text-xs text-slate-500">Một số size khác không hiển thị ở đây; xem đủ trên trang sản phẩm.</p>
+                )}
+              </>
+            )}
+          </div>
+        )}
+        {!busy && lastTurn && <TurnTrace steps={lastTurn.steps} usage={lastTurn.usage} />}
         {pending && (
           <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm">
             <p className="font-medium">Lượt chưa xác nhận kết quả</p>
             <p className="whitespace-pre-wrap break-words mt-2">{pending.message}</p>
           </div>
         )}
-        {!busy && lastTurn && <TurnTrace steps={lastTurn.steps} usage={lastTurn.usage} />}
         {busy && (
           <div className="rounded-xl border border-slate-200 p-3 space-y-2">
             <div className="flex items-center gap-2 text-sm text-slate-600">
@@ -364,55 +409,27 @@ export default function AiChat({
             )}
           </div>
         )}
-        {presentation && (
-          <div aria-label="Dữ liệu đã đọc lại từ Medusa" className="border-t pt-4 space-y-3">
-            <h3 className="font-medium text-sm">Sản phẩm gợi ý</h3>
-            <p className="text-xs text-slate-500">Giá, size và tồn kho vừa được kiểm tra lại với cửa hàng.</p>
-            {!presentation.ok ? (
-              <p className="text-sm">Chưa đọc được thẻ/nguồn. Lượt trò chuyện đã lưu; bạn có thể tải lại phiên.</p>
-            ) : (
-              <>
-                {presentation.data.cards.length === 0 && (
-                  <p className="text-sm text-slate-500">Không có sản phẩm để hiển thị cho lượt này.</p>
-                )}
-                <ProductCards cards={presentation.data.cards} country={country} />
-                {presentation.data.sources.map((source) => (
-                  <details key={source.passageId} className="rounded-lg border p-3" open>
-                    <summary className="text-sm font-medium">
-                      Nguồn {source.sourceId} · {source.version}
-                      {source.demo ? " · Minh họa" : ""}
-                    </summary>
-                    <p className="text-sm whitespace-pre-wrap break-words mt-2">{source.text}</p>
-                  </details>
-                ))}
-                {(presentation.data.missingProducts > 0 || presentation.data.missingSources > 0) && (
-                  <p className="text-sm text-amber-800">
-                    Một vài sản phẩm hoặc nguồn vừa thay đổi (giá, tồn kho) nên không còn hiển thị.
-                  </p>
-                )}
-                {presentation.data.truncated && (
-                  <p className="text-xs text-slate-500">Một số size khác không hiển thị ở đây; xem đủ trên trang sản phẩm.</p>
-                )}
-              </>
-            )}
-          </div>
-        )}
       </div>
-      {session && (
+      {(session || !error) && (
         <form
           className="p-6 border-t space-y-3"
           onSubmit={(event) => {
             event.preventDefault()
-            if (!message.trim() || busy || pending || needsReload || invalid || expired || session.revision >= 60)
-              return
-            const v: Pending = {
-              marker: session.marker,
-              requestId: crypto.randomUUID(),
-              expectedRevision: session.revision,
-              message: message.trim(),
+            if (!message.trim() || !canType) return
+            const text = message.trim()
+            const ask = (current: Session) => {
+              const v: Pending = { marker: current.marker, requestId: crypto.randomUUID(), expectedRevision: current.revision, message: text }
+              store(v)
+              return send(v)
             }
-            store(v)
-            perform(() => send(v))
+            perform(async () => {
+              if (session) return ask(session)
+              // No session yet: the first question starts one, so there is no separate start step.
+              const r = await startChat(country)
+              if (!r.ok) return setError(r)
+              setSession(r.data)
+              await ask(r.data)
+            })
           }}
         >
           <label htmlFor="chat-message" className="text-sm font-medium">
@@ -424,26 +441,19 @@ export default function AiChat({
             maxLength={4000}
             value={message}
             onChange={(event) => setMessage(event.target.value)}
-            disabled={busy || Boolean(pending) || needsReload || Boolean(invalid) || expired || session.revision >= 60}
+            disabled={!canType}
             className="w-full border rounded-xl p-3 text-sm disabled:bg-slate-50"
             placeholder="Ví dụ: tìm áo cotton size M…"
           />
           <div className="flex items-center justify-between gap-3">
             <p className="text-xs text-slate-500">
-              Lượt {session.revision}/60 · Hết hạn {new Date(session.expiresAt).toLocaleDateString("vi-VN")}
+              {session
+                ? `Lượt ${session.revision}/60 · Hết hạn ${new Date(session.expiresAt).toLocaleDateString("vi-VN")}`
+                : "Phiên trò chuyện được tạo khi bạn gửi câu đầu tiên."}
             </p>
             <button
               className={button + " bg-slate-900 text-white hover:bg-slate-800"}
-              disabled={
-                busy ||
-                !hydrated ||
-                !message.trim() ||
-                Boolean(pending) ||
-                needsReload ||
-                Boolean(invalid) ||
-                expired ||
-                session.revision >= 60
-              }
+              disabled={!hydrated || !message.trim() || !canType}
             >
               Gửi
             </button>
