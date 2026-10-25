@@ -281,10 +281,29 @@ class Usage(WireModel):
     cost_usd: None
 
 
+class Step(WireModel):
+    """One display-only step of a turn for the "Hành trình xử lý" panel: fixed vocabulary and whole milliseconds, so
+    nothing a model wrote can appear here, and Python and Medusa canonicalise it identically for receipts."""
+
+    agent: Literal["coordinator", "product", "support", "advisor", "compose", "medusa"]
+    kind: Literal["model", "tool", "rule", "route", "compose", "verify"]
+    name: Id | None
+    ms: Annotated[int, Field(ge=0, le=60000)]
+    status: Literal["ok", "error"]
+
+
 class ChatResult(AssistantAnswer):
     next_state: ConversationState
     trace_id: Id
     usage: Usage
+    steps: Annotated[list[Step], Field(max_length=24)] | None = None
+
+    @model_serializer(mode="wrap")
+    def omit_absent_steps(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        data: dict[str, Any] = handler(self)
+        if self.steps is None:
+            data.pop("steps", None)
+        return data
 
 
 class ChatRequest(WireModel):

@@ -142,6 +142,7 @@ class RunContext:
             "attempt",
             "inputTokens",
             "outputTokens",
+            "rule",
         }
         if set(metadata) - allowed:
             raise AiError("configuration")

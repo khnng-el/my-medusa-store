@@ -248,6 +248,16 @@ Chủ dự án nâng trần lên 1425. `node scripts/catalog/eval-ui.mjs --max-c
 
 Sửa sau lần chạy: `clean_category` (giá trị trường danh mục không phải danh mục cửa hàng chuyển thành từ khóa, ví dụ model ghi "nữ" vào danh mục); khi model tự hỏi lại một câu quá chung thì dùng câu hỏi cố định của cửa hàng (kèm nút trả lời nhanh). Chạy lại 4 lượt không đạt: 4/4 đạt. Thêm vào giỏ từ thẻ trong chat: đạt (giỏ hàng có sản phẩm). Sổ gọi model: 1425/1425.
 
+## Hành trình xử lý trên giao diện, tiến trình khi chờ, ưu tiên hàng còn size (25/10/2026)
+
+Hai việc ưu tiên sau khi rà dự án (giá trị bảo vệ cao, không tốn lượt gọi model):
+
+- **"Hành trình xử lý lượt vừa rồi"**: dưới cuộc trò chuyện hiện từng bước của lượt: Coordinator (LLM, tím), các luật đã áp dụng (giữ nam/nữ, đổi loại, hỏi tiếp, tư vấn size, hỏi lại, sửa danh mục), phân luồng, Product gọi `catalog_search` và `commerce_quote`, Compose chọn sản phẩm, Medusa kiểm chứng; kèm thời gian từng bước và tổng số lần gọi LLM/công cụ. Dữ liệu là trường `steps` của kết quả lượt: Python dựng từ trace nội bộ (`graph.py` `steps_of`), chỉ gồm từ vựng cố định và mili giây nguyên (không có văn bản của model; Python và Medusa băm giống nhau cho receipt chế độ native); Medusa kiểm tra bằng `StepSchema`, thêm bước "medusa / kiểm chứng", lưu cùng lượt và trả qua API công khai; storefront kiểm tra lại (`projectSteps`). Lượt cũ không có `steps` vẫn hiển thị bình thường.
+- **Tiến trình khi chờ**: ba giai đoạn "Hiểu yêu cầu → Tìm sản phẩm → Kiểm tra giá, tồn kho" và số giây đã chờ. Máy chủ chưa gửi tiến trình thật (không streaming), nên giai đoạn được ước lượng theo thời gian và giao diện ghi rõ "ước lượng".
+- **Sản phẩm còn size lên trước** (chỉ chế độ `server` của demo): sau báo giá, sản phẩm có size còn hàng đứng trước, size còn hàng đứng trước trong cùng sản phẩm (`in_stock_first`); không bỏ sản phẩm nào. Các cấu hình đã đo (chế độ `model`) không đổi.
+
+Chưa xem bảng hành trình trên giao diện thật vì sổ gọi model đã hết (1425/1425); đã kiểm bằng test ở cả ba phần (Python, Medusa, storefront).
+
 ## Phân loại như cửa hàng (23/10/2026)
 
 `src/lib/catalog/taxonomy.ts` xếp 600 sản phẩm vào cây danh mục Medusa theo loại sản phẩm, bằng quy tắc từ khóa có thứ tự trên tên tiếng Anh (không gọi model): Quần áo (Áo, Quần, Váy & đầm, Đồ ngủ & đồ lót, Đồ bơi), Giày dép (Giày thể thao, Bốt, Sandal & dép, Giày cao gót, Giày khác), Túi & ví (Ví, Balo, Túi tote, Túi xách & túi đeo), Đồng hồ, Trang sức (Nhẫn, Ghim & trâm cài, Bông tai, Vòng tay, Dây chuyền), Phụ kiện (Kính mát, Cà vạt, Găng tay, Thắt lưng, Khăn, Mũ) và Khác. Mỗi sản phẩm thuộc cả danh mục con lẫn danh mục cha để trang danh mục lớn liệt kê đủ cây con. Bộ sưu tập Nam (130), Nữ (242), Trẻ em (50), Unisex (82) lấy từ trường "Department" (96 sản phẩm không có).

@@ -114,6 +114,8 @@ test("turn output validates public references and never returns internal fields"
     reply: v.result.reply,
     productIds: ["p1"],
     citations: [],
+    steps: [],
+    usage: null,
   })
   assert.throws(() => projectTurn({ ...v, result: { ...v.result, productIds: ["javascript:alert(1)"] } }))
 })
@@ -233,4 +235,19 @@ test("size advice and asking back get their own quick replies; advice before a l
   assert.ok(summary.lead.startsWith("Với nặng 65 kg"))
   assert.equal(summary.items.length, 1)
   assert.deepEqual(quickReplies(withList), ["Có mẫu nào rẻ hơn không?", "Cái thứ 1 còn size khác không?"])
+})
+test("turn steps use a fixed vocabulary and whole milliseconds; older turns without steps still load", () => {
+  const step = (over = {}) => ({ agent: "coordinator", kind: "model", name: null, ms: 6543, status: "ok", ...over })
+  const turn = (result) => ({ revision: 1, replayed: false, result: { reply: "ok", productIds: [], citations: [], ...result } })
+  const shown = projectTurn(turn({ steps: [step(), step({ agent: "product", kind: "tool", name: "catalog_search", ms: 120 }),
+    step({ agent: "medusa", kind: "verify", ms: 40 })], usage: { modelCalls: 1, toolCalls: 2, totalMs: 7012.4, retries: 0 } }))
+  assert.equal(shown.steps.length, 3)
+  assert.deepEqual(shown.usage, { modelCalls: 1, toolCalls: 2, totalMs: 7012 })
+  assert.deepEqual(projectTurn(turn({})).steps, [])
+  assert.equal(projectTurn(turn({})).usage, null)
+  for (const bad of [step({ agent: "hacker" }), step({ kind: "html" }), step({ ms: 1.5 }), step({ ms: -1 }),
+    step({ name: "<img src=x>" }), step({ status: "maybe" })]) {
+    assert.throws(() => projectTurn(turn({ steps: [bad] })))
+  }
+  assert.throws(() => projectTurn(turn({ steps: Array(25).fill(step()) })))
 })

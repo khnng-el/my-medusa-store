@@ -150,6 +150,7 @@ async def finalize_node(state: GraphState, runtime: Runtime[RunContext]) -> Grap
         ChatResult,
         {
             **answer.wire(),
+            "steps": steps_of(context.trace),
             "traceId": request.trace_id,
             "nextState": {
                 "conditions": plan.conditions.wire() if plan.conditions else None,
@@ -167,6 +168,27 @@ async def finalize_node(state: GraphState, runtime: Runtime[RunContext]) -> Grap
         branch=plan.branch,
     )
     return {"result": result}
+
+
+def steps_of(trace: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The turn's steps for display: model and tool calls, server rules, the route and the composer, in order."""
+    steps: list[dict[str, Any]] = []
+    for record in trace:
+        stage, agent = record.get("stage"), record.get("agent")
+        ms = int(min(60000, max(0, round(float(record.get("durationMs") or 0)))))
+        status = "ok" if record.get("status") == "ok" else "error"
+        if stage == "model":
+            steps.append({"agent": agent, "kind": "model", "name": None, "ms": ms, "status": status})
+        elif stage == "tool":
+            steps.append({"agent": agent, "kind": "tool", "name": record.get("tool"), "ms": ms, "status": status})
+        elif stage == "rule":
+            steps.append({"agent": "coordinator", "kind": "rule", "name": record.get("rule"), "ms": 0, "status": "ok"})
+        elif stage == "routing":
+            steps.append({"agent": "coordinator", "kind": "route", "name": record.get("branch"), "ms": 0, "status": "ok"})
+        elif stage == "validation" and "adviceStatus" in record:
+            steps.append({"agent": "compose", "kind": "compose", "name": record["adviceStatus"].replace("-", "_"),
+                          "ms": 0, "status": "ok"})
+    return steps[:24]
 
 
 def instrument_node(role: str, node: Any) -> Any:

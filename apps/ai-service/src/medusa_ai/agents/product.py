@@ -142,6 +142,14 @@ def spread_variants(facts: list[ProductFact], limit: int = 20) -> list[str]:
     return chosen
 
 
+def in_stock_first(facts: list[ProductFact], quotes: list[VariantQuote]) -> tuple[list[ProductFact], list[VariantQuote]]:
+    """Products with an available size before sold-out ones, and available sizes before others (stable otherwise),
+    so the answer leads with what the shopper can buy. Only the order changes; nothing is dropped."""
+    available = {q.product_id for q in quotes if q.availability == "available"}
+    return (sorted(facts, key=lambda f: f.product_id not in available),
+            sorted(quotes, key=lambda q: q.availability != "available"))
+
+
 async def product_task_server(
     plan: CoordinatorPlan, request: ChatRequest, context: RunContext
 ) -> ProductEvidence:
@@ -160,7 +168,8 @@ async def product_task_server(
     if variants:
         arguments = {"variantIds": variants, "quantity": plan.quantity}
         await execute("commerce_quote", arguments, plan, request, context, facts, quotes)
-    evidence = ProductEvidence(facts=list(facts.values()), quotes=list(quotes.values()))
+    ordered_facts, ordered_quotes = in_stock_first(list(facts.values()), list(quotes.values()))
+    evidence = ProductEvidence(facts=ordered_facts, quotes=ordered_quotes)
     prepare_advisor(evidence, query, request.sales, [])
     return evidence
 

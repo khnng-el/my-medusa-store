@@ -90,3 +90,37 @@ def test_tool_selection_setting_is_fail_closed():
     for bad in ["", "Server", "auto"]:
         with pytest.raises(AiError, match="configuration"):
             ProductionConfig.load({**env, "AI_PYTHON_TOOL_SELECTION": bad})
+
+
+async def test_steps_show_route_rules_tools_and_composer_with_whole_milliseconds():
+    from medusa_ai.graph import run_chat
+
+    request = {**request_data(), "message": "tìm áo nam size M"}
+    result = await run_chat(request, server_runtime("product"))
+    kinds = [(s.agent, s.kind, s.name) for s in result.steps]
+    assert kinds[0] == ("coordinator", "model", None)
+    assert ("coordinator", "rule", "keep_words") in kinds and ("coordinator", "route", "product") in kinds
+    assert [k for k in kinds if k[1] == "tool"] == [("product", "tool", "catalog_search"), ("product", "tool", "commerce_quote")]
+    assert kinds[-1] == ("compose", "compose", "selected")
+    assert all(isinstance(s.ms, int) for s in result.steps)
+    assert "steps" in result.wire() and "steps" not in result.model_copy(update={"steps": None}).wire()
+
+
+async def test_server_tools_put_products_with_an_available_size_first():
+    from medusa_ai.agents.product import in_stock_first
+    from medusa_ai.contracts import ProductFact, VariantQuote
+    from medusa_ai.graph import run_chat
+
+    ev = base_case()[0]
+    quote = ev["quotes"][0]
+    facts = [{**ev["facts"][0], "productId": p, "variantIds": [f"{p}a", f"{p}b"]} for p in ("p1", "p2", "p3")]
+    quotes = [{**quote, "productId": p, "variantId": f"{p}{s}", "availability": a}
+              for p, s, a in [("p1", "a", "unavailable"), ("p1", "b", "unavailable"), ("p2", "a", "unavailable"),
+                              ("p2", "b", "available"), ("p3", "a", "unknown"), ("p3", "b", "unknown")]]
+    ordered, picked = in_stock_first([ProductFact.model_validate(f) for f in facts], [VariantQuote.model_validate(q) for q in quotes])
+    assert [f.product_id for f in ordered] == ["p2", "p1", "p3"] and picked[0].variant_id == "p2b"
+    runtime = make_runtime(steps=[response(plan(conditionsUpdate={"terms": ["ao"]}))], facts=facts, quotes=quotes,
+                           configuration_id="B2", tool_selection="server")
+    result = await run_chat(request_data(), runtime)
+    first = result.reply.split("\n\n")[0]
+    assert result.product_ids[0] == "p2" and "đủ số lượng" in first

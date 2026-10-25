@@ -55,8 +55,12 @@ def test_success_internal_api_response_compatible_shape():
         "traceId",
         "nextState",
         "usage",
+        "steps",
     }
     assert result.json()["usage"]["modelCalls"] == 4
+    steps = result.json()["steps"]
+    assert [s["kind"] for s in steps if s["kind"] in {"model", "tool"}].count("model") == 4
+    assert all(set(s) == {"agent", "kind", "name", "ms", "status"} and isinstance(s["ms"], int) for s in steps)
     assert result.headers.get("access-control-allow-origin") is None
 
 

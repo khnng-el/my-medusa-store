@@ -34,6 +34,15 @@ export type Presentation = {
   missingSources: number
   truncated: boolean
 }
+/** One step of the last turn for the "Hành trình xử lý" panel (fixed vocabulary from Medusa, display only). */
+export type TurnStep = {
+  agent: "coordinator" | "product" | "support" | "advisor" | "compose" | "medusa"
+  kind: "model" | "tool" | "rule" | "route" | "compose" | "verify"
+  name: string | null
+  ms: number
+  status: "ok" | "error"
+}
+export type TurnUsage = { modelCalls: number; toolCalls: number; totalMs: number }
 export type UiError = { ok: false; code: string; retryable: boolean }
 export type Outcome<T> = { ok: true; data: T } | UiError
 export const SIZE_OPTIONS = ["XS", "S", "M", "L", "XL", "XXL"]
@@ -174,7 +183,42 @@ export function projectTurn(value: unknown) {
     new Set(citations.map((c) => c.passageId)).size !== citations.length
   )
     throw new Error("UI_INVALID_RESPONSE")
-  return { revision: revision(v.revision, 60), replayed: v.replayed, reply: r.reply, productIds, citations }
+  return { revision: revision(v.revision, 60), replayed: v.replayed, reply: r.reply, productIds, citations,
+    steps: projectSteps(r.steps), usage: projectUsage(r.usage) }
+}
+const AGENTS = ["coordinator", "product", "support", "advisor", "compose", "medusa"]
+const KINDS = ["model", "tool", "rule", "route", "compose", "verify"]
+/** Steps are optional (older turns have none); anything outside the fixed vocabulary fails closed. */
+export function projectSteps(value: unknown): TurnStep[] {
+  if (value === undefined || value === null) return []
+  if (!Array.isArray(value) || value.length > 24) throw new Error("UI_INVALID_RESPONSE")
+  return value.map((item) => {
+    const s = record(item)
+    if (
+      !AGENTS.includes(String(s.agent)) ||
+      !KINDS.includes(String(s.kind)) ||
+      !["ok", "error"].includes(String(s.status)) ||
+      !Number.isInteger(s.ms) ||
+      (s.ms as number) < 0 ||
+      (s.ms as number) > 60000
+    )
+      throw new Error("UI_INVALID_RESPONSE")
+    return {
+      agent: s.agent as TurnStep["agent"],
+      kind: s.kind as TurnStep["kind"],
+      name: s.name === null || s.name === undefined ? null : id(s.name),
+      ms: s.ms as number,
+      status: s.status as TurnStep["status"],
+    }
+  })
+}
+function projectUsage(value: unknown): TurnUsage | null {
+  if (value === undefined || value === null) return null
+  const u = record(value)
+  const count = (v: unknown) => (Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 100 ? (v as number) : null)
+  const modelCalls = count(u.modelCalls), toolCalls = count(u.toolCalls)
+  const totalMs = typeof u.totalMs === "number" && Number.isFinite(u.totalMs) && u.totalMs >= 0 ? Math.round(u.totalMs) : null
+  return modelCalls === null || toolCalls === null || totalMs === null ? null : { modelCalls, toolCalls, totalMs }
 }
 const HANDLE = /^[a-z0-9][a-z0-9-]{0,199}$/
 function optionalHandle(value: unknown): string | null {
