@@ -1,5 +1,6 @@
 "use client"
 
+import { optionLabel } from "@lib/util/option-label"
 import * as Accordion from "@radix-ui/react-accordion"
 import { useEffect, useState } from "react"
 
@@ -12,9 +13,6 @@ type OptionsPickerProps = {
   selectedValueIds: string[]
   setOptionValueIds: (valueIds: string[]) => void
 }
-
-// Medusa option titles are English in the starter seed; Size reads the same in Vietnamese shops.
-const OPTION_TITLES: Record<string, string> = { Size: "Size", Color: "Màu" }
 
 const OptionsPicker = ({
   selectedValueIds,
@@ -110,7 +108,7 @@ const OptionsPicker = ({
                 <Accordion.Trigger className="flex w-full items-center justify-between py-3 text-left">
                   <div className="flex items-center gap-2">
                     <span className="txt-compact-small-plus text-ui-fg-base">
-                      {OPTION_TITLES[option.title ?? ""] ?? (option.title || "Tùy chọn")}
+                      {optionLabel(option.title)}
                     </span>
                     <span className="txt-compact-small-plus text-ui-fg-muted">
                       ({selectedCount})

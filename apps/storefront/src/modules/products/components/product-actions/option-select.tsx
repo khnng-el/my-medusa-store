@@ -1,4 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
+import { optionLabel } from "@lib/util/option-label"
 import { clx } from "@modules/common/components/ui"
 import React from "react"
 
@@ -23,7 +24,7 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
 
   return (
     <div className="flex flex-col gap-y-3">
-      <span className="text-sm">Chọn {title.toLowerCase() === "size" ? "size" : title}</span>
+      <span className="text-sm">Chọn {optionLabel(title).toLowerCase()}</span>
       <div
         className="flex flex-wrap justify-between gap-2"
         data-testid={dataTestId}
