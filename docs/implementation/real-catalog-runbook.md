@@ -258,6 +258,12 @@ Hai việc ưu tiên sau khi rà dự án (giá trị bảo vệ cao, không t�
 
 Chưa xem bảng hành trình trên giao diện thật vì sổ gọi model đã hết (1425/1425); đã kiểm bằng test ở cả ba phần (Python, Medusa, storefront).
 
+## Ca kiểm thử dùng chung hai runtime, Việt hóa đường mua hàng (25/10/2026)
+
+- **Ca dùng chung** `ai-evals/cases/vi-intent-parity-v1.json`: các ca của `readIntent`, `keepShopperWords`, `forNewKind`; cả `intent.ts` (Jest `intent-parity.unit.spec.ts`) và `intent.py` (pytest `test_intent_parity.py`) phải đạt mọi ca, CI chạy cả hai nên hai bản không lệch được. Khi viết ca đã lộ một lỗi: "chân váy jean", "áo khoác jean" bị đọc thêm là quần jeans. Sửa ở cả hai runtime: "jean(s)", "short(s)" đứng một mình chỉ là loại hàng khi câu không nêu loại khác ("jeans nam" vẫn là quần jeans).
+- **Việt hóa đường mua hàng** của storefront mẫu: header ("Danh mục", "Tài khoản", "Giỏ hàng (n)"), menu bên (thêm "Trợ lý AI"), trang cửa hàng ("Tất cả sản phẩm", sắp xếp, "Bộ lọc", "Màu"), trang sản phẩm ("Chọn size", "Từ ...", "Thêm vào giỏ", "Hết hàng", "Thông tin sản phẩm", "Sản phẩm liên quan"), giỏ hàng ("Tóm tắt đơn hàng", "Tạm tính", "Phí giao hàng", "Thuế", "Tổng cộng", "Thanh toán"), chân trang. Thẻ "Giao hàng & đổi trả" nay ghi đúng chính sách demo mà trợ lý trích dẫn (giao 3-5 ngày, đổi trả 14 ngày khi chưa dùng và còn nhãn, hoàn tiền 5 ngày làm việc) thay cho câu mẫu "no questions asked" mâu thuẫn với chính sách. Mô tả sản phẩm vẫn tiếng Anh theo lựa chọn chỉ dịch tên. Trang thanh toán và tài khoản chưa Việt hóa.
+- **"Hỏi trợ lý về sản phẩm này"** trên trang sản phẩm: mở trợ lý với câu hỏi về size của mẫu đó đã điền sẵn (`?q=`), khách vẫn tự bấm Gửi.
+
 ## Phân loại như cửa hàng (23/10/2026)
 
 `src/lib/catalog/taxonomy.ts` xếp 600 sản phẩm vào cây danh mục Medusa theo loại sản phẩm, bằng quy tắc từ khóa có thứ tự trên tên tiếng Anh (không gọi model): Quần áo (Áo, Quần, Váy & đầm, Đồ ngủ & đồ lót, Đồ bơi), Giày dép (Giày thể thao, Bốt, Sandal & dép, Giày cao gót, Giày khác), Túi & ví (Ví, Balo, Túi tote, Túi xách & túi đeo), Đồng hồ, Trang sức (Nhẫn, Ghim & trâm cài, Bông tai, Vòng tay, Dây chuyền), Phụ kiện (Kính mát, Cà vạt, Găng tay, Thắt lưng, Khăn, Mũ) và Khác. Mỗi sản phẩm thuộc cả danh mục con lẫn danh mục cha để trang danh mục lớn liệt kê đủ cây con. Bộ sưu tập Nam (130), Nữ (242), Trẻ em (50), Unisex (82) lấy từ trường "Department" (96 sản phẩm không có).

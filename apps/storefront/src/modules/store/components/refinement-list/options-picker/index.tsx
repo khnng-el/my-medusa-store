@@ -13,6 +13,9 @@ type OptionsPickerProps = {
   setOptionValueIds: (valueIds: string[]) => void
 }
 
+// Medusa option titles are English in the starter seed; Size reads the same in Vietnamese shops.
+const OPTION_TITLES: Record<string, string> = { Size: "Size", Color: "Màu" }
+
 const OptionsPicker = ({
   selectedValueIds,
   setOptionValueIds,
@@ -58,7 +61,7 @@ const OptionsPicker = ({
     <div className="flex flex-col gap-y-4">
       <div className="flex items-center justify-between px-1">
         <span className="txt-compact-small-plus text-ui-fg-subtle">
-          Options
+          Bộ lọc
         </span>
       </div>
       <Accordion.Root
@@ -107,7 +110,7 @@ const OptionsPicker = ({
                 <Accordion.Trigger className="flex w-full items-center justify-between py-3 text-left">
                   <div className="flex items-center gap-2">
                     <span className="txt-compact-small-plus text-ui-fg-base">
-                      {option.title || "Option"}
+                      {OPTION_TITLES[option.title ?? ""] ?? (option.title || "Tùy chọn")}
                     </span>
                     <span className="txt-compact-small-plus text-ui-fg-muted">
                       ({selectedCount})

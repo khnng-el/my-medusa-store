@@ -42,7 +42,7 @@ export default async function Nav() {
             </LocalizedClientLink>
             <div className="hidden small:flex items-center gap-x-6 h-full">
               <LocalizedClientLink className="hover:text-ui-fg-base" href="/account" data-testid="nav-account-link">
-                Account
+                Tài khoản
               </LocalizedClientLink>
             </div>
             <Suspense
@@ -52,7 +52,7 @@ export default async function Nav() {
                   href="/cart"
                   data-testid="nav-cart-link"
                 >
-                  Cart (0)
+                  Giỏ hàng (0)
                 </LocalizedClientLink>
               }
             >

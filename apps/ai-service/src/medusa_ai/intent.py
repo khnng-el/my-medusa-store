@@ -20,12 +20,14 @@ KINDS: list[tuple[str, list[str]]] = [
     ("ao-so-mi", ["áo sơ mi", "sơ mi", "somi"]),
     ("ao-kieu", ["áo kiểu", "áo blouse", "blouse", "tunic", "áo hai dây", "áo ba lỗ", "croptop"]),
     ("ao-khoac-ao-ni", ["áo khoác", "áo nỉ", "hoodie", "áo len", "sweater", "jacket", "áo gió"]),
-    ("quan-jeans", ["quần jeans", "quần jean", "quần bò", "jeans", "jean"]),
+    ("quan-jeans", ["quần jeans", "quần jean", "quần bò"]),
     ("quan-dai", ["quần dài", "quần tây", "quần âu", "quần kaki", "quần vải"]),
-    ("quan-short", ["quần short", "quần shorts", "quần sooc", "quần soóc", "quần đùi", "short", "shorts"]),
+    ("quan-short", ["quần short", "quần shorts", "quần sooc", "quần soóc", "quần đùi"]),
     ("kurta", ["kurta"]),
     ("sari", ["sari", "saree"]),
 ]
+# Bare words that name a kind only when no other kind is named: "jeans nam" is jeans, "chân váy jean" a skirt.
+WEAK: list[tuple[str, list[str]]] = [("quan-jeans", ["jeans", "jean"]), ("quan-short", ["shorts", "short"])]
 # Generic words, used only when no specific kind is named.
 GENERIC: list[tuple[str, list[str]]] = [
     ("áo", ["ao-thun", "ao-so-mi", "ao-kieu", "ao-khoac-ao-ni"]),
@@ -82,6 +84,8 @@ def kinds_of(tokens: list[str]) -> tuple[list[str], list[str], list[str]]:
         for sub, phrases in KINDS
         if (len(rest) != len(tokens) if sub == "chan-vay" else (has(rest, phrases[1:]) or dress_word(rest)) if sub == "dam" else has(rest, phrases))
     ]
+    if not specific:
+        specific = [sub for sub, phrases in WEAK if has(rest, phrases)]
     if specific:
         return specific, [], specific
     plain_rest = rest
