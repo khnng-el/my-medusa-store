@@ -104,6 +104,27 @@ def read_intent(text: str) -> dict[str, Any]:
     return intent
 
 
+# Store categories the catalog's "category" attribute can hold (CATEGORY_LABELS in catalog/schema.ts), without diacritics.
+KNOWN_CATEGORIES = {"quan ao", "giay", "tui", "dong ho", "trang suc", "phu kien"}
+
+
+def clean_category(conditions: dict[str, Any]) -> dict[str, Any]:
+    """Category values that are not store categories (the model sometimes writes "nữ" or "kurta" there) would be an
+    exact filter matching nothing; they become search words instead, where gender and kind rules read them."""
+    attributes = conditions.get("attributes") or {}
+    values = attributes.get("category")
+    if not values:
+        return conditions
+    kept = [v for v in values if normalize_text(v) in KNOWN_CATEGORIES]
+    moved = [v for v in values if normalize_text(v) not in KNOWN_CATEGORIES]
+    if not moved:
+        return conditions
+    rest = {k: v for k, v in attributes.items() if k != "category"}
+    terms = list(conditions.get("terms") or [])
+    terms += [v for v in moved if normalize_text(v) not in {normalize_text(t) for t in terms}]
+    return {**conditions, "attributes": {**rest, **({"category": kept} if kept else {})}, "terms": terms[:8]}
+
+
 def keep_shopper_words(terms: list[str], message: str) -> list[str]:
     """Adds back the gender and kind words the Coordinator dropped from the terms (see intent.ts)."""
     wanted = read_intent(message)

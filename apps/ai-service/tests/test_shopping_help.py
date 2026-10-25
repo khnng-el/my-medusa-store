@@ -80,3 +80,36 @@ async def test_size_notice_comes_before_the_product_answer():
                            configuration_id="B2", tool_selection="server")
     result = await run_chat(request, runtime)
     assert result.reply.startswith("Với cao 170 cm và nặng 65 kg") and result.product_ids
+
+
+def test_category_values_that_are_not_store_categories_become_search_words():
+    from medusa_ai.intent import clean_category
+
+    out = clean_category({"terms": ["kurta"], "attributes": {"category": ["nữ"], "size": ["M"]}})
+    assert out == {"terms": ["kurta", "nữ"], "attributes": {"size": ["M"]}}
+    kept = {"terms": ["áo"], "attributes": {"category": ["quần áo"]}}
+    assert clean_category(kept) is kept
+    mixed = clean_category({"terms": ["đầm"], "attributes": {"category": ["quan ao", "đầm"]}})
+    assert mixed == {"terms": ["đầm"], "attributes": {"category": ["quan ao"]}}
+
+
+async def test_kurta_for_women_with_gender_in_category_still_searches_women_kurtas():
+    from medusa_ai.agents.coordinator import coordinate
+    from medusa_ai.contracts import ChatRequest
+
+    request = {**request_data(), "message": "kurta nữ"}
+    out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(plan(
+        quantity=None, conditionsUpdate={"terms": ["kurta", "nữ"], "attributes": {"category": ["nữ"]}}))]))
+    assert out.conditions.terms == ["kurta", "nữ"] and out.conditions.attributes == {}
+
+
+async def test_a_model_clarification_for_a_vague_message_uses_the_store_question():
+    from medusa_ai.agents.coordinator import coordinate
+    from medusa_ai.contracts import ChatRequest
+    from medusa_ai.shopping_help import is_vague_message
+
+    assert is_vague_message("tư vấn cho tôi đồ đẹp") and not is_vague_message("xin chào") and not is_vague_message("áo dưới 30")
+    request = {**request_data(), "message": "tư vấn cho tôi đồ đẹp"}
+    asked = plan("clarify", clarification="Bạn muốn tìm loại sản phẩm nào?", conditionsUpdate={})
+    out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(asked)]))
+    assert out.branch == "clarify" and out.clarification == CLARIFY_TEXT

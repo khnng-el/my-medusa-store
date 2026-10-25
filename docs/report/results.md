@@ -87,3 +87,23 @@ Con số "diễn đạt khác" sau cải tiến là **lạc quan**: từ điển
 Coordinator (LLM) tự thêm dấu và sửa lỗi gõ trước khi tìm, nên ở tầng agent hai cải tiến đó không tạo khác biệt (vẫn có ích khi tìm trực tiếp); **từ địa phương** thì LLM giữ nguyên ("bóp") và chỉ từ điển mới đưa về đúng ví da. Cả ba câu trả lời đều trong ngân sách, giá và tồn kho từ Medusa. Còn yếu: giới tính ("nữ", "con gái") không được lọc nên lẫn ví nam; danh sách ứng viên có lúc lẫn mặt hàng lạ. Ba lượt, không phải đánh giá.
 
 Báo cáo máy đọc: [tiếng Anh](../../ai-evals/runs/catalog-retrieval-20261022-english-text/report.json), [tiếng Việt](../../ai-evals/runs/catalog-retrieval-20261022-vietnamese-text/report.json), [độ bền trước](../../ai-evals/runs/catalog-robustness-20261023-baseline/report.json), [sau](../../ai-evals/runs/catalog-robustness-20261023-improved/report.json).
+
+## 6.7 Đánh giá đầu-cuối agent tư vấn sản phẩm trên catalog 240 sản phẩm (25/10/2026, ngoài protocol đã freeze)
+
+Phần này **không thuộc** `eval-protocol-v1`. Đối tượng là trợ lý demo (B2, runtime Python, `AI_PYTHON_TOOL_SELECTION=server`: Coordinator là lần gọi model duy nhất ở lượt sản phẩm) trên catalog Fashion Product Images 240 sản phẩm. Bộ `catalog-ui-fpi-v1`: 35 lượt trong 26 hội thoại, gửi qua đúng API công khai mà giao diện dùng; mỗi sản phẩm trả về được đọc lại từ Medusa và so với kỳ vọng (loại hàng theo danh mục, nam/nữ theo bộ sưu tập, màu, size, giá, đúng sản phẩm được nhắc tới, rẻ hơn lần trước, có trích nguồn với câu chính sách, có hỏi lại hoặc tư vấn size). Chấm tự động, không dùng model làm giám khảo. Một lần chạy.
+
+| Nhóm | Lượt | Đạt |
+|---|---|---|
+| Tìm một lần (loại hàng, nam/nữ, màu, size, ngân sách, không dấu, từ địa phương, gõ sai) | 15 | 14 |
+| Hỏi tiếp (màu khác, đổi nam/nữ, đổi loại, "cái thứ 2", so sánh, "rẻ hơn", bỏ điều kiện) | 13 | 13 |
+| Chính sách đổi trả | 3 | 2 |
+| Hỏi lại câu quá chung, tư vấn size | 4 | 2 |
+| **Tổng** | **35** | **31 (89%)** |
+
+- **Độ chính xác điều kiện 1,00**: 29 lượt có sản phẩm, 115 sản phẩm, không sản phẩm nào sai loại, sai nam/nữ, sai màu, sai size hay vượt ngân sách.
+- **Thời gian** (phía người gọi API): trung vị 6,6 s, p95 18,5 s, trung bình 7,5 s; 3 lượt trên 15 s. **Lần gọi model**: 37 cho 35 lượt (33 lượt 1 lần, 2 lượt chính sách 2 lần).
+- **4 lượt không đạt**: "kurta nữ" không ra sản phẩm (model ghi "nữ" vào trường danh mục, thành bộ lọc chính xác không khớp gì); "chính sách đổi trả" quá hạn 20 s (gateway chậm); "tư vấn cho tôi đồ đẹp" model tự hỏi lại bằng câu khác (bộ chấm lúc đó chỉ nhận đúng câu của cửa hàng; sau đó chấm nhận mọi câu hỏi lại không kèm sản phẩm); lượt tiếp theo "váy & đầm nữ" lỗi `invalid_output` một lần.
+- **Sau khi sửa** (giá trị danh mục không phải danh mục cửa hàng chuyển thành từ khóa; câu hỏi lại thống nhất), chạy lại riêng 4 lượt không đạt: 4/4 đạt. Đây không phải lần chạy toàn bộ thứ hai; lỗi `invalid_output` không tái hiện, nguyên nhân chưa xác định (nhiều khả năng một câu trả lời model sai định dạng).
+- **Thêm vào giỏ** trên giao diện thật: thẻ có size còn hàng thêm được vào giỏ (trang giỏ hiện sản phẩm, header "Cart (1)"); thẻ có size hết hàng bị khóa nút.
+
+Giới hạn: một lần chạy; bộ câu hỏi và kỳ vọng do chính nhóm viết nên kết quả có xu hướng lạc quan; bộ chấm kiểm tra điều kiện cứng, không đánh giá chất lượng tư vấn hay thứ tự hợp lý (ví dụ sản phẩm hết size vẫn có thể đứng đầu danh sách); số liệu không so sánh trực tiếp được với 6.1 vì khác catalog, khác bộ câu và khác runtime. Tóm tắt máy đọc (không chứa tên sản phẩm của dataset): [summary.json](../../ai-evals/runs/catalog-ui-fpi-v1-20261025/summary.json).

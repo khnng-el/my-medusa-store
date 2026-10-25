@@ -49,6 +49,13 @@ def is_vague(conditions: dict[str, Any] | None, message: str) -> bool:
     return all(normalize_text(w) in VAGUE for w in words(" ".join(conditions.get("terms", []))))
 
 
+def is_vague_message(message: str) -> bool:
+    """A message that names no kind or audience and only uses general words ("tư vấn cho tôi đồ đẹp")."""
+    tokens = words(message)
+    intent = read_intent(message)
+    return bool(tokens) and not intent and all(normalize_text(w) in VAGUE for w in tokens)
+
+
 def body_measure(message: str) -> tuple[int | None, int | None]:
     """Height (cm) and weight (kg) written as "1m70", "1m7", "1.7m", "170cm", "cao 170", "65kg", "nặng 65" (any accents)."""
     text = normalize_text(unicodedata.normalize("NFC", message))

@@ -242,6 +242,12 @@ Mục 4-5 của kế hoạch làm sâu agent tư vấn sản phẩm (`shopping_h
 
 Bộ đánh giá thêm 3 hội thoại (4 lượt; tổng 35 lượt, 26 hội thoại): hỏi lại với câu chung rồi trả lời "váy & đầm nữ", tư vấn size kèm loại hàng, tư vấn size không kèm loại. `--dry-run` đạt; chạy thật khi nâng trần (khoảng 40 lần gọi).
 
+## Kết quả chạy thật bộ đánh giá (25/10/2026)
+
+Chủ dự án nâng trần lên 1425. `node scripts/catalog/eval-ui.mjs --max-calls 41`: 31/35 lượt đạt, độ chính xác điều kiện 1,00 (115 sản phẩm trong 29 lượt), trung vị 6,6 s, p95 18,5 s, 37 lần gọi model. Chi tiết và giới hạn: báo cáo mục 6.7. Lần chạy đầu thất bại toàn bộ trước khi gọi model vì script đọc sai `session.id` (API trả `{ session: {...} }`), không tốn lượt gọi; đã sửa và thêm `--only <id>` để thử một hội thoại trước.
+
+Sửa sau lần chạy: `clean_category` (giá trị trường danh mục không phải danh mục cửa hàng chuyển thành từ khóa, ví dụ model ghi "nữ" vào danh mục); khi model tự hỏi lại một câu quá chung thì dùng câu hỏi cố định của cửa hàng (kèm nút trả lời nhanh). Chạy lại 4 lượt không đạt: 4/4 đạt. Thêm vào giỏ từ thẻ trong chat: đạt (giỏ hàng có sản phẩm). Sổ gọi model: 1425/1425.
+
 ## Phân loại như cửa hàng (23/10/2026)
 
 `src/lib/catalog/taxonomy.ts` xếp 600 sản phẩm vào cây danh mục Medusa theo loại sản phẩm, bằng quy tắc từ khóa có thứ tự trên tên tiếng Anh (không gọi model): Quần áo (Áo, Quần, Váy & đầm, Đồ ngủ & đồ lót, Đồ bơi), Giày dép (Giày thể thao, Bốt, Sandal & dép, Giày cao gót, Giày khác), Túi & ví (Ví, Balo, Túi tote, Túi xách & túi đeo), Đồng hồ, Trang sức (Nhẫn, Ghim & trâm cài, Bông tai, Vòng tay, Dây chuyền), Phụ kiện (Kính mát, Cà vạt, Găng tay, Thắt lưng, Khăn, Mũ) và Khác. Mỗi sản phẩm thuộc cả danh mục con lẫn danh mục cha để trang danh mục lớn liệt kê đủ cây con. Bộ sưu tập Nam (130), Nữ (242), Trẻ em (50), Unisex (82) lấy từ trường "Department" (96 sản phẩm không có).
