@@ -54,7 +54,7 @@ function describe(step: TurnStep): string {
 export default function TurnTrace({ steps, usage }: { steps: TurnStep[]; usage: TurnUsage | null }) {
   if (!steps.length) return null
   return (
-    <details className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs" aria-label="Hành trình xử lý" open>
+    <details className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs" aria-label="Hành trình xử lý">
       <summary className="cursor-pointer font-medium text-slate-700">Hành trình xử lý lượt vừa rồi</summary>
       <ol className="mt-2 space-y-1">
         {steps.map((step, i) => (

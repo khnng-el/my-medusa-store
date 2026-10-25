@@ -4,7 +4,7 @@ import { useState } from "react"
 import { changeSettings, readSettings } from "@lib/data/ai-chat"
 import { SIZE_OPTIONS, COLOR_OPTIONS, CATEGORY_OPTIONS } from "@lib/ai-ui/contracts"
 import type { Outcome, Settings, Preferences } from "@lib/ai-ui/contracts"
-import { errorText } from "../ui-error"
+import { errorText } from "@lib/ai-ui/error-text"
 
 const labels: Record<string, string> = {
   black: "Đen",

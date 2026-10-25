@@ -6,9 +6,8 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import MedusaCTA from "@modules/layout/components/medusa-cta";
 
 export default async function Footer() {
-  const { collections } = await listCollections({
-    fields: "*products",
-  });
+  // Collections without products (an audience the catalog does not carry) are not linked.
+  const collections = (await listCollections({ fields: "*products" })).collections.filter((c) => c.products?.length);
   // Same rule as the header category bar: store categories marked with metadata.nav_order, so the starter seed's
   // sample categories stay out; without any marked category every category is listed as before.
   const allCategories = await listCategories();
@@ -115,37 +114,25 @@ export default async function Footer() {
               </div>
             )}
             <div className="flex flex-col gap-y-2">
-              <span className="txt-small-plus txt-ui-fg-base">Medusa</span>
+              <span className="txt-small-plus txt-ui-fg-base">Hỗ trợ</span>
               <ul className="grid grid-cols-1 gap-y-2 text-ui-fg-subtle txt-small">
                 <li>
-                  <a
-                    href="https://github.com/medusajs"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-ui-fg-base"
-                  >
-                    GitHub
-                  </a>
+                  <LocalizedClientLink className="hover:text-ui-fg-base" href="/assistant">
+                    Trợ lý mua sắm AI
+                  </LocalizedClientLink>
                 </li>
                 <li>
-                  <a
-                    href="https://docs.medusajs.com"
-                    target="_blank"
-                    rel="noreferrer"
+                  <LocalizedClientLink
                     className="hover:text-ui-fg-base"
+                    href={`/assistant?q=${encodeURIComponent("Chính sách đổi trả thế nào?")}`}
                   >
-                    Documentation
-                  </a>
+                    Đổi trả & giao hàng
+                  </LocalizedClientLink>
                 </li>
                 <li>
-                  <a
-                    href="https://github.com/medusajs/dtc-starter"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-ui-fg-base"
-                  >
-                    Source code
-                  </a>
+                  <LocalizedClientLink className="hover:text-ui-fg-base" href="/account">
+                    Tài khoản
+                  </LocalizedClientLink>
                 </li>
               </ul>
             </div>
@@ -153,7 +140,7 @@ export default async function Footer() {
         </div>
         <div className="flex w-full mb-16 justify-between text-ui-fg-muted">
           <Text className="txt-compact-small">
-            © {new Date().getFullYear()} Medusa Store. All rights reserved.
+            © {new Date().getFullYear()} MEDUSA STORE · cửa hàng demo của đồ án.
           </Text>
           <MedusaCTA />
         </div>

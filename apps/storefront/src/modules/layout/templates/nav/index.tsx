@@ -4,6 +4,7 @@ import { listLocales } from "@lib/data/locales"
 import { getLocale } from "@lib/data/locale-actions"
 import { listRegions } from "@lib/data/regions"
 import { StoreRegion } from "@medusajs/types"
+import { ChatBubble, ShoppingBag } from "@medusajs/icons"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import CartButton from "@modules/layout/components/cart-button"
 import CategoryBar from "@modules/layout/components/category-bar"
@@ -36,9 +37,10 @@ export default async function Nav() {
             </LocalizedClientLink>
           </div>
 
-          <div className="flex items-center gap-x-6 h-full flex-1 basis-0 justify-end">
-            <LocalizedClientLink className="hover:text-ui-fg-base" href="/assistant">
-              Trợ lý AI
+          <div className="flex items-center gap-x-4 small:gap-x-6 h-full flex-1 basis-0 justify-end">
+            <LocalizedClientLink className="hover:text-ui-fg-base flex items-center gap-1" href="/assistant" aria-label="Trợ lý AI">
+              <ChatBubble className="small:hidden" aria-hidden />
+              <span className="hidden small:inline">Trợ lý AI</span>
             </LocalizedClientLink>
             <div className="hidden small:flex items-center gap-x-6 h-full">
               <LocalizedClientLink className="hover:text-ui-fg-base" href="/account" data-testid="nav-account-link">
@@ -48,11 +50,13 @@ export default async function Nav() {
             <Suspense
               fallback={
                 <LocalizedClientLink
-                  className="hover:text-ui-fg-base flex gap-2"
+                  className="hover:text-ui-fg-base flex items-center gap-1"
                   href="/cart"
                   data-testid="nav-cart-link"
+                  aria-label="Giỏ hàng (0)"
                 >
-                  Giỏ hàng (0)
+                  <ShoppingBag className="small:hidden" aria-hidden />
+                  <span className="hidden small:inline">Giỏ hàng (0)</span>
                 </LocalizedClientLink>
               }
             >

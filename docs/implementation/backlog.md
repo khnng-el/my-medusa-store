@@ -78,4 +78,5 @@ Chủ dự án xác nhận toàn bộ năm điểm rà bản thảo: (1) ghi th�
 - Hành trình xử lý và tiến trình (25/10/2026): bảng "Hành trình xử lý lượt vừa rồi" (trường `steps`), tiến trình ước lượng khi chờ. Còn: (r) xem thử trên giao diện thật khi nâng trần (vài lần gọi); (s) tiến trình thật cần streaming từ máy chủ (chưa làm).
 - Việt hóa (25/10/2026): đường mua hàng chính đã tiếng Việt; còn trang thanh toán, tài khoản, đơn hàng của starter.
 - Từ vựng luật ý định (25/10/2026, rà `/simplify`): danh sách từ (KINDS, WEAK, GENERIC, nam/nữ...) đang viết hai lần (`intent.ts`, `intent.py`), ca dùng chung chỉ bắt lệch ở những từ có ca. Sửa sâu hơn: một file từ vựng JSON cho cả hai runtime; chưa làm vì image Docker của ai-service chỉ chép thư mục `apps/ai-service`, cần đổi build context hoặc đóng gói file.
+- Giao diện trực quan (25/10/2026): trang chủ, chat gõ ngay, thẻ dưới câu trả lời, header điện thoại, Việt hóa nốt; sửa tiến trình demo mồ côi và mã lỗi bị nuốt. Còn: (t) trả lời hiện dần (streaming); (u) giá VND; (v) trang thanh toán, tài khoản, đơn hàng của starter chưa Việt hóa.
 

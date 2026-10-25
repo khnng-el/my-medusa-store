@@ -1,5 +1,5 @@
 import { Button } from "@modules/common/components/ui"
-import ChatBubble from "@modules/common/icons/chat-bubble"
+import { ChatBubble } from "@medusajs/icons"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 /** "Hỏi trợ lý về sản phẩm này": opens the assistant with a question about this product filled in (not sent). */

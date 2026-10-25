@@ -18,11 +18,13 @@ export default async function ProductRail({
     regionId: region.id,
     queryParams: {
       collection_id: collection.id,
+      limit: 6,
       fields: "*variants.calculated_price",
     },
   })
 
-  if (!pricedProducts) {
+  // Collections without products (e.g. an audience the catalog does not carry) get no empty rail.
+  if (!pricedProducts?.length) {
     return null
   }
 
@@ -31,7 +33,7 @@ export default async function ProductRail({
       <div className="flex justify-between mb-8">
         <Text className="txt-xlarge">{collection.title}</Text>
         <InteractiveLink href={`/collections/${collection.handle}`}>
-          View all
+          Xem tất cả
         </InteractiveLink>
       </div>
       <ul className="grid grid-cols-2 small:grid-cols-3 gap-x-6 gap-y-24 small:gap-y-36">

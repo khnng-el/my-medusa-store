@@ -1,5 +1,5 @@
-export function errorText(code: string): string {
-  const messages: Record<string, string> = {
+/** Vietnamese text for every error code the chat can show; also the list of codes the server passes through. */
+const MESSAGES: Record<string, string> = {
     UI_CONFIGURATION: "Trợ lý chưa được cấu hình cho cửa hàng này.",
     UI_REGION_UNAVAILABLE: "Chưa có vùng bán hàng cho quốc gia này.",
     UI_SESSION_MISSING: "Hãy bắt đầu một phiên trò chuyện.",
@@ -31,6 +31,10 @@ export function errorText(code: string): string {
     invalid_tool: "Trợ lý chưa đưa ra được câu trả lời hợp lệ cho lượt này. Bạn thử diễn đạt lại câu hỏi nhé.",
     truncated: "Câu trả lời bị cắt ngang. Bạn thử hỏi ngắn gọn hơn nhé.",
     invalid_input: "Câu hỏi chưa đủ rõ để tìm. Bạn nêu loại sản phẩm, size hoặc ngân sách nhé.",
-  }
-  return messages[code] ?? "Chưa thể hoàn thành yêu cầu. Bạn có thể tải lại để kiểm tra trạng thái."
+}
+
+export const SHOWN_ERROR_CODES: readonly string[] = Object.keys(MESSAGES)
+
+export function errorText(code: string): string {
+  return MESSAGES[code] ?? "Chưa thể hoàn thành yêu cầu. Bạn có thể tải lại để kiểm tra trạng thái."
 }

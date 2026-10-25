@@ -1,5 +1,6 @@
 "use client"
 
+import { ShoppingBag } from "@medusajs/icons"
 import {
   Popover,
   PopoverButton,
@@ -82,10 +83,15 @@ const CartDropdown = ({
       <Popover className="relative h-full">
         <PopoverButton className="h-full">
           <LocalizedClientLink
-            className="hover:text-ui-fg-base"
+            className="hover:text-ui-fg-base flex items-center gap-1"
             href="/cart"
             data-testid="nav-cart-link"
-          >{`Giỏ hàng (${totalItems})`}</LocalizedClientLink>
+            aria-label={`Giỏ hàng (${totalItems})`}
+          >
+            <ShoppingBag className="small:hidden" aria-hidden />
+            <span className="small:hidden">{totalItems}</span>
+            <span className="hidden small:inline">{`Giỏ hàng (${totalItems})`}</span>
+          </LocalizedClientLink>
         </PopoverButton>
         <Transition
           show={cartDropdownOpen}
