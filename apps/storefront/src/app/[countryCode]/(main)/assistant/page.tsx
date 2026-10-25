@@ -1,4 +1,5 @@
 import { loadAssistant } from "@lib/ai-ui/server"
+import { listProducts } from "@lib/data/products"
 import AiChat from "@modules/chat/components/ai-chat"
 import AiPreferences from "@modules/chat/components/ai-preferences"
 
@@ -9,18 +10,26 @@ export default async function AssistantPage({
   searchParams,
 }: {
   params: Promise<{ countryCode: string }>
-  searchParams: Promise<{ q?: string | string[] }>
+  searchParams: Promise<{ q?: string | string[]; product?: string | string[] }>
 }) {
   const { countryCode } = await params
-  const { q } = await searchParams
+  const { q, product } = await searchParams
   // A question handed over by the "Hỏi trợ lý" button; it only fills the box, the shopper still presses Gửi.
   const prefill = typeof q === "string" ? q.slice(0, 300) : ""
+  // The product asked about from its page: only its id comes from the URL; the name shown is read from the store.
+  const focusId = typeof product === "string" && /^[a-zA-Z0-9_-]{1,128}$/.test(product) ? product : null
+  const focusProduct = focusId
+    ? (await listProducts({ countryCode, queryParams: { id: [focusId], limit: 1, fields: "id,title" } })
+        .catch(() => null))?.response.products[0] ?? null
+    : null
+  const focus = focusProduct ? { id: focusProduct.id, title: focusProduct.title } : null
   const initial = await loadAssistant(countryCode)
   const authenticated = initial.ok && initial.data.authenticated
   const chat = (
     <AiChat
       country={countryCode}
       prefill={prefill}
+      focus={focus}
       initial={initial.ok ? { ok: true, data: initial.data.session } : initial}
     />
   )

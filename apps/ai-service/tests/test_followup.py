@@ -92,3 +92,20 @@ def test_other_sizes_of_a_shown_product_drop_the_size_condition():
     conditions = {"terms": ["áo sơ mi"], "attributes": {"size": ["M"]}, "maxBudget": None, "productIds": [], "limit": 5}
     out = apply_followup(conditions, "Cái thứ 1 còn size khác không?", SHOWN, "USD")
     assert out == {"terms": [], "attributes": {}, "maxBudget": None, "productIds": ["p1"], "limit": 5}
+
+
+async def test_asking_about_the_focused_product_reads_it_by_id_and_asks_for_measures():
+    from medusa_ai.agents.coordinator import coordinate
+    from medusa_ai.contracts import ChatRequest
+    from medusa_ai.shopping_help import SIZE_HINT
+
+    request = request_data()
+    request["message"] = "Mẫu này còn size nào?"
+    request["state"] = {"conditions": None, "history": [], "shown": [SHOWN[0].wire()]}
+    # As in the live UI: a new conversation, and the model asks back with an empty update.
+    asked = plan("clarify", clarification="Bạn hỏi mẫu nào?", conditionsUpdate={})
+    out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(asked)]))
+    assert out.branch == "product" and out.conditions.product_ids == ["p1"] and out.notice == SIZE_HINT
+    with_measures = {**request, "message": "Mẫu này cao 1m6 nặng 50kg mặc size nào?"}
+    out = await coordinate(ChatRequest.model_validate(with_measures), make_runtime(steps=[response(asked)]))
+    assert out.conditions.product_ids == ["p1"] and out.notice.startswith("Với cao 160 cm")

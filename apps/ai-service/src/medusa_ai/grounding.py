@@ -221,7 +221,10 @@ def render_advisor(value: Any, prepared: PreparedAdvice, policy_requested: bool)
     if selections:
         cards = []
         for index, (fact, quote) in enumerate(selections, 1):
-            keys = sorted(set(fact.attributes) | {k for _, a in query_branches(query) for k in a})
+            # An attribute is listed when the product has a value for it or the shopper asked for it; a size that differs
+            # between variants is not "missing" data, so it is not shown as "chưa có dữ liệu" unless requested.
+            requested = {k for _, a in query_branches(query) for k in a}
+            keys = sorted({k for k in fact.attributes if known_attribute(fact, k)} | requested)
             attrs = "; ".join(
                 f"{key}: {known_attribute(fact, key) or 'chưa có dữ liệu'}" for key in keys
             )

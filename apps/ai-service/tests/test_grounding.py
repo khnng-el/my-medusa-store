@@ -215,3 +215,16 @@ def test_reference_preserves_valid_utc_timestamp_precision(timestamp):
 
     value = {"sourceId": "s", "version": "v", "observedAt": timestamp, "demo": True}
     assert EvidenceRef.model_validate(value).wire() == value
+
+
+def test_reply_lists_only_known_or_requested_attributes():
+    from medusa_ai.agents.compose import compose_without_advisor
+    from medusa_ai.contracts import ProductQuery
+
+    evidence, conditions, sales, _ = base_case()
+    evidence["facts"][0]["attributes"] = {"size": None, "color": "đỏ", "brand": "Acme"}
+    unasked = ProductQuery.model_validate({**conditions, "attributes": {}})
+    reply = compose_without_advisor(evidence, unasked, sales, [], False)["answer"]["reply"]
+    assert "brand: Acme; color: đỏ" in reply and "size" not in reply
+    asked = ProductQuery.model_validate({**conditions, "attributes": {"size": ["M"]}})
+    assert "size: chưa có dữ liệu" in compose_without_advisor(evidence, asked, sales, [], False)["answer"]["reply"]

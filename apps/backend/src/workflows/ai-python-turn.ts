@@ -1,4 +1,8 @@
 import { randomUUID } from "node:crypto"
+import type { MedusaContainer } from "@medusajs/framework/types"
+import { MedusaCatalog } from "../lib/ai/adapters/medusa-catalog"
+import { MedusaCommerce } from "../lib/ai/adapters/medusa-commerce"
+import type { ConversationState, SalesContext } from "../lib/ai/contracts"
 import { createStep, createWorkflow, StepResponse, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
 import { z } from "@medusajs/framework/zod"
 import { IdSchema } from "../lib/ai/contracts"
@@ -19,8 +23,17 @@ import { readAiSessionWorkflow } from "./ai-session"
 
 export const PythonTurnSchema = z.strictObject({ sessionId: IdSchema, capability: z.string().max(128),
   customerId: IdSchema.optional(), allowedSalesChannelIds: z.array(IdSchema).max(100),
-  requestId: IdSchema, expectedRevision: z.number().int().min(0).max(60), message: z.string().trim().min(1).max(4000) })
+  requestId: IdSchema, expectedRevision: z.number().int().min(0).max(60), message: z.string().trim().min(1).max(4000),
+  focusProductId: IdSchema.optional() })
 type PythonTurnInput = z.infer<typeof PythonTurnSchema>
+
+async function focusedState(container: MedusaContainer, session: { sales: SalesContext; state: ConversationState },
+  productId: string): Promise<ConversationState> {
+  const [fact] = await new MedusaCatalog(container).getProducts([productId], session.sales)
+  if (!fact) { throw new AiError("invalid_input") }
+  const quotes = await new MedusaCommerce(container).quote(fact.variantIds.slice(0, 20), session.sales, 1)
+  return { ...session.state, shown: shownFrom({ productIds: [productId] }, quotes, session.sales.currency) }
+}
 
 const pythonAiTurnStep = createStep("python-ai-turn", async (value: PythonTurnInput, { container }) => {
   const input = PythonTurnSchema.parse(value)
@@ -42,6 +55,10 @@ const pythonAiTurnStep = createStep("python-ai-turn", async (value: PythonTurnIn
     return new StepResponse(prior)
   }
   if (session.revision !== input.expectedRevision) { throw new SessionError("SESSION_REVISION_CONFLICT") }
+  // A product the shopper asks about from its page becomes the one shown product, so "mẫu này" resolves to it. Medusa
+  // checks it is published in the session's channel and prices it from its own quotes; nothing comes from the client
+  // but the id. The state (and so the context digest) carries it, so a retry with another product conflicts.
+  const state = input.focusProductId ? await focusedState(container, session, input.focusProductId) : session.state
   if (session.revision >= SESSION_MAX_TURNS) { throw new SessionError("SESSION_LIMIT") }
   if (session.configurationId !== runtimeConfiguration().configurationId) { throw new AiError("configuration") }
   const traceId = randomUUID()
@@ -59,7 +76,7 @@ const pythonAiTurnStep = createStep("python-ai-turn", async (value: PythonTurnIn
     const memory = await service.loadSessionMemory(session.id, credentials)
     const reservation = await service.reservePythonTurn({ ...commit, traceId, native: checkpoint !== null,
       sessionDigest: sha256(session), memoryDigest: memory ? sha256(memory) : null,
-      contextDigest: turnContextDigest({ sessionId: session.id, sales: session.sales, state: session.state,
+      contextDigest: turnContextDigest({ sessionId: session.id, sales: session.sales, state,
         configurationId: session.configurationId, promptVersion: session.promptVersion,
         policyGeneration: policy?.generation ?? null, vectorAuthority: vectorAuthority ?? null,
         memory: memory ?? null, checkpointRuntime: checkpoint?.runtimeVersion ?? null }) })
@@ -69,7 +86,7 @@ const pythonAiTurnStep = createStep("python-ai-turn", async (value: PythonTurnIn
       authority = toolLeases.issue(session, credentials, traceId, policy, vectorAuthority, memory, reservation.deadlineAt)
       toolLeases.get(authority.leaseId).reservation = reservation
       const chat = {
-        version: "python-chat-v1", traceId, message: input.message, sales: session.sales, state: session.state,
+        version: "python-chat-v1", traceId, message: input.message, sales: session.sales, state,
       } as const
       const execution = checkpoint && policy ? issueExecution({ session, authority, chat, requestId: input.requestId,
         policyGeneration: policy.generation, vectorAuthority, memory, ...checkpoint }) : undefined

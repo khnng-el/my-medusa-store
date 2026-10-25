@@ -6,7 +6,11 @@ export function readPending(raw: string | null, marker: string): Pending | null 
     const v = JSON.parse(raw)
     if (
       !v ||
-      Object.keys(v).sort().join() !== "expectedRevision,marker,message,requestId" ||
+      !["expectedRevision,marker,message,requestId", "expectedRevision,focusProductId,marker,message,requestId"].includes(
+        Object.keys(v).sort().join(),
+      ) ||
+      (v.focusProductId !== undefined &&
+        (typeof v.focusProductId !== "string" || !/^[a-zA-Z0-9_-]{1,128}$/.test(v.focusProductId))) ||
       v.marker !== marker ||
       typeof v.requestId !== "string" ||
       !/^[a-zA-Z0-9_-]{1,128}$/.test(v.requestId) ||

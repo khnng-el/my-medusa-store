@@ -8,7 +8,7 @@ import unicodedata
 from typing import Any
 
 from .grounding import normalize_text
-from .intent import read_intent, words
+from .intent import find, read_intent, words
 
 CLARIFY_VERSION = "vi-clarify-v1"
 SIZE_CHART_VERSION = "vi-size-chart-v1"
@@ -47,6 +47,16 @@ def is_vague(conditions: dict[str, Any] | None, message: str) -> bool:
     if intent.get("audience") or intent.get("subcategories"):
         return False
     return all(normalize_text(w) in VAGUE for w in words(" ".join(conditions.get("terms", []))))
+
+
+SIZE_QUESTION = ["size nào", "size gì", "cỡ nào", "cỡ gì", "mặc size", "size bao nhiêu", "size mấy"]
+SIZE_HINT = "Bạn cho mình chiều cao và cân nặng (ví dụ: cao 1m60 nặng 50kg), mình gợi ý size hợp nhé."
+
+
+def asks_size(message: str) -> bool:
+    """A question about which size, without height or weight to answer it from."""
+    tokens = words(message)
+    return any(find(tokens, p) >= 0 for p in SIZE_QUESTION) and body_measure(message) == (None, None)
 
 
 def is_vague_message(message: str) -> bool:
