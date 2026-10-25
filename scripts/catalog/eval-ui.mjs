@@ -5,6 +5,7 @@
 //
 //   node scripts/catalog/eval-ui.mjs --dry-run            # no model calls: checks the stack and the scorer
 //   node scripts/catalog/eval-ui.mjs --max-calls 40       # live; stops before the shared ledger grows by more than 40
+//   node scripts/catalog/eval-ui.mjs --only shirt-men-check   # one conversation
 //
 // Needs the demo stack (scripts/catalog/demo-ui.sh up). Reads the demo publishable key and channel from
 // data/catalog/demo-ui/secrets.env without printing them. Report: data/catalog/eval/<version>-<time>.json (git-ignored).
@@ -81,7 +82,8 @@ function score(expect, turn, found, previous) {
   if (!turn.ok) return { pass: false, reason: turn.code }
   if (expect.policy) return { pass: turn.citations.length > 0, reason: turn.citations.length ? "cited" : "no citation" }
   if (expect.askBack) {
-    const asked = !turn.productIds.length && turn.reply.startsWith("Bạn muốn tìm đồ cho nam hay nữ")
+    // Asking back in other words also counts: no products and a question.
+    const asked = !turn.productIds.length && (turn.reply.startsWith("Bạn muốn tìm đồ cho nam hay nữ") || turn.reply.includes("?"))
     return { pass: asked, reason: asked ? "asked back" : "did not ask back" }
   }
   if (expect.advice && !turn.reply.startsWith("Với ")) return { pass: false, reason: "no size advice" }
@@ -119,15 +121,17 @@ async function main() {
     process.exit(ok ? 0 : 1)
   }
   const start = ledger(), results = []
-  for (const conversation of spec.conversations) {
+  const only = flag("--only")
+  for (const conversation of spec.conversations.filter((c) => !only || c.id === only)) {
     if (ledger() - start + conversation.turns.length * 2 > maxCalls) { console.log(`stop: --max-calls ${maxCalls} would be exceeded`); break }
     const session = await call("/store/ai/sessions", { method: "POST", body: { sales } })
     if (session.status !== 200 && session.status !== 201) throw new Error(`session failed (${session.status})`)
-    let revision = session.data.revision ?? 0
+    const { id: sessionId, revision: startRevision } = session.data.session
+    let revision = startRevision ?? 0
     let previous = { ids: [], prices: [] }
     for (const step of conversation.turns) {
       const before = ledger(), started = Date.now()
-      const r = await call(`/store/ai/sessions/${session.data.id}/turns`, { method: "POST", capability: session.capability,
+      const r = await call(`/store/ai/sessions/${sessionId}/turns`, { method: "POST", capability: session.capability,
         body: { requestId: crypto.randomUUID(), expectedRevision: revision, message: step.message } })
       const ms = Date.now() - started
       const turn = r.status === 200

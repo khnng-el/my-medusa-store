@@ -5,11 +5,11 @@ from ..contracts import ChatRequest, CoordinatorOutput, CoordinatorPlan, Product
 from ..errors import AiError
 from ..followup import apply_followup, is_followup
 from ..grounding import parse
-from ..intent import for_new_kind, keep_shopper_words
+from ..intent import clean_category, for_new_kind, keep_shopper_words
 from ..ports import ModelRequest
 from ..prompts import PROMPT_VERSIONS, PROMPTS
 from ..runtime import RunContext, call_model, require_final
-from ..shopping_help import CLARIFY_TEXT, is_vague, size_advice
+from ..shopping_help import CLARIFY_TEXT, is_vague, is_vague_message, size_advice
 
 NULLABLE_PLACEHOLDERS = {"terms", "attributes", "alternatives", "productIds", "limit"}
 
@@ -121,6 +121,10 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         ):
             raw["quantity"] = quantity
         conditions = parse(ProductQuery, raw)
+        if output.branch in {"product", "combined"}:
+            cleaned = clean_category(conditions.wire())
+            if cleaned != conditions.wire():
+                conditions = parse(ProductQuery, cleaned)
         # Only adds back words the model dropped: an empty product query stays invalid below, and explicit products
         # (comparisons, "cái này") are read by id, not narrowed by words.
         searchable = conditions.terms or conditions.attributes or conditions.alternatives
@@ -153,6 +157,9 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         branch, clarification = "clarify", advice["text"] + " Bạn muốn xem loại nào: áo, quần hay váy & đầm?"
     elif branch == "product" and conditions is not None and is_vague(conditions.wire(), request.message):
         branch, clarification = "clarify", CLARIFY_TEXT
+    elif branch == "clarify" and is_vague_message(request.message):
+        # The same question (and quick replies) whether the server or the model noticed the request was too general.
+        clarification = CLARIFY_TEXT
     plan = CoordinatorPlan(
         branch=branch,
         conditions=conditions,
