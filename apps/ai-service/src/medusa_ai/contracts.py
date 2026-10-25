@@ -249,9 +249,26 @@ class Turn(WireModel):
         return self
 
 
+class ShownProduct(WireModel):
+    """A product the last product answer showed, with its lowest verified price; written by Medusa, never by a model."""
+
+    product_id: Id
+    amount: Amount | None
+    currency: Currency
+
+
 class ConversationState(WireModel):
     conditions: ProductQuery | None
     history: Annotated[list[Turn], Field(max_length=12)]
+    shown: Annotated[list[ShownProduct], Field(max_length=10)] | None = None
+
+    @model_serializer(mode="wrap")
+    def omit_absent_shown(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        # Medusa's schema has no null for shown (optional), like ProductQuery.alternatives.
+        data: dict[str, Any] = handler(self)
+        if self.shown is None:
+            data.pop("shown", None)
+        return data
 
 
 class Usage(WireModel):

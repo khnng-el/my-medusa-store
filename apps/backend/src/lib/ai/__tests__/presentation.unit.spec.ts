@@ -1,4 +1,4 @@
-import { displayOf, presentationQuery, projectPresentation } from "../presentation"
+import { displayOf, matchesOf, presentationQuery, projectPresentation } from "../presentation"
 import type { ProductFact, VariantQuote, PolicyPassage } from "../contracts"
 const evidence = { sourceId: "source", version: "v1", observedAt: "2026-10-13T00:00:00Z", demo: true }
 const fact: ProductFact = {
@@ -39,6 +39,7 @@ describe("current presentation boundary", () => {
         demo: true,
         handle: null,
         thumbnail: null,
+        matches: [],
         quotes: [
           {
             variantId: "v1",
@@ -104,9 +105,9 @@ describe("card display (link, image, size label)", () => {
       { id: "p3", handle: null, thumbnail: "data:image/png;base64,AAAA", variants: null },
     ])
     expect(display.get("p1")).toEqual({ handle: "p-fpi017172", thumbnail: "http://localhost:9000/static/catalog/17172.jpg",
-      labels: { v1: "M", v2: "L" } })
-    expect(display.get("p2")).toEqual({ handle: null, thumbnail: null, labels: {} })
-    expect(display.get("p3")).toEqual({ handle: null, thumbnail: null, labels: {} })
+      labels: { v1: "M", v2: "L" }, kinds: [], audience: null })
+    expect(display.get("p2")).toEqual({ handle: null, thumbnail: null, labels: {}, kinds: [], audience: null })
+    expect(display.get("p3")).toEqual({ handle: null, thumbnail: null, labels: {}, kinds: [], audience: null })
   })
   it("attaches the display to the projected card and its quotes", () => {
     const display = displayOf([{ id: "p1", handle: "ao-so-mi", thumbnail: "https://cdn.example/a.jpg",
@@ -115,3 +116,23 @@ describe("card display (link, image, size label)", () => {
     expect(card).toMatchObject({ handle: "ao-so-mi", thumbnail: "https://cdn.example/a.jpg", quotes: [{ variantId: "v1", label: "M" }] })
   })
 })
+
+describe("why a card fits (only what Medusa data confirms)", () => {
+  const shirt = { ...fact, title: "Áo sơ mi nam", attributes: { color: "xanh navy" } }
+  const quotes = [{ ...quote, currency: "USD", quantity: 1, amount: "24.08", availability: "available" as const },
+    { ...quote, variantId: "v2", currency: "USD", quantity: 1, amount: "24.08", availability: "unavailable" as const }]
+  const [shown] = displayOf([{ id: "p1", categories: [{ handle: "ao-so-mi" }, { handle: "ao" }], collection: { handle: "nam" },
+    variants: [{ id: "v1", title: "M" }, { id: "v2", title: "L" }] }]).values()
+  const conditions = { terms: ["áo sơ mi", "nam"], attributes: { color: ["xanh"], size: ["M"] }, productIds: [], limit: 5,
+    maxBudget: { amount: "30", currency: "USD", operator: "lte" as const, scope: "unit" as const } }
+  it("lists audience, kind, colour, an available size and the budget when they hold", () => {
+    expect(matchesOf(conditions, shirt, quotes, shown)).toEqual(["nam", "áo sơ mi", "màu xanh navy", "size M", "dưới 30 USD"])
+  })
+  it("leaves out what does not hold: sold-out size, other audience, price over budget, no conditions", () => {
+    const strict = { ...conditions, terms: ["áo sơ mi", "nữ"], attributes: { size: ["L"] },
+      maxBudget: { amount: "20", currency: "USD", operator: "lte" as const, scope: "unit" as const } }
+    expect(matchesOf(strict, shirt, quotes, shown)).toEqual(["áo sơ mi"])
+    expect(matchesOf(null, shirt, quotes, shown)).toEqual([])
+  })
+})
+

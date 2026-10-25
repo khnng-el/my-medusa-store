@@ -206,3 +206,17 @@ test("product replies are summarised from the server's fixed format; anything el
     assert.equal(summarizeReply(other), null)
   }
 })
+test("cards accept verified match labels and quick replies follow the reply kind", async () => {
+  const { quickReplies, NO_MATCH } = await import("../src/lib/ai-ui/reply.ts")
+  const card = { productId: "p1", title: "Áo", demo: false, matches: ["nam", "áo sơ mi", "size M"], quotes: [] }
+  const v = { cards: [card], sources: [], missingProducts: 0, missingSources: 0, truncated: false }
+  assert.deepEqual(projectPresentation(v, ["p1"], []).cards[0].matches, ["nam", "áo sơ mi", "size M"])
+  assert.deepEqual(projectPresentation({ ...v, cards: [{ ...card, matches: undefined }] }, ["p1"], []).cards[0].matches, [])
+  for (const bad of [["x".repeat(41)], [""], Array(7).fill("a"), "nam", [1]]) {
+    assert.throws(() => projectPresentation({ ...v, cards: [{ ...card, matches: bad }] }, ["p1"], []))
+  }
+  assert.deepEqual(quickReplies(NO_MATCH + " Bạn có thể nới điều kiện."), ["Bỏ điều kiện màu", "Bỏ giới hạn giá", "Bỏ điều kiện size"])
+  const two = "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. A\nBáo giá: 1 USD (tổng cho 1 sản phẩm)\nTồn kho: đủ\n\n2. B\nTồn kho: đủ"
+  assert.deepEqual(quickReplies(two), ["So sánh cái 1 và 2", "Có mẫu nào rẻ hơn không?", "Cái thứ 1 còn size khác không?"])
+  assert.deepEqual(quickReplies("Thông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày."), [])
+})

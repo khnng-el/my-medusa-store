@@ -58,6 +58,15 @@ function ProductCard({ card, country }: { card: Card; country: string }) {
           title
         )}
         {card.demo && <p className="text-xs text-amber-800">Dữ liệu minh họa</p>}
+        {card.matches.length > 0 && (
+          <ul className="flex flex-wrap gap-1" aria-label="Khớp với yêu cầu">
+            {card.matches.map((m) => (
+              <li key={m} className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] text-emerald-800">
+                {m}
+              </li>
+            ))}
+          </ul>
+        )}
         {price && (
           <p className="text-sm font-semibold">
             {card.quotes.length > 1 ? "Từ " : ""}

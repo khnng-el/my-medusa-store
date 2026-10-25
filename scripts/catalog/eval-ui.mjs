@@ -75,9 +75,17 @@ function violations(product, expect) {
   return out
 }
 
-function score(expect, turn, found) {
+const lowest = (p) => Math.min(...(p.variants ?? []).map((v) => v.calculated_price?.calculated_amount).filter((a) => typeof a === "number"))
+
+function score(expect, turn, found, previous) {
   if (!turn.ok) return { pass: false, reason: turn.code }
   if (expect.policy) return { pass: turn.citations.length > 0, reason: turn.citations.length ? "cited" : "no citation" }
+  if (expect.pick) {
+    const wanted = expect.pick.map((i) => previous.ids[i - 1])
+    const exact = wanted.every(Boolean) && turn.productIds.length === wanted.length && wanted.every((id) => turn.productIds.includes(id))
+    if (!exact && !(expect.allowEmpty && !turn.productIds.length)) return { pass: false, reason: "not the referenced products" }
+  }
+  if (expect.cheaper && found.some((p) => !(lowest(p) < Math.min(...previous.prices)))) return { pass: false, reason: "not cheaper" }
   const broken = found.map((p) => ({ title: p.title, broken: violations(p, expect) })).filter((r) => r.broken.length)
   const onlyColor = expect.notOnlyColor && found.length > 0 &&
     found.every((p) => colorMatches(expect.notOnlyColor, p.metadata?.ai_attributes?.color))
@@ -111,6 +119,7 @@ async function main() {
     const session = await call("/store/ai/sessions", { method: "POST", body: { sales } })
     if (session.status !== 200 && session.status !== 201) throw new Error(`session failed (${session.status})`)
     let revision = session.data.revision ?? 0
+    let previous = { ids: [], prices: [] }
     for (const step of conversation.turns) {
       const before = ledger(), started = Date.now()
       const r = await call(`/store/ai/sessions/${session.data.id}/turns`, { method: "POST", capability: session.capability,
@@ -121,7 +130,8 @@ async function main() {
         : { ok: false, code: r.data.code ?? `http_${r.status}` }
       if (turn.ok) revision = r.data.revision
       const found = turn.ok ? await products(turn.productIds) : []
-      const verdict = score(step.expect, turn, found)
+      const verdict = score(step.expect, turn, found, previous)
+      if (turn.ok && turn.productIds.length) previous = { ids: turn.productIds, prices: found.map(lowest) }
       results.push({ conversation: conversation.id, message: step.message, ms, modelCalls: ledger() - before,
         products: found.map((p) => p.title), ...verdict })
       console.log(`${verdict.pass ? "PASS" : "FAIL"}  ${(ms / 1000).toFixed(1).padStart(5)} s  ${conversation.id}: ${step.message}  [${verdict.reason}]`)

@@ -1,4 +1,6 @@
 import type { AssistantAnswer, ProductFact, ProductQuery, VariantQuote, PolicyPassage } from "./contracts"
+import { attributeMatches } from "./adapters/fixture-common"
+import { KINDS, readIntent } from "../catalog/rag/intent"
 
 /**
  * Query that re-reads the answer's products for the cards. With the RAG catalog the turn matched words by meaning
@@ -11,8 +13,10 @@ export function presentationQuery(conditions: ProductQuery | null | undefined, p
   return { ...(rag ? { ...rest, terms: [] } : { ...rest, ...(alternatives ? { alternatives } : {}) }), productIds, limit: 10 }
 }
 /** Shop display for a card: product page handle, image and a size label per variant (all optional). */
-export type CardDisplay = { handle: string | null; thumbnail: string | null; labels: Record<string, string> }
+export type CardDisplay = { handle: string | null; thumbnail: string | null; labels: Record<string, string>
+  kinds: string[]; audience: string | null }
 type DisplayProduct = { id: string; handle?: string | null; thumbnail?: string | null
+  categories?: Array<{ handle?: string | null }> | null; collection?: { handle?: string | null } | null
   variants?: Array<{ id: string; title?: string | null; options?: Array<{ value?: string | null; option?: { title?: string | null } | null }> | null }> | null }
 
 const HANDLE = /^[a-z0-9][a-z0-9-]{0,199}$/
@@ -31,7 +35,37 @@ export function displayOf(products: DisplayProduct[]): Map<string, CardDisplay> 
       const label = (size ?? v.title ?? "").trim()
       return label && label.length <= 40 ? [[v.id, label]] : []
     })),
+    kinds: (p.categories ?? []).flatMap((c) => (typeof c.handle === "string" && HANDLE.test(c.handle) ? [c.handle] : [])),
+    audience: typeof p.collection?.handle === "string" && HANDLE.test(p.collection.handle) ? p.collection.handle : null,
   }]))
+}
+
+/**
+ * Why a card fits the request, only what Medusa's data confirms: audience and kind from the product's collection and
+ * categories, colour from its attributes, size from an available re-read variant, budget from the re-read price.
+ */
+export function matchesOf(conditions: ProductQuery | null | undefined, fact: ProductFact, quotes: VariantQuote[],
+  shown: CardDisplay | undefined): string[] {
+  if (!conditions) { return [] }
+  const out: string[] = []
+  const intent = readIntent([...conditions.terms, ...Object.values(conditions.attributes).flat()].join(" "))
+  if (intent.audience && shown?.audience && [intent.audience, "unisex"].includes(shown.audience)) {
+    out.push(intent.audience === "nam" ? "nam" : "nữ")
+  }
+  const kind = KINDS.find(([sub]) => intent.subcategories?.includes(sub) && shown?.kinds.includes(sub))
+  if (kind) { out.push(kind[1][0]) }
+  const color = fact.attributes.color
+  if (color && conditions.attributes.color?.some((c) => attributeMatches(c, color))) { out.push(`màu ${color}`) }
+  const size = conditions.attributes.size?.find((s) =>
+    quotes.some((q) => q.availability === "available" && shown?.labels[q.variantId] === s))
+  if (size) { out.push(`size ${size}`) }
+  const budget = conditions.maxBudget
+  const priced = quotes.filter((q) => q.amount !== null && q.currency === budget?.currency).map((q) => Number(q.amount))
+  if (budget && budget.scope !== "total" && priced.length &&
+    (budget.operator === "lt" ? Math.min(...priced) < Number(budget.amount) : Math.min(...priced) <= Number(budget.amount))) {
+    out.push(`dưới ${budget.amount} ${budget.currency}`)
+  }
+  return out.filter((label) => label.length <= 40).slice(0, 6)
 }
 
 export function projectPresentation(
@@ -40,6 +74,7 @@ export function projectPresentation(
   quotes: VariantQuote[],
   passages: PolicyPassage[],
   display: ReadonlyMap<string, CardDisplay> = new Map(),
+  conditions: ProductQuery | null = null,
 ) {
   let remaining = 20
   const cards = answer.productIds.flatMap((productId) => {
@@ -57,6 +92,7 @@ export function projectPresentation(
         demo: fact.evidence.demo,
         handle: shown?.handle ?? null,
         thumbnail: shown?.thumbnail ?? null,
+        matches: matchesOf(conditions, fact, selected, shown),
         quotes: selected.map((q) => ({
           variantId: q.variantId,
           label: shown?.labels[q.variantId] ?? null,

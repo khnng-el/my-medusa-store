@@ -1,43 +1,413 @@
 {
   "version": "catalog-ui-fpi-v1",
-  "description": "Live end-to-end checks on the Fashion Product Images demo catalog through the public chat API. Each expectation is checked against Medusa data for every returned product; no model judge. kinds = store sub category handles; audience = collection handle (unisex always passes); color = Vietnamese colour (a general colour matches a more specific one); size = a variant with that Size option; maxPrice = USD per unit.",
+  "description": "Live end-to-end checks on the Fashion Product Images demo catalog through the public chat API. Each expectation is checked against Medusa data for every returned product; no model judge. kinds = store sub category handles; audience = collection handle (unisex always passes); color = Vietnamese colour (a general colour matches a more specific one); size = a variant with that Size option; maxPrice = USD per unit. pick = positions (1-based) of the previous turn's products the answer must return exactly; cheaper = every product cheaper than the cheapest product of the previous turn.",
   "conversations": [
-    { "id": "shirt-men-check", "turns": [{ "message": "tìm áo sơ mi nam kẻ caro size M dưới 30 đô", "expect": { "kinds": ["ao-so-mi"], "audience": "nam", "size": "M", "maxPrice": 30 } }] },
-    { "id": "dress-black-no-accents", "turns": [{ "message": "dam nu mau den di tiec", "expect": { "kinds": ["dam"], "audience": "nu", "color": "đen" } }] },
-    { "id": "skirt-black-office", "turns": [{ "message": "chân váy đen công sở", "expect": { "kinds": ["chan-vay"], "color": "đen" } }] },
-    { "id": "jeans-women-northern-word", "turns": [{ "message": "quần bò nữ", "expect": { "kinds": ["quan-jeans"], "audience": "nu" } }] },
-    { "id": "shorts-men-no-accents", "turns": [{ "message": "quan short nam", "expect": { "kinds": ["quan-short"], "audience": "nam" } }] },
-    { "id": "jacket-men-hood", "turns": [{ "message": "áo khoác nam có mũ", "expect": { "kinds": ["ao-khoac-ao-ni"], "audience": "nam" } }] },
-    { "id": "tshirt-men-white-northern-word", "turns": [{ "message": "áo phông nam màu trắng", "expect": { "kinds": ["ao-thun"], "audience": "nam", "color": "trắng" } }] },
-    { "id": "trousers-men-budget", "turns": [{ "message": "quần tây nam công sở dưới 20 đô", "expect": { "kinds": ["quan-dai"], "audience": "nam", "maxPrice": 20 } }] },
-    { "id": "sari-party", "turns": [{ "message": "sari đi dự tiệc", "expect": { "kinds": ["sari"] } }] },
-    { "id": "kurta-women", "turns": [{ "message": "kurta nữ", "expect": { "kinds": ["kurta"], "audience": "nu" } }] },
-    { "id": "top-women-pattern", "turns": [{ "message": "áo kiểu nữ họa tiết", "expect": { "kinds": ["ao-kieu"], "audience": "nu" } }] },
-    { "id": "bare-vay", "turns": [{ "message": "váy hoa", "expect": { "kinds": ["dam", "chan-vay"] } }] },
-    { "id": "policy-returns", "turns": [{ "message": "chính sách đổi trả thế nào", "expect": { "policy": true } }] },
-    { "id": "shirt-women-size-no-accents", "turns": [{ "message": "ao so mi nu size S", "expect": { "kinds": ["ao-so-mi"], "audience": "nu", "size": "S" } }] },
-    { "id": "dress-red-tight-budget", "turns": [{ "message": "đầm đỏ dưới 10 đô", "expect": { "kinds": ["dam"], "color": "đỏ", "maxPrice": 10, "allowEmpty": true } }] },
-    { "id": "tshirt-typo", "turns": [{ "message": "ao thunn nam", "expect": { "kinds": ["ao-thun"], "audience": "nam" } }] },
+    {
+      "id": "shirt-men-check",
+      "turns": [
+        {
+          "message": "tìm áo sơ mi nam kẻ caro size M dưới 30 đô",
+          "expect": {
+            "kinds": [
+              "ao-so-mi"
+            ],
+            "audience": "nam",
+            "size": "M",
+            "maxPrice": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "dress-black-no-accents",
+      "turns": [
+        {
+          "message": "dam nu mau den di tiec",
+          "expect": {
+            "kinds": [
+              "dam"
+            ],
+            "audience": "nu",
+            "color": "đen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "skirt-black-office",
+      "turns": [
+        {
+          "message": "chân váy đen công sở",
+          "expect": {
+            "kinds": [
+              "chan-vay"
+            ],
+            "color": "đen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jeans-women-northern-word",
+      "turns": [
+        {
+          "message": "quần bò nữ",
+          "expect": {
+            "kinds": [
+              "quan-jeans"
+            ],
+            "audience": "nu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shorts-men-no-accents",
+      "turns": [
+        {
+          "message": "quan short nam",
+          "expect": {
+            "kinds": [
+              "quan-short"
+            ],
+            "audience": "nam"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jacket-men-hood",
+      "turns": [
+        {
+          "message": "áo khoác nam có mũ",
+          "expect": {
+            "kinds": [
+              "ao-khoac-ao-ni"
+            ],
+            "audience": "nam"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tshirt-men-white-northern-word",
+      "turns": [
+        {
+          "message": "áo phông nam màu trắng",
+          "expect": {
+            "kinds": [
+              "ao-thun"
+            ],
+            "audience": "nam",
+            "color": "trắng"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trousers-men-budget",
+      "turns": [
+        {
+          "message": "quần tây nam công sở dưới 20 đô",
+          "expect": {
+            "kinds": [
+              "quan-dai"
+            ],
+            "audience": "nam",
+            "maxPrice": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "sari-party",
+      "turns": [
+        {
+          "message": "sari đi dự tiệc",
+          "expect": {
+            "kinds": [
+              "sari"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kurta-women",
+      "turns": [
+        {
+          "message": "kurta nữ",
+          "expect": {
+            "kinds": [
+              "kurta"
+            ],
+            "audience": "nu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "top-women-pattern",
+      "turns": [
+        {
+          "message": "áo kiểu nữ họa tiết",
+          "expect": {
+            "kinds": [
+              "ao-kieu"
+            ],
+            "audience": "nu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bare-vay",
+      "turns": [
+        {
+          "message": "váy hoa",
+          "expect": {
+            "kinds": [
+              "dam",
+              "chan-vay"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "policy-returns",
+      "turns": [
+        {
+          "message": "chính sách đổi trả thế nào",
+          "expect": {
+            "policy": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "shirt-women-size-no-accents",
+      "turns": [
+        {
+          "message": "ao so mi nu size S",
+          "expect": {
+            "kinds": [
+              "ao-so-mi"
+            ],
+            "audience": "nu",
+            "size": "S"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dress-red-tight-budget",
+      "turns": [
+        {
+          "message": "đầm đỏ dưới 10 đô",
+          "expect": {
+            "kinds": [
+              "dam"
+            ],
+            "color": "đỏ",
+            "maxPrice": 10,
+            "allowEmpty": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "tshirt-typo",
+      "turns": [
+        {
+          "message": "ao thunn nam",
+          "expect": {
+            "kinds": [
+              "ao-thun"
+            ],
+            "audience": "nam"
+          }
+        }
+      ]
+    },
     {
       "id": "follow-up-colour-then-gender",
       "turns": [
-        { "message": "áo sơ mi nam size M", "expect": { "kinds": ["ao-so-mi"], "audience": "nam", "size": "M" } },
-        { "message": "còn màu xanh không", "expect": { "kinds": ["ao-so-mi"], "audience": "nam", "color": "xanh", "allowEmpty": true } },
-        { "message": "thế còn cho nữ thì sao", "expect": { "kinds": ["ao-so-mi"], "audience": "nu", "allowEmpty": true } }
+        {
+          "message": "áo sơ mi nam size M",
+          "expect": {
+            "kinds": [
+              "ao-so-mi"
+            ],
+            "audience": "nam",
+            "size": "M"
+          }
+        },
+        {
+          "message": "còn màu xanh không",
+          "expect": {
+            "kinds": [
+              "ao-so-mi"
+            ],
+            "audience": "nam",
+            "color": "xanh",
+            "allowEmpty": true
+          }
+        },
+        {
+          "message": "thế còn cho nữ thì sao",
+          "expect": {
+            "kinds": [
+              "ao-so-mi"
+            ],
+            "audience": "nu",
+            "allowEmpty": true
+          }
+        }
       ]
     },
     {
       "id": "switch-kind-drops-colour",
       "turns": [
-        { "message": "đầm đen size M", "expect": { "kinds": ["dam"], "color": "đen", "size": "M" } },
-        { "message": "áo sơ mi nữ đi làm", "expect": { "kinds": ["ao-so-mi"], "audience": "nu", "notOnlyColor": "đen" } }
+        {
+          "message": "đầm đen size M",
+          "expect": {
+            "kinds": [
+              "dam"
+            ],
+            "color": "đen",
+            "size": "M"
+          }
+        },
+        {
+          "message": "áo sơ mi nữ đi làm",
+          "expect": {
+            "kinds": [
+              "ao-so-mi"
+            ],
+            "audience": "nu",
+            "notOnlyColor": "đen"
+          }
+        }
       ]
     },
     {
       "id": "products-then-policy",
       "turns": [
-        { "message": "quần jeans nam", "expect": { "kinds": ["quan-jeans"], "audience": "nam" } },
-        { "message": "mua rồi có được đổi trả không", "expect": { "policy": true } }
+        {
+          "message": "quần jeans nam",
+          "expect": {
+            "kinds": [
+              "quan-jeans"
+            ],
+            "audience": "nam"
+          }
+        },
+        {
+          "message": "mua rồi có được đổi trả không",
+          "expect": {
+            "policy": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ordinal-other-size",
+      "turns": [
+        {
+          "message": "áo sơ mi nam size M",
+          "expect": {
+            "kinds": [
+              "ao-so-mi"
+            ],
+            "audience": "nam",
+            "size": "M"
+          }
+        },
+        {
+          "message": "cái thứ 2 còn size L không",
+          "expect": {
+            "pick": [
+              2
+            ],
+            "size": "L",
+            "allowEmpty": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare-first-two",
+      "turns": [
+        {
+          "message": "áo khoác nam",
+          "expect": {
+            "kinds": [
+              "ao-khoac-ao-ni"
+            ],
+            "audience": "nam"
+          }
+        },
+        {
+          "message": "so sánh cái 1 và 2",
+          "expect": {
+            "pick": [
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cheaper",
+      "turns": [
+        {
+          "message": "quần jeans nam",
+          "expect": {
+            "kinds": [
+              "quan-jeans"
+            ],
+            "audience": "nam"
+          }
+        },
+        {
+          "message": "có mẫu nào rẻ hơn không",
+          "expect": {
+            "kinds": [
+              "quan-jeans"
+            ],
+            "audience": "nam",
+            "cheaper": true,
+            "allowEmpty": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "relax-colour-after-empty",
+      "turns": [
+        {
+          "message": "đầm đỏ dưới 10 đô",
+          "expect": {
+            "kinds": [
+              "dam"
+            ],
+            "color": "đỏ",
+            "maxPrice": 10,
+            "allowEmpty": true
+          }
+        },
+        {
+          "message": "bỏ điều kiện màu",
+          "expect": {
+            "kinds": [
+              "dam"
+            ],
+            "maxPrice": 10,
+            "allowEmpty": true
+          }
+        }
       ]
     }
   ]
