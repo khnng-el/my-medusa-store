@@ -199,6 +199,7 @@ test("product replies are summarised from the server's fixed format; anything el
     { title: "Đầm mẫu", price: null, size: null, stock: "out" },
   ])
   assert.equal(summary.compare, false)
+  assert.equal(summary.lead, null)
   assert.ok(summary.note)
   assert.equal(summary.rest, "Thông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày.")
   for (const other of ["Chưa tìm thấy lựa chọn có báo giá đáp ứng điều kiện hiện tại.", "Bạn cần tìm sản phẩm gì?",
@@ -219,4 +220,17 @@ test("cards accept verified match labels and quick replies follow the reply kind
   const two = "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. A\nBáo giá: 1 USD (tổng cho 1 sản phẩm)\nTồn kho: đủ\n\n2. B\nTồn kho: đủ"
   assert.deepEqual(quickReplies(two), ["So sánh cái 1 và 2", "Có mẫu nào rẻ hơn không?", "Cái thứ 1 còn size khác không?"])
   assert.deepEqual(quickReplies("Thông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày."), [])
+})
+test("size advice and asking back get their own quick replies; advice before a list stays a lead line", async () => {
+  const { quickReplies, summarizeReply, ASK_BACK } = await import("../src/lib/ai-ui/reply.ts")
+  assert.deepEqual(quickReplies(ASK_BACK + ": áo, quần?"), ["Áo nữ", "Váy & đầm nữ", "Áo nam", "Quần nam"])
+  const advice = "Với cao 170 cm và nặng 65 kg, size gợi ý theo bảng size tham khảo của cửa hàng là nam: áo/đầm size M. Bạn muốn xem loại nào: áo, quần hay váy & đầm?"
+  assert.deepEqual(quickReplies(advice), ["Áo nam cao 170 cm nặng 65 kg", "Quần nam cao 170 cm nặng 65 kg",
+    "Áo nữ cao 170 cm nặng 65 kg", "Váy & đầm nữ cao 170 cm nặng 65 kg"])
+  const withList = "Với nặng 65 kg, size gợi ý theo bảng size tham khảo của cửa hàng là nam: quần/chân váy size 30 (có thể chênh tùy dáng sản phẩm).\n\n" +
+    "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. Quần jeans nam\nBáo giá: 6.88 USD (tổng cho 1 sản phẩm)\nTồn kho: đủ số lượng theo dữ liệu nguồn"
+  const summary = summarizeReply(withList)
+  assert.ok(summary.lead.startsWith("Với nặng 65 kg"))
+  assert.equal(summary.items.length, 1)
+  assert.deepEqual(quickReplies(withList), ["Có mẫu nào rẻ hơn không?", "Cái thứ 1 còn size khác không?"])
 })

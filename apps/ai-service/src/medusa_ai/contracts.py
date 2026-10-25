@@ -417,6 +417,15 @@ class CoordinatorPlan(WireModel):
     quantity: Quantity
     policy_query: str | None
     clarification: str | None
+    # Server-written advice placed before the product answer (size advice); never model text.
+    notice: str | None = None
+
+    @model_serializer(mode="wrap")
+    def omit_absent_notice(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        data: dict[str, Any] = handler(self)
+        if self.notice is None:
+            data.pop("notice", None)
+        return data
 
 
 class ToolCall(WireModel):

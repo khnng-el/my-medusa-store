@@ -1,6 +1,6 @@
 {
   "version": "catalog-ui-fpi-v1",
-  "description": "Live end-to-end checks on the Fashion Product Images demo catalog through the public chat API. Each expectation is checked against Medusa data for every returned product; no model judge. kinds = store sub category handles; audience = collection handle (unisex always passes); color = Vietnamese colour (a general colour matches a more specific one); size = a variant with that Size option; maxPrice = USD per unit. pick = positions (1-based) of the previous turn's products the answer must return exactly; cheaper = every product cheaper than the cheapest product of the previous turn.",
+  "description": "Live end-to-end checks on the Fashion Product Images demo catalog through the public chat API. Each expectation is checked against Medusa data for every returned product; no model judge. kinds = store sub category handles; audience = collection handle (unisex always passes); color = Vietnamese colour (a general colour matches a more specific one); size = a variant with that Size option; maxPrice = USD per unit. pick = positions (1-based) of the previous turn's products the answer must return exactly; cheaper = every product cheaper than the cheapest product of the previous turn. askBack = no products and the reply asks for audience and kind; advice = the reply starts with size advice from height/weight.",
   "conversations": [
     {
       "id": "shirt-men-check",
@@ -405,6 +405,55 @@
               "dam"
             ],
             "maxPrice": 10,
+            "allowEmpty": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "vague-asks-back",
+      "turns": [
+        {
+          "message": "tư vấn cho tôi đồ đẹp",
+          "expect": {
+            "askBack": true
+          }
+        },
+        {
+          "message": "váy & đầm nữ",
+          "expect": {
+            "kinds": [
+              "dam",
+              "chan-vay"
+            ],
+            "audience": "nu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size-advice-with-kind",
+      "turns": [
+        {
+          "message": "áo sơ mi nam cho người cao 1m70 nặng 65kg",
+          "expect": {
+            "kinds": [
+              "ao-so-mi"
+            ],
+            "audience": "nam",
+            "size": "M",
+            "advice": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "size-advice-only",
+      "turns": [
+        {
+          "message": "tôi cao 1m6 nặng 50kg thì mặc size gì",
+          "expect": {
+            "advice": true,
             "allowEmpty": true
           }
         }

@@ -139,6 +139,8 @@ async def finalize_node(state: GraphState, runtime: Runtime[RunContext]) -> Grap
     )
     if not context.budget.remaining_seconds():
         raise AiError("timeout")
+    if plan.notice and plan.branch in {"product", "combined"}:
+        answer = parse(AssistantAnswer, {**answer.wire(), "reply": f"{plan.notice}\n\n{answer.reply}"})
     history = [
         *(t.wire() for t in request.state.history),
         {"role": "user", "content": request.message},
