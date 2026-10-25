@@ -120,8 +120,9 @@ export function keepShopperWords<T extends { terms: string[] }>(conditions: T, m
 
 /**
  * When the shopper moves to a kind of product disjoint from the previous search ("áo sơ mi" after "đầm đen"), filters
- * that described the old kind no longer apply: the previous terms (except the audience), descriptive attributes,
- * product ids and alternatives are dropped before the Coordinator's update is merged. Size, budget and quantity stay.
+ * that described the old kind no longer apply: the previous terms (except the audience), attributes (a size too: shirt
+ * size M says nothing about trousers, which the catalog sizes 26-38), product ids and alternatives are dropped before
+ * the Coordinator's update is merged. Budget and quantity stay.
  */
 export function forNewKind<T extends { terms: string[]; attributes: Record<string, string[]>; productIds: string[];
   alternatives?: Array<{ terms: string[] }> }>(previous: T | null, message: string): T | null {
@@ -130,7 +131,7 @@ export function forNewKind<T extends { terms: string[]; attributes: Record<strin
   const wanted = readIntent(message).subcategories ?? [], had = before.subcategories ?? []
   if (!wanted.length || !had.length || wanted.some((k) => had.includes(k))) { return previous }
   const trimmed: T = { ...previous, terms: before.audience ? [before.audience === "nam" ? "nam" : "nữ"] : [],
-    attributes: previous.attributes.size ? { size: previous.attributes.size } : {}, productIds: [] }
+    attributes: {}, productIds: [] }
   delete trimmed.alternatives
   return trimmed
 }

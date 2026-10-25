@@ -103,20 +103,34 @@ def waist_size(audience: str, weight: int | None) -> str | None:
     return next((size for limit, size in WAIST[audience] if weight <= limit), WAIST_TOP[audience])
 
 
-def size_advice(message: str, conditions: dict[str, Any] | None) -> dict[str, Any] | None:
-    """Suggested sizes for the measures in the message: {text, size (to filter by, or None), kinds_known}."""
+def size_advice(message: str, conditions: dict[str, Any] | None, earlier: list[str] | None = None) -> dict[str, Any] | None:
+    """Suggested sizes for the measures in the message: {text, size (to filter by, or None), kinds_known}.
+
+    Measures the shopper gave in one of their last three messages are remembered ("cao 1m6 nặng 50kg" then "quần nam"),
+    but only to search in the suggested size once audience and kind are known; general advice is not repeated."""
     height, weight = body_measure(message)
+    remembered = False
     if height is None and weight is None:
-        return None
+        for previous in reversed((earlier or [])[-3:]):
+            height, weight = body_measure(previous)
+            if height is not None or weight is not None:
+                remembered = True
+                break
+        else:
+            return None
     intent = read_intent(" ".join([*(conditions or {}).get("terms", []), message]))
     audiences = [intent["audience"]] if intent.get("audience") else ["nam", "nu"]
     kinds = set(intent.get("subcategories", []))
+    if remembered and not (len(audiences) == 1 and kinds and (kinds <= LETTER_KINDS or kinds <= WAIST_KINDS)):
+        return None
     measured = " và ".join(p for p in [f"cao {height} cm" if height else "", f"nặng {weight} kg" if weight else ""] if p)
     parts = []
     for audience in audiences:
         label = "nam" if audience == "nam" else "nữ"
         letter, waist = letter_size(audience, height, weight), waist_size(audience, weight)
-        sizes = [f"áo/đầm size {letter}" if letter else "", f"quần/chân váy size {waist}" if waist else ""]
+        # Dresses and skirts only for women.
+        tops, bottoms = ("áo", "quần") if audience == "nam" else ("áo/đầm", "quần/chân váy")
+        sizes = [f"{tops} size {letter}" if letter else "", f"{bottoms} size {waist}" if waist else ""]
         parts.append(f"{label}: " + ", ".join(s for s in sizes if s))
     size = None
     if len(audiences) == 1 and kinds:

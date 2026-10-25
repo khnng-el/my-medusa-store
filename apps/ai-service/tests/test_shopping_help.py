@@ -38,7 +38,7 @@ def test_size_chart():
 
 def test_size_advice_filters_only_when_audience_and_kind_group_are_known():
     shirt = size_advice("áo sơ mi nam cao 1m70 nặng 65kg", {"terms": ["áo sơ mi"]})
-    assert shirt["size"] == "M" and shirt["kinds_known"] and "nam: áo/đầm size M, quần/chân váy size 30" in shirt["text"]
+    assert shirt["size"] == "M" and shirt["kinds_known"] and "nam: áo size M, quần size 30" in shirt["text"]
     jeans = size_advice("quần jeans nữ 1m6 50kg", {"terms": ["quần jeans"]})
     assert jeans["size"] == "28"
     both = size_advice("cao 1m7 nặng 65kg mặc size gì", None)
@@ -120,3 +120,25 @@ def test_size_questions_without_measures():
 
     assert asks_size("Mẫu này còn size nào?") and asks_size("mac size gi") and asks_size("size mấy thì vừa")
     assert not asks_size("cao 1m6 nặng 50kg mặc size nào") and not asks_size("áo sơ mi size M")
+
+
+def test_measures_from_the_last_messages_are_remembered_for_a_concrete_search_only():
+    earlier = ["tư vấn cho tôi đồ đẹp", "tôi cao 1m6 nặng 50kg mặc size gì"]
+    pants = size_advice("quần nam", {"terms": ["quần nam"]}, earlier)
+    assert pants["size"] == "28" and pants["text"].startswith("Với cao 160 cm và nặng 50 kg")
+    assert size_advice("đồ nam", {"terms": ["đồ"]}, earlier) is None
+    assert size_advice("quần", {"terms": ["quần"]}, earlier) is None
+    assert size_advice("quần nam", {"terms": ["quần nam"]}, ["a", "b", "c", "cao 1m6 nặng 50kg", "x", "y", "z"]) is None
+
+
+async def test_coordinator_uses_measures_given_before_when_the_shopper_names_a_kind():
+    from medusa_ai.agents.coordinator import coordinate
+    from medusa_ai.contracts import ChatRequest
+
+    request = {**request_data(), "message": "quần nam",
+               "state": {"conditions": {"terms": ["váy hoa"], "attributes": {"size": ["M"]}, "maxBudget": None, "productIds": [], "limit": 5},
+                         "history": [{"role": "user", "content": "tôi cao 1m6 nặng 50kg mặc size gì"},
+                                     {"role": "assistant", "content": "Với cao 160 cm ..."}]}}
+    out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(plan(
+        quantity=None, conditionsUpdate={"terms": ["quần nam"]}))]))
+    assert out.conditions.attributes == {"size": ["28"]} and out.notice.startswith("Với cao 160 cm")

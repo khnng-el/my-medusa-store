@@ -52,11 +52,11 @@ describe("Coordinator routing and trusted state", () => {
     expect(result.conditions).toMatchObject({ terms: [], productIds: ["fixture-product-001", "fixture-product-002"] })
   })
 
-  it("drops the previous kind's colour when the shopper moves to another kind, keeping size and budget", async () => {
+  it("drops the previous kind's colour and size when the shopper moves to another kind, keeping the budget", async () => {
     const ctx = context([jsonResponse({ ...route, conditionsUpdate: { terms: ["áo sơ mi"] } })])
     ctx.state.conditions = { ...query, terms: ["đầm nữ"], attributes: { color: ["đen"], size: ["M"] } }
     const result = await coordinate("áo sơ mi nữ đi làm", ctx)
-    expect(result.conditions).toMatchObject({ terms: ["áo sơ mi", "nữ"], attributes: { size: ["M"] }, maxBudget: query.maxBudget })
+    expect(result.conditions).toMatchObject({ terms: ["áo sơ mi", "nữ"], attributes: {}, maxBudget: query.maxBudget })
   })
 
   it("clears explicit filters or resets old conditions without prototype pollution", async () => {
