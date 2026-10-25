@@ -1,5 +1,5 @@
 import { ConversationStateSchema } from "../contracts"
-import { shownFrom } from "../shown"
+import { shownFrom, traitsOf } from "../shown"
 
 const evidence = { sourceId: "s", version: "v", observedAt: "2026-10-25T00:00:00Z", demo: false }
 const quote = (productId: string, variantId: string, amount: string | null, currency = "USD") =>
@@ -23,3 +23,20 @@ describe("products recorded as shown (from the verified answer and lease quotes)
     expect(ConversationStateSchema.safeParse({ conditions: null, history: [], shown: [{ productId: "p", amount: "x", currency: "USD" }] }).success).toBe(false)
   })
 })
+
+describe("traits of shown products (for similar items and outfits)", () => {
+  it("reads the sub category, audience collection and colour, leaving out what is unknown or unsafe", () => {
+    const traits = traitsOf([
+      { id: "p1", metadata: { ai_attributes: { color: "xanh navy" } }, collection: { handle: "nam" },
+        categories: [{ handle: "ao", parent_category_id: null }, { handle: "ao-so-mi", parent_category_id: "pcat_ao" }] },
+      { id: "p2", metadata: null, collection: null, categories: [{ handle: "../x", parent_category_id: "pcat" }] },
+    ])
+    expect(traits.get("p1")).toEqual({ kind: "ao-so-mi", audience: "nam", color: "xanh navy" })
+    expect(traits.get("p2")).toEqual({})
+    const shown = shownFrom({ productIds: ["p1", "p2"] }, [], "USD", traits)!
+    expect(shown[0]).toEqual({ productId: "p1", amount: null, currency: "USD", kind: "ao-so-mi", audience: "nam", color: "xanh navy" })
+    expect(Object.keys(shown[1])).toEqual(["productId", "amount", "currency"])
+    expect(ConversationStateSchema.safeParse({ conditions: null, history: [], shown }).success).toBe(true)
+  })
+})
+

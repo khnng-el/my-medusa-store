@@ -164,6 +164,8 @@ async def product_task_server(
         await execute("catalog_get", {"productIds": query.product_ids}, plan, request, context, facts, quotes)
     else:
         await execute("catalog_search", query.wire(), plan, request, context, facts, quotes)
+    for product_id in plan.exclude or []:
+        facts.pop(product_id, None)  # "mẫu tương tự" leaves out the product it is like
     variants = spread_variants(list(facts.values()))
     if variants:
         arguments = {"variantIds": variants, "quantity": plan.quantity}

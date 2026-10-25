@@ -1,6 +1,6 @@
 {
   "version": "catalog-ui-fpi-v1",
-  "description": "Live end-to-end checks on the Fashion Product Images demo catalog through the public chat API. Each expectation is checked against Medusa data for every returned product; no model judge. kinds = store sub category handles; audience = collection handle (unisex always passes); color = Vietnamese colour (a general colour matches a more specific one); size = a variant with that Size option; maxPrice = USD per unit. pick = positions (1-based) of the previous turn's products the answer must return exactly; cheaper = every product cheaper than the cheapest product of the previous turn. askBack = no products and the reply asks for audience and kind; advice = the reply starts with size advice from height/weight.",
+  "description": "Live end-to-end checks on the Fashion Product Images demo catalog through the public chat API. Each expectation is checked against Medusa data for every returned product; no model judge. kinds = store sub category handles; audience = collection handle (unisex always passes); color = Vietnamese colour (a general colour matches a more specific one); size = a variant with that Size option; maxPrice = USD per unit. pick = positions (1-based) of the previous turn's products the answer must return exactly; cheaper = every product cheaper than the cheapest product of the previous turn. askBack = no products and the reply asks for audience and kind; advice = the reply starts with size advice from height/weight. focus = product handle sent as focusProductId (the product page button); onlyFocus = the answer is exactly that product; notPick = positions of the previous turn's products that must not be returned.",
   "conversations": [
     {
       "id": "shirt-men-check",
@@ -455,6 +455,118 @@
           "expect": {
             "advice": true,
             "allowEmpty": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "size-not-carried-to-another-kind",
+      "turns": [
+        {
+          "message": "áo sơ mi nam size M",
+          "expect": {
+            "kinds": [
+              "ao-so-mi"
+            ],
+            "audience": "nam",
+            "size": "M"
+          }
+        },
+        {
+          "message": "quần jeans nam",
+          "expect": {
+            "kinds": [
+              "quan-jeans"
+            ],
+            "audience": "nam"
+          }
+        }
+      ]
+    },
+    {
+      "id": "measures-remembered",
+      "turns": [
+        {
+          "message": "tôi cao 1m6 nặng 50kg mặc size gì",
+          "expect": {
+            "advice": true,
+            "allowEmpty": true
+          }
+        },
+        {
+          "message": "quần nam",
+          "expect": {
+            "kinds": [
+              "quan-jeans",
+              "quan-dai",
+              "quan-short"
+            ],
+            "audience": "nam",
+            "size": "28",
+            "advice": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "product-page-focus",
+      "turns": [
+        {
+          "message": "Mẫu này còn size nào?",
+          "focus": "p-fpi010495",
+          "expect": {
+            "onlyFocus": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "similar-items",
+      "turns": [
+        {
+          "message": "áo sơ mi nam",
+          "expect": {
+            "kinds": [
+              "ao-so-mi"
+            ],
+            "audience": "nam"
+          }
+        },
+        {
+          "message": "có mẫu nào tương tự cái 1 không",
+          "expect": {
+            "kinds": [
+              "ao-so-mi"
+            ],
+            "audience": "nam",
+            "notPick": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "outfit-basic",
+      "turns": [
+        {
+          "message": "áo thun nam",
+          "expect": {
+            "kinds": [
+              "ao-thun"
+            ],
+            "audience": "nam"
+          }
+        },
+        {
+          "message": "phối đồ với cái 1",
+          "expect": {
+            "kinds": [
+              "quan-jeans",
+              "quan-dai",
+              "quan-short"
+            ],
+            "audience": "nam"
           }
         }
       ]

@@ -66,8 +66,11 @@ export const AssistantAnswerSchema = z.strictObject({
  * verified result and the tool lease's quotes (never taken from the model), so follow-ups like "cái thứ 2" or "rẻ hơn"
  * can be resolved on the next turn.
  */
+const HandleSchema = z.string().regex(/^[a-z0-9][a-z0-9-]{0,199}$/)
 export const ShownSchema = z.array(z.strictObject({
   productId: IdSchema, amount: AmountSchema.nullable(), currency: CurrencySchema,
+  // Store sub category, audience collection and Vietnamese colour, read from Medusa; absent when unknown.
+  kind: HandleSchema.optional(), audience: HandleSchema.optional(), color: z.string().min(1).max(40).optional(),
 })).max(10)
 export const ConversationStateSchema = z.strictObject({
   conditions: ProductQuerySchema.nullable(),

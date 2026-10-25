@@ -109,3 +109,52 @@ async def test_asking_about_the_focused_product_reads_it_by_id_and_asks_for_meas
     with_measures = {**request, "message": "Mẫu này cao 1m6 nặng 50kg mặc size nào?"}
     out = await coordinate(ChatRequest.model_validate(with_measures), make_runtime(steps=[response(asked)]))
     assert out.conditions.product_ids == ["p1"] and out.notice.startswith("Với cao 160 cm")
+
+
+def shown_with(**traits):
+    return [ShownProduct.model_validate({"productId": f"p{i}", "amount": "10", "currency": "USD", **t})
+            for i, t in enumerate(traits.values(), 1)]
+
+
+def test_similar_items_keep_kind_and_audience_rank_by_colour_and_leave_the_product_out():
+    from medusa_ai.followup import related
+
+    shown = shown_with(a={"kind": "ao-so-mi", "audience": "nam", "color": "xanh navy"}, b={"kind": "quan-jeans", "audience": "nu"})
+    look = related("có mẫu nào tương tự không", shown)
+    assert look["rule"] == "similar" and look["terms"] == ["áo sơ mi", "nam", "xanh navy"] and look["exclude"] == ["p1"]
+    assert related("cái thứ 2 có mẫu nào giống không", shown)["terms"] == ["quần jeans", "nữ"]
+    assert related("áo này còn size L không", shown) is None
+    assert related("tương tự", shown_with(a={"audience": "nam"})) is None
+
+
+def test_outfit_rule_pairs_tops_bottoms_and_dresses_by_audience():
+    from medusa_ai.followup import related
+
+    shown = shown_with(top_m={"kind": "ao-thun", "audience": "nam"}, top_f={"kind": "ao-kieu", "audience": "nu"},
+                       jeans={"kind": "quan-jeans", "audience": "nu"}, dress={"kind": "dam", "audience": "nu"},
+                       sari={"kind": "sari", "audience": "nu"})
+    men = related("áo này mặc với quần gì", shown)
+    assert men["rule"] == "outfit" and men["terms"] == ["quần", "nam"] and men["alternatives"] is None and men["exclude"] == []
+    women = related("phối với cái thứ 2", shown)
+    assert women["terms"] == ["nữ"] and [a["terms"] for a in women["alternatives"]] == [["quần"], ["chân váy"]]
+    assert related("cái thứ 3 đi với áo gì", shown)["terms"] == ["áo", "nữ"]
+    assert related("cái thứ 4 phối với gì", shown)["terms"] == ["áo khoác", "nữ"]
+    assert related("cái thứ 5 phối với gì", shown) is None
+
+
+async def test_coordinator_runs_a_similar_search_that_leaves_the_product_out():
+    from medusa_ai.agents.coordinator import coordinate
+    from medusa_ai.contracts import ChatRequest
+    from medusa_ai.graph import run_chat
+
+    shown = [{"productId": "p1", "amount": "10", "currency": "VND", "kind": "ao-so-mi", "audience": "nam"}]
+    request = {**request_data(), "message": "có mẫu nào tương tự cái 1 không",
+               "state": {"conditions": None, "history": [], "shown": shown}}
+    asked = plan("clarify", clarification="Bạn muốn mẫu nào?", conditionsUpdate={})
+    out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(asked)]))
+    assert out.branch == "product" and out.exclude == ["p1"] and out.conditions.terms == ["áo sơ mi", "nam"]
+    assert out.conditions.limit == 6 and out.notice.startswith("Mẫu tương tự: áo sơ mi nam")
+    runtime = make_runtime(steps=[response(asked)], configuration_id="B2", tool_selection="server")
+    result = await run_chat(request, runtime)
+    assert "p1" not in result.product_ids and result.reply.startswith("Mẫu tương tự")
+    assert ("coordinator", "rule", "similar") in [(s.agent, s.kind, s.name) for s in result.steps]

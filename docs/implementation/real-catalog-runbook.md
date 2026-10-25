@@ -302,6 +302,16 @@ Chủ dự án thử: "áo sơ mi nam ... size M" → "váy hoa" → "tư vấn 
 
 Kiểm chứng trên giao diện (chạy lại đúng 5 câu của chủ dự án, 5 lần gọi): "váy hoa" không còn bị lọc size M; "quần nam" mở đầu bằng "Với cao 160 cm và nặng 50 kg..." và trả quần nam size 28 (điều kiện lưu `size: ["28"]`).
 
+## Mẫu tương tự, phối đồ cơ bản, bảng so sánh (25/10/2026)
+
+Tiếp tục làm sâu agent tư vấn sản phẩm (`vi-related-v1` trong `followup.py`, không gọi thêm model):
+- Medusa ghi thêm vào mỗi sản phẩm `shown` loại hàng (danh mục con), nam/nữ (bộ sưu tập) và màu tiếng Việt, đọc từ dữ liệu của mình (`shownTraits`, `traitsOf`); trường vắng thì bỏ hẳn để hai phía băm giống nhau.
+- **Mẫu tương tự** ("có mẫu nào tương tự cái 1 không", "giống cái thứ 2"): tìm cùng loại, cùng nam/nữ, màu chỉ dùng để xếp hạng; bỏ chính mẫu gốc (`CoordinatorPlan.exclude`, chế độ `server` lọc trước khi báo giá).
+- **Phối đồ cơ bản** ("áo này mặc với quần gì", "phối đồ với cái 1"): áo đi với quần (nữ: quần hoặc chân váy), quần/chân váy đi với áo, đầm đi với áo khoác; sari không có luật. Đây là bước đệm nhẹ cho agent Advisor của đồ án tốt nghiệp.
+- Giao diện: nút "Mẫu tương tự cái 1", "Phối đồ với cái 1"; bảng so sánh (giá từ, size còn hàng, khớp yêu cầu) phía trên thẻ khi câu trả lời là so sánh; "Hành trình xử lý" có nhãn cho hai luật mới.
+
+Đánh giá: 5 hội thoại mới trong `catalog-ui-fpi-v1` (size không mang sang, nhớ số đo, hỏi từ trang sản phẩm, mẫu tương tự, phối đồ), 9/9 đạt trên giao diện thật (9 lần gọi; báo cáo mục 6.7).
+
 ## Phân loại như cửa hàng (23/10/2026)
 
 `src/lib/catalog/taxonomy.ts` xếp 600 sản phẩm vào cây danh mục Medusa theo loại sản phẩm, bằng quy tắc từ khóa có thứ tự trên tên tiếng Anh (không gọi model): Quần áo (Áo, Quần, Váy & đầm, Đồ ngủ & đồ lót, Đồ bơi), Giày dép (Giày thể thao, Bốt, Sandal & dép, Giày cao gót, Giày khác), Túi & ví (Ví, Balo, Túi tote, Túi xách & túi đeo), Đồng hồ, Trang sức (Nhẫn, Ghim & trâm cài, Bông tai, Vòng tay, Dây chuyền), Phụ kiện (Kính mát, Cà vạt, Găng tay, Thắt lưng, Khăn, Mũ) và Khác. Mỗi sản phẩm thuộc cả danh mục con lẫn danh mục cha để trang danh mục lớn liệt kê đủ cây con. Bộ sưu tập Nam (130), Nữ (242), Trẻ em (50), Unisex (82) lấy từ trường "Department" (96 sản phẩm không có).

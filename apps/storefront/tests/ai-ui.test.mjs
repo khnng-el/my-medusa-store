@@ -220,7 +220,7 @@ test("cards accept verified match labels and quick replies follow the reply kind
   }
   assert.deepEqual(quickReplies(NO_MATCH + " Bạn có thể nới điều kiện."), ["Bỏ điều kiện màu", "Bỏ giới hạn giá", "Bỏ điều kiện size"])
   const two = "Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:\n1. A\nBáo giá: 1 USD (tổng cho 1 sản phẩm)\nTồn kho: đủ\n\n2. B\nTồn kho: đủ"
-  assert.deepEqual(quickReplies(two), ["So sánh cái 1 và 2", "Có mẫu nào rẻ hơn không?", "Cái thứ 1 còn size khác không?"])
+  assert.deepEqual(quickReplies(two), ["So sánh cái 1 và 2", "Có mẫu nào rẻ hơn không?", "Mẫu tương tự cái 1", "Phối đồ với cái 1"])
   assert.deepEqual(quickReplies("Thông tin từ nguồn chính sách demo:\nĐổi trả trong 14 ngày."), [])
 })
 test("size advice and asking back get their own quick replies; advice before a list stays a lead line", async () => {
@@ -234,7 +234,7 @@ test("size advice and asking back get their own quick replies; advice before a l
   const summary = summarizeReply(withList)
   assert.ok(summary.lead.startsWith("Với nặng 65 kg"))
   assert.equal(summary.items.length, 1)
-  assert.deepEqual(quickReplies(withList), ["Có mẫu nào rẻ hơn không?", "Cái thứ 1 còn size khác không?"])
+  assert.deepEqual(quickReplies(withList), ["Có mẫu nào rẻ hơn không?", "Mẫu tương tự cái 1", "Phối đồ với cái 1"])
 })
 test("turn steps use a fixed vocabulary and whole milliseconds; older turns without steps still load", () => {
   const step = (over = {}) => ({ agent: "coordinator", kind: "model", name: null, ms: 6543, status: "ok", ...over })

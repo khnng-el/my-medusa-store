@@ -21,6 +21,8 @@ const RULE: Record<string, string> = {
   followup: "hỏi tiếp trên sản phẩm vừa gợi ý",
   size_advice: "tư vấn size theo chiều cao, cân nặng",
   ask_back: "hỏi lại vì câu còn quá chung",
+  similar: "tìm mẫu tương tự (cùng loại, cùng nam/nữ)",
+  outfit: "phối đồ cơ bản (áo với quần/chân váy, đầm với áo khoác)",
 }
 const ROUTE: Record<string, string> = {
   product: "tìm sản phẩm",
