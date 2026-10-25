@@ -80,6 +80,11 @@ const lowest = (p) => Math.min(...(p.variants ?? []).map((v) => v.calculated_pri
 function score(expect, turn, found, previous) {
   if (!turn.ok) return { pass: false, reason: turn.code }
   if (expect.policy) return { pass: turn.citations.length > 0, reason: turn.citations.length ? "cited" : "no citation" }
+  if (expect.askBack) {
+    const asked = !turn.productIds.length && turn.reply.startsWith("Bạn muốn tìm đồ cho nam hay nữ")
+    return { pass: asked, reason: asked ? "asked back" : "did not ask back" }
+  }
+  if (expect.advice && !turn.reply.startsWith("Với ")) return { pass: false, reason: "no size advice" }
   if (expect.pick) {
     const wanted = expect.pick.map((i) => previous.ids[i - 1])
     const exact = wanted.every(Boolean) && turn.productIds.length === wanted.length && wanted.every((id) => turn.productIds.includes(id))
@@ -126,7 +131,7 @@ async function main() {
         body: { requestId: crypto.randomUUID(), expectedRevision: revision, message: step.message } })
       const ms = Date.now() - started
       const turn = r.status === 200
-        ? { ok: true, productIds: r.data.result.productIds, citations: r.data.result.citations }
+        ? { ok: true, productIds: r.data.result.productIds, citations: r.data.result.citations, reply: r.data.result.reply }
         : { ok: false, code: r.data.code ?? `http_${r.status}` }
       if (turn.ok) revision = r.data.revision
       const found = turn.ok ? await products(turn.productIds) : []

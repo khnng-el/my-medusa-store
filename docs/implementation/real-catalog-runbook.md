@@ -233,6 +233,15 @@ Hướng đã thống nhất với chủ dự án: kiến trúc vẫn là multi-
 
 Bộ đánh giá `catalog-ui-fpi-v1` thêm 4 hội thoại (8 lượt, tổng 31): chọn đúng sản phẩm thứ 2 với size khác, so sánh 1 và 2, "rẻ hơn" (mọi sản phẩm phải rẻ hơn lần trước), bỏ điều kiện màu sau kết quả rỗng. `--dry-run` đạt. Chưa chạy trên giao diện thật vì sổ gọi model đã hết (1380/1380); ước tính khoảng 35 lần gọi cho cả bộ.
 
+## Hỏi lại khi câu quá chung, tư vấn size theo chiều cao/cân nặng (25/10/2026)
+
+Mục 4-5 của kế hoạch làm sâu agent tư vấn sản phẩm (`shopping_help.py`, runtime Python; không gọi model, không đổi prompt):
+
+- **Hỏi lại** (`vi-clarify-v1`): lượt sản phẩm không nêu loại hàng, nam/nữ, màu, size, ngân sách hay sản phẩm cụ thể, và mọi từ khóa đều là từ chung ("đồ đẹp", "tư vấn", "đồ đi chơi"...) thì trợ lý hỏi: "Bạn muốn tìm đồ cho nam hay nữ, và loại nào: áo, quần, váy & đầm hay trang phục truyền thống? ...". Từ cụ thể ("túi", "đầm", "áo") vẫn tìm như cũ. Giao diện có nút trả lời nhanh "Áo nữ", "Váy & đầm nữ", "Áo nam", "Quần nam".
+- **Tư vấn size** (`vi-size-chart-v1`): đọc "cao 1m70 nặng 65kg", "1m6 50kg", "170cm", "nặng 65" (có dấu hay không dấu). Bảng size tham khảo (dáng châu Á): áo/đầm S-XXL theo chiều cao và cân nặng, quần/chân váy theo vòng eo 26-36 theo cân nặng, riêng nam và nữ. Nếu biết nam/nữ và nhóm loại hàng, trợ lý tìm luôn theo size gợi ý và đặt câu tư vấn trước danh sách sản phẩm; nếu chưa biết loại, trợ lý trả lời size gợi ý (cả nam và nữ nếu chưa rõ) và hỏi muốn xem loại nào, kèm nút "Áo nam cao 170 cm nặng 65 kg"... để lượt sau tìm đúng size. Câu tư vấn do máy chủ viết, ghi rõ là bảng tham khảo và có thể chênh tùy dáng sản phẩm.
+
+Bộ đánh giá thêm 3 hội thoại (4 lượt; tổng 35 lượt, 26 hội thoại): hỏi lại với câu chung rồi trả lời "váy & đầm nữ", tư vấn size kèm loại hàng, tư vấn size không kèm loại. `--dry-run` đạt; chạy thật khi nâng trần (khoảng 40 lần gọi).
+
 ## Phân loại như cửa hàng (23/10/2026)
 
 `src/lib/catalog/taxonomy.ts` xếp 600 sản phẩm vào cây danh mục Medusa theo loại sản phẩm, bằng quy tắc từ khóa có thứ tự trên tên tiếng Anh (không gọi model): Quần áo (Áo, Quần, Váy & đầm, Đồ ngủ & đồ lót, Đồ bơi), Giày dép (Giày thể thao, Bốt, Sandal & dép, Giày cao gót, Giày khác), Túi & ví (Ví, Balo, Túi tote, Túi xách & túi đeo), Đồng hồ, Trang sức (Nhẫn, Ghim & trâm cài, Bông tai, Vòng tay, Dây chuyền), Phụ kiện (Kính mát, Cà vạt, Găng tay, Thắt lưng, Khăn, Mũ) và Khác. Mỗi sản phẩm thuộc cả danh mục con lẫn danh mục cha để trang danh mục lớn liệt kê đủ cây con. Bộ sưu tập Nam (130), Nữ (242), Trẻ em (50), Unisex (82) lấy từ trường "Department" (96 sản phẩm không có).

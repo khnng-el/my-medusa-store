@@ -9,6 +9,7 @@ from ..intent import for_new_kind, keep_shopper_words
 from ..ports import ModelRequest
 from ..prompts import PROMPT_VERSIONS, PROMPTS
 from ..runtime import RunContext, call_model, require_final
+from ..shopping_help import CLARIFY_TEXT, is_vague, size_advice
 
 NULLABLE_PLACEHOLDERS = {"terms", "attributes", "alternatives", "productIds", "limit"}
 
@@ -139,12 +140,26 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
             conditions = parse(ProductQuery, followed)
             if branch == "clarify":
                 branch, clarification = "product", None
+    # Size advice from height/weight, and asking back when a product request names nothing specific.
+    notice = None
+    advice = size_advice(request.message, conditions.wire() if conditions else None) if branch != "policy" else None
+    if advice and branch in {"product", "combined"} and conditions is not None and (
+        advice["kinds_known"] or conditions.product_ids
+    ):
+        if advice["size"] and not conditions.product_ids:
+            conditions = parse(ProductQuery, {**conditions.wire(), "attributes": {**conditions.attributes, "size": [advice["size"]]}})
+        notice = advice["text"]
+    elif advice and branch in {"product", "clarify"}:
+        branch, clarification = "clarify", advice["text"] + " Bạn muốn xem loại nào: áo, quần hay váy & đầm?"
+    elif branch == "product" and conditions is not None and is_vague(conditions.wire(), request.message):
+        branch, clarification = "clarify", CLARIFY_TEXT
     plan = CoordinatorPlan(
         branch=branch,
         conditions=conditions,
         quantity=quantity,
         policy_query=output.policy_query,
         clarification=clarification,
+        notice=notice,
     )
     if plan.branch in {"product", "combined"}:
         if conditions is None or not (

@@ -25,6 +25,7 @@ function AssistantText({ content }: { content: string }) {
   if (!summary) return <p className="whitespace-pre-wrap break-words text-sm leading-6">{content}</p>
   return (
     <div className="text-sm leading-6 space-y-2">
+      {summary.lead && <p className="rounded-lg bg-white/70 p-2">{summary.lead}</p>}
       <p>
         {summary.compare
           ? `So sánh ${summary.items.length} sản phẩm:`
