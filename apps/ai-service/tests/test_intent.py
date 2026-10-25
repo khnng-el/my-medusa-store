@@ -25,4 +25,4 @@ async def test_coordinator_drops_the_previous_kinds_colour_on_a_new_kind():
                                       "productIds": [], "limit": 5}
     runtime = make_runtime(steps=[response(plan(quantity=None, conditionsUpdate={"terms": ["áo sơ mi"]}))])
     out = await coordinate(ChatRequest.model_validate(request), runtime)
-    assert out.conditions.terms == ["áo sơ mi", "nữ"] and out.conditions.attributes == {"size": ["M"]}
+    assert out.conditions.terms == ["áo sơ mi", "nữ"] and out.conditions.attributes == {}

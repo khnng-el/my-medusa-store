@@ -150,8 +150,8 @@ def keep_shopper_words(terms: list[str], message: str) -> list[str]:
 
 
 def for_new_kind(previous: Any, message: str) -> Any:
-    """Moving to a disjoint kind drops the old kind's terms (except the audience), descriptive attributes, product ids
-    and alternatives; size, budget and quantity stay (see forNewKind in intent.ts). Returns a wire dict or the input."""
+    """Moving to a disjoint kind drops the old kind's terms (except the audience), attributes (size included), product
+    ids and alternatives; budget and quantity stay (see forNewKind in intent.ts). Returns a wire dict or the input."""
     if previous is None:
         return previous
     alternatives = previous.alternatives or []
@@ -162,6 +162,4 @@ def for_new_kind(previous: Any, message: str) -> Any:
     wire = previous.wire()
     wire.pop("alternatives", None)
     audience = before.get("audience")
-    size = previous.attributes.get("size")
-    return {**wire, "terms": [("nam" if audience == "nam" else "nữ")] if audience else [],
-            "attributes": {"size": list(size)} if size else {}, "productIds": []}
+    return {**wire, "terms": [("nam" if audience == "nam" else "nữ")] if audience else [], "attributes": {}, "productIds": []}

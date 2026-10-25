@@ -166,7 +166,8 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
                 branch, clarification = "product", None
     # Size advice from height/weight, and asking back when a product request names nothing specific.
     notice = None
-    advice = size_advice(request.message, conditions.wire() if conditions else None) if branch != "policy" else None
+    earlier = [turn.content for turn in request.state.history if turn.role == "user"]
+    advice = size_advice(request.message, conditions.wire() if conditions else None, earlier) if branch != "policy" else None
     if advice and branch in {"product", "combined"} and conditions is not None and (
         advice["kinds_known"] or conditions.product_ids
     ):

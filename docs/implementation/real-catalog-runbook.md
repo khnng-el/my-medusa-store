@@ -293,6 +293,15 @@ Sửa tận gốc:
 
 Kiểm chứng trên giao diện thật: từ trang "Flying Machine Áo Sơ Mi Nữ HS Xanh Dương" bấm nút rồi Gửi: trả đúng 1 sản phẩm đó, thẻ có S/M/L/XL/XXL/XS, kèm câu mời cho chiều cao cân nặng; 1 lần gọi model.
 
+## Size không mang sang loại khác, nhớ số đo (25/10/2026)
+
+Chủ dự án thử: "áo sơ mi nam ... size M" → "váy hoa" → "tư vấn cho tôi đồ đẹp" → "tôi cao 1m6 nặng 50kg mặc size gì" (gợi ý quần size 28) → "quần nam", và nhận về quần short, quần lửng **size M**. Hai nguyên nhân:
+- Khi đổi loại hàng, size cũ vẫn được giữ: size M của áo sơ mi lọc cả váy và quần. Dữ liệu thật trộn nhiều hệ size ngay trong một loại (quần short, chân váy có cả S/M/L lẫn 26-38; áo sơ mi có cả chữ lẫn cỡ cổ 36-44), nên bảng "loại → hệ size" không đúng; quy tắc đơn giản hơn và đúng là size thuộc về loại hàng đã chọn nó: đổi sang loại khác thì bỏ size (vẫn giữ ngân sách, số lượng, nam/nữ). Sửa ở cả hai runtime và ca dùng chung `vi-intent-parity-v1`.
+- Trợ lý quên số đo vừa cho. `size_advice` nay nhớ số đo trong 3 tin nhắn gần nhất của khách (lịch sử do Medusa gửi), chỉ dùng để tìm theo size gợi ý khi đã biết nam/nữ và loại hàng (không lặp lại lời tư vấn chung).
+- Lời tư vấn size cho nam không còn nhắc đầm, chân váy.
+
+Kiểm chứng trên giao diện (chạy lại đúng 5 câu của chủ dự án, 5 lần gọi): "váy hoa" không còn bị lọc size M; "quần nam" mở đầu bằng "Với cao 160 cm và nặng 50 kg..." và trả quần nam size 28 (điều kiện lưu `size: ["28"]`).
+
 ## Phân loại như cửa hàng (23/10/2026)
 
 `src/lib/catalog/taxonomy.ts` xếp 600 sản phẩm vào cây danh mục Medusa theo loại sản phẩm, bằng quy tắc từ khóa có thứ tự trên tên tiếng Anh (không gọi model): Quần áo (Áo, Quần, Váy & đầm, Đồ ngủ & đồ lót, Đồ bơi), Giày dép (Giày thể thao, Bốt, Sandal & dép, Giày cao gót, Giày khác), Túi & ví (Ví, Balo, Túi tote, Túi xách & túi đeo), Đồng hồ, Trang sức (Nhẫn, Ghim & trâm cài, Bông tai, Vòng tay, Dây chuyền), Phụ kiện (Kính mát, Cà vạt, Găng tay, Thắt lưng, Khăn, Mũ) và Khác. Mỗi sản phẩm thuộc cả danh mục con lẫn danh mục cha để trang danh mục lớn liệt kê đủ cây con. Bộ sưu tập Nam (130), Nữ (242), Trẻ em (50), Unisex (82) lấy từ trường "Department" (96 sản phẩm không có).

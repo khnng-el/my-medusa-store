@@ -391,11 +391,7 @@
     "terms": [
      "nữ"
     ],
-    "attributes": {
-     "size": [
-      "M"
-     ]
-    },
+    "attributes": {},
     "maxBudget": null,
     "productIds": [],
     "limit": 5
@@ -412,6 +408,18 @@
   [
    "rẻ hơn thì sao",
    null
+  ],
+  [
+   "quần nam",
+   {
+    "terms": [
+     "nữ"
+    ],
+    "attributes": {},
+    "maxBudget": null,
+    "productIds": [],
+    "limit": 5
+   }
   ]
  ],
  "forNewKindPrevious": {
