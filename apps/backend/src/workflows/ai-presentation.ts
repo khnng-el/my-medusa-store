@@ -30,7 +30,8 @@ const aiReadPresentation = createStep("ai-read-presentation", async (input: Inpu
   // Display only (link, image, size label) for products the scoped search above already returned.
   const display = facts.length
     ? displayOf((await container.resolve(ContainerRegistrationKeys.QUERY).graph({ entity: "product",
-        fields: ["id", "handle", "thumbnail", "variants.id", "variants.title", "variants.options.value", "variants.options.option.title"],
+        fields: ["id", "handle", "thumbnail", "categories.handle", "collection.handle", "variants.id", "variants.title",
+          "variants.options.value", "variants.options.option.title"],
         filters: { id: facts.map((f) => f.productId) } })).data as Parameters<typeof displayOf>[0])
     : new Map()
   const quotes = await new MedusaCommerce(container).quote(
@@ -46,7 +47,7 @@ const aiReadPresentation = createStep("ai-read-presentation", async (input: Inpu
     result: { session: current },
   } = await readAiSessionWorkflow(container).run({ input })
   if (current.revision !== session.revision) throw new SessionError("SESSION_REVISION_CONFLICT")
-  return new StepResponse(projectPresentation(input, facts, quotes, passages, display))
+  return new StepResponse(projectPresentation(input, facts, quotes, passages, display, conditions ?? null))
 })
 export const aiPresentationWorkflow = createWorkflow(
   { name: "ai-presentation-workflow", store: false },

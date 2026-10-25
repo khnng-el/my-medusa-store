@@ -10,6 +10,21 @@ export type ReplySummary = { compare: boolean; items: ReplyItem[]; note: string 
 const HEADERS = ["Các lựa chọn có thể cân nhắc từ nguồn sản phẩm:", "So sánh từ nguồn sản phẩm:"]
 const NOTE = "Mỗi lựa chọn có báo giá riêng; chưa là tổng giỏ hàng hoặc giá thanh toán cuối."
 
+/** The server's reply when no quoted product meets every condition (grounding.py render_advisor, status no-match). */
+export const NO_MATCH = "Chưa tìm thấy lựa chọn có báo giá đáp ứng điều kiện hiện tại."
+
+/** Quick replies for the latest assistant message; each only fills the input box. */
+export function quickReplies(text: string): string[] {
+  if (text.startsWith(NO_MATCH)) return ["Bỏ điều kiện màu", "Bỏ giới hạn giá", "Bỏ điều kiện size"]
+  const summary = summarizeReply(text)
+  if (!summary || summary.compare) return []
+  return [
+    ...(summary.items.length > 1 ? ["So sánh cái 1 và 2"] : []),
+    ...(summary.items.some((i) => i.price) ? ["Có mẫu nào rẻ hơn không?"] : []),
+    "Cái thứ 1 còn size khác không?",
+  ]
+}
+
 export function summarizeReply(text: string): ReplySummary | null {
   const header = HEADERS.find((h) => text.startsWith(h + "\n"))
   if (!header) return null

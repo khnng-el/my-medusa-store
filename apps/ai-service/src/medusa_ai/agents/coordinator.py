@@ -3,6 +3,7 @@ from typing import Any
 
 from ..contracts import ChatRequest, CoordinatorOutput, CoordinatorPlan, ProductQuery
 from ..errors import AiError
+from ..followup import apply_followup, is_followup
 from ..grounding import parse
 from ..intent import for_new_kind, keep_shopper_words
 from ..ports import ModelRequest
@@ -126,12 +127,24 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
             terms = keep_shopper_words(conditions.terms, request.message)
             if terms != conditions.terms:
                 conditions = parse(ProductQuery, {**conditions.wire(), "terms": terms})
+    # Follow-ups on the products Medusa recorded as shown ("cái thứ 2", "rẻ hơn") and dropped conditions ("bỏ điều kiện
+    # màu"). The model cannot know shown ids, so a clarification it asked for such a message becomes a product turn.
+    branch, clarification = output.branch, output.clarification
+    shown = request.state.shown or []
+    if conditions is not None and (
+        branch in {"product", "combined"} or (branch == "clarify" and is_followup(request.message, shown))
+    ):
+        followed = apply_followup(conditions.wire(), request.message, shown, request.sales.currency)
+        if followed != conditions.wire():
+            conditions = parse(ProductQuery, followed)
+            if branch == "clarify":
+                branch, clarification = "product", None
     plan = CoordinatorPlan(
-        branch=output.branch,
+        branch=branch,
         conditions=conditions,
         quantity=quantity,
         policy_query=output.policy_query,
-        clarification=output.clarification,
+        clarification=clarification,
     )
     if plan.branch in {"product", "combined"}:
         if conditions is None or not (

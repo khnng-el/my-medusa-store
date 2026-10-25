@@ -453,6 +453,7 @@ class AiConversationModuleService extends MedusaService({ AiConversation, AiMess
     }
     const answer = ChatResultSchema.parse(parsed.result)
     const savedState = ConversationStateSchema.parse(row.state)
+    const shown = answer.nextState.shown ?? savedState.shown
     const nextState = ConversationStateSchema.parse({
       conditions: answer.nextState.conditions,
       history: [
@@ -460,6 +461,7 @@ class AiConversationModuleService extends MedusaService({ AiConversation, AiMess
         { role: "user", content: parsed.message },
         { role: "assistant", content: answer.reply },
       ].slice(-12),
+      ...(shown ? { shown } : {}),
     })
     const result = { ...answer, nextState }
     const revision = row.revision + 1

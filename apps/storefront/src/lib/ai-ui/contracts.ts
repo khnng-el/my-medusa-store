@@ -17,6 +17,8 @@ export type Presentation = {
     /** Product page slug, image URL and per-variant size label; null when Medusa has none or it is not safe. */
     handle: string | null
     thumbnail: string | null
+    /** Why the card fits, as confirmed by Medusa data ("nam", "áo sơ mi", "size M"); empty when unknown. */
+    matches: string[]
     quotes: {
       variantId: string
       label: string | null
@@ -192,6 +194,14 @@ function optionalImage(value: unknown): string | null {
   if (!["http:", "https:"].includes(url.protocol)) throw new Error("UI_INVALID_RESPONSE")
   return value
 }
+function optionalMatches(value: unknown): string[] {
+  if (value === undefined || value === null) return []
+  if (!Array.isArray(value) || value.length > 6) throw new Error("UI_INVALID_RESPONSE")
+  return value.map((item) => {
+    if (typeof item !== "string" || !item.trim() || item.length > 40) throw new Error("UI_INVALID_RESPONSE")
+    return item
+  })
+}
 function optionalLabel(value: unknown): string | null {
   if (value === undefined || value === null) return null
   if (typeof value !== "string" || !value.trim() || value.length > 40) throw new Error("UI_INVALID_RESPONSE")
@@ -247,7 +257,7 @@ export function projectPresentation(
         observedAt: q.observedAt,
       }
     })
-    return { productId, title: c.title, demo: c.demo, handle: optionalHandle(c.handle), thumbnail: optionalImage(c.thumbnail), quotes }
+    return { productId, title: c.title, demo: c.demo, handle: optionalHandle(c.handle), thumbnail: optionalImage(c.thumbnail), matches: optionalMatches(c.matches), quotes }
   })
   const sources = v.sources.map((item) => {
     const s = record(item),

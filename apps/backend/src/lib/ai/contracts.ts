@@ -61,11 +61,20 @@ export const AssistantAnswerSchema = z.strictObject({
     "Citation IDs must be unique"
   ),
 })
+/**
+ * Products the last product answer showed, in reply order, with their lowest verified price. Written by Medusa from the
+ * verified result and the tool lease's quotes (never taken from the model), so follow-ups like "cái thứ 2" or "rẻ hơn"
+ * can be resolved on the next turn.
+ */
+export const ShownSchema = z.array(z.strictObject({
+  productId: IdSchema, amount: AmountSchema.nullable(), currency: CurrencySchema,
+})).max(10)
 export const ConversationStateSchema = z.strictObject({
   conditions: ProductQuerySchema.nullable(),
   history: z.array(z.strictObject({
     role: z.enum(["user", "assistant"]), content: z.string().min(1).max(4000),
   })).max(12),
+  shown: ShownSchema.optional(),
 })
 export const UsageSchema = z.strictObject({
   inputTokens: z.number().int().nonnegative().nullable(),

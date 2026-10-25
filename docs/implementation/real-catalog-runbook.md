@@ -219,6 +219,20 @@ Chưa bấm thử "Thêm vào giỏ" trên giao diện thật vì thẻ chỉ c�
 
 **Đánh giá trên catalog thật** (`ai-evals/cases/catalog-ui-fpi-v1.json`, `scripts/catalog/eval-ui.mjs`): 23 lượt (16 câu đơn và 3 hội thoại ngắn) đi qua đúng API công khai của giao diện; mỗi sản phẩm trả về được đọc lại từ Medusa và so với kỳ vọng (loại hàng theo danh mục, nam/nữ theo bộ sưu tập, màu, size, giá, có trích nguồn với câu chính sách); báo cáo tỉ lệ đạt, độ chính xác điều kiện, thời gian p50/p95, số lần gọi model. `--dry-run` không gọi model (đã chạy: kết nối và bộ chấm đạt); `--max-calls` dừng trước khi vượt hạn mức. Ước tính khoảng 25 lần gọi model mỗi lượt đo.
 
+## Làm sâu agent tư vấn sản phẩm: hỏi tiếp, giải thích, gợi ý nới điều kiện (25/10/2026)
+
+Hướng đã thống nhất với chủ dự án: kiến trúc vẫn là multi-agent, đồ án chuyên ngành làm sâu **agent tư vấn sản phẩm** để demo; Support ở mức cơ bản (có trích nguồn), Advisor đã đo và để cho đồ án tốt nghiệp. Nguyên tắc: LLM quyết định ý định, code thực thi và kiểm chứng; mỗi lượt vẫn chỉ một truy vấn tìm kiếm như hợp đồng thuê công cụ (tool lease) của Medusa yêu cầu.
+
+**Hỏi tiếp trên sản phẩm vừa gợi ý** (`followup.py`, `vi-followup-v1`):
+- Medusa ghi `shown` vào trạng thái hội thoại sau mỗi câu trả lời có sản phẩm (`lib/ai/shown.ts`): danh sách sản phẩm theo thứ tự trả lời, giá thấp nhất lấy từ báo giá đã xác minh trong tool lease, không lấy từ model; câu trả lời không có sản phẩm (ví dụ hỏi chính sách) giữ nguyên danh sách cũ. Schema hai phía có trường tùy chọn `shown` (tối đa 10).
+- Sau Coordinator, ở lượt sản phẩm: "cái thứ 2", "mẫu số 3", "sản phẩm đầu tiên", "cái cuối", "so sánh cái 1 và 3", "cái này" (khi chỉ có 1 sản phẩm) chuyển thành đúng các sản phẩm đó theo id; "rẻ hơn" đặt ngân sách thấp hơn giá rẻ nhất đã hiện (đúng tiền tệ cửa hàng); "bỏ điều kiện màu/size", "bỏ giới hạn giá", "size khác", "màu nào cũng được" bỏ điều kiện tương ứng. Model không biết id sản phẩm đã hiện, nên nếu model hỏi lại cho một câu như vậy thì lượt được chuyển thành lượt sản phẩm.
+
+**Giải thích vì sao gợi ý**: mỗi thẻ có các nhãn "nam · áo sơ mi · màu xanh navy · size M · dưới 30 USD" (`matchesOf`), chỉ những gì dữ liệu Medusa xác nhận: nam/nữ theo bộ sưu tập, loại theo danh mục, màu theo thuộc tính, size theo biến thể còn hàng, ngân sách theo giá đọc lại; storefront kiểm tra lại (tối đa 6 nhãn, mỗi nhãn ≤ 40 ký tự).
+
+**Gợi ý hỏi tiếp**: dưới câu trả lời mới nhất có nút "So sánh cái 1 và 2", "Có mẫu nào rẻ hơn không?", "Cái thứ 1 còn size khác không?"; khi không có sản phẩm khớp: "Bỏ điều kiện màu", "Bỏ giới hạn giá", "Bỏ điều kiện size". Nút chỉ điền câu vào ô nhập. Không tự tìm lại với điều kiện nới trong cùng lượt vì Medusa chỉ cho một truy vấn mỗi lượt (giữ nguyên ràng buộc an toàn này).
+
+Bộ đánh giá `catalog-ui-fpi-v1` thêm 4 hội thoại (8 lượt, tổng 31): chọn đúng sản phẩm thứ 2 với size khác, so sánh 1 và 2, "rẻ hơn" (mọi sản phẩm phải rẻ hơn lần trước), bỏ điều kiện màu sau kết quả rỗng. `--dry-run` đạt. Chưa chạy trên giao diện thật vì sổ gọi model đã hết (1380/1380); ước tính khoảng 35 lần gọi cho cả bộ.
+
 ## Phân loại như cửa hàng (23/10/2026)
 
 `src/lib/catalog/taxonomy.ts` xếp 600 sản phẩm vào cây danh mục Medusa theo loại sản phẩm, bằng quy tắc từ khóa có thứ tự trên tên tiếng Anh (không gọi model): Quần áo (Áo, Quần, Váy & đầm, Đồ ngủ & đồ lót, Đồ bơi), Giày dép (Giày thể thao, Bốt, Sandal & dép, Giày cao gót, Giày khác), Túi & ví (Ví, Balo, Túi tote, Túi xách & túi đeo), Đồng hồ, Trang sức (Nhẫn, Ghim & trâm cài, Bông tai, Vòng tay, Dây chuyền), Phụ kiện (Kính mát, Cà vạt, Găng tay, Thắt lưng, Khăn, Mũ) và Khác. Mỗi sản phẩm thuộc cả danh mục con lẫn danh mục cha để trang danh mục lớn liệt kê đủ cây con. Bộ sưu tập Nam (130), Nữ (242), Trẻ em (50), Unisex (82) lấy từ trường "Department" (96 sản phẩm không có).

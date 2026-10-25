@@ -6,6 +6,7 @@ import { AiError, AiErrorCodeSchema } from "../lib/ai/errors"
 import { turnContextDigest } from "../lib/ai/execution/contracts"
 import type { Authority } from "../lib/ai/python-bridge/contracts"
 import { callPython, validatePythonResult } from "../lib/ai/python-bridge/client"
+import { shownFrom } from "../lib/ai/shown"
 import { loadPolicySnapshot, assertPolicyFresh } from "../lib/ai/python-bridge/policy-snapshot"
 import { vectorFromEnv } from "../lib/ai/python-bridge/vector-authority"
 import { checkpointFromEnv, issueExecution, sha256 } from "../lib/ai/python-bridge/checkpoint"
@@ -84,7 +85,10 @@ const pythonAiTurnStep = createStep("python-ai-turn", async (value: PythonTurnIn
         throw error
       }
       const validationSpan = trace.begin("validation")
-      const checked = validatePythonResult(result, toolLeases.get(authority.leaseId), execution, checkpoint?.key)
+      const verified = validatePythonResult(result, toolLeases.get(authority.leaseId), execution, checkpoint?.key)
+      const lease = toolLeases.get(authority.leaseId)
+      const shown = shownFrom(verified, lease.quotes, lease.sales.currency)
+      const checked = shown ? { ...verified, nextState: { ...verified.nextState, shown } } : verified
       if (toolLeases.get(authority.leaseId).policyAttested && policy) {
         await assertPolicyFresh(policy, process.env.AI_POLICY_DOCUMENTS ?? "")
       }
