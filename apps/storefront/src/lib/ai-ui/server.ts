@@ -292,7 +292,7 @@ export async function sendChat(country: string, value: Pending) {
         turn.citations,
       ),
     )
-    return { session, reply: turn.reply, replayed: turn.replayed, presentation }
+    return { session, reply: turn.reply, replayed: turn.replayed, presentation, steps: turn.steps, usage: turn.usage }
   })
 }
 export async function readSettings(country: string): Promise<Outcome<Settings>> {

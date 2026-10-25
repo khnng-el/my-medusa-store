@@ -421,7 +421,8 @@ medusaIntegrationTestRunner({
         replayed: false,
         result: { productIds: [], citations: [] },
       })
-      expect(Object.keys(response.data.result).sort()).toEqual(["citations", "productIds", "reply", "traceId", "usage"])
+      expect(Object.keys(response.data.result).sort()).toEqual(["citations", "productIds", "reply", "steps", "traceId", "usage"])
+      expect(response.data.result.steps.at(-1)).toMatchObject({ agent: "medusa", kind: "verify", status: "ok" })
       expect(Object.keys(response.data).sort()).toEqual(["replayed", "result", "revision"])
       expect(response.headers["cache-control"]).toBe("no-store")
       const prior = process.env.AI_PYTHON_URL

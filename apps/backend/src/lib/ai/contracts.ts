@@ -83,8 +83,18 @@ export const UsageSchema = z.strictObject({
   retries: z.number().int().nonnegative(), totalMs: z.number().nonnegative(),
   costUsd: z.null(),
 })
+/**
+ * One display-only step of a turn ("Hành trình xử lý" panel): fixed vocabulary and whole milliseconds, so no model text
+ * can appear and Python and Medusa canonicalise it identically for native receipts.
+ */
+export const StepSchema = z.strictObject({
+  agent: z.enum(["coordinator", "product", "support", "advisor", "compose", "medusa"]),
+  kind: z.enum(["model", "tool", "rule", "route", "compose", "verify"]),
+  name: IdSchema.nullable(), ms: z.number().int().min(0).max(60000), status: z.enum(["ok", "error"]),
+})
+export type Step = z.infer<typeof StepSchema>
 export const ChatResultSchema = AssistantAnswerSchema.extend({
-  nextState: ConversationStateSchema, traceId: IdSchema, usage: UsageSchema,
+  nextState: ConversationStateSchema, traceId: IdSchema, usage: UsageSchema, steps: z.array(StepSchema).max(24).optional(),
 })
 
 const demoEvidence = EvidenceRefSchema.extend({ demo: z.literal(true) })

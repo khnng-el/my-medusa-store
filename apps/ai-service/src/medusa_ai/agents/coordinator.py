@@ -87,8 +87,14 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         if output.quantity is not None
         else (1 if output.reset_conditions else previous_quantity)
     )
+    def rule(name: str) -> None:
+        # Shown in the "Hành trình xử lý" panel: which server rule changed the model's plan this turn.
+        context.record("rule", "coordinator", PROMPT_VERSIONS["coordinator"], status="ok", durationMs=0, rule=name)
+
     # A new kind of product drops the old kind's filters; policy and clarify turns never change conditions.
     trimmed = for_new_kind(previous, request.message) if output.branch in {"product", "combined"} else previous
+    if trimmed is not previous and not output.reset_conditions:
+        rule("new_kind")
     base = None if output.reset_conditions else (trimmed if trimmed is previous else parse(ProductQuery, trimmed))
     update = output.conditions_update.wire()
     updated_alternatives = update.pop("alternatives", None)
@@ -125,6 +131,7 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
             cleaned = clean_category(conditions.wire())
             if cleaned != conditions.wire():
                 conditions = parse(ProductQuery, cleaned)
+                rule("clean_category")
         # Only adds back words the model dropped: an empty product query stays invalid below, and explicit products
         # (comparisons, "cái này") are read by id, not narrowed by words.
         searchable = conditions.terms or conditions.attributes or conditions.alternatives
@@ -132,6 +139,7 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
             terms = keep_shopper_words(conditions.terms, request.message)
             if terms != conditions.terms:
                 conditions = parse(ProductQuery, {**conditions.wire(), "terms": terms})
+                rule("keep_words")
     # Follow-ups on the products Medusa recorded as shown ("cái thứ 2", "rẻ hơn") and dropped conditions ("bỏ điều kiện
     # màu"). The model cannot know shown ids, so a clarification it asked for such a message becomes a product turn.
     branch, clarification = output.branch, output.clarification
@@ -142,6 +150,7 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         followed = apply_followup(conditions.wire(), request.message, shown, request.sales.currency)
         if followed != conditions.wire():
             conditions = parse(ProductQuery, followed)
+            rule("followup")
             if branch == "clarify":
                 branch, clarification = "product", None
     # Size advice from height/weight, and asking back when a product request names nothing specific.
@@ -153,13 +162,17 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         if advice["size"] and not conditions.product_ids:
             conditions = parse(ProductQuery, {**conditions.wire(), "attributes": {**conditions.attributes, "size": [advice["size"]]}})
         notice = advice["text"]
+        rule("size_advice")
     elif advice and branch in {"product", "clarify"}:
         branch, clarification = "clarify", advice["text"] + " Bạn muốn xem loại nào: áo, quần hay váy & đầm?"
+        rule("size_advice")
     elif branch == "product" and conditions is not None and is_vague(conditions.wire(), request.message):
         branch, clarification = "clarify", CLARIFY_TEXT
+        rule("ask_back")
     elif branch == "clarify" and is_vague_message(request.message):
         # The same question (and quick replies) whether the server or the model noticed the request was too general.
         clarification = CLARIFY_TEXT
+        rule("ask_back")
     plan = CoordinatorPlan(
         branch=branch,
         conditions=conditions,

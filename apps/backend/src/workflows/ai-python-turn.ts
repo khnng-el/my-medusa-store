@@ -85,6 +85,7 @@ const pythonAiTurnStep = createStep("python-ai-turn", async (value: PythonTurnIn
         throw error
       }
       const validationSpan = trace.begin("validation")
+      const verifyStarted = Date.now()
       const verified = validatePythonResult(result, toolLeases.get(authority.leaseId), execution, checkpoint?.key)
       const lease = toolLeases.get(authority.leaseId)
       const shown = shownFrom(verified, lease.quotes, lease.sales.currency)
@@ -99,8 +100,12 @@ const pythonAiTurnStep = createStep("python-ai-turn", async (value: PythonTurnIn
       await service.assertSessionMemory(session.id, credentials, memory)
       await service.assertPythonTurn(action)
       trace.end("validation", validationSpan, { status: "ok" })
+      // Medusa's own step in the panel: re-checking products, prices, citations and the session before saving.
+      const verify = { agent: "medusa" as const, kind: "verify" as const, name: null, status: "ok" as const,
+        ms: Math.min(60000, Date.now() - verifyStarted) }
+      const shownSteps = checked.steps ? { ...checked, steps: [...checked.steps.slice(0, 23), verify] } : checked
       const commitSpan = trace.begin("commit")
-      const committed = await service.commitTurn({ ...commit, result: checked,
+      const committed = await service.commitTurn({ ...commit, result: shownSteps,
         reservation: { id: reservation.id, fence: reservation.fence }, ...(memory ? { memory } : {}) })
       trace.end("commit", commitSpan, { status: "ok" })
       trace.finish({ status: "ok", ...checked.usage })

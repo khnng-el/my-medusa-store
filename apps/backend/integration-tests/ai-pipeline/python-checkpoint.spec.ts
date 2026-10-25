@@ -425,7 +425,8 @@ medusaIntegrationTestRunner({
       expect(result.data).toMatchObject({ revision: 1, replayed: false })
       expect(result.data.result.usage.modelCalls).toBeLessThanOrEqual(4)
       expect(result.data.result.citations.length).toBeGreaterThan(0)
-      expect(Object.keys(result.data.result).sort()).toEqual(["citations", "productIds", "reply", "traceId", "usage"])
+      expect(Object.keys(result.data.result).sort()).toEqual(["citations", "productIds", "reply", "steps", "traceId", "usage"])
+      expect(result.data.result.steps.every((s: object) => Object.keys(s).sort().join() === "agent,kind,ms,name,status")).toBe(true)
       expect(sql("SELECT count(*) FROM ai_checkpoint.checkpoints")).not.toBe("0")
       const prior = process.env.AI_PYTHON_URL
       process.env.AI_PYTHON_URL = "http://127.0.0.1:1"

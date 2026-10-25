@@ -99,6 +99,7 @@ export function publicTurnError(error: unknown): PublicError {
   return { status: 500, body: { code: "TURN_INTERNAL_ERROR", retryable: true } }
 }
 export function publicTurnResult(turn: PersistedTurn) {
-  const { reply, productIds, citations, traceId, usage } = turn.result
-  return { result: { reply, productIds, citations, traceId, usage }, revision: turn.revision, replayed: turn.replayed }
+  const { reply, productIds, citations, traceId, usage, steps } = turn.result
+  return { result: { reply, productIds, citations, traceId, usage, ...(steps ? { steps } : {}) },
+    revision: turn.revision, replayed: turn.replayed }
 }

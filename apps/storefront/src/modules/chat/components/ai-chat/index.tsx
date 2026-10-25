@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react"
 import { deleteChat, forgetUnavailableChat, reloadChat, sendChat, startChat } from "@lib/data/ai-chat"
-import type { Outcome, Pending, Presentation, Session, UiError } from "@lib/ai-ui/contracts"
+import type { Outcome, Pending, Presentation, Session, TurnStep, TurnUsage, UiError } from "@lib/ai-ui/contracts"
 import { readPending } from "@lib/ai-ui/client-state"
 import { quickReplies, summarizeReply } from "@lib/ai-ui/reply"
 import { errorText } from "../ui-error"
 import ProductCards from "../product-cards"
+import TurnTrace from "../turn-trace"
 
 const STORAGE = "ai-ui-pending-v1"
 const button =
@@ -18,6 +19,8 @@ const SUGGESTIONS = [
   "Chính sách đổi trả thế nào?",
 ]
 const STOCK = { in: "còn hàng", out: "hết hàng", unknown: "chưa rõ tồn kho" }
+// While waiting there is no live progress from the server; the stage shown is estimated from elapsed time.
+const STAGES = ["Hiểu yêu cầu", "Tìm sản phẩm", "Kiểm tra giá, tồn kho"]
 
 /** Assistant text: product replies in the server's fixed format become a short list; the full text stays one click away. */
 function AssistantText({ content }: { content: string }) {
@@ -71,6 +74,15 @@ export default function AiChat({
   const [needsReload, setNeedsReload] = useState(false)
   const [notice, setNotice] = useState("")
   const [presentation, setPresentation] = useState<Outcome<Presentation> | null>(null)
+  const [lastTurn, setLastTurn] = useState<{ steps: TurnStep[]; usage: TurnUsage | null } | null>(null)
+  const [elapsed, setElapsed] = useState(0)
+  useEffect(() => {
+    if (!busy) return
+    const started = Date.now()
+    setElapsed(0)
+    const timer = setInterval(() => setElapsed(Date.now() - started), 500)
+    return () => clearInterval(timer)
+  }, [busy])
   const [now, setNow] = useState(Date.now())
   useEffect(() => {
     try {
@@ -111,6 +123,7 @@ export default function AiChat({
     }
     setSession(result.data.session)
     setPresentation(result.data.presentation)
+    setLastTurn({ steps: result.data.steps, usage: result.data.usage })
     store(null)
     setMessage("")
     setNotice(result.data.replayed ? "Đã lấy lại kết quả đã lưu; không tạo lượt mới." : "Đã lưu lượt trò chuyện.")
@@ -142,6 +155,7 @@ export default function AiChat({
                     setSession(r.data)
                     setNeedsReload(false)
                     setPresentation(null)
+                    setLastTurn(null)
                     setNotice("Đã tải lại lịch sử phiên.")
                   }
                 })
@@ -160,6 +174,7 @@ export default function AiChat({
                   else {
                     setSession(null)
                     setPresentation(null)
+                    setLastTurn(null)
                     store(null)
                     setNotice("Đã xóa phiên.")
                   }
@@ -249,11 +264,35 @@ export default function AiChat({
             <p className="whitespace-pre-wrap break-words mt-2">{pending.message}</p>
           </div>
         )}
+        {!busy && lastTurn && <TurnTrace steps={lastTurn.steps} usage={lastTurn.usage} />}
         {busy && (
-          <div className="flex items-center gap-2 text-sm text-slate-600">
-            <span className="h-3 w-3 animate-spin rounded-full border-2 border-slate-300 border-t-slate-700" aria-hidden />
-            <p role="status">Đang xử lý…</p>
-            <span className="text-xs text-slate-400">tìm sản phẩm và kiểm tra giá, tồn kho</span>
+          <div className="rounded-xl border border-slate-200 p-3 space-y-2">
+            <div className="flex items-center gap-2 text-sm text-slate-600">
+              <span className="h-3 w-3 animate-spin rounded-full border-2 border-slate-300 border-t-slate-700" aria-hidden />
+              <p role="status">Đang xử lý…</p>
+              <span className="ml-auto text-xs text-slate-400">{Math.floor(elapsed / 1000)} s</span>
+            </div>
+            <ol className="flex flex-wrap items-center gap-2 text-xs" aria-label="Tiến trình ước lượng">
+              {STAGES.map((stage, i) => {
+                const current = Math.min(STAGES.length - 1, Math.floor(elapsed / 2500))
+                return (
+                  <li
+                    key={stage}
+                    className={
+                      "rounded-full px-2 py-0.5 " +
+                      (i < current
+                        ? "bg-emerald-100 text-emerald-800"
+                        : i === current
+                          ? "bg-slate-900 text-white"
+                          : "bg-slate-100 text-slate-400")
+                    }
+                  >
+                    {stage}
+                  </li>
+                )
+              })}
+              <li className="text-slate-400">(ước lượng theo thời gian)</li>
+            </ol>
           </div>
         )}
         {notice && (
