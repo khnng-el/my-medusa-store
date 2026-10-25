@@ -31,7 +31,8 @@ export function quickReplies(text: string): string[] {
   return [
     ...(summary.items.length > 1 ? ["So sánh cái 1 và 2"] : []),
     ...(summary.items.some((i) => i.price) ? ["Có mẫu nào rẻ hơn không?"] : []),
-    "Cái thứ 1 còn size khác không?",
+    "Mẫu tương tự cái 1",
+    "Phối đồ với cái 1",
   ]
 }
 

@@ -286,7 +286,11 @@ export default function AiChat({
                 {presentation.data.cards.length === 0 && (
                   <p className="text-sm text-slate-500">Không có sản phẩm để hiển thị cho lượt này.</p>
                 )}
-                <ProductCards cards={presentation.data.cards} country={country} />
+                <ProductCards
+                  cards={presentation.data.cards}
+                  country={country}
+                  compare={Boolean(summarizeReply(session?.history.at(-1)?.content ?? "")?.compare)}
+                />
                 {presentation.data.sources.map((source) => (
                   <details key={source.passageId} className="rounded-lg border p-3" open>
                     <summary className="text-sm font-medium">

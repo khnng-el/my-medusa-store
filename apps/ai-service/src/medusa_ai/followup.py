@@ -98,3 +98,49 @@ def apply_followup(conditions: dict[str, Any], message: str, shown: list[ShownPr
 def is_followup(message: str, shown: list[ShownProduct]) -> bool:
     return (bool(relaxed(message)) or bool(referenced(message, shown))
             or (bool(shown) and any(find(words(message), p) >= 0 for p in CHEAPER)))
+
+
+# "Mẫu tương tự" and a basic outfit rule (vi-related-v1): a search derived from a shown product's verified kind and
+# audience. Deterministic; a light step towards the Advisor agent planned for the graduation project.
+SIMILAR = ["tương tự", "giống", "kiểu như", "na ná", "mẫu khác giống"]
+OUTFIT = ["phối", "mặc với", "mặc cùng", "đi với", "kết hợp", "đi kèm", "mix"]
+TOPS = {"ao-thun", "ao-so-mi", "ao-kieu", "ao-khoac-ao-ni", "kurta"}
+BOTTOMS = {"quan-jeans", "quan-dai", "quan-short", "chan-vay"}
+
+
+def related(message: str, shown: list[ShownProduct]) -> dict[str, Any] | None:
+    """{rule, terms, alternatives, exclude, notice} for "tương tự"/"phối" about a shown product, else None.
+    The product is the one referenced ("cái thứ 2"), else the first shown."""
+    from .intent import KINDS
+
+    tokens = words(message)
+    similar, outfit = any(find(tokens, p) >= 0 for p in SIMILAR), any(find(tokens, p) >= 0 for p in OUTFIT)
+    if not shown or not (similar or outfit):
+        return None
+    ids = referenced(message, shown)
+    base = next((s for s in shown if s.product_id == ids[0]), shown[0]) if ids else shown[0]
+    if not base.kind:
+        return None
+    who = {"nam": "nam", "nu": "nữ"}.get(base.audience or "")
+    label = next((phrases[0] for sub, phrases in KINDS if sub == base.kind), "mẫu này")
+    audience_terms = [who] if who else []
+    if outfit:
+        if base.kind in TOPS:
+            goes = [["quần"], ["chân váy"]] if who == "nữ" else [["quần"]]
+            text = "quần hoặc chân váy" if who == "nữ" else "quần"
+        elif base.kind in BOTTOMS:
+            goes, text = [["áo"]], "áo"
+        elif base.kind == "dam":
+            goes, text = [["áo khoác"]], "áo khoác"
+        else:
+            return None
+        notice = (f"Gợi ý {text}{' ' + who if who else ''} để phối với {label} bạn chọn "
+                  "(luật phối đồ cơ bản: áo đi với quần/chân váy, đầm đi với áo khoác).")
+        if len(goes) == 1:
+            return {"rule": "outfit", "terms": [*goes[0], *audience_terms], "alternatives": None, "exclude": [], "notice": notice}
+        return {"rule": "outfit", "terms": audience_terms, "exclude": [], "notice": notice,
+                "alternatives": [{"terms": g, "attributes": {}} for g in goes]}
+    # The colour only ranks (search words are matched by meaning), so other colours still appear.
+    notice = f"Mẫu tương tự: {label}{' ' + who if who else ''}{', ưu tiên màu ' + base.color if base.color else ''}."
+    return {"rule": "similar", "terms": [label, *audience_terms, *([base.color] if base.color else [])],
+            "alternatives": None, "exclude": [base.product_id], "notice": notice}

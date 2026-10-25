@@ -10,7 +10,7 @@ import { AiError, AiErrorCodeSchema } from "../lib/ai/errors"
 import { turnContextDigest } from "../lib/ai/execution/contracts"
 import type { Authority } from "../lib/ai/python-bridge/contracts"
 import { callPython, validatePythonResult } from "../lib/ai/python-bridge/client"
-import { shownFrom } from "../lib/ai/shown"
+import { shownFrom, shownTraits } from "../lib/ai/shown"
 import { loadPolicySnapshot, assertPolicyFresh } from "../lib/ai/python-bridge/policy-snapshot"
 import { vectorFromEnv } from "../lib/ai/python-bridge/vector-authority"
 import { checkpointFromEnv, issueExecution, sha256 } from "../lib/ai/python-bridge/checkpoint"
@@ -32,7 +32,8 @@ async function focusedState(container: MedusaContainer, session: { sales: SalesC
   const [fact] = await new MedusaCatalog(container).getProducts([productId], session.sales)
   if (!fact) { throw new AiError("invalid_input") }
   const quotes = await new MedusaCommerce(container).quote(fact.variantIds.slice(0, 20), session.sales, 1)
-  return { ...session.state, shown: shownFrom({ productIds: [productId] }, quotes, session.sales.currency) }
+  const traits = await shownTraits(container, [productId])
+  return { ...session.state, shown: shownFrom({ productIds: [productId] }, quotes, session.sales.currency, traits) }
 }
 
 const pythonAiTurnStep = createStep("python-ai-turn", async (value: PythonTurnInput, { container }) => {
@@ -105,7 +106,7 @@ const pythonAiTurnStep = createStep("python-ai-turn", async (value: PythonTurnIn
       const verifyStarted = Date.now()
       const verified = validatePythonResult(result, toolLeases.get(authority.leaseId), execution, checkpoint?.key)
       const lease = toolLeases.get(authority.leaseId)
-      const shown = shownFrom(verified, lease.quotes, lease.sales.currency)
+      const shown = shownFrom(verified, lease.quotes, lease.sales.currency, await shownTraits(container, verified.productIds))
       const checked = shown ? { ...verified, nextState: { ...verified.nextState, shown } } : verified
       if (toolLeases.get(authority.leaseId).policyAttested && policy) {
         await assertPolicyFresh(policy, process.env.AI_POLICY_DOCUMENTS ?? "")

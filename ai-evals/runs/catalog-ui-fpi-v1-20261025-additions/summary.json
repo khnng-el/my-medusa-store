@@ -1,0 +1,102 @@
+{
+  "cases": "catalog-ui-fpi-v1 (5 conversations added 25/10)",
+  "runtime": "B2 Python, AI_PYTHON_TOOL_SELECTION=server",
+  "summary": {
+    "turns": 9,
+    "passed": 9,
+    "modelCalls": 9
+  },
+  "turns": [
+    {
+      "conversation": "size-not-carried-to-another-kind",
+      "message": "áo sơ mi nam size M",
+      "pass": true,
+      "reason": "ok",
+      "ms": 5394,
+      "modelCalls": 1,
+      "products": 5,
+      "precision": 1
+    },
+    {
+      "conversation": "size-not-carried-to-another-kind",
+      "message": "quần jeans nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 4865,
+      "modelCalls": 1,
+      "products": 5,
+      "precision": 1
+    },
+    {
+      "conversation": "measures-remembered",
+      "message": "tôi cao 1m6 nặng 50kg mặc size gì",
+      "pass": true,
+      "reason": "empty (allowed)",
+      "ms": 3807,
+      "modelCalls": 1,
+      "products": 0,
+      "precision": null
+    },
+    {
+      "conversation": "measures-remembered",
+      "message": "quần nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 5894,
+      "modelCalls": 1,
+      "products": 5,
+      "precision": 1
+    },
+    {
+      "conversation": "product-page-focus",
+      "message": "Mẫu này còn size nào?",
+      "pass": true,
+      "reason": "the asked product only",
+      "ms": 2946,
+      "modelCalls": 1,
+      "products": 1,
+      "precision": null
+    },
+    {
+      "conversation": "similar-items",
+      "message": "áo sơ mi nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 3302,
+      "modelCalls": 1,
+      "products": 5,
+      "precision": 1
+    },
+    {
+      "conversation": "similar-items",
+      "message": "có mẫu nào tương tự cái 1 không",
+      "pass": true,
+      "reason": "ok",
+      "ms": 8635,
+      "modelCalls": 1,
+      "products": 5,
+      "precision": 1
+    },
+    {
+      "conversation": "outfit-basic",
+      "message": "áo thun nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 5595,
+      "modelCalls": 1,
+      "products": 5,
+      "precision": 1
+    },
+    {
+      "conversation": "outfit-basic",
+      "message": "phối đồ với cái 1",
+      "pass": true,
+      "reason": "ok",
+      "ms": 5462,
+      "modelCalls": 1,
+      "products": 6,
+      "precision": 1
+    }
+  ],
+  "note": "Run with --only per conversation after the size, measures, product focus, similar and outfit changes. Product titles left out (dataset licence)."
+}

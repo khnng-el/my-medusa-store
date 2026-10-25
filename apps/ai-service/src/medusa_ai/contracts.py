@@ -255,6 +255,19 @@ class ShownProduct(WireModel):
     product_id: Id
     amount: Amount | None
     currency: Currency
+    # Store sub category, audience collection and Vietnamese colour from Medusa; absent when unknown.
+    kind: Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9-]{0,199}$")] | None = None
+    audience: Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9-]{0,199}$")] | None = None
+    color: Annotated[str, Field(min_length=1, max_length=40)] | None = None
+
+    @model_serializer(mode="wrap")
+    def omit_absent_traits(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        # Medusa omits unknown traits (no null), so they must be omitted here too for identical digests.
+        data: dict[str, Any] = handler(self)
+        for key in ("kind", "audience", "color"):
+            if data.get(key) is None:
+                data.pop(key, None)
+        return data
 
 
 class ConversationState(WireModel):
@@ -438,12 +451,15 @@ class CoordinatorPlan(WireModel):
     clarification: str | None
     # Server-written advice placed before the product answer (size advice); never model text.
     notice: str | None = None
+    # Products to leave out of the answer ("mẫu tương tự" should not repeat the product it is like).
+    exclude: Annotated[list[Id], Field(max_length=10)] | None = None
 
     @model_serializer(mode="wrap")
     def omit_absent_notice(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
         data: dict[str, Any] = handler(self)
-        if self.notice is None:
-            data.pop("notice", None)
+        for key in ("notice", "exclude"):
+            if data.get(key) is None:
+                data.pop(key, None)
         return data
 
 

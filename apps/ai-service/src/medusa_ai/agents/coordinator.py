@@ -3,7 +3,7 @@ from typing import Any
 
 from ..contracts import ChatRequest, CoordinatorOutput, CoordinatorPlan, ProductQuery
 from ..errors import AiError
-from ..followup import apply_followup, is_followup
+from ..followup import apply_followup, is_followup, related
 from ..grounding import parse
 from ..intent import clean_category, for_new_kind, keep_shopper_words
 from ..ports import ModelRequest
@@ -151,11 +151,21 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
     # màu"). The model cannot know shown ids, so a clarification it asked for such a message becomes a product turn.
     branch, clarification = output.branch, output.clarification
     shown = request.state.shown or []
-    if conditions is None and shown and branch in {"product", "combined", "clarify"} and is_followup(request.message, shown):
+    notice, exclude = None, None
+    look = related(request.message, shown) if branch in {"product", "combined", "clarify"} else None
+    if look:
+        # "Mẫu tương tự" / "phối với" a shown product: a new search from its verified kind and audience.
+        raw = {"terms": look["terms"], "attributes": {}, "maxBudget": None, "productIds": [], "limit": 6,
+               **({"alternatives": look["alternatives"]} if look["alternatives"] else {}),
+               **({"quantity": quantity} if quantity != 1 else {})}
+        conditions = parse(ProductQuery, raw)
+        branch, clarification, notice, exclude = "product", None, look["notice"], look["exclude"] or None
+        rule(look["rule"])
+    elif conditions is None and shown and branch in {"product", "combined", "clarify"} and is_followup(request.message, shown):
         # A first question about a shown product ("mẫu này còn size nào?") has no conditions yet: start from an empty
         # query, which the follow-up below turns into the referenced products.
         conditions = parse(ProductQuery, {"terms": [], "attributes": {}, "maxBudget": None, "productIds": [], "limit": 5})
-    if conditions is not None and (
+    if not look and conditions is not None and (
         branch in {"product", "combined"} or (branch == "clarify" and is_followup(request.message, shown))
     ):
         followed = apply_followup(conditions.wire(), request.message, shown, request.sales.currency)
@@ -165,10 +175,11 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
             if branch == "clarify":
                 branch, clarification = "product", None
     # Size advice from height/weight, and asking back when a product request names nothing specific.
-    notice = None
     earlier = [turn.content for turn in request.state.history if turn.role == "user"]
     advice = size_advice(request.message, conditions.wire() if conditions else None, earlier) if branch != "policy" else None
-    if advice and branch in {"product", "combined"} and conditions is not None and (
+    if look:
+        pass  # the related search already carries its own notice
+    elif advice and branch in {"product", "combined"} and conditions is not None and (
         advice["kinds_known"] or conditions.product_ids
     ):
         if advice["size"] and not conditions.product_ids:
@@ -196,6 +207,7 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         policy_query=output.policy_query,
         clarification=clarification,
         notice=notice,
+        exclude=exclude,
     )
     if plan.branch in {"product", "combined"}:
         if conditions is None or not (

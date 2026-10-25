@@ -92,6 +92,13 @@ function score(expect, turn, found, previous) {
     const exact = wanted.every(Boolean) && turn.productIds.length === wanted.length && wanted.every((id) => turn.productIds.includes(id))
     if (!exact && !(expect.allowEmpty && !turn.productIds.length)) return { pass: false, reason: "not the referenced products" }
   }
+  if (expect.onlyFocus) {
+    const only = turn.productIds.length === 1 && turn.productIds[0] === turn.focusId
+    return { pass: only, reason: only ? "the asked product only" : "other products" }
+  }
+  if (expect.notPick && expect.notPick.some((i) => turn.productIds.includes(previous.ids[i - 1]))) {
+    return { pass: false, reason: "repeated the product it should differ from" }
+  }
   if (expect.cheaper && found.some((p) => !(lowest(p) < Math.min(...previous.prices)))) return { pass: false, reason: "not cheaper" }
   const broken = found.map((p) => ({ title: p.title, broken: violations(p, expect) })).filter((r) => r.broken.length)
   const onlyColor = expect.notOnlyColor && found.length > 0 &&
@@ -131,11 +138,16 @@ async function main() {
     let previous = { ids: [], prices: [] }
     for (const step of conversation.turns) {
       const before = ledger(), started = Date.now()
+      // The product page button sends the product's id; cases name it by handle.
+      const focusId = step.focus
+        ? (await call(`/store/products?handle=${encodeURIComponent(step.focus)}&fields=id`)).data.products?.[0]?.id
+        : undefined
       const r = await call(`/store/ai/sessions/${sessionId}/turns`, { method: "POST", capability: session.capability,
-        body: { requestId: crypto.randomUUID(), expectedRevision: revision, message: step.message } })
+        body: { requestId: crypto.randomUUID(), expectedRevision: revision, message: step.message,
+          ...(focusId ? { focusProductId: focusId } : {}) } })
       const ms = Date.now() - started
       const turn = r.status === 200
-        ? { ok: true, productIds: r.data.result.productIds, citations: r.data.result.citations, reply: r.data.result.reply }
+        ? { ok: true, productIds: r.data.result.productIds, citations: r.data.result.citations, reply: r.data.result.reply, focusId }
         : { ok: false, code: r.data.code ?? `http_${r.status}` }
       if (turn.ok) revision = r.data.revision
       const found = turn.ok ? await products(turn.productIds) : []
