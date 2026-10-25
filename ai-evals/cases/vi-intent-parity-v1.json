@@ -1,0 +1,444 @@
+{
+ "version": "vi-intent-parity-v1",
+ "description": "Shared cases for the Vietnamese intent rules. apps/backend (rag/intent.ts) and apps/ai-service (intent.py) must both pass every case; CI runs both, so the two implementations cannot drift.",
+ "readIntent": [
+  [
+   "quần cho đàn ông",
+   {
+    "audience": "nam",
+    "subcategories": [
+     "quan-jeans",
+     "quan-dai",
+     "quan-short"
+    ]
+   }
+  ],
+  [
+   "ao so mi nu",
+   {
+    "audience": "nu",
+    "subcategories": [
+     "ao-so-mi"
+    ]
+   }
+  ],
+  [
+   "đồ cho phụ nữ",
+   {
+    "audience": "nu"
+   }
+  ],
+  [
+   "đồ mới năm nay",
+   {}
+  ],
+  [
+   "đồ nam và nữ",
+   {}
+  ],
+  [
+   "đầm nữ màu đen đi tiệc",
+   {
+    "audience": "nu",
+    "subcategories": [
+     "dam"
+    ]
+   }
+  ],
+  [
+   "dam nu mau den di tiec",
+   {
+    "audience": "nu",
+    "subcategories": [
+     "dam"
+    ]
+   }
+  ],
+  [
+   "chân váy đen công sở",
+   {
+    "subcategories": [
+     "chan-vay"
+    ]
+   }
+  ],
+  [
+   "váy liền thân",
+   {
+    "subcategories": [
+     "dam"
+    ]
+   }
+  ],
+  [
+   "váy hoa",
+   {
+    "subcategories": [
+     "dam",
+     "chan-vay"
+    ]
+   }
+  ],
+  [
+   "váy & đầm nữ",
+   {
+    "audience": "nu",
+    "subcategories": [
+     "dam"
+    ]
+   }
+  ],
+  [
+   "chân váy hoặc đầm",
+   {
+    "subcategories": [
+     "chan-vay",
+     "dam"
+    ]
+   }
+  ],
+  [
+   "áo phông trắng",
+   {
+    "subcategories": [
+     "ao-thun"
+    ]
+   }
+  ],
+  [
+   "áo hoodie có mũ",
+   {
+    "subcategories": [
+     "ao-khoac-ao-ni"
+    ]
+   }
+  ],
+  [
+   "quần bò nữ",
+   {
+    "audience": "nu",
+    "subcategories": [
+     "quan-jeans"
+    ]
+   }
+  ],
+  [
+   "quần tây công sở",
+   {
+    "subcategories": [
+     "quan-dai"
+    ]
+   }
+  ],
+  [
+   "quan dui the thao",
+   {
+    "subcategories": [
+     "quan-short"
+    ]
+   }
+  ],
+  [
+   "tunic họa tiết",
+   {
+    "subcategories": [
+     "ao-kieu"
+    ]
+   }
+  ],
+  [
+   "sari lụa",
+   {
+    "subcategories": [
+     "sari"
+    ]
+   }
+  ],
+  [
+   "kurta nữ",
+   {
+    "audience": "nu",
+    "subcategories": [
+     "kurta"
+    ]
+   }
+  ],
+  [
+   "áo thun và quần short",
+   {
+    "subcategories": [
+     "ao-thun",
+     "quan-short"
+    ]
+   }
+  ],
+  [
+   "áo xanh",
+   {
+    "subcategories": [
+     "ao-thun",
+     "ao-so-mi",
+     "ao-kieu",
+     "ao-khoac-ao-ni"
+    ]
+   }
+  ],
+  [
+   "áo xanh đậm",
+   {
+    "subcategories": [
+     "ao-thun",
+     "ao-so-mi",
+     "ao-kieu",
+     "ao-khoac-ao-ni"
+    ]
+   }
+  ],
+  [
+   "ao xanh dam",
+   {
+    "subcategories": [
+     "ao-thun",
+     "ao-so-mi",
+     "ao-kieu",
+     "ao-khoac-ao-ni"
+    ]
+   }
+  ],
+  [
+   "quần áo đi biển",
+   {}
+  ],
+  [
+   "tôi quan tâm giá",
+   {}
+  ],
+  [
+   "T-shirt nam",
+   {
+    "audience": "nam",
+    "subcategories": [
+     "ao-thun"
+    ]
+   }
+  ],
+  [
+   "chan vay jean",
+   {
+    "subcategories": [
+     "chan-vay"
+    ]
+   }
+  ],
+  [
+   "áo khoác jean nam",
+   {
+    "audience": "nam",
+    "subcategories": [
+     "ao-khoac-ao-ni"
+    ]
+   }
+  ],
+  [
+   "jeans nam",
+   {
+    "audience": "nam",
+    "subcategories": [
+     "quan-jeans"
+    ]
+   }
+  ],
+  [
+   "đầm short",
+   {
+    "subcategories": [
+     "dam"
+    ]
+   }
+  ]
+ ],
+ "keepShopperWords": [
+  [
+   [
+    "caro"
+   ],
+   "tìm áo sơ mi nam kẻ caro size M",
+   [
+    "caro",
+    "nam",
+    "áo sơ mi"
+   ]
+  ],
+  [
+   [
+    "áo sơ mi"
+   ],
+   "ao so mi nu di lam",
+   [
+    "áo sơ mi",
+    "nữ"
+   ]
+  ],
+  [
+   [
+    "váy",
+    "đen"
+   ],
+   "chân váy đen công sở",
+   [
+    "váy",
+    "đen",
+    "chân váy"
+   ]
+  ],
+  [
+   [
+    "váy"
+   ],
+   "đầm đi tiệc",
+   [
+    "váy",
+    "đầm"
+   ]
+  ],
+  [
+   [
+    "màu xanh"
+   ],
+   "áo màu xanh",
+   [
+    "màu xanh",
+    "áo"
+   ]
+  ],
+  [
+   [
+    "áo sơ mi nam"
+   ],
+   "áo sơ mi nam",
+   [
+    "áo sơ mi nam"
+   ]
+  ],
+  [
+   [
+    "áo thun"
+   ],
+   "áo cho mùa hè",
+   [
+    "áo thun"
+   ]
+  ],
+  [
+   [
+    "đầm",
+    "đen"
+   ],
+   "dam den di tiec",
+   [
+    "đầm",
+    "đen"
+   ]
+  ],
+  [
+   [
+    "áo sơ mi",
+    "nam"
+   ],
+   "thế còn cho nữ thì sao",
+   [
+    "áo sơ mi",
+    "nữ"
+   ]
+  ],
+  [
+   [
+    "áo"
+   ],
+   "size L thì sao",
+   [
+    "áo"
+   ]
+  ],
+  [
+   [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ],
+   "cho nam",
+   [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ]
+  ]
+ ],
+ "forNewKind": [
+  [
+   "áo sơ mi đi làm",
+   {
+    "terms": [
+     "nữ"
+    ],
+    "attributes": {
+     "size": [
+      "M"
+     ]
+    },
+    "maxBudget": null,
+    "productIds": [],
+    "limit": 5
+   }
+  ],
+  [
+   "đầm này còn size L không",
+   null
+  ],
+  [
+   "váy khác màu",
+   null
+  ],
+  [
+   "rẻ hơn thì sao",
+   null
+  ]
+ ],
+ "forNewKindPrevious": {
+  "terms": [
+   "đầm",
+   "nữ"
+  ],
+  "attributes": {
+   "color": [
+    "đen"
+   ],
+   "size": [
+    "M"
+   ]
+  },
+  "maxBudget": null,
+  "productIds": [
+   "p1"
+  ],
+  "limit": 5,
+  "alternatives": [
+   {
+    "terms": [
+     "chân váy"
+    ],
+    "attributes": {}
+   }
+  ]
+ }
+}

@@ -17,11 +17,16 @@ export const KINDS: ReadonlyArray<readonly [string, readonly string[]]> = [
   ["ao-so-mi", ["áo sơ mi", "sơ mi", "somi"]],
   ["ao-kieu", ["áo kiểu", "áo blouse", "blouse", "tunic", "áo hai dây", "áo ba lỗ", "croptop"]],
   ["ao-khoac-ao-ni", ["áo khoác", "áo nỉ", "hoodie", "áo len", "sweater", "jacket", "áo gió"]],
-  ["quan-jeans", ["quần jeans", "quần jean", "quần bò", "jeans", "jean"]],
+  ["quan-jeans", ["quần jeans", "quần jean", "quần bò"]],
   ["quan-dai", ["quần dài", "quần tây", "quần âu", "quần kaki", "quần vải"]],
-  ["quan-short", ["quần short", "quần shorts", "quần sooc", "quần soóc", "quần đùi", "short", "shorts"]],
+  ["quan-short", ["quần short", "quần shorts", "quần sooc", "quần soóc", "quần đùi"]],
   ["kurta", ["kurta"]],
   ["sari", ["sari", "saree"]],
+]
+/** Bare words that name a kind only when no other kind is named: "jeans nam" is jeans, "chân váy jean" a skirt. */
+const WEAK: ReadonlyArray<readonly [string, readonly string[]]> = [
+  ["quan-jeans", ["jeans", "jean"]],
+  ["quan-short", ["shorts", "short"]],
 ]
 /** Generic words, used only when no specific kind is named; "quần áo" (clothes) and common "quan ..." words name no kind. */
 const GENERIC: ReadonlyArray<readonly [string, readonly string[]]> = [
@@ -68,6 +73,7 @@ function kindsOf(tokens: string[]): { specific: string[]; generic: string[]; sub
   const rest = without(tokens, "chân váy")
   const specific = KINDS.filter(([sub, phrases]) => sub === "chan-vay" ? rest.length !== tokens.length
     : sub === "dam" ? has(rest, phrases.slice(1)) || dressWord(rest) : has(rest, phrases)).map(([sub]) => sub)
+  if (!specific.length) { specific.push(...WEAK.filter(([, phrases]) => has(rest, phrases)).map(([sub]) => sub)) }
   if (specific.length) { return { specific, generic: [], subs: specific } }
   const plainRest = NOT_KINDS.reduce(without, rest)
   const generic = GENERIC.filter(([word]) => find(plainRest, word) >= 0)

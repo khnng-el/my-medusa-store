@@ -13,10 +13,11 @@ import { Locale } from "@lib/data/locales"
 
 
 const SideMenuItems = {
-  Home: "/",
-  Store: "/store",
-  Account: "/account",
-  Cart: "/cart",
+  "Trang chủ": "/",
+  "Cửa hàng": "/store",
+  "Trợ lý AI": "/assistant",
+  "Tài khoản": "/account",
+  "Giỏ hàng": "/cart",
 }
 
 type SideMenuProps = {
@@ -40,7 +41,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                   data-testid="nav-menu-button"
                   className="relative h-full flex items-center transition-all ease-out duration-200 focus:outline-none hover:text-ui-fg-base"
                 >
-                  Menu
+                  Danh mục
                 </Popover.Button>
               </div>
 
