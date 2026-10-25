@@ -570,6 +570,47 @@
           }
         }
       ]
+    },
+    {
+      "id": "not-sold",
+      "turns": [
+        {
+          "message": "giày thể thao nam",
+          "expect": {
+            "notSold": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "budget-in-dong",
+      "turns": [
+        {
+          "message": "áo sơ mi nam dưới 500k",
+          "expect": {
+            "kinds": [
+              "ao-so-mi"
+            ],
+            "audience": "nam",
+            "maxPrice": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "cheapest-first",
+      "turns": [
+        {
+          "message": "áo thun nữ rẻ nhất",
+          "expect": {
+            "kinds": [
+              "ao-thun"
+            ],
+            "audience": "nu",
+            "sortedByPrice": true
+          }
+        }
+      ]
     }
   ]
 }

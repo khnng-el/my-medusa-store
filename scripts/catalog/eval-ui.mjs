@@ -86,6 +86,11 @@ function score(expect, turn, found, previous) {
     const asked = !turn.productIds.length && (turn.reply.startsWith("Bạn muốn tìm đồ cho nam hay nữ") || turn.reply.includes("?"))
     return { pass: asked, reason: asked ? "asked back" : "did not ask back" }
   }
+  if (expect.notSold) {
+    // The store's range instead of look-alike products (shopping_help.py out_of_scope).
+    const told = !turn.productIds.length && turn.reply.startsWith("Cửa hàng hiện chưa bán")
+    return { pass: told, reason: told ? "told what the store sells" : "did not say it is not sold" }
+  }
   if (expect.advice && !turn.reply.startsWith("Với ")) return { pass: false, reason: "no size advice" }
   if (expect.pick) {
     const wanted = expect.pick.map((i) => previous.ids[i - 1])
@@ -98,6 +103,11 @@ function score(expect, turn, found, previous) {
   }
   if (expect.notPick && expect.notPick.some((i) => turn.productIds.includes(previous.ids[i - 1]))) {
     return { pass: false, reason: "repeated the product it should differ from" }
+  }
+  if (expect.sortedByPrice) {
+    const price = new Map(found.map((p) => [p.id, lowest(p)]))
+    const shown = turn.productIds.map((id) => price.get(id))
+    if (shown.some((p, i) => i > 0 && p < shown[i - 1])) return { pass: false, reason: "not ordered by price" }
   }
   if (expect.cheaper && found.some((p) => !(lowest(p) < Math.min(...previous.prices)))) return { pass: false, reason: "not cheaper" }
   const broken = found.map((p) => ({ title: p.title, broken: violations(p, expect) })).filter((r) => r.broken.length)

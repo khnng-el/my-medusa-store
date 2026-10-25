@@ -453,11 +453,13 @@ class CoordinatorPlan(WireModel):
     notice: str | None = None
     # Products to leave out of the answer ("mẫu tương tự" should not repeat the product it is like).
     exclude: Annotated[list[Id], Field(max_length=10)] | None = None
+    # "rẻ nhất": order the answer by price instead of relevance.
+    sort: Literal["price"] | None = None
 
     @model_serializer(mode="wrap")
     def omit_absent_notice(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
         data: dict[str, Any] = handler(self)
-        for key in ("notice", "exclude"):
+        for key in ("notice", "exclude", "sort"):
             if data.get(key) is None:
                 data.pop(key, None)
         return data

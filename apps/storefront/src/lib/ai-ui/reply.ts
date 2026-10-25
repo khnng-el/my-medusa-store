@@ -15,13 +15,18 @@ export const NO_MATCH = "Chưa tìm thấy lựa chọn có báo giá đáp ứn
 
 /** The server's question for a request that names nothing specific (shopping_help.py CLARIFY_TEXT). */
 export const ASK_BACK = "Bạn muốn tìm đồ cho nam hay nữ, và loại nào"
+/** The server's answer for something the store does not sell (shopping_help.py out_of_scope). */
+export const NOT_SOLD = "Cửa hàng hiện chưa bán"
 /** Size advice from height/weight starts like this (shopping_help.py size_advice). */
 const SIZE_ADVICE = /^Với ((?:cao \d{3} cm)?(?: và )?(?:nặng \d{2,3} kg)?), size gợi ý/
 
 /** Quick replies for the latest assistant message; each only fills the input box. */
 export function quickReplies(text: string): string[] {
-  if (text.startsWith(NO_MATCH)) return ["Bỏ điều kiện màu", "Bỏ giới hạn giá", "Bỏ điều kiện size"]
-  if (text.startsWith(ASK_BACK)) return ["Áo nữ", "Váy & đầm nữ", "Áo nam", "Quần nam"]
+  // A server notice (budget conversion, size advice) may come first, one paragraph before the answer.
+  if (text.startsWith(NO_MATCH) || text.includes("\n\n" + NO_MATCH)) {
+    return ["Bỏ điều kiện màu", "Bỏ giới hạn giá", "Bỏ điều kiện size"]
+  }
+  if (text.startsWith(ASK_BACK) || text.startsWith(NOT_SOLD)) return ["Áo nữ", "Váy & đầm nữ", "Áo nam", "Quần nam"]
   const measured = SIZE_ADVICE.exec(text)?.[1]?.replace(" và ", " ")
   if (measured && !summarizeReply(text)) {
     return ["Áo nam", "Quần nam", "Áo nữ", "Váy & đầm nữ"].map((kind) => `${kind} ${measured}`)
