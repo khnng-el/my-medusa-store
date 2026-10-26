@@ -38,9 +38,9 @@ export async function generateStaticParams() {
         .filter(Boolean) as string[]
   )
 
-  const collectionHandles = collections.map(
-    (collection: StoreCollection) => collection.handle
-  )
+  const collectionHandles = collections
+    .filter((collection: StoreCollection) => collection.products?.length)
+    .map((collection: StoreCollection) => collection.handle)
 
   const staticParams = countryCodes
     ?.map((countryCode: string) =>
@@ -58,7 +58,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params
   const collection = await getCollectionByHandle(params.handle)
 
-  if (!collection) {
+  // An audience the catalog does not carry (e.g. "Trẻ em") has no page, like the footer and home page leave it out.
+  if (!collection?.products?.length) {
     notFound()
   }
 
@@ -80,7 +81,7 @@ export default async function CollectionPage(props: Props) {
     (collection) => collection
   )
 
-  if (!collection) {
+  if (!collection?.products?.length) {
     notFound()
   }
 

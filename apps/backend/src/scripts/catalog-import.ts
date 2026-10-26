@@ -7,6 +7,7 @@ import {
   linkSalesChannelsToApiKeyWorkflow, linkSalesChannelsToStockLocationWorkflow,
 } from "@medusajs/medusa/core-flows"
 import { assertCatalogTarget } from "../lib/catalog/guard"
+import { setupDemoCheckout } from "../lib/catalog/checkout"
 import { toProductInput, stockBySku } from "../lib/catalog/plan"
 import { loadCatalog } from "../lib/catalog/load"
 import { categoryTree, COLLECTIONS } from "../lib/catalog/taxonomy"
@@ -74,5 +75,7 @@ export default async function catalogImport({ container }: ExecArgs) {
   for (let i = 0; i < levels.length; i += 200) {
     await createInventoryLevelsWorkflow(container).run({ input: { inventory_levels: levels.slice(i, i + 200) } })
   }
+  // Shipping for the region's country and a payment provider, so the storefront checkout can complete.
+  await setupDemoCheckout(container, { regionId: region.id, locationId: location.id, shippingProfileId: profile.id, countryCode: "us" })
   console.log(JSON.stringify({ salesChannelId: channel.id, regionId: region.id, publishableKey: key.token, products: records.length, inventoryLevels: levels.length }))
 }
