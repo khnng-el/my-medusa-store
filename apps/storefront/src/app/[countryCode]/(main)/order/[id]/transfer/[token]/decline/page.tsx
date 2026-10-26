@@ -18,20 +18,20 @@ export default async function TransferPage({
         {success && (
           <>
             <Heading level="h1" className="text-xl text-zinc-900">
-              Order transfer declined!
+              Đã từ chối chuyển đơn hàng!
             </Heading>
             <Text className="text-zinc-600">
-              Transfer of order {id} has been successfully declined.
+              Yêu cầu chuyển đơn hàng {id} đã được từ chối.
             </Text>
           </>
         )}
         {!success && (
           <>
             <Text className="text-zinc-600">
-              There was an error declining the transfer. Please try again.
+              Đã có lỗi khi từ chối yêu cầu chuyển. Vui lòng thử lại.
             </Text>
             {error && (
-              <Text className="text-red-500">Error message: {error}</Text>
+              <Text className="text-red-500">Chi tiết lỗi: {error}</Text>
             )}
           </>
         )}

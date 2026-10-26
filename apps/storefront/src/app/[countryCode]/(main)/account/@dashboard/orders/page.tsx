@@ -7,8 +7,8 @@ import Divider from "@modules/common/components/divider"
 import TransferRequestForm from "@modules/account/components/transfer-request-form"
 
 export const metadata: Metadata = {
-  title: "Orders",
-  description: "Overview of your previous orders.",
+  title: "Đơn hàng",
+  description: "Tổng quan các đơn hàng bạn đã đặt.",
 }
 
 export default async function Orders() {
@@ -21,10 +21,10 @@ export default async function Orders() {
   return (
     <div className="w-full" data-testid="orders-page-wrapper">
       <div className="mb-8 flex flex-col gap-y-4">
-        <h1 className="text-2xl-semi">Orders</h1>
+        <h1 className="text-2xl-semi">Đơn hàng</h1>
         <p className="text-base-regular">
-          View your previous orders and their status. You can also create
-          returns or exchanges for your orders if needed.
+          Xem các đơn hàng bạn đã đặt và trạng thái của từng đơn. Bạn cũng có
+          thể yêu cầu đổi hoặc trả hàng khi cần.
         </p>
       </div>
       <div>

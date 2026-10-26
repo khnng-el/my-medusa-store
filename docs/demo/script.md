@@ -1,6 +1,6 @@
 # Kịch bản demo (10 đến 12 phút)
 
-Bản 26/10/2026, khớp `main` sau PR #42 (bản 20/10 trước đó dùng fixture 24 sản phẩm và CLI). Demo chạy trên **giao diện cửa hàng** với catalog 240 sản phẩm thời trang có ảnh ([real-catalog-runbook](../implementation/real-catalog-runbook.md)); trợ lý là B2 với định tuyến lai ([design](../report/design.md) 3.9). Key chỉ nằm trong `apps/backend/.env.gateway`, không hiển thị khi demo. Nói rõ ngay từ đầu: tồn kho là dữ liệu tổng hợp, chính sách là tài liệu demo.
+Bản 26/10/2026, khớp `main` sau PR #44 (bản 20/10 trước đó dùng fixture 24 sản phẩm và CLI). Demo chạy trên **giao diện cửa hàng** với catalog 240 sản phẩm thời trang có ảnh ([real-catalog-runbook](../implementation/real-catalog-runbook.md)); trợ lý là B2 với định tuyến lai ([design](../report/design.md) 3.9). Key chỉ nằm trong `apps/backend/.env.gateway`, không hiển thị khi demo. Nói rõ ngay từ đầu: tồn kho là dữ liệu tổng hợp, chính sách là tài liệu demo.
 
 ## Chuẩn bị trước buổi (không tính vào thời lượng)
 
@@ -8,6 +8,7 @@ Bản 26/10/2026, khớp `main` sau PR #42 (bản 20/10 trước đó dùng fixt
 2. **Sổ gọi model**: các câu dưới đây tốn tổng cộng khoảng 3 lần gọi (câu 4, câu 7 và một lần dự phòng). Kiểm `wc -l ai-evals/budget/gateway-ledger.jsonl` so với trần `AI_GATEWAY_MAX_MODEL_CALLS`; thiếu thì xin nâng trần trước buổi, không nâng trong buổi.
 3. Chạy thử toàn bộ kịch bản một lần (các câu đi đường nhanh không tốn lần gọi nào). Quay video lần chạy thử làm **phương án dự phòng** khi gateway chậm.
 4. Mở sẵn tab: trang chủ cửa hàng, trang chat, một trang sản phẩm, bảng 6.7 trong [results](../report/results.md).
+5. Thanh toán (câu 9) cần cấu hình giao hàng và thanh toán của region demo; script nạp catalog tự làm, catalog dựng trước 26/10 thì chạy `src/scripts/catalog-checkout.ts` một lần theo runbook ([real-catalog-runbook](../implementation/real-catalog-runbook.md)). Mỗi lần chạy thử để lại một đơn thử và trừ tồn kho tổng hợp.
 
 ## Dòng thời gian
 
@@ -34,7 +35,7 @@ Bản 26/10/2026, khớp `main` sau PR #42 (bản 20/10 trước đó dùng fixt
 | 6 | `giày thể thao nam` | nói rõ cửa hàng không bán và phạm vi đang có, thay vì đưa sản phẩm na ná | 0 |
 | 7 | `chính sách đổi trả thế nào` | Support trả lời có trích nguồn chính sách demo; hỏi điều tài liệu không có để thấy hệ thống nói chưa có thông tin | 1 mỗi câu |
 | 8 | trang sản phẩm, nút "Hỏi trợ lý về sản phẩm này" | trả lời đúng sản phẩm đang xem (Medusa kiểm id), không đưa 5 mẫu na ná | 0 |
-| 9 | thêm vào giỏ từ thẻ | size hết hàng bị khóa; giỏ hàng là của Medusa | 0 |
+| 9 | thêm vào giỏ từ thẻ, rồi thanh toán | size hết hàng bị khóa; giỏ hàng và đơn là của Medusa; chọn "Giao hàng tiêu chuẩn" và "Thanh toán thủ công (thử nghiệm)" để ra trang "Cảm ơn bạn!" (đơn thử, không thu tiền) | 0 |
 
 Câu 4 với model thật có thể khác giữa các lần; không hứa trước một kết quả cụ thể.
 
