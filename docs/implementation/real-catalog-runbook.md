@@ -312,6 +312,13 @@ Tiếp tục làm sâu agent tư vấn sản phẩm (`vi-related-v1` trong `foll
 
 Đánh giá: 5 hội thoại mới trong `catalog-ui-fpi-v1` (size không mang sang, nhớ số đo, hỏi từ trang sản phẩm, mẫu tương tự, phối đồ), 9/9 đạt trên giao diện thật (9 lần gọi; báo cáo mục 6.7).
 
+## So sánh nhanh, câu trả lời rỗng nói rõ điều kiện (26/10/2026)
+
+Hai việc ở bước soạn câu trả lời của đường demo (`compose_node`, `compare.py`, không gọi model):
+- **So sánh nhanh** (`vi-compare-v1`): khi khách so sánh 2-3 sản phẩm đã hiện ("so sánh cái 1 và 2"), câu trả lời mở đầu bằng một đoạn chỉ dựng từ dữ kiện Medusa đã cấp: chênh giá giữa các lựa chọn đã báo giá, lựa chọn chưa xác nhận đủ hàng, thuộc tính khác nhau (màu, họa tiết, tay áo, chất liệu, dịp; giá trị thiếu ghi "chưa có dữ liệu") và giống nhau. Không có đủ giá thì không so giá; không có gì để nói thì không thêm đoạn. Trước đây so sánh chỉ là hai thẻ đặt cạnh nhau.
+- **Câu trả lời rỗng**: khi không có sản phẩm nào, câu trả lời mở đầu bằng "Đang tìm: áo sơ mi nữ; màu đỏ; size M; dưới 10 USD." và storefront chỉ hiện nút bỏ đúng các điều kiện đó (màu, size, họa tiết, tay áo, giá), thay cho ba nút cố định; cả khi tìm không ra gì (trước đây trường hợp này không có nút).
+- Storefront nhận nhiều đoạn dẫn trước danh sách (quy đổi tiền, so sánh nhanh); "Hành trình xử lý" có nhãn cho `traits` và `compare`.
+
 ## Họa tiết, tay áo, chất liệu, dịp mặc (26/10/2026)
 
 Dữ liệu nguồn (Fashion Product Images) có sẵn các đặc tính dạng "Pattern: Checked", "Sleeve Length: Long Sleeves", "Fabric: Cotton", "Usage: Formal" nhưng agent chưa dùng. Nay (`vi-traits-v1`, không gọi model):
