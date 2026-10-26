@@ -1,0 +1,18 @@
+{
+  "version": "catalog-traits-v1",
+  "description": "Retrieval check for vi-traits-v1 (no LLM): share of the top 10 hybrid results whose source trait is the one the shopper asked for. Traits are read from the source features by traitsOf; the query is the shopper's own message, with the agent's audience and dress/skirt filters.",
+  "queries": [
+    { "id": "office-shirt-women", "q": "áo sơ mi nữ đi làm", "key": "usage", "values": ["công sở"] },
+    { "id": "office-trousers-men", "q": "quần tây nam đi làm", "key": "usage", "values": ["công sở"] },
+    { "id": "office-shirt-men", "q": "áo sơ mi nam công sở", "key": "usage", "values": ["công sở"] },
+    { "id": "party-dress", "q": "đầm đi tiệc", "key": "usage", "values": ["dự tiệc"] },
+    { "id": "gym-men", "q": "áo thun nam đi tập gym", "key": "usage", "values": ["thể thao"] },
+    { "id": "checked-shirt-men", "q": "áo sơ mi nam kẻ caro", "key": "pattern", "values": ["kẻ caro"] },
+    { "id": "striped-shirt", "q": "áo sơ mi kẻ sọc", "key": "pattern", "values": ["kẻ sọc"] },
+    { "id": "plain-tee-men", "q": "áo thun nam trơn", "key": "pattern", "values": ["trơn"] },
+    { "id": "floral-skirt-dress", "q": "váy hoa", "key": "pattern", "values": ["in hoa", "in họa tiết"] },
+    { "id": "long-sleeve-women", "q": "áo nữ tay dài", "key": "sleeve", "values": ["tay dài"] },
+    { "id": "sleeveless-dress", "q": "đầm sát nách", "key": "sleeve", "values": ["sát nách"] },
+    { "id": "short-sleeve-shirt-men", "q": "áo sơ mi nam tay ngắn", "key": "sleeve", "values": ["tay ngắn"] }
+  ]
+}

@@ -1,5 +1,6 @@
 import { CATEGORY_LABELS } from "./schema"
 import { audienceOf, placeProduct } from "./taxonomy"
+import { traitsOf } from "./traits"
 import type { CatalogRecord } from "./schema"
 
 export const CATALOG_SOURCE = "amazon-fashion-2023"
@@ -34,13 +35,15 @@ export const COLORS_VI: Readonly<Record<string, string>> = {
 /** Attributes the AI catalog adapter reads from `metadata.ai_attributes` (string values only, keys lower-case). */
 export function aiAttributes(record: CatalogRecord): Record<string, string> {
   const out: Record<string, string> = { category: CATEGORY_LABELS[record.category] }
-  const material = short(record.details.Material ?? record.details["Fabric type"])
+  const traits = traitsOf(record)
+  const material = short(record.details.Material ?? record.details["Fabric type"]) ?? traits.material
   const source = short(record.details.Color, 40)
   const color = source && (COLORS_VI[source.toLowerCase()] ?? source)
   const brand = short(record.details.Brand ?? record.store, 60)
   if (material) { out.material = material }
   if (color) { out.color = color }
   if (brand) { out.brand = brand }
+  for (const key of ["pattern", "sleeve", "usage"] as const) { if (traits[key]) { out[key] = traits[key]! } }
   return out
 }
 

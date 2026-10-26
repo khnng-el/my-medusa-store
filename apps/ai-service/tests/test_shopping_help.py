@@ -266,3 +266,61 @@ async def test_cheapest_orders_the_answer_by_price():
     out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(plan(
         conditionsUpdate={"terms": ["áo thun nam"]}))]))
     assert out.sort == "price" and out.notice == CHEAPEST_NOTICE and "sort" not in out.model_copy(update={"sort": None}).wire()
+
+
+@pytest.mark.parametrize(
+    ("message", "filters"),
+    [
+        ("áo sơ mi nam kẻ caro size M", {"pattern": ["kẻ caro"]}),
+        ("ao so mi ca ro", {"pattern": ["kẻ caro"]}),
+        ("váy hoa", {"pattern": ["in hoa", "in họa tiết"]}),
+        ("vay hoa nhi", {"pattern": ["in hoa", "in họa tiết"]}),
+        ("áo kiểu nữ họa tiết", {"pattern": ["in họa tiết", "in hoa", "dệt họa tiết"]}),
+        ("ao hoa tiet", {"pattern": ["in họa tiết", "in hoa", "dệt họa tiết"]}),
+        ("áo thun trơn tay ngắn", {"pattern": ["trơn"], "sleeve": ["tay ngắn"]}),
+        ("áo sơ mi dài tay kẻ sọc", {"pattern": ["kẻ sọc"], "sleeve": ["tay dài"]}),
+        ("đầm sát nách", {"sleeve": ["sát nách"]}),
+        ("váy màu tím hoa cà", {}),
+        ("áo hòa bình", {}),
+        ("quần jeans nam", {}),
+    ],
+)
+def test_pattern_and_sleeve_words_become_filters(message, filters):
+    from medusa_ai.shopping_help import trait_filters
+
+    assert trait_filters(message) == filters
+
+
+def test_occasions_are_search_words_in_the_catalogs_wording():
+    from medusa_ai.shopping_help import occasion
+
+    assert occasion("áo sơ mi nữ đi làm") == "công sở" and occasion("dam nu mau den di tiec") == "dự tiệc"
+    assert occasion("quần short đi tập gym") == "thể thao" and occasion("áo thun nam") is None
+
+
+async def test_coordinator_filters_by_pattern_and_searches_by_occasion_and_can_drop_the_pattern():
+    from medusa_ai.agents.coordinator import coordinate
+    from medusa_ai.contracts import ChatRequest
+
+    request = {**request_data(), "message": "áo sơ mi nam kẻ caro đi làm"}
+    out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(plan(
+        quantity=None, conditionsUpdate={"terms": ["áo sơ mi", "kẻ caro"]}))]))
+    assert out.conditions.attributes == {"pattern": ["kẻ caro"]} and "công sở" in out.conditions.terms
+    request = {**request_data(), "message": "bỏ điều kiện họa tiết",
+               "state": {"conditions": out.conditions.wire(), "history": [], "shown": []}}
+    out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(plan(
+        quantity=None, conditionsUpdate={}))]))
+    assert "pattern" not in out.conditions.attributes
+
+
+def test_trait_values_are_the_catalogs_own_words():
+    """The filter values must be values traits.ts writes into ai_attributes, or nothing would ever match."""
+    import re
+    from pathlib import Path
+
+    from medusa_ai.shopping_help import OCCASIONS, TRAIT_FILTERS
+
+    source = (Path(__file__).resolve().parents[2] / "backend/src/lib/catalog/traits.ts").read_text()
+    written = set(re.findall(r':\s*"([^"]+)"', source))
+    assert {v for table in TRAIT_FILTERS.values() for _, values in table for v in values} <= written
+    assert {value for _, value in OCCASIONS} <= written

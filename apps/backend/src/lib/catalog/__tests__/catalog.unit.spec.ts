@@ -2,6 +2,7 @@ import { assertCatalogTarget } from "../guard"
 import { aiAttributes, shortTitle, skuOf, stockBySku, toProductInput } from "../plan"
 import { CatalogRecordSchema } from "../schema"
 import { kindTitle } from "../load"
+import { traitsOf, traitsText } from "../traits"
 
 const record = CatalogRecordSchema.parse({
   sourceId: "B0811M2JG9", title: "Mento Streamtail sandal", description: "Slip on the sandal and hit the beach with a soft lining.",
@@ -49,6 +50,22 @@ describe("catalog import planning", () => {
     expect(aiAttributes({ ...record, details: { Color: "Navy Blue" } }).color).toBe("xanh navy")
     expect(aiAttributes({ ...record, details: { Color: "Off White" } }).color).toBe("trắng ngà")
     expect(aiAttributes({ ...record, details: { Color: "Fluorescent Green" } }).color).toBe("Fluorescent Green")
+  })
+
+  it("reads pattern, sleeve, fabric and occasion from source features in Vietnamese (vi-traits-v1)", () => {
+    const shirt = { ...record, details: { Color: "Blue" }, features: ["Pattern: Checked", "Sleeve Length: Long Sleeves",
+      "Fabric: Cotton Blend", "Usage: Formal", "Fit: Slim Fit"] }
+    expect(traitsOf(shirt)).toEqual({ pattern: "kẻ caro", sleeve: "tay dài", material: "cotton pha", usage: "công sở" })
+    expect(aiAttributes(shirt)).toMatchObject({ pattern: "kẻ caro", sleeve: "tay dài", material: "cotton pha", usage: "công sở" })
+    // A floral trend is more specific than "Printed"; a party occasion wins over everyday usage.
+    const dress = { ...record, features: ["Pattern: Printed", "Main Trend: Floral Print", "Occasion: Party", "Usage: Casual"] }
+    expect(traitsOf(dress)).toEqual({ pattern: "in hoa", usage: "dự tiệc" })
+    expect(traitsOf({ ...record, features: ["Occasion: Daily", "Usage: Ethnic", "Sleeve Styling: No Sleeves"] }))
+      .toEqual({ usage: "truyền thống", sleeve: "sát nách" })
+    // Unlisted values and free-text bullets are left out, and the Amazon material still comes from the details.
+    expect(traitsOf({ ...record, features: ["Pattern: Paisley", "Rubber sole"] })).toEqual({})
+    expect(aiAttributes(record)).not.toHaveProperty("pattern")
+    expect(traitsText(traitsOf(shirt))).toBe("Họa tiết: kẻ caro. Tay áo: tay dài. Dịp: công sở")
   })
 })
 

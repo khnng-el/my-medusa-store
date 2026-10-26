@@ -611,6 +611,81 @@
           }
         }
       ]
+    },
+    {
+      "id": "pattern-checked",
+      "turns": [
+        {
+          "message": "áo sơ mi nam kẻ caro",
+          "expect": {
+            "kinds": [
+              "ao-so-mi"
+            ],
+            "audience": "nam",
+            "traits": {
+              "pattern": [
+                "kẻ caro"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pattern-floral",
+      "turns": [
+        {
+          "message": "váy hoa",
+          "expect": {
+            "kinds": [
+              "dam",
+              "chan-vay"
+            ],
+            "traits": {
+              "pattern": [
+                "in hoa",
+                "in họa tiết"
+              ]
+            }
+          }
+        },
+        {
+          "message": "bỏ điều kiện họa tiết",
+          "expect": {
+            "kinds": [
+              "dam",
+              "chan-vay"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sleeve-and-occasion",
+      "turns": [
+        {
+          "message": "đầm sát nách",
+          "expect": {
+            "kinds": [
+              "dam"
+            ],
+            "traits": {
+              "sleeve": [
+                "sát nách"
+              ]
+            }
+          }
+        },
+        {
+          "message": "quần tây nam đi làm",
+          "expect": {
+            "kinds": [
+              "quan-dai"
+            ],
+            "audience": "nam"
+          }
+        }
+      ]
     }
   ]
 }

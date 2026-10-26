@@ -34,7 +34,7 @@ Sau khi dịch: `scripts/catalog/setup.sh --down && scripts/catalog/setup.sh` đ
 | Bước | Thực hiện | Mã |
 |---|---|---|
 | 1. Nạp và làm sạch | bản ghi đã kiểm bằng schema chặt; bỏ HTML, chuẩn hóa khoảng trắng và Unicode NFC | `scripts/catalog/prepare_amazon_fashion.py`, `lib/catalog/schema.ts` |
-| 2. Chia đoạn (chunk) | theo từng trường: 1 đoạn **summary** (tiêu đề, danh mục, chất liệu, màu, thương hiệu), các đoạn **description** gom theo câu, mục tiêu 450 ký tự, tối đa 600, **chồng lấp một câu** ngắn, các đoạn **features** gom theo gạch đầu dòng; mỗi đoạn có **tiêu đề ngữ cảnh** "tên sản phẩm (danh mục): " trước nội dung; id đoạn và hash nội dung xác định (`product-chunker-v1`) | `lib/catalog/rag/chunk.ts` |
+| 2. Chia đoạn (chunk) | theo từng trường: 1 đoạn **summary** (tiêu đề, danh mục, chất liệu, màu, thương hiệu; từ `product-chunker-v2` thêm họa tiết, tay áo, dịp mặc bằng tiếng Việt), các đoạn **description** gom theo câu, mục tiêu 450 ký tự, tối đa 600, **chồng lấp một câu** ngắn, các đoạn **features** gom theo gạch đầu dòng; mỗi đoạn có **tiêu đề ngữ cảnh** "tên sản phẩm (danh mục): " trước nội dung; id đoạn và hash nội dung xác định (`product-chunker-v2`) | `lib/catalog/rag/chunk.ts` |
 | 3. Embedding | `multilingual-e5-small` chạy cục bộ (384 chiều, tiền tố `passage:`/`query:`, chuẩn hóa L2); đoạn bị từ chối vì quá token thì tự rút ngắn | `lib/ai/embeddings`, `rag/pipeline.ts` |
 | 4. Lập chỉ mục có phiên bản | mỗi lần build tạo collection `catalog_chunks_<hash>` (hash của chunker, model, nội dung các đoạn), kiểm số điểm bằng số đoạn, rồi **đổi alias** `catalog_chunks_active` nguyên tử và xóa thế hệ cũ; payload có chỉ mục lọc `category`, `priceUsd`, `kind`, `sourceId` | `rag/store.ts` |
 | 5. Truy xuất lai | vector (Qdrant, 40 đoạn) và BM25 (bỏ dấu, 40 đoạn) cùng **bộ lọc danh mục/giá**, gộp bằng **Reciprocal Rank Fusion** (k=60), gom đoạn về sản phẩm (đoạn tốt nhất cộng nửa đoạn thứ hai), trả kèm **đoạn bằng chứng** | `rag/fusion.ts`, `rag/bm25.ts`, `rag/pipeline.ts` |
@@ -311,6 +311,16 @@ Tiếp tục làm sâu agent tư vấn sản phẩm (`vi-related-v1` trong `foll
 - Giao diện: nút "Mẫu tương tự cái 1", "Phối đồ với cái 1"; bảng so sánh (giá từ, size còn hàng, khớp yêu cầu) phía trên thẻ khi câu trả lời là so sánh; "Hành trình xử lý" có nhãn cho hai luật mới.
 
 Đánh giá: 5 hội thoại mới trong `catalog-ui-fpi-v1` (size không mang sang, nhớ số đo, hỏi từ trang sản phẩm, mẫu tương tự, phối đồ), 9/9 đạt trên giao diện thật (9 lần gọi; báo cáo mục 6.7).
+
+## Họa tiết, tay áo, chất liệu, dịp mặc (26/10/2026)
+
+Dữ liệu nguồn (Fashion Product Images) có sẵn các đặc tính dạng "Pattern: Checked", "Sleeve Length: Long Sleeves", "Fabric: Cotton", "Usage: Formal" nhưng agent chưa dùng. Nay (`vi-traits-v1`, không gọi model):
+- **Catalog**: `lib/catalog/traits.ts` đọc các đặc tính đó thành từ tiếng Việt (họa tiết: trơn, in họa tiết, in hoa, kẻ caro, kẻ sọc; tay áo: tay dài, tay ngắn, tay lửng, sát nách; chất liệu; dịp: thường ngày, công sở, dự tiệc, thể thao, truyền thống), ghi vào `metadata.ai_attributes` (`pattern`, `sleeve`, `material`, `usage`) và vào đoạn summary (`product-chunker-v2`). Giá trị nguồn không có trong bảng thì bỏ, không đoán. Catalog đã nạp được cập nhật tại chỗ bằng `medusa exec ./src/scripts/catalog-attributes.ts` (cùng guard với script import; id, publishable key giữ nguyên), rồi `pnpm run catalog:rag -- index` (thế hệ mới, đổi alias nguyên tử). Từ điển `vi-fashion-synonyms-v3`: "đi làm, văn phòng" → công sở, "đi tiệc" → dự tiệc, "đi tập, tập gym, chạy bộ" → thể thao.
+- **Agent** (`shopping_help.py`): "kẻ caro", "sọc", "trơn", "váy hoa", "họa tiết", "tay dài", "cộc tay", "sát nách" thành điều kiện lọc; "tím hoa cà" là màu, không phải hoa. Dịp mặc chỉ là từ tìm (gần như mọi sản phẩm là "thường ngày", lọc cứng sẽ còn quá ít). "Bỏ điều kiện họa tiết", "tay nào cũng được" bỏ điều kiện tương ứng. Test Python kiểm các giá trị lọc đúng là giá trị `traits.ts` ghi ra.
+- **RagCatalog**: màu, họa tiết, tay áo... được kiểm như bước chọn (giá trị đã biết phải khớp, chưa biết thì giữ) **trước** khi cắt theo `limit`; trước đây cắt còn 5 rồi mới loại, nên câu trả lời có lúc ít thẻ hơn. Sản phẩm đúng dịp khách nêu được xếp trước.
+- **Thẻ**: nhãn "vì sao hợp" thêm họa tiết, tay áo và "dịp công sở/dự tiệc/thể thao" khi dữ liệu xác nhận.
+
+Đo (không gọi model, `pnpm run catalog:rag -- traits [--no-filter]`, bộ `ai-evals/cases/catalog-traits-v1.json`, 12 câu): tỷ lệ top-10 truy xuất đúng đặc tính 0,247 → 0,306; tỷ lệ thẻ hiển thị đúng đặc tính 0,433 → 0,633, đạt 35/38 so với mức tối đa catalog cho phép (bằng chứng `ai-evals/runs/catalog-traits-v1-20261026/summary.json`). Dịp mặc bị giới hạn bởi dữ liệu: catalog chỉ có 1 áo sơ mi nữ công sở, 1 đầm dự tiệc, không có áo thun nam thể thao. Bộ giao diện `catalog-ui-fpi-v1` thêm 3 hội thoại (5 lượt, kiểm `traits`), chưa chạy (cần nâng trần).
 
 ## Ngoài phạm vi, ngân sách bằng đồng, "rẻ nhất" (25/10/2026)
 

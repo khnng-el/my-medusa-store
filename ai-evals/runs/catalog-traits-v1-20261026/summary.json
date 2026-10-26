@@ -1,0 +1,114 @@
+{
+  "cases": "catalog-traits-v1 (12 queries)",
+  "llmCalls": 0,
+  "method": "hybrid retrieval with the agent's audience and dress/skirt filters; traits from source features (traits.ts). Cards: 20 candidates, then the selection, first 5. 'possible' = products of the asked audience and kind that have the trait.",
+  "summary": {
+    "top10Match": {
+      "before (product-chunker-v1, synonyms v2)": 0.247,
+      "after (product-chunker-v2, synonyms v3)": 0.306
+    },
+    "cardsMatch": {
+      "new index, old selection": 0.433,
+      "new index, new selection (filter before limit, occasion first)": 0.633
+    },
+    "cardsMatchVsPossible": "35/38"
+  },
+  "rows": [
+    {
+      "id": "office-shirt-women",
+      "top10MatchBefore": "1/6",
+      "top10MatchAfter": "1/6",
+      "cardsMatchOldSelection": "1/5",
+      "cardsMatchNewSelection": "1/5",
+      "possible": 1
+    },
+    {
+      "id": "office-trousers-men",
+      "top10MatchBefore": "4/10",
+      "top10MatchAfter": "5/10",
+      "cardsMatchOldSelection": "2/5",
+      "cardsMatchNewSelection": "5/5",
+      "possible": 7
+    },
+    {
+      "id": "office-shirt-men",
+      "top10MatchBefore": "1/10",
+      "top10MatchAfter": "2/10",
+      "cardsMatchOldSelection": "1/5",
+      "cardsMatchNewSelection": "2/5",
+      "possible": 2
+    },
+    {
+      "id": "party-dress",
+      "top10MatchBefore": "0/10",
+      "top10MatchAfter": "1/10",
+      "cardsMatchOldSelection": "1/5",
+      "cardsMatchNewSelection": "1/5",
+      "possible": 1
+    },
+    {
+      "id": "gym-men",
+      "top10MatchBefore": "0/10",
+      "top10MatchAfter": "0/10",
+      "cardsMatchOldSelection": "0/5",
+      "cardsMatchNewSelection": "0/5",
+      "possible": 0
+    },
+    {
+      "id": "checked-shirt-men",
+      "top10MatchBefore": "7/10",
+      "top10MatchAfter": "7/10",
+      "cardsMatchOldSelection": "5/5",
+      "cardsMatchNewSelection": "5/5",
+      "possible": 9
+    },
+    {
+      "id": "striped-shirt",
+      "top10MatchBefore": "5/10",
+      "top10MatchAfter": "5/10",
+      "cardsMatchOldSelection": "5/5",
+      "cardsMatchNewSelection": "5/5",
+      "possible": 5
+    },
+    {
+      "id": "plain-tee-men",
+      "top10MatchBefore": "0/10",
+      "top10MatchAfter": "0/10",
+      "cardsMatchOldSelection": "0/5",
+      "cardsMatchNewSelection": "1/4",
+      "possible": 3
+    },
+    {
+      "id": "floral-skirt-dress",
+      "top10MatchBefore": "5/10",
+      "top10MatchAfter": "5/10",
+      "cardsMatchOldSelection": "3/5",
+      "cardsMatchNewSelection": "5/5",
+      "possible": 16
+    },
+    {
+      "id": "long-sleeve-women",
+      "top10MatchBefore": "1/10",
+      "top10MatchAfter": "2/10",
+      "cardsMatchOldSelection": "2/5",
+      "cardsMatchNewSelection": "3/4",
+      "possible": 3
+    },
+    {
+      "id": "sleeveless-dress",
+      "top10MatchBefore": "2/10",
+      "top10MatchAfter": "5/10",
+      "cardsMatchOldSelection": "4/5",
+      "cardsMatchNewSelection": "4/5",
+      "possible": 9
+    },
+    {
+      "id": "short-sleeve-shirt-men",
+      "top10MatchBefore": "3/10",
+      "top10MatchAfter": "3/10",
+      "cardsMatchOldSelection": "2/5",
+      "cardsMatchNewSelection": "3/3",
+      "possible": 3
+    }
+  ]
+}

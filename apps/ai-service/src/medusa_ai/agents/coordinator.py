@@ -17,8 +17,10 @@ from ..shopping_help import (
     asks_size,
     is_vague,
     is_vague_message,
+    occasion,
     out_of_scope,
     size_advice,
+    trait_filters,
     usd_from_vnd,
     vnd_budget,
     vnd_notice,
@@ -163,6 +165,12 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
             if terms != conditions.terms:
                 conditions = parse(ProductQuery, {**conditions.wire(), "terms": terms})
                 rule("keep_words")
+            # Pattern and sleeve the shopper named become filters; an occasion becomes a search word (vi-traits-v1).
+            traits, when = trait_filters(request.message), occasion(request.message)
+            if traits or (when and when not in conditions.terms):
+                conditions = parse(ProductQuery, {**conditions.wire(), "attributes": {**conditions.attributes, **traits},
+                                                  "terms": [*conditions.terms, *([when] if when and when not in conditions.terms else [])]})
+                rule("traits")
     # Follow-ups on the products Medusa recorded as shown ("cái thứ 2", "rẻ hơn") and dropped conditions ("bỏ điều kiện
     # màu"). The model cannot know shown ids, so a clarification it asked for such a message becomes a product turn.
     branch, clarification = output.branch, output.clarification

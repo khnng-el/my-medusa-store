@@ -41,6 +41,8 @@ describe("regional and colloquial synonyms", () => {
     expect(expansions("nón kết đen")).toEqual(["mu luoi trai"])
     expect(expansions("quần bò sát")).toEqual(["quan legging"])
     expect(expansions("quần bò")).toEqual(["quan jean"])
+    expect(expansions("áo sơ mi nữ đi làm")).toEqual(["cong so"])
+    expect(expansions("đầm đi tiệc")).toEqual(["du tiec", "vay"])
     expect(expansions("ví da nữ")).toEqual([])
     expect(expansions("đầm đen")).toEqual(["vay"])
     expect(expansions("áo xanh đậm")).toEqual([])
