@@ -1,6 +1,7 @@
 "use client"
 
 import { convertToLocale } from "@lib/util/money"
+import { approxVnd, VND_NOTE } from "@lib/util/vnd"
 import React from "react"
 
 type CartTotalsProps = {
@@ -24,6 +25,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
     shipping_subtotal,
     discount_subtotal,
   } = totals
+  const vnd = approxVnd(total ?? 0, currency_code)
 
   return (
     <div>
@@ -74,6 +76,11 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
           {convertToLocale({ amount: total ?? 0, currency_code })}
         </span>
       </div>
+      {vnd && (
+        <p className="txt-small text-ui-fg-subtle text-right" data-testid="cart-total-vnd">
+          {vnd}. {VND_NOTE}
+        </p>
+      )}
       <div className="h-px w-full border-b border-gray-200 mt-4" />
     </div>
   )

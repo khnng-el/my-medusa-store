@@ -1,6 +1,7 @@
 import { clx } from "@modules/common/components/ui"
 
 import { getProductPrice } from "@lib/util/get-product-price"
+import { approxVnd, VND_NOTE } from "@lib/util/vnd"
 import { HttpTypes } from "@medusajs/types"
 
 export default function ProductPrice({
@@ -16,6 +17,7 @@ export default function ProductPrice({
   })
 
   const selectedPrice = variant ? variantPrice : cheapestPrice
+  const vnd = approxVnd(selectedPrice?.calculated_price_number, selectedPrice?.currency_code)
 
   if (!selectedPrice) {
     return <div className="block w-32 h-9 bg-gray-100 animate-pulse" />
@@ -36,10 +38,15 @@ export default function ProductPrice({
           {selectedPrice.calculated_price}
         </span>
       </span>
+      {vnd && (
+        <span className="text-small-regular text-ui-fg-subtle" title={VND_NOTE} data-testid="product-price-vnd">
+          {vnd}
+        </span>
+      )}
       {selectedPrice.price_type === "sale" && (
         <>
           <p>
-            <span className="text-ui-fg-subtle">Original: </span>
+            <span className="text-ui-fg-subtle">Giá gốc: </span>
             <span
               className="line-through"
               data-testid="original-product-price"
