@@ -1,6 +1,6 @@
 # 3. Thiết kế hệ thống
 
-Bản nháp 20/10/2026, khớp code đến commit trên nhánh `feat/p00-foundation`. Chi tiết hợp đồng: [architecture](../implementation/architecture.md), [agent-cards](../implementation/agent-cards.md), [business-semantics](../implementation/business-semantics.md).
+Bản nháp 20/10/2026, khớp code đến commit trên nhánh `feat/p00-foundation`; mục 3.7 cập nhật và 3.9 thêm ngày 26/10/2026 (khớp `main` sau PR #42). Chi tiết hợp đồng: [architecture](../implementation/architecture.md), [agent-cards](../implementation/agent-cards.md), [business-semantics](../implementation/business-semantics.md).
 
 ## 3.1 Thành phần và ranh giới tin cậy
 
@@ -83,6 +83,12 @@ Khách hỏi ──► Coordinator (LLM) rút điều kiện ──► Product a
                          MedusaCommerce: giá và tồn kho ──► validator ──► câu trả lời có nguồn
 ```
 
+**Từ 24/10/2026, catalog demo mặc định là Fashion Product Images** (Kaggle `paramaggarwal/fashion-product-images-dataset`, người đăng khai báo giấy phép MIT, ảnh gốc của Myntra): 240 sản phẩm quần áo người lớn có ảnh người mẫu, xếp vào 4 nhóm của cửa hàng (Áo, Quần, Váy & đầm, Trang phục truyền thống) và 11 loại; tên đã dịch sang tiếng Việt; Amazon vẫn dùng được (`CATALOG_DATASET=amazon`). Thêm vào pipeline:
+
+- **Bộ lọc cứng theo ý định** (`vi-intent-v1`, viết hai bản TypeScript và Python, chung một bộ ca kiểm `vi-intent-parity-v1`): nam/nữ (kể cả "cho bố", "bạn gái") và loại hàng lọc ứng viên ngay khi truy xuất, vì model hay bỏ các từ này khỏi điều kiện tìm.
+- **Đặc tính sản phẩm** (`vi-traits-v1`): họa tiết, tay áo, chất liệu, dịp mặc đọc từ dữ liệu nguồn thành từ tiếng Việt, ghi vào thuộc tính sản phẩm ở Medusa và vào đoạn tóm tắt được lập chỉ mục.
+- **Lọc khoan dung trước khi cắt danh sách**: màu, họa tiết, tay áo được kiểm như bước chọn (giá trị đã biết phải khớp, chưa biết thì giữ) trên cả 20 ứng viên rồi mới lấy `limit`, để câu trả lời không bị thiếu thẻ.
+
 Ranh giới tin cậy giữ nguyên nguyên tắc ở 3.1: **RAG chỉ đề xuất ứng viên, Medusa quyết định dữ kiện** (giá, tồn kho, thuộc tính được lọc), và mọi dữ kiện vẫn qua validator. Vì `RagCatalog` cài đúng giao diện `CatalogProvider`, agent và prompt không phải đổi.
 
 Quy trình RAG:
@@ -95,4 +101,43 @@ Quy trình RAG:
 
 ## 3.8 Điều chưa chứng minh
 
-Thiết kế mô tả hành vi đã kiểm bằng test và chạy cục bộ. Catalog thật mới có đánh giá ở tầng truy xuất và một lượt hỏi qua agent; chưa có bằng chứng về chất lượng câu trả lời của agent trên dữ liệu thật, trên model khác, hay về triển khai thật ngoài máy phát triển; xem [limitations](limitations.md).
+Thiết kế mô tả hành vi đã kiểm bằng test và chạy cục bộ. Trên catalog thật, agent có đánh giá đầu-cuối theo ràng buộc cứng với bộ câu do chính nhóm viết (6.7), nhưng chưa có người chấm chất lượng tư vấn, chưa có một lần chạy trọn bộ trên phiên bản cuối, chưa thử model khác và chưa triển khai thật ngoài máy phát triển; xem [limitations](limitations.md).
+
+## 3.9 Agent tư vấn sản phẩm trong bản demo: định tuyến lai (bổ sung 26/10/2026)
+
+Sau held-out, đồ án giữ kiến trúc multi-agent nhưng **làm sâu một agent: tư vấn sản phẩm**. B2 (Coordinator, Product, Support; phần soạn câu trả lời bằng mã) là trợ lý chính thức của bản demo; B0 và B1 giữ để so sánh; Advisor bằng model để cho đồ án tốt nghiệp.
+
+**Nguyên tắc: luật trước, LLM khi cần.** Câu mà luật đọc được trọn vẹn thì không cần gọi model; LLM dùng cho phần ngôn ngữ thật sự mơ hồ (câu tự do, nhiều điều kiện lẫn nhau, trả lời chính sách có trích nguồn). Cách này theo lời khuyên của Anthropic trong *Building effective agents*: tìm giải pháp đơn giản nhất và chỉ tăng độ phức tạp khi cần, vì hệ agent đánh đổi độ trễ và chi phí lấy hiệu năng (xem [related-work](related-work.md)); đó cũng là yêu cầu "gọi LLM vừa đủ" của chủ dự án.
+
+```text
+Câu khách ─► Medusa: phiên, quyền, sản phẩm đang xem (focus), sản phẩm vừa hiện (shown)
+          ─► Python, theo thứ tự:
+   1. Ngoài phạm vi (giày, túi, đồ trẻ em...)  ─────────────► trả lời ngay phạm vi cửa hàng (0 LLM)
+   2. Đường nhanh: mọi từ đều được nhận ra?  ── có ─► kế hoạch bằng luật (0 LLM)
+                                              └─ không ─► Coordinator LLM (1 lần gọi)
+   3. Lớp luật sau kế hoạch (luôn chạy, mọi luật có phiên bản và test):
+      giữ từ của khách, đổi loại hàng bỏ bộ lọc cũ, hỏi tiếp trên sản phẩm đã hiện ("cái thứ 2", "rẻ hơn",
+      "bỏ điều kiện màu"), mẫu tương tự và phối đồ, tư vấn size theo chiều cao/cân nặng, hỏi lại câu quá chung,
+      họa tiết/tay áo/dịp mặc, quy đổi ngân sách bằng đồng, "rẻ nhất"
+   4. Product (server chọn công cụ): một catalog_search hoặc catalog_get, rồi commerce_quote
+   5. Soạn câu trả lời bằng mã (B2), kèm "So sánh nhanh" hoặc dòng "Đang tìm: ..." khi rỗng
+   6. Support khi có hỏi chính sách: truy xuất đoạn chính sách; câu chỉ hỏi chính sách thì LLM trả lời có trích dẫn
+      (1 lần gọi), câu kèm sản phẩm thì nguồn được gắn vào câu trả lời ở mức "partial", không gọi thêm model
+          ─► Medusa kiểm chứng (ID, giá, trích dẫn, lease của truy vấn) rồi lưu; ghi lại sản phẩm đã hiện
+```
+
+| Loại lượt | Lần gọi model |
+|---|---|
+| Câu hỏi đầu hoặc câu nối tiếp mà luật đọc trọn (loại hàng, nam/nữ, màu, size, ngân sách, "cái thứ 2", "so sánh", "rẻ hơn"...) | 0 |
+| Ngoài phạm vi, câu quá chung (hỏi lại), chỉ có số đo cơ thể | 0 |
+| Câu có từ luật không nhận ra, nhiều loại hàng một lúc, phủ định, số lượng | 1 (Coordinator) |
+| Chỉ hỏi chính sách | 1 (Support; trước đường nhanh là 2, thêm Coordinator) |
+| Hỏi sản phẩm kèm chính sách | 1 (Coordinator; Support chỉ truy xuất) |
+
+Ba điểm giữ cho thiết kế đúng ranh giới:
+
+- **Medusa vẫn là authority.** Đường nhanh chỉ thay *đầu ra của Coordinator* bằng đúng dạng model lẽ ra trả; truy vấn vẫn đi qua lease một truy vấn mỗi lượt, giá và tồn kho vẫn do Medusa đọc, câu trả lời vẫn qua validator. Sản phẩm "vừa hiện" do Medusa ghi từ câu trả lời đã kiểm, nên luật hỏi tiếp không tin dữ liệu của model.
+- **Bảo thủ có chủ đích.** Một từ lạ, một con số không phải size/ngân sách/thứ tự sản phẩm, hai loại hàng, phủ định ("không" giữa câu), màu không dấu đứng một mình ("do" có thể là đỏ hay đó): chuyển cho model. Khi viết đã có hai lần test bắt lỗi luật quá rộng (sửa chính tả biến "không" thành loại hàng; "số" nuốt chữ "so" của "so sánh"), nên phạm vi sửa lỗi gõ chỉ còn một kiểu (gõ lặp chữ).
+- **Bản demo khác cấu hình đã đo.** Đường nhanh và công cụ chọn bởi server chỉ bật ở chế độ demo (`AI_PYTHON_TOOL_SELECTION=server`). Số liệu held-out ở 6.1 đến 6.5 đo B0/B1/B2 với model lập kế hoạch và chọn công cụ, không có các luật này; cải tiến của bản demo được đo riêng ở 6.6 và 6.7, ngoài protocol đã freeze, và không cộng gộp với held-out.
+
+Người dùng thấy cách mỗi lượt được xử lý trong bảng **"Hành trình xử lý"** của giao diện chat: bước nào là LLM (màu tím), bước nào là luật, công cụ và kiểm chứng của Medusa. Các luật tư vấn hiện chỉ có ở runtime Python (đường demo); runtime Node chỉ dùng chung phần đọc ý định.
