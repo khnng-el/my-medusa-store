@@ -118,7 +118,7 @@ Giới hạn: một lần chạy; bộ câu hỏi và kỳ vọng do chính nhó
 
 **Bổ sung lần năm** (26/10, câu gõ không dấu `vi-unaccented-v1`): nhiều khách Việt gõ không dấu. Viết lại các hội thoại của `catalog-ui-fpi-v1` không dấu, giữ nguyên kỳ vọng (`catalog-ui-fpi-unaccented-v1`, 32 hội thoại, 45 lượt; bỏ các hội thoại có chính sách, "do" đứng một mình và câu từ trang sản phẩm). Trước khi sửa, trong 37 câu mở đầu bỏ dấu chỉ 25 câu không cần LLM (bản có dấu: 36); sau khi sửa 34. Chạy thật với model bị khóa ở trần bằng sổ hiện tại (`CATALOG_NO_MODEL=1`, lượt nào cần model sẽ lỗi thay vì tốn lần gọi): **45/45 đạt**, độ chính xác điều kiện 1,00 trên 184 sản phẩm, trung vị 0,14 s, p95 0,18 s, 0 lần gọi model (`ai-evals/runs/catalog-ui-fpi-unaccented-v1-20261026/summary.json`). Giới hạn như trên: cùng bộ câu của nhóm, chỉ bỏ dấu; câu trộn có dấu và không dấu vẫn qua model.
 
-**Tóm tắt các lần chạy của 6.7** (bộ câu tăng dần từ 35 lên 52 lượt; mỗi dòng chạy trên phiên bản code của ngày đó, không phải một lần chạy trọn bộ trên phiên bản cuối):
+**Tóm tắt các lần chạy của 6.7** (bộ câu tăng dần từ 35 lên 55 lượt; mỗi dòng chạy trên phiên bản code của ngày đó, không phải một lần chạy trọn bộ trên phiên bản cuối):
 
 | Ngày | Phiên bản | Lượt chạy | Đạt | Lần gọi model | Ghi chú |
 |---|---|---|---|---|---|
@@ -130,5 +130,6 @@ Giới hạn: một lần chạy; bộ câu hỏi và kỳ vọng do chính nhó
 | 26/10 | PR #41 (`vi-fastpath-v2`) | 23 | 23 | 0 | hội thoại nhiều lượt |
 | 26/10 | PR #42 (`vi-fastpath-v3`) | 11 | 11 | 0 | màu không dấu, gõ lặp chữ, số đo, câu chung chung, trang sản phẩm |
 | 26/10 | `vi-fastpath-v4` (gõ không dấu) | 45 | 45 | 0 | bộ `catalog-ui-fpi-unaccented-v1`: các hội thoại trên viết lại không dấu, cùng kỳ vọng; chạy với model bị khóa |
+| 26/10 | sau sửa hỏi từ trang sản phẩm | 55 | 53 | 0 | **trọn bộ** `catalog-ui-fpi-v1` trên phiên bản cuối, model bị khóa: 2 lượt chính sách cần model nên chưa chạy (`budget_exceeded`); độ chính xác điều kiện 1,00 trên 207 sản phẩm, trung vị 0,13 s |
 
-Việc còn lại: một lần chạy trọn bộ 52 lượt trên phiên bản cuối (ước tính 5 đến 8 lần gọi model, phần lớn lượt không cần model), để thay bảng trên bằng một kết quả duy nhất.
+Lần chạy trọn bộ trên phiên bản cuối với model bị khóa (dòng cuối của bảng, `ai-evals/runs/catalog-ui-fpi-v1-20261026-rules-final/summary.json`) thay phần lớn bảng trên bằng một kết quả duy nhất: 53/55 lượt đạt mà không cần LLM. Việc còn lại: chạy 2 lượt chính sách với model (khoảng 2 lần gọi) khi chủ dự án nâng trần. Khi chạy trọn bộ này phát hiện một lỗi chưa có ca kiểm thử: hỏi từ trang sản phẩm **giữa** hội thoại thì điều kiện tìm kiếm cũ (màu, size, ngân sách) lọc mất chính sản phẩm đang xem; đã sửa (Medusa bỏ điều kiện cũ khi khách hỏi về một sản phẩm cụ thể) và thêm ca `product-page-focus-after-search` (trước khi sửa 1/6 chuỗi câu thử đạt, sau khi sửa 6/6).
