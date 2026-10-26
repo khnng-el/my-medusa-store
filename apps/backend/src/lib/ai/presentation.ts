@@ -1,5 +1,5 @@
 import type { AssistantAnswer, ProductFact, ProductQuery, VariantQuote, PolicyPassage } from "./contracts"
-import { attributeMatches } from "./adapters/fixture-common"
+import { attributeMatches, normalizeText } from "./adapters/fixture-common"
 import { KINDS, readIntent } from "../catalog/rag/intent"
 
 /**
@@ -56,6 +56,15 @@ export function matchesOf(conditions: ProductQuery | null | undefined, fact: Pro
   if (kind) { out.push(kind[1][0]) }
   const color = fact.attributes.color
   if (color && conditions.attributes.color?.some((c) => attributeMatches(c, color))) { out.push(`màu ${color}`) }
+  // vi-traits-v1: pattern and sleeve are filters; the occasion is a search word ("công sở"), confirmed by the product.
+  for (const key of ["pattern", "sleeve"]) {
+    const value = fact.attributes[key]
+    if (value && conditions.attributes[key]?.some((c) => attributeMatches(c, value))) { out.push(value) }
+  }
+  const usage = fact.attributes.usage
+  if (usage && usage !== "thường ngày" && conditions.terms.some((t) => normalizeText(t).includes(normalizeText(usage)))) {
+    out.push(`dịp ${usage}`)
+  }
   const size = conditions.attributes.size?.find((s) =>
     quotes.some((q) => q.availability === "available" && shown?.labels[q.variantId] === s))
   if (size) { out.push(`size ${size}`) }

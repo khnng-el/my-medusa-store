@@ -213,3 +213,52 @@ CHEAPEST_NOTICE = "Sắp xếp theo giá từ thấp đến cao trong các mẫu
 
 def wants_cheapest(message: str) -> bool:
     return has(words(message), CHEAPEST)
+
+
+# Pattern and sleeve words as filters, occasion words as a search word (vi-traits-v1). Values are the catalog's own
+# Vietnamese trait values (apps/backend/src/lib/catalog/traits.ts). A product without the trait still passes the filter;
+# one with another value does not. Specific phrases come first, so "họa tiết hoa" is floral and "họa tiết" is any print.
+TRAIT_FILTERS: dict[str, list[tuple[list[str], list[str]]]] = {
+    "pattern": [
+        (["họa tiết hoa", "in hoa", "hoa nhí"], ["in hoa", "in họa tiết"]),
+        (["kẻ caro", "caro", "ca rô", "kẻ ô"], ["kẻ caro"]),
+        (["kẻ sọc", "sọc"], ["kẻ sọc"]),
+        (["họa tiết", "in hình", "in chữ"], ["in họa tiết", "in hoa", "dệt họa tiết"]),
+        (["hoa"], ["in hoa", "in họa tiết"]),
+        (["trơn"], ["trơn"]),
+    ],
+    "sleeve": [
+        (["tay dài", "dài tay"], ["tay dài"]),
+        (["tay ngắn", "ngắn tay", "cộc tay", "tay cộc"], ["tay ngắn"]),
+        (["sát nách", "ba lỗ", "không tay"], ["sát nách"]),
+        (["tay lửng"], ["tay lửng"]),
+    ],
+}
+# "tím hoa cà" is a colour, not a flower print.
+NOT_FLORAL = ["hoa cà"]
+OCCASIONS: list[tuple[list[str], str]] = [
+    (["công sở", "đi làm", "văn phòng"], "công sở"),
+    (["dự tiệc", "đi tiệc", "tiệc"], "dự tiệc"),
+    (["thể thao", "tập gym", "đi tập", "chạy bộ"], "thể thao"),
+]
+
+
+def trait_filters(message: str) -> dict[str, list[str]]:
+    """{"pattern": ["kẻ caro"], "sleeve": ["tay dài"]} for the pattern and sleeve the message names."""
+    tokens = words(message)
+    out: dict[str, list[str]] = {}
+    for key, table in TRAIT_FILTERS.items():
+        for phrases, values in table:
+            if phrases == ["hoa"] and has(tokens, NOT_FLORAL):
+                continue
+            if has(tokens, phrases):
+                out[key] = values
+                break
+    return out
+
+
+def occasion(message: str) -> str | None:
+    """The occasion as the catalog names it ("đi làm" -> "công sở"), used as a search word, not a filter: almost every
+    product is labelled for everyday wear, so a filter would leave too few."""
+    tokens = words(message)
+    return next((value for phrases, value in OCCASIONS if has(tokens, phrases)), None)

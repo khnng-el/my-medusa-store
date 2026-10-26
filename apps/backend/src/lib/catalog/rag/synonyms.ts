@@ -1,7 +1,7 @@
 import { normalizeVietnamese } from "../../ai/retrieval/normalize"
 import { readIntent } from "./intent"
 
-export const SYNONYMS_VERSION = "vi-fashion-synonyms-v2"
+export const SYNONYMS_VERSION = "vi-fashion-synonyms-v3"
 
 /**
  * Common regional (Northern/Southern) and colloquial Vietnamese fashion words mapped to the wording used in the catalog
@@ -18,6 +18,9 @@ const PAIRS: Array<[string, string]> = [
   ["dam", "vay"], ["ao phong", "ao thun"], ["quan bo", "quan jean"], ["quan bo sat", "quan legging"],
   ["vo chan", "tat"], ["doi vo", "doi tat"], ["do bo", "bo do"], ["do ngu", "bo do ngu"], ["ao tam", "do boi"], ["ao am", "ao khoac"], ["ao lot", "ao nguc"],
   ["ao khoac co mu", "ao hoodie"], ["mu trum dau", "hoodie"],
+  // v3: occasions as the indexed summary names them (vi-traits-v1 "Dịp: ...").
+  ["di lam", "cong so"], ["van phong", "cong so"], ["di tiec", "du tiec"], ["di choi", "thuong ngay"],
+  ["mac nha", "thuong ngay"], ["tap gym", "the thao"], ["di tap", "the thao"], ["chay bo", "the thao"],
 ]
 const TABLE = PAIRS.map(([from, to]) => [normalizeVietnamese(from), normalizeVietnamese(to)] as const).sort((a, b) => b[0].length - a[0].length)
 

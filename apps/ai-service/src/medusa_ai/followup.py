@@ -20,6 +20,8 @@ THIS = ["cái này", "cái đó", "mẫu này", "mẫu đó", "sản phẩm này
 RELAX = {
     "color": ["bỏ điều kiện màu", "bỏ màu", "màu nào cũng được", "không cần màu", "màu gì cũng được"],
     "size": ["bỏ điều kiện size", "bỏ size", "size nào cũng được", "không cần size", "size khác", "cỡ khác"],
+    "pattern": ["bỏ điều kiện họa tiết", "bỏ họa tiết", "họa tiết nào cũng được", "không cần họa tiết"],
+    "sleeve": ["bỏ điều kiện tay áo", "tay nào cũng được", "không cần tay dài", "không cần tay ngắn"],
     "maxBudget": ["bỏ giới hạn giá", "bỏ ngân sách", "giá nào cũng được", "không giới hạn giá", "bỏ điều kiện giá"],
 }
 

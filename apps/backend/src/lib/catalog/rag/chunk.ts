@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto"
 import { CATEGORY_LABELS } from "../schema"
 import type { CatalogRecord } from "../schema"
+import { traitsOf, traitsText } from "../traits"
 
-export const CHUNKER_VERSION = "product-chunker-v1"
+export const CHUNKER_VERSION = "product-chunker-v2"
 const TARGET = 450, HARD_MAX = 600, OVERLAP_MAX = 140
 
 export type ChunkKind = "summary" | "description" | "features"
@@ -56,8 +57,12 @@ export function chunkProduct(record: CatalogRecord): Chunk[] {
   const brand = record.details.Brand ?? record.store ?? ""
   const header = `${text.title} (${category}): `
   const handle = `p-${record.sourceId.toLowerCase()}`
-  const traits = [record.details.Material && `Chất liệu: ${record.details.Material}`, record.details.Color && `Màu: ${record.details.Color}`,
-    record.details.Department && `Dành cho: ${record.details.Department}`, brand && `Thương hiệu: ${brand}`].filter(Boolean).join(". ")
+  // v2: pattern, sleeve and occasion in Vietnamese (vi-traits-v1), so "kẻ caro" or "công sở" match the summary.
+  const extra = traitsOf(record)
+  const material = record.details.Material ?? extra.material
+  const traits = [material && `Chất liệu: ${material}`, record.details.Color && `Màu: ${record.details.Color}`,
+    record.details.Department && `Dành cho: ${record.details.Department}`, brand && `Thương hiệu: ${brand}`, traitsText(extra)]
+    .filter(Boolean).join(". ")
   const rows: Array<{ kind: ChunkKind; body: string }> = [{ kind: "summary", body: `${text.title}. Danh mục: ${category}.${traits ? ` ${traits}.` : ""}` }]
   packUnits(splitSentences(text.description)).forEach((body) => rows.push({ kind: "description", body }))
   packUnits(text.features.map((f) => `- ${f}`), false).forEach((body) => rows.push({ kind: "features", body }))

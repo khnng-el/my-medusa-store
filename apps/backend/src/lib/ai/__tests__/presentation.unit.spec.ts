@@ -134,5 +134,13 @@ describe("why a card fits (only what Medusa data confirms)", () => {
     expect(matchesOf(strict, shirt, quotes, shown)).toEqual(["áo sơ mi"])
     expect(matchesOf(null, shirt, quotes, shown)).toEqual([])
   })
+  it("names a matching pattern, sleeve and occasion (vi-traits-v1), never an everyday occasion", () => {
+    const office = { ...shirt, attributes: { pattern: "kẻ caro", sleeve: "tay dài", usage: "công sở" } }
+    const asked = { ...conditions, terms: ["áo sơ mi", "nam", "công sở"], attributes: { pattern: ["kẻ caro"], sleeve: ["tay dài"] } }
+    expect(matchesOf(asked, office, quotes, shown)).toEqual(["nam", "áo sơ mi", "kẻ caro", "tay dài", "dịp công sở", "dưới 30 USD"])
+    const other = { ...asked, terms: ["áo sơ mi", "nam", "thường ngày"], attributes: { pattern: ["kẻ sọc"] } }
+    expect(matchesOf(other, { ...office, attributes: { pattern: "kẻ caro", usage: "thường ngày" } }, quotes, shown))
+      .toEqual(["nam", "áo sơ mi", "dưới 30 USD"])
+  })
 })
 

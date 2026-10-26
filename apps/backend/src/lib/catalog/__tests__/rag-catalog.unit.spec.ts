@@ -6,10 +6,12 @@ const fact = (productId: string): ProductFact => ({ productId, variantIds: [`${p
   evidence: { sourceId: "s", version: "v", observedAt: "2026-01-01T00:00:00.000Z", demo: false } })
 const base: ProductQuery = { terms: [], attributes: {}, maxBudget: null, productIds: [], limit: 5 }
 
-function setup(hits: string[], medusaKeeps: (id: string) => boolean = () => true) {
+function setup(hits: string[], medusaKeeps: (id: string) => boolean = () => true,
+  attributes: Record<string, Record<string, string>> = {}) {
   const calls: { retrieve: Array<{ q: string; filter: unknown }>; medusa: ProductQuery[] } = { retrieve: [], medusa: [] }
   const medusa: CatalogProvider = {
-    search: async (q) => { calls.medusa.push(q); return q.productIds.filter(medusaKeeps).sort().map(fact) },
+    search: async (q) => { calls.medusa.push(q)
+      return q.productIds.filter(medusaKeeps).sort().map((id) => ({ ...fact(id), attributes: attributes[id] ?? {} })) },
     getProducts: async (ids) => ids.map(fact),
   }
   const retriever = { retrieve: async (q: string, o: { filter?: unknown }) => { calls.retrieve.push({ q, filter: o.filter }); return hits.map((h) => ({ handle: h })) } }
@@ -26,6 +28,22 @@ describe("RAG-backed catalog provider", () => {
     expect(calls.retrieve[0]).toEqual({ q: "ví da đen", filter: { category: "túi", maxPriceUsd: 50 } })
     expect(calls.medusa[0]).toMatchObject({ terms: [], attributes: { category: ["túi"] }, productIds: ["prod_c", "prod_a", "prod_b"] })
     expect(calls.medusa[0].maxBudget).toMatchObject({ amount: "50" })
+  })
+
+  it("drops a known other colour or pattern before the limit and keeps unknown values (vi-traits-v1)", async () => {
+    const { catalog } = setup(["p-a", "p-b", "p-c", "p-d"], () => true, {
+      prod_a: { pattern: "trơn" }, prod_b: { pattern: "kẻ caro", color: "đỏ" }, prod_c: {}, prod_d: { pattern: "kẻ caro", color: "xanh navy" } })
+    const facts = await catalog.search({ ...base, limit: 2, terms: ["áo sơ mi"], attributes: { pattern: ["kẻ caro"], color: ["xanh"] } }, sales)
+    expect(facts.map((f) => f.productId)).toEqual(["prod_c", "prod_d"])
+  })
+
+  it("puts products labelled for the occasion named in the terms first", async () => {
+    const { catalog } = setup(["p-a", "p-b", "p-c"], () => true, {
+      prod_a: { usage: "thường ngày" }, prod_b: { usage: "công sở" }, prod_c: { usage: "công sở" } })
+    const facts = await catalog.search({ ...base, terms: ["quần tây nam", "công sở"] }, sales)
+    expect(facts.map((f) => f.productId)).toEqual(["prod_b", "prod_c", "prod_a"])
+    const plain = await catalog.search({ ...base, terms: ["quần tây nam"] }, sales)
+    expect(plain.map((f) => f.productId)).toEqual(["prod_a", "prod_b", "prod_c"])
   })
 
   it("passes explicit product ids straight to Medusa and searches each alternative separately", async () => {

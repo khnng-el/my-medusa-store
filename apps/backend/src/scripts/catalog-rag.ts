@@ -10,10 +10,15 @@ import { noAccent, typo } from "../lib/catalog/rag/variants"
 import type { QuerySpec } from "../lib/catalog/rag/eval"
 import { loadCatalog } from "../lib/catalog/load"
 import { readIntent } from "../lib/catalog/rag/intent"
+import { CHUNKER_VERSION } from "../lib/catalog/rag/chunk"
+import { traitsOf } from "../lib/catalog/traits"
+import { audienceOf, placeProduct } from "../lib/catalog/taxonomy"
+import type { Traits } from "../lib/catalog/traits"
 
 // Catalog RAG over Qdrant (chunked, local E5, hybrid with BM25). No LLM calls.
 //   index  [--file f] [--translations f | --english] [--url http://127.0.0.1:56333]   (defaults: $CATALOG_FILE, $CATALOG_TRANSLATIONS, else Amazon)
 //   search "<query>" [--limit 5] [--mode dense|sparse|hybrid] [--category quần áo] [--max-price 30]   (gender and dress/skirt words filter, as in the agent)
+//   traits [--no-filter]             share of the top 10 with the asked pattern/sleeve/occasion (ai-evals/cases/catalog-traits-v1.json)
 //   eval   [--file f] [--out dir]    compares whole-product dense, chunk dense, BM25 and hybrid on ai-evals/cases/catalog-retrieval-dev.json
 const repo = path.resolve(process.cwd(), "../..")
 const flag = (args: string[], name: string, fallback?: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : fallback }
@@ -100,7 +105,36 @@ async function main() {
       const out = flag(args, "--out")
       if (out) { fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(report, null, 2) + "\n") }
       console.log(JSON.stringify(report, null, 2))
-    } else { throw new Error("usage: index | search <query> | eval | robustness") }
+    } else if (command === "traits") {
+      // vi-traits-v1: share of the top 10 whose source trait is the one asked for (unknown counts as not matching).
+      const spec = JSON.parse(fs.readFileSync(path.join(repo, "ai-evals/cases/catalog-traits-v1.json"), "utf8")) as
+        { version: string; queries: Array<{ id: string; q: string; key: keyof Traits; values: string[] }> }
+      const retriever = new CatalogRetriever(records, store, embedding)
+      const traits = new Map(records.map((r) => [r.sourceId, traitsOf(r)]))
+      // shown: as RagCatalog does it, 20 candidates, pattern and sleeve filtered (a known other value is dropped, unknown
+      // stays), products for the asked occasion first, the first 5 become cards. --no-filter: plain retrieval order.
+      const noFilter = args.includes("--no-filter") // the agent before vi-traits-v1
+      const rows: Array<{ id: string; hits: number; match: number; other: number; shown: number; shownMatch: number; possible: number }> = []
+      for (const c of spec.queries) {
+        const hits = await retriever.retrieve(c.q, { limit: 20, mode: "hybrid", filter: readIntent(c.q) })
+        const valueOf = (id: string) => traits.get(id)?.[c.key]
+        const top = hits.slice(0, 10).map((h) => valueOf(h.sourceId))
+        const fits = (h: { sourceId: string }) => c.values.includes(valueOf(h.sourceId) ?? "")
+        const ordered = noFilter || c.key !== "usage" ? hits : [...hits.filter(fits), ...hits.filter((h) => !fits(h))]
+        const cards = ordered.filter((h) => noFilter || c.key === "usage" || !valueOf(h.sourceId) || fits(h)).slice(0, 5)
+        rows.push({ id: c.id, hits: top.length, match: top.filter((v) => v && c.values.includes(v)).length,
+          other: top.filter((v) => v && !c.values.includes(v)).length, shown: cards.length,
+          shownMatch: cards.filter((h) => c.values.includes(valueOf(h.sourceId) ?? "")).length,
+          // Products of the asked audience and kind that have the trait: the most the cards could show.
+          possible: records.filter((r) => { const i = readIntent(c.q), a = audienceOf(r), sub = placeProduct(r).sub?.handle
+            return c.values.includes(valueOf(r.sourceId) ?? "") && (!i.audience || !a || a === i.audience || a === "unisex") &&
+              (!i.subcategories?.length || (sub !== undefined && i.subcategories.includes(sub))) }).length })
+      }
+      const mean = (f: (r: typeof rows[number]) => number) => Number((rows.reduce((s, r) => s + f(r), 0) / rows.length).toFixed(3))
+      console.log(JSON.stringify({ version: spec.version, generation: CHUNKER_VERSION,
+        meanMatchAt10: mean((r) => (r.hits ? r.match / r.hits : 0)), meanShownMatch: mean((r) => (r.shown ? r.shownMatch / r.shown : 0)),
+        rows }, null, 2))
+    } else { throw new Error("usage: index | search <query> | eval | robustness | traits") }
   } finally { await embedding.dispose() }
 }
 main().catch((e) => { console.error(`catalog-rag failed: ${e instanceof AiError ? e.code : e instanceof Error ? e.message : "unknown"}`); process.exitCode = 1 })

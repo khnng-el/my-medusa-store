@@ -71,6 +71,11 @@ function violations(product, expect) {
   if (expect.color && !colorMatches(expect.color, color)) out.push(`color ${color ?? "?"}`)
   const sizes = (product.variants ?? []).map((v) => v.options?.find((o) => o.option?.title?.toLowerCase() === "size")?.value)
   if (expect.size && !sizes.includes(expect.size)) out.push(`size ${sizes.join("/")}`)
+  // Pattern and sleeve as the agent filters them (vi-traits-v1): a known other value breaks, unknown passes.
+  for (const [key, values] of Object.entries(expect.traits ?? {})) {
+    const value = product.metadata?.ai_attributes?.[key]
+    if (value && !values.includes(value)) out.push(`${key} ${value}`)
+  }
   const prices = (product.variants ?? []).map((v) => v.calculated_price?.calculated_amount).filter((p) => typeof p === "number")
   if (expect.maxPrice !== undefined && !(prices.length && Math.min(...prices) <= expect.maxPrice)) out.push(`price ${Math.min(...prices)}`)
   return out
