@@ -154,7 +154,7 @@ async function completeLogin(
   if (typeof result === "object" && "location" in result) {
     return {
       state: "error",
-      error: "This login method isn't supported by the storefront.",
+      error: "Cửa hàng chưa hỗ trợ phương thức đăng nhập này.",
     }
   }
 
@@ -176,7 +176,7 @@ async function completeLogin(
   if (typeof result !== "string") {
     return {
       state: "error",
-      error: "Authentication requires additional steps that aren't supported.",
+      error: "Việc xác thực cần thêm bước mà cửa hàng chưa hỗ trợ.",
     }
   }
 
@@ -343,7 +343,7 @@ export const updateCustomerAddress = async (
     (currentState.addressId as string) || (formData.get("addressId") as string)
 
   if (!addressId) {
-    return { success: false, error: "Address ID is required" }
+    return { success: false, error: "Thiếu mã địa chỉ" }
   }
 
   const address = {

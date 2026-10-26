@@ -318,7 +318,7 @@ Kiểm qua Store API: giỏ hàng ở region "Demo US" có **0 phương thức g
 
 - `src/lib/catalog/checkout.ts` (`setupDemoCheckout`, idempotent): gắn nhà cung cấp `manual_manual` vào kho của catalog, tạo vùng giao hàng cho quốc gia của region với hai phương thức "Giao hàng tiêu chuẩn" (5 USD, 3-5 ngày) và "Giao hàng nhanh" (12 USD, 24 giờ), bật `pp_system_default` cho region. Script nạp gọi hàm này cho lần dựng mới; catalog đã nạp dùng `CATALOG_OWNER=catalogdemo1 medusa exec ./src/scripts/catalog-checkout.ts` (cùng guard với script nạp; chạy lần hai không đổi gì).
 - Kiểm qua Store API sau khi chạy: hai phương thức giao hàng, phiên thanh toán, hoàn tất giỏ tạo đơn hàng (một đơn thử trong DB demo).
-- Trang thanh toán và trang xác nhận đơn hàng được Việt hóa (nhãn, nút, phương thức thanh toán); trang tài khoản và lịch sử đơn của starter vẫn tiếng Anh.
+- Trang thanh toán và trang xác nhận đơn hàng được Việt hóa (nhãn, nút, phương thức thanh toán). Sau đó Việt hóa nốt trang tài khoản (đăng nhập, đăng ký, hồ sơ, địa chỉ, tổng quan), lịch sử và chi tiết đơn, chuyển đơn, xác minh email, cùng các thông báo cố định trả về form (`lib/data/customer.ts`, `orders.ts`); ngày hiển thị theo `vi-VN`, thuật ngữ khớp trang thanh toán. Còn tiếng Anh: thông báo lỗi do backend hoặc Stripe trả nguyên văn (ví dụ đăng nhập sai), muốn dịch phải ánh xạ mã lỗi.
 - Trang `/collections/<handle>` của bộ sưu tập rỗng ("Trẻ em", "Unisex") trả 404, khớp với chân trang và trang chủ (vốn đã ẩn bộ sưu tập rỗng) và với câu trả lời "cửa hàng chưa bán đồ trẻ em".
 
 ## Đường nhanh không gọi LLM cho câu hỏi đầu rõ ràng (26/10/2026)
