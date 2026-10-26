@@ -275,3 +275,14 @@ test("a pending turn may carry the product asked about, with a safe id only", ()
   }
   assert.equal(readPending(JSON.stringify({ ...base, extra: 1 }), "aic_1"), null)
 })
+test("prices in USD get an approximate VND amount at the demo rate", async () => {
+  const { approxVnd, approxVndOf } = await import("../src/lib/util/vnd.ts")
+  assert.equal(approxVnd(20, "usd"), "≈ 500.000 đ")
+  assert.equal(approxVnd("19.99", "USD"), "≈ 500.000 đ") // rounded to 1.000 đ
+  assert.equal(approxVnd(1.2, "USD"), "≈ 30.000 đ")
+  assert.equal(approxVnd(120, "USD"), "≈ 3.000.000 đ")
+  assert.equal(approxVnd(20, "EUR"), null)
+  assert.equal(approxVnd(null, "USD"), null)
+  assert.equal(approxVndOf("12.50 USD"), "≈ 313.000 đ")
+  assert.equal(approxVndOf("chưa có giá"), null)
+})

@@ -51,6 +51,7 @@ Câu 4 với model thật có thể khác giữa các lần; không hứa trư�
 | Có rò rỉ held-out không? | Held-out chỉ chạy sau freeze, runner từ chối nếu protocol chưa freeze; tinh chỉnh chỉ trên dev; lớp luật của bản demo viết sau held-out và không được đo trên held-out |
 | Độ trễ và chi phí? | Chạy thật trước cải tiến: trung vị 6,6 s, p95 18,5 s mỗi lượt; lượt đi đường nhanh khoảng 0,2 s và không tốn lần gọi; chi phí tiền chưa có vì giá gateway chưa xác minh |
 | Dữ liệu có thật không? | Sản phẩm, ảnh, size là dữ liệu thật của Fashion Product Images (dùng cho nghiên cứu, giấy phép do người đăng tự khai); tồn kho là tổng hợp có nhãn; giá quy từ INR theo tỷ giá cố định; chính sách là tài liệu demo |
+| Sao giá lại bằng USD? | Giá nguồn của dataset là INR, cửa hàng demo quy về USD theo tỷ giá cố định; giao diện hiện kèm "≈ ... đ" theo tỷ giá demo 25.000 đ/USD, đúng tỷ giá trợ lý dùng khi khách nói ngân sách bằng đồng. Thanh toán và kiểm chứng giá vẫn bằng USD; đổi hẳn sang VND cần nạp lại catalog và chỉ mục |
 | RAG làm gì? | Chỉ đề xuất ứng viên theo ngữ nghĩa; Medusa lọc lại và quyết định giá, tồn kho; chia đoạn, chỉ mục có phiên bản, truy xuất lai ([design](../report/design.md) 3.7, [results](../report/results.md) 6.6) |
 | Phần nào là của sinh viên? | [implementation](../report/implementation.md) 4.2; catalog, giá, tồn kho, giỏ hàng, thanh toán, xác thực là Medusa |
 

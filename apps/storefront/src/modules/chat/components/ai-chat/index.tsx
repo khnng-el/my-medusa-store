@@ -6,6 +6,7 @@ import type { Outcome, Pending, Presentation, Session, TurnStep, TurnUsage, UiEr
 import { readPending } from "@lib/ai-ui/client-state"
 import { quickReplies, summarizeReply } from "@lib/ai-ui/reply"
 import { errorText } from "@lib/ai-ui/error-text"
+import { approxVndOf } from "@lib/util/vnd"
 import ProductCards from "../product-cards"
 import TurnTrace from "../turn-trace"
 
@@ -41,7 +42,8 @@ function AssistantText({ content }: { content: string }) {
               {i + 1}. {item.title}
             </span>
             <span className="block text-xs text-slate-600">
-              {[item.price, item.size && `size ${item.size}`, STOCK[item.stock]].filter(Boolean).join(" · ")}
+              {[item.price && [item.price, approxVndOf(item.price)].filter(Boolean).join(" "), item.size && `size ${item.size}`,
+                STOCK[item.stock]].filter(Boolean).join(" · ")}
             </span>
           </li>
         ))}

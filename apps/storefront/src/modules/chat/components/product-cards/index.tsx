@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { addToCart } from "@lib/data/cart"
 import type { Presentation } from "@lib/ai-ui/contracts"
+import { approxVnd } from "@lib/util/vnd"
 
 type Card = Presentation["cards"][number]
 type Quote = Card["quotes"][number]
@@ -19,7 +20,13 @@ function lowestPrice(quotes: Quote[]): string | null {
   const low = priced.reduce((a, b) =>
     Number(b.amount) < Number(a.amount) ? b : a
   )
-  return `${low.amount} ${low.currency}`
+  return withVnd(low)
+}
+
+/** "19.99 USD (≈ 500.000 đ)" */
+function withVnd(quote: Quote): string {
+  const vnd = approxVnd(quote.amount, quote.currency)
+  return `${quote.amount} ${quote.currency}${vnd ? ` (${vnd})` : ""}`
 }
 
 /** One product as a shop card: image, link to the product page, price, sizes re-read from Medusa and add to cart. */
@@ -135,7 +142,7 @@ function ProductCard({ card, country }: { card: Card; country: string }) {
             <p>{`Tổng cho ${quote.quantity}: ${
               quote.amount === null
                 ? "Chưa có giá"
-                : `${quote.amount} ${quote.currency}`
+                : withVnd(quote)
             }`}</p>
             <p>{AVAILABILITY[quote.availability]}</p>
           </div>
