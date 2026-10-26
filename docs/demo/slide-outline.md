@@ -1,6 +1,6 @@
 # Slide outline và ghi chú
 
-Bản nháp 20/10/2026. Chỉ là outline Markdown; deck chính thức theo mẫu trường sẽ làm khi có yêu cầu (BL-16). Mỗi slide nêu nguồn bằng chứng; không đưa số chưa đo.
+Bản nháp 20/10/2026, cập nhật 26/10/2026 (khớp [script](script.md)). Chỉ là outline Markdown; deck chính thức theo mẫu trường sẽ làm khi có yêu cầu (BL-16). Mỗi slide nêu nguồn bằng chứng; không đưa số chưa đo.
 
 | # | Tiêu đề | Nội dung chính | Nguồn |
 |---|---|---|---|
@@ -10,17 +10,19 @@ Bản nháp 20/10/2026. Chỉ là outline Markdown; deck chính thức theo mẫ
 | 4 | Kiến trúc | sơ đồ ranh giới tin cậy: storefront, Medusa authority, Python, model | [design](../report/design.md) 3.1 |
 | 5 | Một Coordinator, ba chuyên viên | sơ đồ nhánh và số lần gọi model theo nhánh | design 3.2 |
 | 6 | Kiểm chứng đầu ra | validator bằng mã, hợp đồng có phiên bản, nguồn chính sách | design 3.4 |
-| 7 | Phiên, bộ nhớ, độ tin cậy | quyền sở hữu, đặt trước lượt, sở thích có đồng ý, mặc định tắt | design 3.5 |
-| 8 | Demo | các bước ở [script](script.md) | script |
-| 9 | Thiết kế thực nghiệm | 120 kịch bản 60/60, freeze, hai lần chạy, thống kê theo cụm, kiểm người ≥20% | protocol |
-| 10 | Kết quả | **chờ P05**; bảng B0/B1/B2 từ run manifest | [results](../report/results.md) |
-| 11 | Phân tích lỗi | các nhóm lỗi đã chẩn đoán và cách xử lí | [error-analysis](../report/error-analysis.md) |
-| 12 | Kỹ thuật và vận hành | kiểm thử, CI, container, sao lưu, quan sát | [implementation](../report/implementation.md) |
-| 13 | Giới hạn | dữ liệu demo, một model, chưa held-out, chưa review người | [limitations](../report/limitations.md) |
-| 14 | Hướng tiếp theo | backlog ưu tiên | [backlog](../implementation/backlog.md) |
+| 7 | Thiết kế thực nghiệm | 120 kịch bản 60/60, freeze, thống kê theo cụm; held-out chạy một lần mỗi cấu hình (sai khác so với protocol, đã ghi) | protocol, [results](../report/results.md) |
+| 8 | Kết quả held-out | B0 37/60, B1 19/60 (chủ yếu quá hạn 20 s), B2 42/60; khoảng tin cậy bootstrap; "đạt" chỉ là ràng buộc cứng | results 6.1 đến 6.5 |
+| 9 | Quyết định sau held-out | giữ multi-agent, làm sâu agent tư vấn sản phẩm trên B2; gọi LLM vừa đủ | design 3.9, [scope](../report/scope.md) |
+| 10 | Catalog thật và RAG | 240 sản phẩm có ảnh, chia đoạn, chỉ mục có phiên bản, truy xuất lai; RAG đề xuất, Medusa quyết định | design 3.7, results 6.6 |
+| 11 | Định tuyến lai | sơ đồ 3.9 và bảng số lần gọi model theo loại lượt; ba điểm giữ ranh giới | design 3.9 |
+| 12 | Demo | các câu ở [script](script.md); mở "Hành trình xử lý" sau mỗi câu | script |
+| 13 | Đánh giá bản demo | bảng các lần chạy 6.7: 31/35 trọn bộ, độ chính xác điều kiện 1,00; 49/52 lượt không cần LLM, trung vị khoảng 0,2 s | results 6.7 |
+| 14 | Kỹ thuật và vận hành | kiểm thử (726 backend, 657 Python), CI 4 job trên mọi PR, container, sao lưu, quan sát | [implementation](../report/implementation.md) |
+| 15 | Giới hạn | bản demo khác cấu hình đã đo; bộ câu của nhóm (nguy cơ khớp quá); một model; chưa người chấm chất lượng | [limitations](../report/limitations.md) |
+| 16 | Hướng tiếp theo | lần chạy trọn bộ trên phiên bản cuối, bộ câu của người ngoài, Advisor bằng model cho đồ án tốt nghiệp | [conclusion](../report/conclusion.md), [backlog](../implementation/backlog.md) |
 
 ## Ghi chú trình bày
 
-- Slide 10 để trống hoặc ghi "chưa có kết quả" cho đến khi có held-out thật; nếu cần nhắc pilot thì ghi rõ "dev, trong mẫu, một lần chạy".
-- Luôn nêu cỡ mẫu và phiên bản bên cạnh mỗi con số.
-- Chuẩn bị bản dự phòng (video và chế độ scripted có nhãn).
+- Không đặt số held-out (slide 8) và số bản demo (slide 13) trên cùng một bảng: hai thiết lập khác nhau (dữ liệu, cấu hình, bộ câu).
+- Luôn nêu cỡ mẫu, ngày và phiên bản bên cạnh mỗi con số; với 6.7 nói rõ "bộ câu do nhóm viết, chấm ràng buộc cứng".
+- Chuẩn bị bản dự phòng: video lần chạy thử theo [script](script.md).

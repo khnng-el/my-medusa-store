@@ -1,57 +1,56 @@
-# Kịch bản demo (8 đến 12 phút)
+# Kịch bản demo (10 đến 12 phút)
 
-Bản nháp 20/10/2026. Chuẩn bị chạy: [local-setup](../implementation/local-setup.md) (backend, storefront, DB riêng), [storefront-ai-ui-runbook](../implementation/storefront-ai-ui-runbook.md) (trang chat và cài đặt sở thích), [observability](../implementation/observability.md) (xem trace), [live-pilot-runbook](../implementation/live-pilot-runbook.md) (gateway). Key chỉ đặt trong `apps/backend/.env.gateway`, không hiển thị khi demo. Dữ liệu là **fixture demo**; nói rõ ngay từ đầu.
+Bản 26/10/2026, khớp `main` sau PR #42 (bản 20/10 trước đó dùng fixture 24 sản phẩm và CLI). Demo chạy trên **giao diện cửa hàng** với catalog 240 sản phẩm thời trang có ảnh ([real-catalog-runbook](../implementation/real-catalog-runbook.md)); trợ lý là B2 với định tuyến lai ([design](../report/design.md) 3.9). Key chỉ nằm trong `apps/backend/.env.gateway`, không hiển thị khi demo. Nói rõ ngay từ đầu: tồn kho là dữ liệu tổng hợp, chính sách là tài liệu demo.
 
 ## Chuẩn bị trước buổi (không tính vào thời lượng)
 
-1. Dịch vụ Medusa, storefront và Python chạy; kiểm trạng thái sẵn sàng của dịch vụ AI.
-2. Mở sẵn: trang chat, cửa sổ trace (nếu bật Langfuse cục bộ), bảng pilot trong [PL-12-S12](../evidence/2026-10-20-PL-12-S12.md) hoặc bảng kết quả thật khi đã có.
-3. **Phương án dự phòng**: quay sẵn một lần chạy thật làm video. Có thể dựng lại luồng với server provider scripted dùng cho E2E trình duyệt (`apps/ai-service/tests/ui_test_server.py`, xem [storefront-ai-ui-runbook](../implementation/storefront-ai-ui-runbook.md)); nếu dùng phải nói rõ "scripted, không phải model thật". Chưa kiểm chứng việc dùng nó như chế độ demo trực tiếp.
-4. Chọn trước các câu hỏi dưới đây và thử trước; kết quả với model thật có thể khác từng lần (đã quan sát dao động), nên không hứa một kết quả cụ thể.
+1. Catalog demo đã dựng một lần bằng `scripts/catalog/setup.sh` (Postgres, Qdrant, nạp sản phẩm, chỉ mục). Trước buổi: `scripts/catalog/demo-ui.sh up`, rồi `scripts/catalog/demo-ui.sh status` (ba dòng 200), mở `http://localhost:8000/us/assistant`.
+2. **Sổ gọi model**: các câu dưới đây tốn tổng cộng khoảng 3 lần gọi (câu 4, câu 7 và một lần dự phòng). Kiểm `wc -l ai-evals/budget/gateway-ledger.jsonl` so với trần `AI_GATEWAY_MAX_MODEL_CALLS`; thiếu thì xin nâng trần trước buổi, không nâng trong buổi.
+3. Chạy thử toàn bộ kịch bản một lần (các câu đi đường nhanh không tốn lần gọi nào). Quay video lần chạy thử làm **phương án dự phòng** khi gateway chậm.
+4. Mở sẵn tab: trang chủ cửa hàng, trang chat, một trang sản phẩm, bảng 6.7 trong [results](../report/results.md).
 
 ## Dòng thời gian
 
 | Phút | Nội dung | Ghi chú nói |
 |---|---|---|
 | 0:00-1:00 | **Bài toán và câu hỏi nghiên cứu** | khách hỏi bằng tiếng Việt, đổi điều kiện, so sánh, hỏi chính sách; ba câu hỏi nghiên cứu ([introduction](../report/introduction.md)) |
-| 1:00-2:30 | **Kiến trúc ngắn** | một Coordinator, ba chuyên viên; Medusa là authority, Python thực thi trong phạm vi được cấp; không phải mọi lượt gọi đủ bốn vai trò ([design](../report/design.md)) |
-| 2:30-5:00 | **Demo chat** (1): tìm với ngân sách; hỏi tiếp đổi điều kiện (màu hoặc số lượng) | thẻ sản phẩm, giá và tồn kho có nguồn; điều kiện được giữ ở lượt sau |
-| 5:00-6:30 | **Demo chat** (2): hỏi chính sách đổi trả | trích dẫn nguồn; hỏi điều không có trong tài liệu để thấy hệ thống nói thiếu thông tin thay vì bịa |
-| 6:30-7:30 | **Trường hợp lỗi có chủ đích** | so sánh hai sản phẩm khác nhau: đã biết đây là hạn chế (truy vấn một điều kiện, [error-analysis](../report/error-analysis.md)); nói rõ nguyên nhân và hướng sửa |
-| 7:30-8:30 | **Trace và an toàn** | trace đã làm sạch (không có nội dung), trần 4 lần gọi model, validator chặn ID/giá lạ; cài đặt sở thích có đồng ý và rút đồng ý |
-| 8:30-10:00 | **Thiết kế thực nghiệm và kết quả** | B0/B1/B2, held-out, thống kê theo cụm; **nếu chưa có kết quả thật thì nói rõ là chưa có** và chỉ nêu pilot dev kèm cảnh báo trong mẫu |
-| 10:00-11:00 | **Giới hạn** | fixture demo, một model qua gateway bên thứ ba, chưa held-out, chưa review của người ([limitations](../report/limitations.md)) |
-| 11:00-12:00 | **Kết luận và hướng tiếp** | chỉ nêu điều đã có bằng chứng; việc còn lại ở [backlog](../implementation/backlog.md) |
+| 1:00-2:30 | **Kiến trúc** | Coordinator và ba chuyên viên; Medusa là authority, Python thực thi trong phạm vi được cấp; không phải lượt nào cũng gọi đủ bốn vai trò ([design](../report/design.md) 3.1, 3.2) |
+| 2:30-3:30 | **Kết quả held-out và quyết định** | B0 37/60, B1 19/60 (chủ yếu quá hạn 20 s), B2 42/60, một lần chạy; B1 không hơn B0. Vì vậy chọn B2 làm trợ lý và làm sâu agent tư vấn sản phẩm, gọi LLM vừa đủ ([results](../report/results.md) 6.1 đến 6.5) |
+| 3:30-7:30 | **Demo trên giao diện** (bảng dưới) | sau mỗi câu mở "Hành trình xử lý": bước tím là LLM, còn lại là luật, công cụ và kiểm chứng của Medusa |
+| 7:30-8:30 | **Tin cậy và an toàn** | Medusa đọc giá và tồn kho, kiểm ID, giá, trích dẫn và lease một truy vấn mỗi lượt; luật hỏi tiếp dùng danh sách sản phẩm Medusa đã ghi, không tin model; trần lần gọi model do ledger giữ |
+| 8:30-10:00 | **Đánh giá bản demo** | bảng 6.7: lần chạy trọn bộ 31/35, độ chính xác điều kiện 1,00; sau cải tiến 49/52 lượt đạt không cần LLM, trung vị khoảng 0,2 s. Nói ngay giới hạn: bộ câu do nhóm viết, chấm ràng buộc cứng, chưa có lần chạy trọn bộ trên phiên bản cuối |
+| 10:00-11:00 | **Giới hạn** | [limitations](../report/limitations.md): bản demo khác cấu hình đã đo, nguy cơ luật khớp quá với bộ câu của nhóm, dữ liệu nghiên cứu, một model |
+| 11:00-12:00 | **Kết luận và hướng tiếp** | chỉ nêu điều có bằng chứng; đồ án tốt nghiệp: Advisor bằng model, bộ câu của người ngoài, người chấm chất lượng ([conclusion](../report/conclusion.md)) |
 
-## Bảng B0/B1/B2 trên slide
+## Các câu demo
 
-Chỉ điền từ run manifest của P05 (có cỡ mẫu, khoảng tin cậy và phiên bản). Hiện **chưa có**; không điền số pilot như kết quả.
+| # | Gõ vào chat | Điều cần chỉ ra | Lần gọi model |
+|---|---|---|---|
+| 1 | `áo sơ mi nam size M dưới 30 đô` | thẻ có ảnh, giá, size còn hàng, nhãn "vì sao hợp"; Hành trình: "luật đọc trọn câu hỏi: không cần gọi LLM" | 0 |
+| 2 | `còn màu xanh không`, rồi `thế còn cho nữ thì sao` | điều kiện được giữ và sửa đúng phần khách đổi | 0 |
+| 3 | `so sánh cái 1 và 2` | đoạn "So sánh nhanh" dựng từ dữ liệu (chênh giá, giống và khác nhau) và bảng so sánh | 0 |
+| 4 | một câu tự do, ví dụ `mình cần một bộ mặc đi đám cưới bạn thân, kín đáo một chút` | đường nhanh nhường cho Coordinator (bước tím); luật phía sau vẫn chạy | 1 |
+| 5 | `tôi cao 1m6 nặng 50kg mặc size gì`, rồi bấm nút `Quần nam ...` | tư vấn size theo bảng size của cửa hàng; số đo được nhớ ở lượt sau | 0 |
+| 6 | `giày thể thao nam` | nói rõ cửa hàng không bán và phạm vi đang có, thay vì đưa sản phẩm na ná | 0 |
+| 7 | `chính sách đổi trả thế nào` | Support trả lời có trích nguồn chính sách demo; hỏi điều tài liệu không có để thấy hệ thống nói chưa có thông tin | 1 mỗi câu |
+| 8 | trang sản phẩm, nút "Hỏi trợ lý về sản phẩm này" | trả lời đúng sản phẩm đang xem (Medusa kiểm id), không đưa 5 mẫu na ná | 0 |
+| 9 | thêm vào giỏ từ thẻ | size hết hàng bị khóa; giỏ hàng là của Medusa | 0 |
+
+Câu 4 với model thật có thể khác giữa các lần; không hứa trước một kết quả cụ thể.
 
 ## Câu hỏi dự kiến và câu trả lời trung thực
 
 | Câu hỏi | Trả lời dựa trên bằng chứng |
 |---|---|
-| Vì sao cần nhiều agent? | Đó chính là câu hỏi nghiên cứu; B0 là baseline dùng cùng công cụ, B2 là ablation; held-out vòng 1: B0 37/60, B1 19/60 (chủ yếu timeout), B2 42/60, một lần chạy, chỉ là ràng buộc cứng ([results](../report/results.md)) |
+| AI nằm ở đâu, nếu phần lớn lượt không gọi LLM? | LLM nhận phần ngôn ngữ mơ hồ (câu tự do, nhiều điều kiện, trả lời chính sách có trích nguồn); luật làm phần xác định được và kiểm được; Medusa quyết định dữ kiện. Đây là lựa chọn thiết kế có đo: held-out cho thấy thêm lần gọi model (B1) làm chậm đến quá hạn mà không tăng độ đúng ([design](../report/design.md) 3.9) |
+| Đường nhanh có làm đẹp số liệu không? | Không ảnh hưởng held-out: 6.1 đến 6.5 đo các cấu hình gọi model đầy đủ, không có lớp luật. Số 49/52 ở 6.7 chỉ nói về bộ câu của nhóm, và luật được viết từ lỗi trên chính các câu đó, nên có nguy cơ khớp quá; đã ghi ở [limitations](../report/limitations.md) |
+| Luật đọc sai thì sao? | Luật bảo thủ: một từ lạ, số lượng, hai loại hàng, phủ định thì chuyển cho model; mỗi luật có test cả ca đọc và ca nhường; dữ kiện vẫn qua Medusa và validator. Khi viết, test đã bắt hai lỗi luật quá rộng (3.9) |
+| Vì sao cần nhiều agent? | Đó là câu hỏi nghiên cứu; held-out một lần chạy: B0 37/60, B1 19/60, B2 42/60, chưa có bằng chứng B1 hơn B0; B2 hơn B1 rõ, chưa tách được với B0 ([results](../report/results.md)) |
 | So sánh có công bằng không? | Cùng model, công cụ, dữ liệu, retrieval, trần ngân sách và validator; chỉ prompt và vai trò khác ([protocol](../report/evaluation-protocol.md)) |
-| Có rò rỉ held-out không? | Held-out chỉ chạy sau freeze và runner từ chối chạy nếu protocol chưa freeze; công cụ chặn review lên held-out và chặn candidate trùng; tinh chỉnh chỉ trên dev |
-| Độ trễ và chi phí? | Đếm số lần gọi thực tế; chi phí tiền chưa có vì giá gateway chưa xác minh; B1 chạm trần 20 giây ở 25 lượt held-out (p50 15,6 giây) |
-| Vì sao kết quả pilot thay đổi giữa các lần? | Model không xác định hoàn toàn (temperature 0,2); đã thấy 2/7 lượt đổi kết quả; vì vậy cần chạy lặp |
-| Dữ liệu có thật không? | Không: fixture demo 24 sản phẩm và chính sách giả lập có nhãn |
-| Phần nào là của sinh viên? | [implementation](../report/implementation.md) mục 2; catalog, giá, tồn kho, thanh toán, xác thực là Medusa |
+| Có rò rỉ held-out không? | Held-out chỉ chạy sau freeze, runner từ chối nếu protocol chưa freeze; tinh chỉnh chỉ trên dev; lớp luật của bản demo viết sau held-out và không được đo trên held-out |
+| Độ trễ và chi phí? | Chạy thật trước cải tiến: trung vị 6,6 s, p95 18,5 s mỗi lượt; lượt đi đường nhanh khoảng 0,2 s và không tốn lần gọi; chi phí tiền chưa có vì giá gateway chưa xác minh |
+| Dữ liệu có thật không? | Sản phẩm, ảnh, size là dữ liệu thật của Fashion Product Images (dùng cho nghiên cứu, giấy phép do người đăng tự khai); tồn kho là tổng hợp có nhãn; giá quy từ INR theo tỷ giá cố định; chính sách là tài liệu demo |
+| RAG làm gì? | Chỉ đề xuất ứng viên theo ngữ nghĩa; Medusa lọc lại và quyết định giá, tồn kho; chia đoạn, chỉ mục có phiên bản, truy xuất lai ([design](../report/design.md) 3.7, [results](../report/results.md) 6.6) |
+| Phần nào là của sinh viên? | [implementation](../report/implementation.md) 4.2; catalog, giá, tồn kho, giỏ hàng, thanh toán, xác thực là Medusa |
 
-
-Hỏi đáp trực tiếp trong buổi demo: xem [ask-runbook](ask-runbook.md) (`pnpm run ai:ask`, dùng B2 hoặc B0, sổ gọi model còn ít).
-
-## Demo catalog thật (bổ sung 23/10/2026)
-
-Chuẩn bị trước buổi bảo vệ (không tốn lần gọi model): `scripts/catalog/setup.sh` dựng Postgres, Qdrant, nạp 600 sản phẩm và chỉ mục (khoảng 10 phút); kiểm tra bằng `pnpm --dir apps/backend run catalog:rag -- search "bóp da cho con gái"`.
-
-1. Tìm kiếm không cần LLM, cho thấy độ bền: so sánh `search "ví da cho nữ"`, `search "vi da cho nu"` (không dấu), `search "bóp da cho con gái"` (từ địa phương); mỗi kết quả kèm đoạn bằng chứng.
-2. Hỏi agent: `scripts/catalog/ask.sh "Tìm ví da nữ dưới 40 USD" B2` (khoảng 3 lần gọi). Chỉ ra: giá và tồn kho lấy từ Medusa; khi dữ liệu thiếu chất liệu, agent nói "chưa có dữ liệu" thay vì khẳng định.
-3. Nói rõ giới hạn: dữ liệu Amazon không rõ giấy phép (chỉ nghiên cứu), size và tồn kho tổng hợp, bản dịch do model.
-
-| Câu hỏi dự kiến | Trả lời dựa trên bằng chứng |
-|---|---|
-| RAG ở đây làm gì, khác gì tìm kiếm thường? | RAG chỉ đề xuất ứng viên theo ngữ nghĩa; Medusa lọc lại và quyết định giá, tồn kho; quy trình chia đoạn, chỉ mục có phiên bản, truy xuất lai ở [design](../report/design.md) 3.7 |
-| Có đo không hay chỉ demo? | Có đo ở tầng truy xuất: 30 truy vấn, hit@5/MRR/nDCG, trước và sau dịch, trước và sau cải tiến độ bền ([results](../report/results.md) 6.6); chưa đánh giá câu trả lời của agent trên catalog thật |
-| Vì sao không đánh giá agent trên catalog thật? | Cần protocol và bộ câu hỏi mới do người khác viết, cùng chi phí gọi model; để cho đồ án tốt nghiệp ([scope](../report/scope.md)) |
+Tra cứu không cần LLM khi bị hỏi về truy xuất (catalog demo): đặt `CATALOG_FILE=$PWD/data/catalog/fpi/subset.jsonl CATALOG_TRANSLATIONS=$PWD/data/catalog/fpi/translations-vi.jsonl` (đường dẫn tuyệt đối), rồi `pnpm --dir apps/backend run catalog:rag -- search "quần bò nữ"` hoặc `catalog:rag -- traits` (6.6, 6.7). Không đặt hai biến này thì lệnh dùng catalog Amazon.

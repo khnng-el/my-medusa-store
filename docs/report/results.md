@@ -115,3 +115,17 @@ Giới hạn: một lần chạy; bộ câu hỏi và kỳ vọng do chính nhó
 **Bổ sung lần ba** (26/10, đặc tính sản phẩm `vi-traits-v1`, đo truy xuất không gọi model): trên 12 câu hỏi về họa tiết, tay áo, dịp mặc, tỷ lệ thẻ hiển thị đúng đặc tính khách hỏi tăng từ 0,433 lên 0,633 (35/38 so với số sản phẩm phù hợp có trong catalog); riêng truy xuất top-10 từ 0,247 lên 0,306 (`ai-evals/runs/catalog-traits-v1-20261026/summary.json`). Chưa chạy đầu-cuối trên giao diện.
 
 **Bổ sung lần bốn** (26/10, đường nhanh `vi-fastpath-v1`): câu hỏi đầu mà luật đọc được trọn (mọi từ được nhận ra) được lập kế hoạch không cần Coordinator LLM. Chạy thật 15 hội thoại một lượt thuộc loại này: 15/15 đạt, độ chính xác điều kiện 1,00 trên 67 sản phẩm, trung vị 0,17 s, 0 lần gọi model (`ai-evals/runs/catalog-ui-fpi-v1-20261026-fastpath/summary.json`). Đây là các câu dễ, được chọn vì luật đọc được; số liệu không đại diện cho mọi câu hỏi, nhưng cho thấy với khoảng 70% câu hỏi đầu trong bộ đánh giá, LLM không cần thiết. Mở rộng sang câu nối tiếp (`vi-fastpath-v2`): 11 hội thoại nhiều lượt, 23/23 lượt đạt, 0 lần gọi model; tổng 38/52 lượt của bộ đánh giá giao diện không cần model. Sau `vi-fastpath-v3` (màu không dấu sau "màu", gõ lặp chữ, số đo, câu chung chung, câu hỏi từ trang sản phẩm): thêm 11/11 lượt đạt không gọi model, tổng 49/52; 3 lượt chính sách vẫn cần model ở Support (từ 2 lần gọi còn 1) và chưa chạy thật.
+
+**Tóm tắt các lần chạy của 6.7** (bộ câu tăng dần từ 35 lên 52 lượt; mỗi dòng chạy trên phiên bản code của ngày đó, không phải một lần chạy trọn bộ trên phiên bản cuối):
+
+| Ngày | Phiên bản | Lượt chạy | Đạt | Lần gọi model | Ghi chú |
+|---|---|---|---|---|---|
+| 25/10 | sau PR #28 | 35 | 31 | 37 | lần chạy trọn bộ duy nhất |
+| 25/10 | sau sửa 4 lỗi | 4 | 4 | không ghi riêng | chỉ chạy lại các lượt trượt |
+| 25/10 | PR #36 | 9 | 9 | 9 | 5 hội thoại mới |
+| 25/10 | PR #37 | 3 | 3 | 2 | thêm 2 lần thử trượt trước khi sửa (1 lỗi luật, 1 quá hạn ở gateway) |
+| 26/10 | PR #40 (`vi-fastpath-v1`) | 15 | 15 | 0 | câu hỏi đầu luật đọc trọn |
+| 26/10 | PR #41 (`vi-fastpath-v2`) | 23 | 23 | 0 | hội thoại nhiều lượt |
+| 26/10 | PR #42 (`vi-fastpath-v3`) | 11 | 11 | 0 | màu không dấu, gõ lặp chữ, số đo, câu chung chung, trang sản phẩm |
+
+Việc còn lại: một lần chạy trọn bộ 52 lượt trên phiên bản cuối (ước tính 5 đến 8 lần gọi model, phần lớn lượt không cần model), để thay bảng trên bằng một kết quả duy nhất.

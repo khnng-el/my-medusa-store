@@ -32,4 +32,6 @@ Bản nháp 20/10/2026, ánh xạ từ [requirements](../implementation/requirem
 | R26 | Review verdict của người, feedback có kiểm soát | một phần | [PL-12-S1](../evidence/2026-10-20-PL-12-S1.md), [S10](../evidence/2026-10-20-PL-12-S10.md); 33 record llm-judge + 9 record `human` (xác nhận, không mù) trên dev | review người trên held-out |
 | R27 | Staging, quy trách nhiệm lỗi, rollback/fallback có nhãn | đạt (phạm vi) | [PL-10-S2](../evidence/2026-10-15-PL-10-S2.md), [PL-09-S1](../evidence/2026-10-13-PL-09-S1.md) | hosting thật |
 
+Bổ sung 26/10/2026 (ngoài danh sách yêu cầu ban đầu): agent tư vấn sản phẩm của bản demo trên catalog thật, **đạt (phạm vi)** theo nghĩa trên: test của từng luật, CI, và các lần chạy thật ở [results](results.md) 6.7 (bộ câu của nhóm, chấm ràng buộc cứng); còn thiếu một lần chạy trọn bộ trên phiên bản cuối, bộ câu của người ngoài và người chấm chất lượng.
+
 Cập nhật khi đóng backlog hoặc có kết quả P05. Mỗi dòng "chờ" hoặc "một phần" đã có mục tương ứng trong [backlog](../implementation/backlog.md).
