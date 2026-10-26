@@ -7,7 +7,8 @@ import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 export const metadata: Metadata = {
-  title: "Checkout",
+  title: "Thanh toán",
+  description: "Nhập địa chỉ, chọn giao hàng và thanh toán để hoàn tất đơn hàng.",
 }
 
 export default async function Checkout() {

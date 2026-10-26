@@ -6,8 +6,19 @@ type OrderDetailsProps = {
   showStatus?: boolean
 }
 
+// Medusa's order and payment statuses as a shopper reads them; an unknown value is shown as it comes.
+const STATUS: Record<string, string> = {
+  not_fulfilled: "Chưa xử lý giao hàng", partially_fulfilled: "Đã xử lý một phần", fulfilled: "Đã xử lý giao hàng",
+  partially_shipped: "Đã gửi một phần", shipped: "Đã gửi hàng", partially_delivered: "Đã giao một phần",
+  delivered: "Đã giao hàng", not_paid: "Chưa thanh toán", awaiting: "Chờ thanh toán", authorized: "Đã xác nhận thanh toán",
+  partially_authorized: "Đã xác nhận một phần", captured: "Đã thanh toán", partially_captured: "Đã thanh toán một phần",
+  partially_refunded: "Đã hoàn tiền một phần", refunded: "Đã hoàn tiền", requires_action: "Cần thao tác thêm",
+  canceled: "Đã hủy",
+}
+
 const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
   const formatStatus = (str: string) => {
+    if (STATUS[str]) return STATUS[str]
     const formatted = str.split("_").join(" ")
 
     return formatted.slice(0, 1).toUpperCase() + formatted.slice(1)
@@ -16,7 +27,7 @@ const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
   return (
     <div>
       <Text>
-        We have sent the order confirmation details to{" "}
+        Chúng tôi đã gửi thông tin xác nhận đơn hàng đến{" "}
         <span
           className="text-ui-fg-medium-plus font-semibold"
           data-testid="order-email"
@@ -26,26 +37,26 @@ const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
         .
       </Text>
       <Text className="mt-2">
-        Order date:{" "}
+        Ngày đặt:{" "}
         <span data-testid="order-date">
-          {new Date(order.created_at).toDateString()}
+          {new Date(order.created_at).toLocaleDateString("vi-VN")}
         </span>
       </Text>
       <Text className="mt-2 text-ui-fg-interactive">
-        Order number: <span data-testid="order-id">{order.display_id}</span>
+        Mã đơn hàng: <span data-testid="order-id">{order.display_id}</span>
       </Text>
 
       <div className="flex items-center text-compact-small gap-x-4 mt-4">
         {showStatus && (
           <>
             <Text>
-              Order status:{" "}
+              Trạng thái đơn hàng:{" "}
               <span className="text-ui-fg-subtle " data-testid="order-status">
                 {formatStatus(order.fulfillment_status)}
               </span>
             </Text>
             <Text>
-              Payment status:{" "}
+              Trạng thái thanh toán:{" "}
               <span
                 className="text-ui-fg-subtle "
                 sata-testid="order-payment-status"

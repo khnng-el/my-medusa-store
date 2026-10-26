@@ -312,6 +312,15 @@ Tiếp tục làm sâu agent tư vấn sản phẩm (`vi-related-v1` trong `foll
 
 Đánh giá: 5 hội thoại mới trong `catalog-ui-fpi-v1` (size không mang sang, nhớ số đo, hỏi từ trang sản phẩm, mẫu tương tự, phối đồ), 9/9 đạt trên giao diện thật (9 lần gọi; báo cáo mục 6.7).
 
+## Thanh toán chạy được trên catalog demo, Việt hóa trang thanh toán (26/10/2026)
+
+Kiểm qua Store API: giỏ hàng ở region "Demo US" có **0 phương thức giao hàng và 0 nhà cung cấp thanh toán**, nên trang thanh toán dừng ở bước giao hàng. Nguyên nhân: seed của starter chỉ cấu hình giao hàng cho region Europe và shipping profile mặc định, còn script nạp catalog tạo region, kho và shipping profile riêng mà không gắn giao hàng hay thanh toán.
+
+- `src/lib/catalog/checkout.ts` (`setupDemoCheckout`, idempotent): gắn nhà cung cấp `manual_manual` vào kho của catalog, tạo vùng giao hàng cho quốc gia của region với hai phương thức "Giao hàng tiêu chuẩn" (5 USD, 3-5 ngày) và "Giao hàng nhanh" (12 USD, 24 giờ), bật `pp_system_default` cho region. Script nạp gọi hàm này cho lần dựng mới; catalog đã nạp dùng `CATALOG_OWNER=catalogdemo1 medusa exec ./src/scripts/catalog-checkout.ts` (cùng guard với script nạp; chạy lần hai không đổi gì).
+- Kiểm qua Store API sau khi chạy: hai phương thức giao hàng, phiên thanh toán, hoàn tất giỏ tạo đơn hàng (một đơn thử trong DB demo).
+- Trang thanh toán và trang xác nhận đơn hàng được Việt hóa (nhãn, nút, phương thức thanh toán); trang tài khoản và lịch sử đơn của starter vẫn tiếng Anh.
+- Trang `/collections/<handle>` của bộ sưu tập rỗng ("Trẻ em", "Unisex") trả 404, khớp với chân trang và trang chủ (vốn đã ẩn bộ sưu tập rỗng) và với câu trả lời "cửa hàng chưa bán đồ trẻ em".
+
 ## Đường nhanh không gọi LLM cho câu hỏi đầu rõ ràng (26/10/2026)
 
 Lỗi chính khi chạy thật là gateway chậm (p95 18,5 s, vài lượt quá hạn 20 s), trong khi nhiều câu hỏi đầu ("áo sơ mi nam size M dưới 30 đô") luật đã đọc được trọn. `fastpath.py` (`vi-fastpath-v1`) lập kế hoạch cho những câu đó **không cần Coordinator LLM**:
