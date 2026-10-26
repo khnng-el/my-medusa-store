@@ -59,9 +59,9 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         context.record("routing", "coordinator", PROMPT_VERSIONS["coordinator"], status="ok", durationMs=0, branch="clarify")
         return CoordinatorPlan(branch="clarify", conditions=kept, quantity=(kept.quantity or 1) if kept else 1,
                                policy_query=None, clarification=scope)
-    # A first product request the rules read completely needs no model (vi-fastpath-v1, demo server mode only).
-    fast = (fast_output(request.message)
-            if context.tool_selection == "server" and request.state.conditions is None and not request.state.shown else None)
+    # A product request the rules read completely needs no model (vi-fastpath-v2, demo server mode only).
+    fast = (fast_output(request.message, request.state.conditions, request.state.shown)
+            if context.tool_selection == "server" else None)
     if fast:
         output = parse(CoordinatorOutput, fast)
         context.record("rule", "coordinator", PROMPT_VERSIONS["coordinator"], status="ok", durationMs=0, rule="fast_path")
