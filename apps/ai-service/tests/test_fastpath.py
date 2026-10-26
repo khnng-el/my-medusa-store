@@ -39,10 +39,12 @@ def test_fully_read_requests(message, update):
         "áo đen hoặc trắng",  # two colours
         "ao thun do",  # "do" may be đỏ or đó
         "quần áo nam",  # not a kind
-        "áo sơ mi nam cho người cao 1m70 nặng 65kg",  # measures: size advice
         "áo sơ mi nam giống cái hôm trước",  # unknown words
+        "đổi trả áo sơ mi nam thế nào",  # policy with a product: combined, for the model
+        "đổi trả trong 14 ngày đúng không",  # a number and "đúng"
+        "ao thun do",  # still: "do" without "màu" may be đỏ or đó
+        "khong cần màu đen",  # not corrected into a kind
         "đồ đẹp cho nam",  # no kind
-        "chính sách đổi trả",  # policy
     ],
 )
 def test_anything_else_goes_to_the_model(message):
@@ -106,7 +108,6 @@ SHOWN = [ShownProduct.model_validate({"productId": f"p{i}", "amount": "10", "cur
         ("cái thứ 9", None),  # no such shown product: the number is not read
         ("còn màu khác không", None),  # "khác" is for the model
         ("áo sơ mi không màu đen", None),
-        ("mua rồi có được đổi trả không", None),
     ],
 )
 def test_follow_ups_on_current_conditions(message, update):
@@ -119,3 +120,40 @@ def test_a_follow_up_without_conditions_after_shown_products_and_several_kinds()
     two = ProductQuery.model_validate({**PREVIOUS.wire(), "alternatives": [{"terms": ["áo"], "attributes": {}},
                                                                           {"terms": ["quần"], "attributes": {}}]})
     assert fast_output("còn màu xanh không", two, SHOWN) is None
+
+
+@pytest.mark.parametrize(
+    ("message", "out"),
+    [
+        ("dam nu mau den di tiec", {"terms": ["nữ", "đầm"], "attributes": {"color": ["đen"]}}),
+        ("ao thunn nam", {"terms": ["nam", "áo thun"]}),
+        ("quan jeanss nu size 28", {"terms": ["nữ", "quần jeans"], "attributes": {"size": ["28"]}}),
+        ("áo khoác nam có mũ", {"terms": ["nam", "áo khoác", "có mũ"]}),
+        ("áo sơ mi nam cho người cao 1m70 nặng 65kg", {"terms": ["nam", "áo sơ mi"]}),
+        ("tôi cao 1m6 nặng 50kg thì mặc size gì", {}),
+    ],
+)
+def test_v3_unaccented_colour_typo_hood_and_measures(message, out):
+    assert fast_output(message)["conditionsUpdate"] == out
+
+
+def test_v3_vague_first_message_and_policy_questions():
+    from medusa_ai.shopping_help import CLARIFY_TEXT
+
+    vague = fast_output("tư vấn cho tôi đồ đẹp")
+    assert vague["branch"] == "clarify" and vague["clarification"] == CLARIFY_TEXT
+    assert fast_output("tư vấn thêm đồ đẹp", PREVIOUS, SHOWN) is None  # later in a conversation: the model
+    for message in ["chính sách đổi trả thế nào", "mua rồi có được đổi trả không", "phí ship bao nhiêu", "bảo hành ra sao"]:
+        out = fast_output(message, PREVIOUS, SHOWN)
+        assert out["branch"] == "policy" and out["policyQuery"] == message and out["conditionsUpdate"] == {}
+
+
+async def test_measures_without_a_kind_get_size_advice_and_no_model_call():
+    from medusa_ai.agents.coordinator import coordinate
+    from medusa_ai.contracts import ChatRequest
+
+    request = {**request_data(), "message": "tôi cao 1m6 nặng 50kg thì mặc size gì"}
+    runtime = make_runtime(steps=[], tool_selection="server")
+    out = await coordinate(ChatRequest.model_validate(request), runtime)
+    assert out.branch == "clarify" and out.clarification.startswith("Với cao 160 cm và nặng 50 kg")
+    assert runtime.budget.summary().model_calls == 0
