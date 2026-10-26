@@ -9,6 +9,10 @@ v3: an unaccented colour right after "màu" ("mau den"), one mistyped letter in 
 measures and size questions (answered by the size advice rule), a too general first message (asked back) and a
 policy-only question (routed to Support, which still answers with the model).
 
+v4 (vi-unaccented-v1): a message typed without any diacritics, as many shoppers type. Filler words are read without
+accents too (except "tim", tìm or tím, past the first word, and "nhung", "hay"), a USD budget in "duoi 30 do", and a
+colour right after the kind or nam/nữ ("chan vay den"); "do" (đỏ or đó) and a closing "hong" (hồng or "hông") are not.
+
 v2 adds follow-ups on the current conditions: the server's own follow-up words ("cái thứ 2", "so sánh", "rẻ hơn",
 "bỏ điều kiện màu", "tương tự", "phối đồ", "thế còn ... thì sao"), a new kind (the old kind's filters are dropped by
 for_new_kind, nam/nữ stays), another nam/nữ, and colour, size or budget merged into the conditions, as the prompt asks.
@@ -43,10 +47,11 @@ from .shopping_help import (
     TRAIT_FILTERS,
     body_measure,
     is_vague_message,
+    unaccented,
     vnd_budget,
 )
 
-FASTPATH_VERSION = "vi-fastpath-v3"
+FASTPATH_VERSION = "vi-fastpath-v4"
 
 # The store's colour words (ai_attributes.color, from COLORS_VI); two-word colours first. Matched with diacritics only:
 # "do" may be đỏ or đó.
@@ -74,7 +79,10 @@ POLICY = ["chính sách", "đổi trả", "đổi hàng", "trả hàng", "hoàn 
 POLICY_WORDS = ["như thế nào", "thế nào", "ra sao", "bao lâu", "mấy ngày", "bao nhiêu", "mua rồi", "là gì", "cửa hàng",
                 "sản phẩm", "rồi", "gì", "nếu", "khi", "của", "hàng", "không", "phải", "trong", "sao", "thì", "mất", "phí",
                 "ở", "đâu", "về", "như", "thế"]
-USD = re.compile(r"(dưới|không quá|tối đa)\s*\$?\s*(\d{1,4}(?:[.,]\d{1,2})?)\s*(đô la|đô|usd|dollar|\$)", re.IGNORECASE)
+USD = re.compile(r"(dưới|duoi|không quá|khong qua|tối đa|toi da)\s*\$?\s*(\d{1,4}(?:[.,]\d{1,2})?)\s*"
+                 r"(đô la|do la|đô|do|usd|dollar|\$)(?!\w)", re.IGNORECASE)
+# Unaccented words that are not filler: "tim" past the first word is tím, "nhung" is velvet, "hay" is "or".
+PLAIN_NOT_FILLER = {"tim", "nhung", "hay"}
 
 
 def _cover(tokens: list[str], covered: set[int], phrase: str, exact: bool = False) -> bool:
@@ -136,11 +144,12 @@ def _product_output(message: str, previous: ProductQuery | None, shown: list[Sho
     usd = USD.search(text)
     if usd:
         budget = {"amount": usd.group(2).replace(",", "."), "currency": "USD",
-                  "operator": "lt" if usd.group(1).lower() == "dưới" else "lte", "scope": "unit"}
+                  "operator": "lt" if usd.group(1).lower() in {"dưới", "duoi"} else "lte", "scope": "unit"}
         text = text[: usd.start()] + " " + text[usd.end():]
     elif vnd_budget(text):
         # The dong budget is converted by the coordinator's own rule; here its words only need to be recognised.
-        text = re.sub(r"(dưới|không quá|tối đa)\s*\d+(?:[.,]\d+)*\s*(k|nghìn|ngàn|tr|triệu|đ|đồng|vnd)\b", " ", text,
+        text = re.sub(r"(dưới|duoi|không quá|khong qua|tối đa|toi da)\s*\d+(?:[.,]\d+)*\s*"
+                      r"(k|nghìn|nghin|ngàn|ngan|tr|triệu|trieu|đ|d|đồng|dong|vnd)(?!\w)", " ", text,
                       flags=re.IGNORECASE)
     # Height and weight go to the size advice rule, which reads them from the original message.
     measured = body_measure(message) != (None, None)
@@ -151,6 +160,9 @@ def _product_output(message: str, previous: ProductQuery | None, shown: list[Sho
     tokens = words(text)
     if not tokens:
         return None
+    plain = unaccented(tokens)
+    if not first and find(tokens, "mau do") >= 0:
+        return None  # "con mau do khong": màu đỏ or mẫu đó, the model decides
     specific, generic, _ = kinds_of(tokens)
     kinds = len(specific) + (0 if specific else len(generic))
     if kinds > 1 or (first and not measured and (kinds != 1 or not read_intent(message).get("subcategories"))):
@@ -162,16 +174,27 @@ def _product_output(message: str, previous: ProductQuery | None, shown: list[Sho
     if measured:
         for phrase in MEASURE_WORDS:
             _cover(tokens, covered, phrase)
+    # Kinds of several words before the follow-up words, so "số" does not take the "so" of "ao so mi".
+    before = set(covered)
+    for _, phrases in KINDS + WEAK:
+        for phrase in phrases:
+            if len(words(phrase)) > 1:
+                _cover(tokens, covered, phrase)
+    named = covered - before  # the kind and nam/nữ words
     if not first:
         # Relax phrases first ("không cần màu" is not a negation of a product), then the other follow-up words.
         for phrase in FOLLOWUP:
             _cover(tokens, covered, phrase)
         if referenced(message, shown):
             covered.update(i for i, t in enumerate(tokens) if t.isdigit() and 1 <= int(t) <= 10)
+    before = set(covered)
     for _, phrases in KINDS + WEAK:
         for phrase in phrases:
             _cover(tokens, covered, phrase)
-    for phrase in [*GENERIC, *MEN, *WOMEN, *MEN_FOR, *WOMEN_FOR, *CHEAPEST]:
+    for phrase in [*GENERIC, *MEN, *WOMEN]:
+        _cover(tokens, covered, phrase)
+    named |= covered - before
+    for phrase in [*MEN_FOR, *WOMEN_FOR, *CHEAPEST]:
         _cover(tokens, covered, phrase)
     for table in TRAIT_FILTERS.values():
         for phrases, _ in table:
@@ -181,17 +204,25 @@ def _product_output(message: str, previous: ProductQuery | None, shown: list[Sho
         for phrase in phrases:
             _cover(tokens, covered, phrase)
     colors = [c for c in COLORS if _cover(tokens, covered, c, exact=True)]
-    # Without accents a colour is read only right after "màu": "mau den" is đen, a bare "do" may be đỏ or đó.
-    for i, token in enumerate(tokens[:-1]):
-        if token in {"màu", "mau"} and i + 1 not in covered:
-            for color in COLORS:
-                parts = [normalize_text(p) for p in words(color)]
-                window = tokens[i + 1: i + 1 + len(parts)]
-                span = set(range(i, i + 1 + len(parts)))
-                if window == parts and not covered & span:
-                    covered.update(span)
-                    colors.append(color)
-                    break
+    # Without accents a colour is read right after "màu" ("mau den" is đen) or, in a message typed without any accents,
+    # right after the kind or nam/nữ ("chan vay den"). A "mau" that a follow-up already read as "mẫu" ("con mau den
+    # khong") still introduces a colour, but then, as after a kind, a bare "do" may be đỏ or đó and a closing "hong"
+    # may be "hông".
+    for i in range(len(tokens)):
+        after_mau = i > 0 and tokens[i - 1] in {"màu", "mau"}
+        if i in covered or not (after_mau or (plain and i - 1 in named)):
+            continue
+        own = after_mau and i - 1 not in covered  # "màu" is read together with the colour
+        for color in COLORS:
+            parts = [normalize_text(p) for p in words(color)]
+            span = set(range(i - own, i + len(parts)))
+            if tokens[i: i + len(parts)] != parts or covered & span:
+                continue
+            if not own and (parts == ["do"] or (parts == ["hong"] and i == len(tokens) - 1)):
+                break
+            covered.update(span)
+            colors.append(color)
+            break
     sizes = []
     for i, token in enumerate(tokens[:-1]):
         if token in {"size", "cỡ", "co"} and tokens[i + 1] in SIZES:
@@ -199,6 +230,10 @@ def _product_output(message: str, previous: ProductQuery | None, shown: list[Sho
             sizes.append(tokens[i + 1].upper())
     for phrase in FILLER:
         _cover(tokens, covered, phrase, exact=True)
+        if plain and normalize_text(phrase) not in PLAIN_NOT_FILLER:
+            _cover(tokens, covered, normalize_text(phrase), exact=True)
+    if plain and tokens[0] == "tim":
+        covered.add(0)  # "tim ..." at the start is tìm
     if tokens[-1] in {"không", "khong"}:
         covered.add(len(tokens) - 1)  # "không" only as the closing question word ("có ... không"), never a negation
     if len(covered) != len(tokens) or len(colors) > 1:

@@ -6,7 +6,7 @@ Bản 26/10/2026, khớp `main` sau PR #44 (bản 20/10 trước đó dùng fixt
 
 1. Catalog demo đã dựng một lần bằng `scripts/catalog/setup.sh` (Postgres, Qdrant, nạp sản phẩm, chỉ mục). Trước buổi: `scripts/catalog/demo-ui.sh up`, rồi `scripts/catalog/demo-ui.sh status` (ba dòng 200), mở `http://localhost:8000/us/assistant`.
 2. **Sổ gọi model**: các câu dưới đây tốn tổng cộng khoảng 3 lần gọi (câu 4, câu 7 và một lần dự phòng). Kiểm `wc -l ai-evals/budget/gateway-ledger.jsonl` so với trần `AI_GATEWAY_MAX_MODEL_CALLS`; thiếu thì xin nâng trần trước buổi, không nâng trong buổi.
-3. Chạy thử toàn bộ kịch bản một lần (các câu đi đường nhanh không tốn lần gọi nào). Quay video lần chạy thử làm **phương án dự phòng** khi gateway chậm.
+3. Chạy thử toàn bộ kịch bản một lần (các câu đi đường nhanh không tốn lần gọi nào). Muốn chắc chắn không tốn lần gọi khi tập: `CATALOG_NO_MODEL=1 scripts/catalog/demo-ui.sh up` (câu 4 và 7 sẽ báo lỗi ở chế độ này), rồi khởi động lại không có biến này trước buổi. Quay video lần chạy thử làm **phương án dự phòng** khi gateway chậm.
 4. Mở sẵn tab: trang chủ cửa hàng, trang chat, một trang sản phẩm, bảng 6.7 trong [results](../report/results.md).
 5. Thanh toán (câu 9) cần cấu hình giao hàng và thanh toán của region demo; script nạp catalog tự làm, catalog dựng trước 26/10 thì chạy `src/scripts/catalog-checkout.ts` một lần theo runbook ([real-catalog-runbook](../implementation/real-catalog-runbook.md)). Mỗi lần chạy thử để lại một đơn thử và trừ tồn kho tổng hợp.
 
@@ -27,7 +27,7 @@ Bản 26/10/2026, khớp `main` sau PR #44 (bản 20/10 trước đó dùng fixt
 
 | # | Gõ vào chat | Điều cần chỉ ra | Lần gọi model |
 |---|---|---|---|
-| 1 | `áo sơ mi nam size M dưới 30 đô` | thẻ có ảnh, giá, size còn hàng, nhãn "vì sao hợp"; Hành trình: "luật đọc trọn câu hỏi: không cần gọi LLM" | 0 |
+| 1 | `áo sơ mi nam size M dưới 30 đô`, rồi gõ không dấu `chan vay den cong so` | thẻ có ảnh, giá, size còn hàng, nhãn "vì sao hợp"; Hành trình: "luật đọc trọn câu hỏi: không cần gọi LLM"; câu không dấu được đọc như câu có dấu | 0 |
 | 2 | `còn màu xanh không`, rồi `thế còn cho nữ thì sao` | điều kiện được giữ và sửa đúng phần khách đổi | 0 |
 | 3 | `so sánh cái 1 và 2` | đoạn "So sánh nhanh" dựng từ dữ liệu (chênh giá, giống và khác nhau) và bảng so sánh | 0 |
 | 4 | một câu tự do, ví dụ `mình cần một bộ mặc đi đám cưới bạn thân, kín đáo một chút` | đường nhanh nhường cho Coordinator (bước tím); luật phía sau vẫn chạy | 1 |

@@ -157,3 +157,69 @@ async def test_measures_without_a_kind_get_size_advice_and_no_model_call():
     out = await coordinate(ChatRequest.model_validate(request), runtime)
     assert out.branch == "clarify" and out.clarification.startswith("Với cao 160 cm và nặng 50 kg")
     assert runtime.budget.summary().model_calls == 0
+
+
+@pytest.mark.parametrize(
+    ("message", "out"),
+    [
+        ("tim ao so mi nam ke caro size m duoi 30 do", {"terms": ["nam", "áo sơ mi"], "attributes": {"size": ["M"]},
+         "maxBudget": {"amount": "30", "currency": "USD", "operator": "lt", "scope": "unit"}}),
+        ("chan vay den cong so", {"terms": ["chân váy"], "attributes": {"color": ["đen"]}}),
+        ("tim ao tim nu", {"terms": ["nữ", "áo"], "attributes": {"color": ["tím"]}}),  # tìm áo tím
+        ("cho toi xem dam nu mau hong", {"terms": ["nữ", "đầm"], "attributes": {"color": ["hồng"]}}),
+        ("quan jeans nu toi da 25 do la", {"terms": ["nữ", "quần jeans"],
+         "maxBudget": {"amount": "25", "currency": "USD", "operator": "lte", "scope": "unit"}}),
+        ("ao so mi nam duoi 500k", {"terms": ["nam", "áo sơ mi"]}),
+        ("sari di du tiec", {"terms": ["sari"]}),
+        ("toi cao 1m6 nang 50kg mac size gi", {}),
+    ],
+)
+def test_v4_messages_typed_without_accents(message, out):
+    assert fast_output(message)["conditionsUpdate"] == out
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "ao thun do",  # đỏ or đó
+        "ao thun nam hong",  # a closing "hong" may be "hông"
+        "ao so mi nhung nam",  # nhung is velvet, not "những"
+        "ao thun nam hay quan",  # hay is "or"
+        "ao den hoac trang",  # two colours
+        "ao thun nam đen dep",  # one accented word: not a message typed without accents
+    ],
+)
+def test_v4_unaccented_words_that_may_mean_something_else_go_to_the_model(message):
+    assert fast_output(message) is None
+
+
+def test_v4_unaccented_colour_in_a_follow_up():
+    assert fast_output("con mau den khong", PREVIOUS, SHOWN)["conditionsUpdate"] == {"attributes": {"color": ["đen"]}}
+    assert fast_output("quan jeans den", PREVIOUS, SHOWN)["conditionsUpdate"] == {
+        "terms": ["nam", "quần jeans"], "attributes": {"color": ["đen"]}}
+    assert fast_output("ao so mi nu di lam", PREVIOUS, SHOWN)["conditionsUpdate"] == {"terms": ["áo sơ mi", "nữ"]}
+    assert fast_output("con mau do khong", PREVIOUS, SHOWN) is None  # màu đỏ or mẫu đó
+    assert fast_output("còn mẫu đó không", PREVIOUS, SHOWN)["conditionsUpdate"] == {}
+
+
+def test_v4_first_turns_of_the_ui_eval_read_the_same_without_accents():
+    import json
+    from pathlib import Path
+
+    from medusa_ai.grounding import normalize_text
+
+    cases = json.loads((Path(__file__).resolve().parents[3] / "ai-evals/cases/catalog-ui-fpi-v1.json").read_text("utf-8"))
+    read, same, model = 0, 0, []
+    for conversation in cases["conversations"]:
+        message = conversation["turns"][0]["message"]
+        accented = fast_output(message)
+        if accented is None:
+            continue
+        read += 1
+        plain = fast_output(normalize_text(message))
+        if plain is None:
+            model.append(normalize_text(message))
+        elif (plain["branch"], plain["conditionsUpdate"]) == (accented["branch"], accented["conditionsUpdate"]):
+            same += 1
+    # Only "dam do duoi 10 do" (two conversations) is left to the model: a bare "do" may be đỏ or đó.
+    assert read == 35 and set(model) == {"dam do duoi 10 do"} and same == read - len(model) == 33

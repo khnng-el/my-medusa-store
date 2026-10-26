@@ -116,6 +116,8 @@ Giới hạn: một lần chạy; bộ câu hỏi và kỳ vọng do chính nhó
 
 **Bổ sung lần bốn** (26/10, đường nhanh `vi-fastpath-v1`): câu hỏi đầu mà luật đọc được trọn (mọi từ được nhận ra) được lập kế hoạch không cần Coordinator LLM. Chạy thật 15 hội thoại một lượt thuộc loại này: 15/15 đạt, độ chính xác điều kiện 1,00 trên 67 sản phẩm, trung vị 0,17 s, 0 lần gọi model (`ai-evals/runs/catalog-ui-fpi-v1-20261026-fastpath/summary.json`). Đây là các câu dễ, được chọn vì luật đọc được; số liệu không đại diện cho mọi câu hỏi, nhưng cho thấy với khoảng 70% câu hỏi đầu trong bộ đánh giá, LLM không cần thiết. Mở rộng sang câu nối tiếp (`vi-fastpath-v2`): 11 hội thoại nhiều lượt, 23/23 lượt đạt, 0 lần gọi model; tổng 38/52 lượt của bộ đánh giá giao diện không cần model. Sau `vi-fastpath-v3` (màu không dấu sau "màu", gõ lặp chữ, số đo, câu chung chung, câu hỏi từ trang sản phẩm): thêm 11/11 lượt đạt không gọi model, tổng 49/52; 3 lượt chính sách vẫn cần model ở Support (từ 2 lần gọi còn 1) và chưa chạy thật.
 
+**Bổ sung lần năm** (26/10, câu gõ không dấu `vi-unaccented-v1`): nhiều khách Việt gõ không dấu. Viết lại các hội thoại của `catalog-ui-fpi-v1` không dấu, giữ nguyên kỳ vọng (`catalog-ui-fpi-unaccented-v1`, 32 hội thoại, 45 lượt; bỏ các hội thoại có chính sách, "do" đứng một mình và câu từ trang sản phẩm). Trước khi sửa, trong 37 câu mở đầu bỏ dấu chỉ 25 câu không cần LLM (bản có dấu: 36); sau khi sửa 34. Chạy thật với model bị khóa ở trần bằng sổ hiện tại (`CATALOG_NO_MODEL=1`, lượt nào cần model sẽ lỗi thay vì tốn lần gọi): **45/45 đạt**, độ chính xác điều kiện 1,00 trên 184 sản phẩm, trung vị 0,14 s, p95 0,18 s, 0 lần gọi model (`ai-evals/runs/catalog-ui-fpi-unaccented-v1-20261026/summary.json`). Giới hạn như trên: cùng bộ câu của nhóm, chỉ bỏ dấu; câu trộn có dấu và không dấu vẫn qua model.
+
 **Tóm tắt các lần chạy của 6.7** (bộ câu tăng dần từ 35 lên 52 lượt; mỗi dòng chạy trên phiên bản code của ngày đó, không phải một lần chạy trọn bộ trên phiên bản cuối):
 
 | Ngày | Phiên bản | Lượt chạy | Đạt | Lần gọi model | Ghi chú |
@@ -127,5 +129,6 @@ Giới hạn: một lần chạy; bộ câu hỏi và kỳ vọng do chính nhó
 | 26/10 | PR #40 (`vi-fastpath-v1`) | 15 | 15 | 0 | câu hỏi đầu luật đọc trọn |
 | 26/10 | PR #41 (`vi-fastpath-v2`) | 23 | 23 | 0 | hội thoại nhiều lượt |
 | 26/10 | PR #42 (`vi-fastpath-v3`) | 11 | 11 | 0 | màu không dấu, gõ lặp chữ, số đo, câu chung chung, trang sản phẩm |
+| 26/10 | `vi-fastpath-v4` (gõ không dấu) | 45 | 45 | 0 | bộ `catalog-ui-fpi-unaccented-v1`: các hội thoại trên viết lại không dấu, cùng kỳ vọng; chạy với model bị khóa |
 
 Việc còn lại: một lần chạy trọn bộ 52 lượt trên phiên bản cuối (ước tính 5 đến 8 lần gọi model, phần lớn lượt không cần model), để thay bảng trên bằng một kết quả duy nhất.
