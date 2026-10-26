@@ -686,6 +686,40 @@
           }
         }
       ]
+    },
+    {
+      "id": "product-page-focus-after-search",
+      "turns": [
+        {
+          "message": "áo sơ mi nam size M dưới 30 đô",
+          "expect": {
+            "kinds": [
+              "ao-so-mi"
+            ],
+            "audience": "nam",
+            "size": "M",
+            "maxPrice": 30
+          }
+        },
+        {
+          "message": "còn màu xanh không",
+          "expect": {
+            "kinds": [
+              "ao-so-mi"
+            ],
+            "audience": "nam",
+            "color": "xanh",
+            "allowEmpty": true
+          }
+        },
+        {
+          "message": "Mẫu này còn size nào?",
+          "focus": "p-fpi049642",
+          "expect": {
+            "onlyFocus": true
+          }
+        }
+      ]
     }
   ]
 }

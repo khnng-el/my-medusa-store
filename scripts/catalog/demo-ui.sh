@@ -91,6 +91,10 @@ echo "[2/3] Medusa on 127.0.0.1:9000 (demo database, RAG catalog)"
     nohup npx medusa develop > "$STATE/logs/medusa.log" 2>&1 & echo $! >> "$STATE/pids" )
 
 echo "[3/3] Storefront on http://localhost:8000/us/assistant"
+# The storefront keeps Medusa responses in Next's fetch cache across restarts (force-cache, no revalidation). The catalog
+# scripts change data between runs (checkout setup, traits), so a stale entry such as "no payment providers" would
+# outlive the fix; start from an empty cache.
+rm -rf "$ROOT/apps/storefront/.next/cache/fetch-cache"
 ( cd "$ROOT/apps/storefront" && env CATALOG_DEMO_UI="$ROOT" NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY="$DEMO_KEY" NEXT_PUBLIC_MEDUSA_BACKEND_URL=http://localhost:9000 \
     NEXT_PUBLIC_DEFAULT_REGION=us NEXT_PUBLIC_BASE_URL=http://localhost:8000 AI_UI_ORIGIN=http://localhost:8000 \
     AI_UI_BACKEND_URL=http://localhost:9000 AI_UI_SALES_CHANNEL_ID="$DEMO_CHANNEL" AI_UI_COOKIE_KEY="$DEMO_COOKIE" \

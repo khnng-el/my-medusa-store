@@ -221,5 +221,6 @@ def test_v4_first_turns_of_the_ui_eval_read_the_same_without_accents():
             model.append(normalize_text(message))
         elif (plain["branch"], plain["conditionsUpdate"]) == (accented["branch"], accented["conditionsUpdate"]):
             same += 1
-    # Only "dam do duoi 10 do" (two conversations) is left to the model: a bare "do" may be đỏ or đó.
-    assert read == 35 and set(model) == {"dam do duoi 10 do"} and same == read - len(model) == 33
+    # Every first turn read with accents is read the same without them, except "dam do duoi 10 do" (left to the
+    # model: a bare "do" may be đỏ or đó). Not counts: the case set grows.
+    assert read >= 35 and set(model) == {"dam do duoi 10 do"} and same == read - len(model)

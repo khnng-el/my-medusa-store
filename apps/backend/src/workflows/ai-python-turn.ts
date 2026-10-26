@@ -33,7 +33,10 @@ async function focusedState(container: MedusaContainer, session: { sales: SalesC
   if (!fact) { throw new AiError("invalid_input") }
   const quotes = await new MedusaCommerce(container).quote(fact.variantIds.slice(0, 20), session.sales, 1)
   const traits = await shownTraits(container, [productId])
-  return { ...session.state, shown: shownFrom({ productIds: [productId] }, quotes, session.sales.currency, traits) }
+  // The earlier search's conditions (another kind, a colour, a size, a budget) describe that search, not this product:
+  // kept, they would filter out the very product the shopper asks about. The history stays (measures, preferences).
+  return { ...session.state, conditions: null,
+    shown: shownFrom({ productIds: [productId] }, quotes, session.sales.currency, traits) }
 }
 
 const pythonAiTurnStep = createStep("python-ai-turn", async (value: PythonTurnInput, { container }) => {
