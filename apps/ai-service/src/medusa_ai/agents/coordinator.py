@@ -4,6 +4,7 @@ from typing import Any, Literal
 
 from ..contracts import ChatRequest, CoordinatorOutput, CoordinatorPlan, ProductQuery
 from ..errors import AiError
+from ..fastpath import fast_output
 from ..followup import apply_followup, is_followup, related
 from ..grounding import parse
 from ..intent import clean_category, for_new_kind, keep_shopper_words
@@ -58,47 +59,54 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         context.record("routing", "coordinator", PROMPT_VERSIONS["coordinator"], status="ok", durationMs=0, branch="clarify")
         return CoordinatorPlan(branch="clarify", conditions=kept, quantity=(kept.quantity or 1) if kept else 1,
                                policy_query=None, clarification=scope)
-    response = await call_model(
-        ModelRequest(
-            "coordinator",
-            PROMPT_VERSIONS["coordinator"],
-            [
-                {"role": "system", "content": PROMPTS["coordinator"]},
-                {
-                    "role": "system",
-                    "content": json.dumps(
-                        {
-                            "trustedSalesContext": request.sales.wire(),
-                            "trustedConditions": request.state.conditions.wire()
-                            if request.state.conditions
-                            else None,
-                            "trustedQuantity": request.state.conditions.quantity or 1
-                            if request.state.conditions
-                            else 1,
-                            "semanticVersion": "commerce-semantics-v2",
-                            "outputSchema": CoordinatorOutput.model_json_schema(by_alias=True),
-                        },
-                        ensure_ascii=False,
-                    ),
-                },
-                {
-                    "role": "user",
-                    "content": json.dumps(
-                        {
-                            "message": request.message,
-                            "userHistory": [
-                                t.wire() for t in request.state.history if t.role == "user"
-                            ],
-                        },
-                        ensure_ascii=False,
-                    ),
-                },
-            ],
-            [],
-        ),
-        context,
-    )
-    output = parse(CoordinatorOutput, normalize_coordinator_output(require_final(response)))
+    # A first product request the rules read completely needs no model (vi-fastpath-v1, demo server mode only).
+    fast = (fast_output(request.message)
+            if context.tool_selection == "server" and request.state.conditions is None and not request.state.shown else None)
+    if fast:
+        output = parse(CoordinatorOutput, fast)
+        context.record("rule", "coordinator", PROMPT_VERSIONS["coordinator"], status="ok", durationMs=0, rule="fast_path")
+    else:
+        response = await call_model(
+            ModelRequest(
+                "coordinator",
+                PROMPT_VERSIONS["coordinator"],
+                [
+                    {"role": "system", "content": PROMPTS["coordinator"]},
+                    {
+                        "role": "system",
+                        "content": json.dumps(
+                            {
+                                "trustedSalesContext": request.sales.wire(),
+                                "trustedConditions": request.state.conditions.wire()
+                                if request.state.conditions
+                                else None,
+                                "trustedQuantity": request.state.conditions.quantity or 1
+                                if request.state.conditions
+                                else 1,
+                                "semanticVersion": "commerce-semantics-v2",
+                                "outputSchema": CoordinatorOutput.model_json_schema(by_alias=True),
+                            },
+                            ensure_ascii=False,
+                        ),
+                    },
+                    {
+                        "role": "user",
+                        "content": json.dumps(
+                            {
+                                "message": request.message,
+                                "userHistory": [
+                                    t.wire() for t in request.state.history if t.role == "user"
+                                ],
+                            },
+                            ensure_ascii=False,
+                        ),
+                    },
+                ],
+                [],
+            ),
+            context,
+        )
+        output = parse(CoordinatorOutput, normalize_coordinator_output(require_final(response)))
     previous = request.state.conditions
     previous_quantity = previous.quantity or 1 if previous else 1
     if (

@@ -95,7 +95,7 @@ def test_tool_selection_setting_is_fail_closed():
 async def test_steps_show_route_rules_tools_and_composer_with_whole_milliseconds():
     from medusa_ai.graph import run_chat
 
-    request = {**request_data(), "message": "tìm áo nam size M"}
+    request = {**request_data(), "message": "tìm 2 áo nam size M"}
     result = await run_chat(request, server_runtime("product"))
     kinds = [(s.agent, s.kind, s.name) for s in result.steps]
     assert kinds[0] == ("coordinator", "model", None)
