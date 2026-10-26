@@ -228,6 +228,12 @@ test("size advice and asking back get their own quick replies; advice before a l
   assert.deepEqual(quickReplies(ASK_BACK + ": áo, quần?"), ["Áo nữ", "Váy & đầm nữ", "Áo nam", "Quần nam"])
   assert.deepEqual(quickReplies(NOT_SOLD + " giày dép. Mình có thể tư vấn áo, quần."), ["Áo nữ", "Váy & đầm nữ", "Áo nam", "Quần nam"])
   assert.deepEqual(quickReplies("Đã quy đổi 500.000 đ ≈ 20.00 USD.\n\n" + NO_MATCH), ["Bỏ điều kiện màu", "Bỏ giới hạn giá", "Bỏ điều kiện size"])
+  // With the searched conditions, only the buttons that apply; also when the search found nothing at all.
+  const { INSUFFICIENT } = await import("../src/lib/ai-ui/reply.ts")
+  assert.deepEqual(quickReplies("Đang tìm: áo sơ mi nữ; họa tiết kẻ caro; size M hoặc L; dưới 10 USD.\n\n" + INSUFFICIENT + " Bạn có thể..."),
+    ["Bỏ điều kiện size", "Bỏ điều kiện họa tiết", "Bỏ giới hạn giá"])
+  assert.deepEqual(quickReplies("Đang tìm: đầm; màu đỏ.\n\n" + NO_MATCH), ["Bỏ điều kiện màu"])
+  assert.deepEqual(quickReplies("Đang tìm: đầm.\n\n" + NO_MATCH), [])
   const advice = "Với cao 170 cm và nặng 65 kg, size gợi ý theo bảng size tham khảo của cửa hàng là nam: áo/đầm size M. Bạn muốn xem loại nào: áo, quần hay váy & đầm?"
   assert.deepEqual(quickReplies(advice), ["Áo nam cao 170 cm nặng 65 kg", "Quần nam cao 170 cm nặng 65 kg",
     "Áo nữ cao 170 cm nặng 65 kg", "Váy & đầm nữ cao 170 cm nặng 65 kg"])
@@ -237,6 +243,13 @@ test("size advice and asking back get their own quick replies; advice before a l
   assert.ok(summary.lead.startsWith("Với nặng 65 kg"))
   assert.equal(summary.items.length, 1)
   assert.deepEqual(quickReplies(withList), ["Có mẫu nào rẻ hơn không?", "Mẫu tương tự cái 1", "Phối đồ với cái 1"])
+  // Several server paragraphs before a comparison all become the lead.
+  const compared = "Đã quy đổi 500.000 đ ≈ 20.00 USD.\n\nSo sánh nhanh: Cái 1 rẻ hơn cái 2 3 USD.\n\nSo sánh từ nguồn sản phẩm:\n" +
+    "1. Áo A\nBáo giá: 5 USD (tổng cho 1 sản phẩm)\n\n2. Áo B\nBáo giá: 8 USD (tổng cho 1 sản phẩm)"
+  const both = summarizeReply(compared)
+  assert.equal(both.compare, true)
+  assert.equal(both.items.length, 2)
+  assert.equal(both.lead, "Đã quy đổi 500.000 đ ≈ 20.00 USD.\n\nSo sánh nhanh: Cái 1 rẻ hơn cái 2 3 USD.")
 })
 test("turn steps use a fixed vocabulary and whole milliseconds; older turns without steps still load", () => {
   const step = (over = {}) => ({ agent: "coordinator", kind: "model", name: null, ms: 6543, status: "ok", ...over })

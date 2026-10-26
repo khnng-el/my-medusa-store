@@ -13,6 +13,7 @@ from .agents.compose import compose_without_advisor
 from .agents.coordinator import coordinate
 from .agents.product import product_task
 from .agents.support import answer_policy, retrieve_policy
+from .compare import compare_note, searched_line
 from .contracts import (
     AssistantAnswer,
     ChatRequest,
@@ -182,7 +183,9 @@ def steps_of(trace: list[dict[str, Any]]) -> list[dict[str, Any]]:
         elif stage == "tool":
             steps.append({"agent": agent, "kind": "tool", "name": record.get("tool"), "ms": ms, "status": status})
         elif stage == "rule":
-            steps.append({"agent": "coordinator", "kind": "rule", "name": record.get("rule"), "ms": 0, "status": "ok"})
+            # Rules run by the coordinator, except the comparison paragraph, which the composer writes.
+            owner = "compose" if record.get("rule") == "compare" else "coordinator"
+            steps.append({"agent": owner, "kind": "rule", "name": record.get("rule"), "ms": 0, "status": "ok"})
         elif stage == "routing":
             steps.append({"agent": "coordinator", "kind": "route", "name": record.get("branch"), "ms": 0, "status": "ok"})
         elif stage == "validation" and "adviceStatus" in record:
@@ -237,7 +240,16 @@ async def compose_node(state: GraphState, runtime: Runtime[RunContext]) -> Graph
         adviceStatus=rendered["status"],
         selectionCount=rendered["selectionCount"],
     )
-    return {"answer": parse(AssistantAnswer, rendered["answer"])}
+    answer = parse(AssistantAnswer, rendered["answer"])
+    # "So sánh cái 1 và 2": a grounded comparison paragraph before the cards (vi-compare-v1).
+    note = compare_note(state["evidence"], answer.product_ids, plan.conditions) if len(plan.conditions.product_ids) > 1 else None
+    if note:
+        context.record("rule", "coordinator", PROMPT_VERSIONS["coordinator"], status="ok", durationMs=0, rule="compare")
+    elif not answer.product_ids and not plan.conditions.product_ids:
+        note = searched_line(plan.conditions)  # nothing found: say what was searched, so it is clear what to loosen
+    if note:
+        answer = parse(AssistantAnswer, {**answer.wire(), "reply": f"{note}\n\n{answer.reply}"})
+    return {"answer": answer}
 
 
 def build_graph(

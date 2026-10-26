@@ -26,6 +26,8 @@ const RULE: Record<string, string> = {
   out_of_scope: "cửa hàng không bán loại này: trả lời ngay, không gọi LLM",
   vnd_budget: "quy đổi ngân sách VND sang USD (tỷ giá demo)",
   cheapest: "sắp xếp theo giá thấp nhất",
+  traits: "họa tiết, tay áo thành điều kiện lọc; dịp mặc thành từ tìm",
+  compare: "so sánh nhanh: giá chênh, giống và khác nhau (từ dữ liệu)",
 }
 const ROUTE: Record<string, string> = {
   product: "tìm sản phẩm",
