@@ -75,7 +75,7 @@ async def test_coordinator_asks_back_or_advises_size():
 async def test_size_notice_comes_before_the_product_answer():
     from medusa_ai.graph import run_chat
 
-    request = {**request_data(), "message": "áo cao 1m70 nặng 65kg"}
+    request = {**request_data(), "message": "tìm 2 áo cao 1m70 nặng 65kg"}  # a quantity: the model plans it
     runtime = make_runtime(steps=[response(plan(conditionsUpdate={"terms": ["ao"], "attributes": {"size": ["M"]}}))],
                            configuration_id="B2", tool_selection="server")
     result = await run_chat(request, runtime)

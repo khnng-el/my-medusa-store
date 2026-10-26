@@ -1,5 +1,5 @@
 {
-  "cases": "catalog-ui-fpi-v1: 15 single-turn conversations (vi-fastpath-v1) and 11 multi-turn conversations whose follow-ups the fast path reads (vi-fastpath-v2)",
+  "cases": "catalog-ui-fpi-v1: 15 single-turn conversations (vi-fastpath-v1) and 11 multi-turn conversations whose follow-ups the fast path reads (vi-fastpath-v2); 9 conversations read by vi-fastpath-v3 (unaccented colour after 'màu', doubled-letter typo, hood, measures, vague first message, product-page question)",
   "runtime": "B2 Python, AI_PYTHON_TOOL_SELECTION=server, fast path on",
   "summary": {
     "turns": 15,
@@ -419,7 +419,130 @@
   },
   "coverage": {
     "turnsInSet": 52,
-    "turnsRunWithoutModel": 38,
-    "needModel": "policy, vague request, body measures, product-page focus, typo, unaccented colour, unknown words (có mũ), turns after a model turn"
+    "turnsRunWithoutModel": 49,
+    "needModel": "3 policy turns: routed without the Coordinator by v3 but Support still answers with the model (1 call instead of 2); not run live to keep the last 2 calls under the cap"
+  },
+  "v3": {
+    "turns": 11,
+    "passed": 11,
+    "modelCalls": 0,
+    "latencyMs": {
+      "p50": 159,
+      "max": 910
+    },
+    "ledgerBefore": 1453,
+    "ledgerAfter": 1453,
+    "turnsDetail": [
+      {
+        "conversation": "dress-black-no-accents",
+        "message": "dam nu mau den di tiec",
+        "pass": true,
+        "reason": "ok",
+        "ms": 910,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "jacket-men-hood",
+        "message": "áo khoác nam có mũ",
+        "pass": true,
+        "reason": "ok",
+        "ms": 203,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "tshirt-typo",
+        "message": "ao thunn nam",
+        "pass": true,
+        "reason": "ok",
+        "ms": 186,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "size-advice-with-kind",
+        "message": "áo sơ mi nam cho người cao 1m70 nặng 65kg",
+        "pass": true,
+        "reason": "ok",
+        "ms": 172,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "size-advice-only",
+        "message": "tôi cao 1m6 nặng 50kg thì mặc size gì",
+        "pass": true,
+        "reason": "empty (allowed)",
+        "ms": 67,
+        "modelCalls": 0,
+        "precision": null,
+        "products": 0
+      },
+      {
+        "conversation": "vague-asks-back",
+        "message": "tư vấn cho tôi đồ đẹp",
+        "pass": true,
+        "reason": "asked back",
+        "ms": 78,
+        "modelCalls": 0,
+        "precision": null,
+        "products": 0
+      },
+      {
+        "conversation": "vague-asks-back",
+        "message": "váy & đầm nữ",
+        "pass": true,
+        "reason": "ok",
+        "ms": 181,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "measures-remembered",
+        "message": "tôi cao 1m6 nặng 50kg mặc size gì",
+        "pass": true,
+        "reason": "empty (allowed)",
+        "ms": 77,
+        "modelCalls": 0,
+        "precision": null,
+        "products": 0
+      },
+      {
+        "conversation": "measures-remembered",
+        "message": "quần nam",
+        "pass": true,
+        "reason": "ok",
+        "ms": 158,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "product-page-focus",
+        "message": "Mẫu này còn size nào?",
+        "pass": true,
+        "reason": "the asked product only",
+        "ms": 159,
+        "modelCalls": 0,
+        "precision": null,
+        "products": 1
+      },
+      {
+        "conversation": "not-sold",
+        "message": "giày thể thao nam",
+        "pass": true,
+        "reason": "told what the store sells",
+        "ms": 59,
+        "modelCalls": 0,
+        "precision": null,
+        "products": 0
+      }
+    ]
   }
 }
