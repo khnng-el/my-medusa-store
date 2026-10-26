@@ -4,6 +4,7 @@ import pytest
 from test_graph import make_runtime, request_data
 from test_grounding import base_case
 
+from medusa_ai.contracts import ProductQuery, ShownProduct
 from medusa_ai.fastpath import fast_output
 
 
@@ -63,7 +64,7 @@ async def test_a_fast_turn_has_no_model_call_and_still_runs_the_server_rules():
     assert sorted(result.next_state.conditions.terms) == ["nữ", "quần jeans"]
 
 
-async def test_the_model_still_plans_follow_ups_and_measured_configurations():
+async def test_the_model_still_plans_unread_follow_ups_and_measured_configurations():
     from test_graph import plan, response
 
     from medusa_ai.agents.coordinator import coordinate
@@ -72,9 +73,49 @@ async def test_the_model_still_plans_follow_ups_and_measured_configurations():
     request = {**request_data(), "message": "áo sơ mi nam"}
     model = make_runtime(steps=[response(plan(quantity=None, conditionsUpdate={"terms": ["áo sơ mi nam"]}))])
     assert (await coordinate(ChatRequest.model_validate(request), model)).conditions.terms == ["áo sơ mi nam"]
-    later = {**request, "state": {"conditions": {"terms": ["đầm"], "attributes": {}, "maxBudget": None, "productIds": [],
-                                                 "limit": 5}, "history": []}}
+    later = {**request, "message": "áo sơ mi nam giống hôm qua mình xem",
+             "state": {"conditions": {"terms": ["đầm"], "attributes": {}, "maxBudget": None, "productIds": [], "limit": 5},
+                       "history": []}}
     server = make_runtime(steps=[response(plan(quantity=None, conditionsUpdate={"terms": ["áo sơ mi nam"]}))],
                           tool_selection="server")
     await coordinate(ChatRequest.model_validate(later), server)
     assert server.budget.summary().model_calls == 1
+
+
+PREVIOUS = ProductQuery.model_validate({"terms": ["áo sơ mi", "nam"], "attributes": {"size": ["M"]}, "maxBudget": None,
+                                        "productIds": [], "limit": 5})
+SHOWN = [ShownProduct.model_validate({"productId": f"p{i}", "amount": "10", "currency": "USD"}) for i in (1, 2, 3)]
+
+
+@pytest.mark.parametrize(
+    ("message", "update"),
+    [
+        ("còn màu xanh không", {"attributes": {"color": ["xanh"]}}),
+        ("thế còn cho nữ thì sao", {"terms": ["áo sơ mi", "nữ"]}),
+        ("quần jeans nam", {"terms": ["nam", "quần jeans"]}),
+        ("quần jeans", {"terms": ["nam", "quần jeans"]}),  # nam/nữ stays on a new kind
+        ("áo sơ mi nữ size S", {"terms": ["áo sơ mi", "nữ"], "attributes": {"size": ["S"]}}),
+        ("cái thứ 2 còn size L không", {"attributes": {"size": ["L"]}}),
+        ("so sánh cái 1 và 3", {}),
+        ("có mẫu nào rẻ hơn không", {}),
+        ("bỏ điều kiện màu", {}),
+        ("màu nào cũng được", {}),
+        ("có mẫu nào tương tự cái 1 không", {}),
+        ("phối đồ với cái 2", {}),
+        ("dưới 20 đô thôi", None),  # "thôi" is not read
+        ("cái thứ 9", None),  # no such shown product: the number is not read
+        ("còn màu khác không", None),  # "khác" is for the model
+        ("áo sơ mi không màu đen", None),
+        ("mua rồi có được đổi trả không", None),
+    ],
+)
+def test_follow_ups_on_current_conditions(message, update):
+    out = fast_output(message, PREVIOUS, SHOWN)
+    assert (out["conditionsUpdate"] if out else None) == update
+
+
+def test_a_follow_up_without_conditions_after_shown_products_and_several_kinds():
+    assert fast_output("so sánh cái 1 và 2", None, SHOWN) == fast_output("so sánh cái 1 và 2", PREVIOUS, SHOWN)
+    two = ProductQuery.model_validate({**PREVIOUS.wire(), "alternatives": [{"terms": ["áo"], "attributes": {}},
+                                                                          {"terms": ["quần"], "attributes": {}}]})
+    assert fast_output("còn màu xanh không", two, SHOWN) is None

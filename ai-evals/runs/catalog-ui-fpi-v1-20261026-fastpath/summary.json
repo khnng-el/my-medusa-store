@@ -1,5 +1,5 @@
 {
-  "cases": "catalog-ui-fpi-v1, the 15 single-turn conversations the server fast path reads (vi-fastpath-v1)",
+  "cases": "catalog-ui-fpi-v1: 15 single-turn conversations (vi-fastpath-v1) and 11 multi-turn conversations whose follow-ups the fast path reads (vi-fastpath-v2)",
   "runtime": "B2 Python, AI_PYTHON_TOOL_SELECTION=server, fast path on",
   "summary": {
     "turns": 15,
@@ -172,5 +172,254 @@
       "precision": 1,
       "products": 5
     }
-  ]
+  ],
+  "followUps": {
+    "turns": 23,
+    "passed": 23,
+    "modelCalls": 0,
+    "products": 93,
+    "latencyMs": {
+      "p50": 159,
+      "max": 1069
+    },
+    "ledgerBefore": 1453,
+    "ledgerAfter": 1453,
+    "turnsDetail": [
+      {
+        "conversation": "follow-up-colour-then-gender",
+        "message": "áo sơ mi nam size M",
+        "pass": true,
+        "reason": "ok",
+        "ms": 1069,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "follow-up-colour-then-gender",
+        "message": "còn màu xanh không",
+        "pass": true,
+        "reason": "ok",
+        "ms": 189,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "follow-up-colour-then-gender",
+        "message": "thế còn cho nữ thì sao",
+        "pass": true,
+        "reason": "ok",
+        "ms": 205,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 2
+      },
+      {
+        "conversation": "switch-kind-drops-colour",
+        "message": "đầm đen size M",
+        "pass": true,
+        "reason": "ok",
+        "ms": 176,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 1
+      },
+      {
+        "conversation": "switch-kind-drops-colour",
+        "message": "áo sơ mi nữ đi làm",
+        "pass": true,
+        "reason": "ok",
+        "ms": 173,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "ordinal-other-size",
+        "message": "áo sơ mi nam size M",
+        "pass": true,
+        "reason": "ok",
+        "ms": 161,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "ordinal-other-size",
+        "message": "cái thứ 2 còn size L không",
+        "pass": true,
+        "reason": "ok",
+        "ms": 140,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 1
+      },
+      {
+        "conversation": "compare-first-two",
+        "message": "áo khoác nam",
+        "pass": true,
+        "reason": "ok",
+        "ms": 159,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "compare-first-two",
+        "message": "so sánh cái 1 và 2",
+        "pass": true,
+        "reason": "ok",
+        "ms": 161,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 2
+      },
+      {
+        "conversation": "cheaper",
+        "message": "quần jeans nam",
+        "pass": true,
+        "reason": "ok",
+        "ms": 160,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "cheaper",
+        "message": "có mẫu nào rẻ hơn không",
+        "pass": true,
+        "reason": "ok",
+        "ms": 174,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 1
+      },
+      {
+        "conversation": "relax-colour-after-empty",
+        "message": "đầm đỏ dưới 10 đô",
+        "pass": true,
+        "reason": "ok",
+        "ms": 137,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 1
+      },
+      {
+        "conversation": "relax-colour-after-empty",
+        "message": "bỏ điều kiện màu",
+        "pass": true,
+        "reason": "ok",
+        "ms": 156,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 4
+      },
+      {
+        "conversation": "size-not-carried-to-another-kind",
+        "message": "áo sơ mi nam size M",
+        "pass": true,
+        "reason": "ok",
+        "ms": 138,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "size-not-carried-to-another-kind",
+        "message": "quần jeans nam",
+        "pass": true,
+        "reason": "ok",
+        "ms": 121,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "similar-items",
+        "message": "áo sơ mi nam",
+        "pass": true,
+        "reason": "ok",
+        "ms": 149,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "similar-items",
+        "message": "có mẫu nào tương tự cái 1 không",
+        "pass": true,
+        "reason": "ok",
+        "ms": 135,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "outfit-basic",
+        "message": "áo thun nam",
+        "pass": true,
+        "reason": "ok",
+        "ms": 149,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "outfit-basic",
+        "message": "phối đồ với cái 1",
+        "pass": true,
+        "reason": "ok",
+        "ms": 156,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 6
+      },
+      {
+        "conversation": "pattern-floral",
+        "message": "váy hoa",
+        "pass": true,
+        "reason": "ok",
+        "ms": 145,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "pattern-floral",
+        "message": "bỏ điều kiện họa tiết",
+        "pass": true,
+        "reason": "ok",
+        "ms": 131,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "sleeve-and-occasion",
+        "message": "đầm sát nách",
+        "pass": true,
+        "reason": "ok",
+        "ms": 181,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      },
+      {
+        "conversation": "sleeve-and-occasion",
+        "message": "quần tây nam đi làm",
+        "pass": true,
+        "reason": "ok",
+        "ms": 174,
+        "modelCalls": 0,
+        "precision": 1,
+        "products": 5
+      }
+    ]
+  },
+  "coverage": {
+    "turnsInSet": 52,
+    "turnsRunWithoutModel": 38,
+    "needModel": "policy, vague request, body measures, product-page focus, typo, unaccented colour, unknown words (có mũ), turns after a model turn"
+  }
 }

@@ -320,6 +320,8 @@ Lỗi chính khi chạy thật là gateway chậm (p95 18,5 s, vài lượt quá
 
 Đánh giá: offline, 27/37 câu mở đầu của `catalog-ui-fpi-v1` đi đường nhanh và cả 27 cho điều kiện khớp kỳ vọng; 27/47 câu thật của người dùng trong DB demo đi đường nhanh. Chạy thật trên giao diện 15 hội thoại một lượt đi đường nhanh: 15/15 đạt, 67 sản phẩm, độ chính xác điều kiện 1,00, trung vị 0,17 s (trước đây khoảng 6,6 s), 0 lần gọi model (ledger giữ 1453) (`ai-evals/runs/catalog-ui-fpi-v1-20261026-fastpath/summary.json`).
 
+**v2, câu nối tiếp** (`vi-fastpath-v2`): khi đã có điều kiện hoặc đã hiện sản phẩm, đường nhanh nhận thêm từ của các luật nối tiếp ("cái thứ 2", "so sánh cái 1 và 3", "rẻ hơn", "bỏ điều kiện màu", "màu nào cũng được", "tương tự", "phối đồ với", "thế còn ... thì sao"); số chỉ được đọc khi trỏ đúng sản phẩm đã hiện. Câu có loại hàng mới bỏ bộ lọc của loại cũ như `for_new_kind` (giữ nam/nữ); câu đổi nam/nữ đổi từ trong `terms`; màu, size, ngân sách gộp vào điều kiện cũ như prompt yêu cầu model. Điều kiện nhiều loại (`alternatives`), "màu khác", từ lạ: vẫn qua model. Chạy thật 11 hội thoại nhiều lượt (23 lượt: đổi màu, đổi nam/nữ, đổi loại, cái thứ 2, so sánh, rẻ hơn, bỏ điều kiện màu/họa tiết, tương tự, phối đồ): 23/23 đạt, 93 sản phẩm, trung vị 0,16 s, 0 lần gọi model. Cộng lại, 38/52 lượt của `catalog-ui-fpi-v1` chạy không cần model; 14 lượt còn lại (chính sách, câu chung chung, số đo, hỏi từ trang sản phẩm, gõ sai, màu không dấu, từ lạ) vẫn qua model.
+
 ## So sánh nhanh, câu trả lời rỗng nói rõ điều kiện (26/10/2026)
 
 Hai việc ở bước soạn câu trả lời của đường demo (`compose_node`, `compare.py`, không gọi model):

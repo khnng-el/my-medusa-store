@@ -2,6 +2,7 @@
 
 import pytest
 from test_graph import make_runtime, plan, request_data, response
+from test_grounding import base_case
 
 from medusa_ai.contracts import ConversationState, ShownProduct
 from medusa_ai.followup import apply_followup, cheaper_budget, referenced
@@ -154,7 +155,10 @@ async def test_coordinator_runs_a_similar_search_that_leaves_the_product_out():
     out = await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(asked)]))
     assert out.branch == "product" and out.exclude == ["p1"] and out.conditions.terms == ["áo sơ mi", "nam"]
     assert out.conditions.limit == 6 and out.notice.startswith("Mẫu tương tự: áo sơ mi nam")
-    runtime = make_runtime(steps=[response(asked)], configuration_id="B2", tool_selection="server")
+    # In server mode the fast path reads this follow-up: no model call, quantity 1.
+    ev = base_case()[0]
+    runtime = make_runtime(steps=[], quotes=[{**ev["quotes"][0], "quantity": 1}], configuration_id="B2", tool_selection="server")
     result = await run_chat(request, runtime)
+    assert result.usage.model_calls == 0
     assert "p1" not in result.product_ids and result.reply.startswith("Mẫu tương tự")
     assert ("coordinator", "rule", "similar") in [(s.agent, s.kind, s.name) for s in result.steps]
