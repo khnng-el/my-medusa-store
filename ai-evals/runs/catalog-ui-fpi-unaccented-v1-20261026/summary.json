@@ -1,0 +1,473 @@
+{
+  "cases": "catalog-ui-fpi-unaccented-v1: the conversations of catalog-ui-fpi-v1 typed without diacritics (vi-unaccented-v1, vi-fastpath-v4), same expectations; 32 conversations whose every turn the rules read (policy, a bare 'do' and the product-page question dropped)",
+  "runtime": "B2 Python, AI_PYTHON_TOOL_SELECTION=server, fast path on; CATALOG_NO_MODEL=1 (model calls capped at the ledger, so a turn needing the model would fail)",
+  "summary": {
+    "turns": 45,
+    "passed": 45,
+    "modelCalls": 0,
+    "products": 184,
+    "constraintPrecision": 1,
+    "latencyMs": {
+      "p50": 136,
+      "p95": 182,
+      "max": 1160
+    },
+    "ledgerBefore": 1453,
+    "ledgerAfter": 1453
+  },
+  "offline": {
+    "firstTurnsOfAllConversations": 37,
+    "withoutModelAccented": 36,
+    "withoutModelUnaccentedBefore": 25,
+    "withoutModelUnaccentedAfter": 34,
+    "samePlanAsAccented": 33
+  },
+  "turns": [
+    {
+      "conversation": "shirt-men-check",
+      "message": "tim ao so mi nam ke caro size m duoi 30 do",
+      "pass": true,
+      "reason": "ok",
+      "ms": 1160,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "dress-black-no-accents",
+      "message": "dam nu mau den di tiec",
+      "pass": true,
+      "reason": "ok",
+      "ms": 175,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "skirt-black-office",
+      "message": "chan vay den cong so",
+      "pass": true,
+      "reason": "ok",
+      "ms": 156,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "jeans-women-northern-word",
+      "message": "quan bo nu",
+      "pass": true,
+      "reason": "ok",
+      "ms": 141,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "shorts-men-no-accents",
+      "message": "quan short nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 152,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "jacket-men-hood",
+      "message": "ao khoac nam co mu",
+      "pass": true,
+      "reason": "ok",
+      "ms": 142,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "tshirt-men-white-northern-word",
+      "message": "ao phong nam mau trang",
+      "pass": true,
+      "reason": "ok",
+      "ms": 130,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "trousers-men-budget",
+      "message": "quan tay nam cong so duoi 20 do",
+      "pass": true,
+      "reason": "ok",
+      "ms": 131,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "sari-party",
+      "message": "sari di du tiec",
+      "pass": true,
+      "reason": "ok",
+      "ms": 99,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "kurta-women",
+      "message": "kurta nu",
+      "pass": true,
+      "reason": "ok",
+      "ms": 156,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "top-women-pattern",
+      "message": "ao kieu nu hoa tiet",
+      "pass": true,
+      "reason": "ok",
+      "ms": 130,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "bare-vay",
+      "message": "vay hoa",
+      "pass": true,
+      "reason": "ok",
+      "ms": 113,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "shirt-women-size-no-accents",
+      "message": "ao so mi nu size s",
+      "pass": true,
+      "reason": "ok",
+      "ms": 95,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "tshirt-typo",
+      "message": "ao thunn nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 127,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "follow-up-colour-then-gender",
+      "message": "ao so mi nam size m",
+      "pass": true,
+      "reason": "ok",
+      "ms": 106,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "follow-up-colour-then-gender",
+      "message": "con mau xanh khong",
+      "pass": true,
+      "reason": "ok",
+      "ms": 148,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "follow-up-colour-then-gender",
+      "message": "the con cho nu thi sao",
+      "pass": true,
+      "reason": "ok",
+      "ms": 166,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 2
+    },
+    {
+      "conversation": "switch-kind-drops-colour",
+      "message": "dam den size m",
+      "pass": true,
+      "reason": "ok",
+      "ms": 182,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 1
+    },
+    {
+      "conversation": "switch-kind-drops-colour",
+      "message": "ao so mi nu di lam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 180,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "ordinal-other-size",
+      "message": "ao so mi nam size m",
+      "pass": true,
+      "reason": "ok",
+      "ms": 195,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "ordinal-other-size",
+      "message": "cai thu 2 con size l khong",
+      "pass": true,
+      "reason": "ok",
+      "ms": 142,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 1
+    },
+    {
+      "conversation": "compare-first-two",
+      "message": "ao khoac nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 119,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "compare-first-two",
+      "message": "so sanh cai 1 va 2",
+      "pass": true,
+      "reason": "ok",
+      "ms": 141,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 2
+    },
+    {
+      "conversation": "cheaper",
+      "message": "quan jeans nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 140,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "cheaper",
+      "message": "co mau nao re hon khong",
+      "pass": true,
+      "reason": "ok",
+      "ms": 134,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 1
+    },
+    {
+      "conversation": "vague-asks-back",
+      "message": "tu van cho toi do dep",
+      "pass": true,
+      "reason": "asked back",
+      "ms": 71,
+      "modelCalls": 0,
+      "products": 0
+    },
+    {
+      "conversation": "vague-asks-back",
+      "message": "vay & dam nu",
+      "pass": true,
+      "reason": "ok",
+      "ms": 182,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "size-advice-with-kind",
+      "message": "ao so mi nam cho nguoi cao 1m70 nang 65kg",
+      "pass": true,
+      "reason": "ok",
+      "ms": 175,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "size-advice-only",
+      "message": "toi cao 1m6 nang 50kg thi mac size gi",
+      "pass": true,
+      "reason": "empty (allowed)",
+      "ms": 82,
+      "modelCalls": 0,
+      "products": 0
+    },
+    {
+      "conversation": "size-not-carried-to-another-kind",
+      "message": "ao so mi nam size m",
+      "pass": true,
+      "reason": "ok",
+      "ms": 182,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "size-not-carried-to-another-kind",
+      "message": "quan jeans nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 136,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "measures-remembered",
+      "message": "toi cao 1m6 nang 50kg mac size gi",
+      "pass": true,
+      "reason": "empty (allowed)",
+      "ms": 66,
+      "modelCalls": 0,
+      "products": 0
+    },
+    {
+      "conversation": "measures-remembered",
+      "message": "quan nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 136,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "similar-items",
+      "message": "ao so mi nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 125,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "similar-items",
+      "message": "co mau nao tuong tu cai 1 khong",
+      "pass": true,
+      "reason": "ok",
+      "ms": 123,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "outfit-basic",
+      "message": "ao thun nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 136,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "outfit-basic",
+      "message": "phoi do voi cai 1",
+      "pass": true,
+      "reason": "ok",
+      "ms": 143,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 6
+    },
+    {
+      "conversation": "not-sold",
+      "message": "giay the thao nam",
+      "pass": true,
+      "reason": "told what the store sells",
+      "ms": 45,
+      "modelCalls": 0,
+      "products": 0
+    },
+    {
+      "conversation": "budget-in-dong",
+      "message": "ao so mi nam duoi 500k",
+      "pass": true,
+      "reason": "ok",
+      "ms": 175,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "cheapest-first",
+      "message": "ao thun nu re nhat",
+      "pass": true,
+      "reason": "ok",
+      "ms": 103,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 1
+    },
+    {
+      "conversation": "pattern-checked",
+      "message": "ao so mi nam ke caro",
+      "pass": true,
+      "reason": "ok",
+      "ms": 111,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "pattern-floral",
+      "message": "vay hoa",
+      "pass": true,
+      "reason": "ok",
+      "ms": 112,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "pattern-floral",
+      "message": "bo dieu kien hoa tiet",
+      "pass": true,
+      "reason": "ok",
+      "ms": 116,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "sleeve-and-occasion",
+      "message": "dam sat nach",
+      "pass": true,
+      "reason": "ok",
+      "ms": 155,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "sleeve-and-occasion",
+      "message": "quan tay nam di lam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 142,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    }
+  ]
+}

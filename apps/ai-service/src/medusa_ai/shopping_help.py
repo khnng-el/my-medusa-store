@@ -146,8 +146,14 @@ def size_advice(message: str, conditions: dict[str, Any] | None, earlier: list[s
     return {"text": text, "size": size, "kinds_known": bool(kinds)}
 
 
-# Requests the store cannot serve (vi-scope-v1): the catalog is adult apparel only. Matched with diacritics only, so
-# "do dep" (đồ đẹp) is not "dép" and "khi nao nhan hang" (nhận hàng) is not "nhẫn".
+def unaccented(tokens: list[str]) -> bool:
+    """A message typed without any diacritics ("chan vay den cong so"), as many shoppers type."""
+    return bool(tokens) and all(t == normalize_text(t) for t in tokens)
+
+
+# Requests the store cannot serve (vi-scope-v1): the catalog is adult apparel only. Matched with diacritics, so
+# "do dep" (đồ đẹp) is not "dép" and "khi nao nhan hang" (nhận hàng) is not "nhẫn". A message typed without any
+# diacritics is matched without them too, except the words that read as something else (đẹp, nhận, bột, non, bóp).
 STORE_RANGE = ("áo (áo thun, sơ mi, áo kiểu, áo khoác, áo nỉ), quần (jeans, quần dài, quần short), váy & đầm "
                "và trang phục truyền thống (kurta, sari) cho người lớn")
 NOT_SOLD: dict[str, list[str]] = {
@@ -161,13 +167,20 @@ NOT_SOLD: dict[str, list[str]] = {
 }
 # These stay out of scope even next to a kind the store sells ("áo cho bé trai", "áo lót").
 ALWAYS_OUT = {"đồ lót, đồ ngủ, đồ bơi", "đồ trẻ em"}
+PLAIN_AMBIGUOUS = {"dep", "nhan", "bot", "non", "bop"}
 
 
 def out_of_scope(message: str) -> str | None:
     """The answer for a request the catalog cannot serve, or None. A request that names a kind the store sells
     ("áo khoác có mũ", "quần jeans và giày") is searched as usual."""
     tokens = words(message)
-    groups = [group for group, phrases in NOT_SOLD.items() if any(has_exact(tokens, p) for p in phrases)]
+    plain = unaccented(tokens)
+
+    def named(phrase: str) -> bool:
+        bare = normalize_text(phrase)
+        return has_exact(tokens, phrase) or (plain and bare not in PLAIN_AMBIGUOUS and has_exact(tokens, bare))
+
+    groups = [group for group, phrases in NOT_SOLD.items() if any(named(p) for p in phrases)]
     if not groups or (read_intent(message).get("subcategories") and not set(groups) & ALWAYS_OUT):
         return None
     return f"Cửa hàng hiện chưa bán {', '.join(groups)}. Mình có thể tư vấn {STORE_RANGE}. Bạn muốn xem loại nào?"

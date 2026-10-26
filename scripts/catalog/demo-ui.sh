@@ -3,6 +3,8 @@
 #   scripts/catalog/demo-ui.sh up | down | status       (needs scripts/catalog/setup.sh first)
 # State (fresh tokens, cookie key, policy file, logs, pids) lives in data/catalog/demo-ui/ (git-ignored). Model calls happen
 # only when someone chats, and each one is counted in the shared ledger against the cap in apps/backend/.env.gateway.
+# CATALOG_NO_MODEL=1 caps the service at the calls already in the ledger, so it runs rules-only: any turn that needs the
+# model fails instead of spending a call (a fast-path check or a rehearsal). It never raises the cap.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 STATE="$ROOT/data/catalog/demo-ui"
@@ -60,6 +62,10 @@ for f in ("policy.json", "secrets.env"):
     (state / f).chmod(0o600)
 PY
 set -a; . "$STATE/secrets.env"; . "$ROOT/apps/backend/.env.gateway"; set +a
+if [ "${CATALOG_NO_MODEL:-0}" = "1" ]; then
+  AI_GATEWAY_MAX_MODEL_CALLS="$(grep -c . "$ROOT/ai-evals/budget/gateway-ledger.jsonl" || true)"
+  echo "CATALOG_NO_MODEL=1: model calls capped at the ledger ($AI_GATEWAY_MAX_MODEL_CALLS), rules-only"
+fi
 POLICY="$STATE/policy.json"
 if [ "${CATALOG_DATASET:-fpi}" = "fpi" ]; then DATA_DIR="$ROOT/data/catalog/fpi"; SUBSET="$DATA_DIR/subset.jsonl"
 else DATA_DIR="$ROOT/data/catalog"; SUBSET="$DATA_DIR/amazon-fashion-subset.jsonl"; fi

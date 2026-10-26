@@ -152,6 +152,9 @@ async def test_coordinator_uses_measures_given_before_when_the_shopper_names_a_k
         ("đồng hồ nam đẹp", "phụ kiện"),
         ("áo cho bé trai 5 tuổi", "đồ trẻ em"),
         ("áo lót nữ", "đồ lót, đồ ngủ, đồ bơi"),
+        ("giay the thao nam", "giày dép"),  # typed without accents
+        ("tui xach nu", "túi, ví"),
+        ("ao cho be trai", "đồ trẻ em"),
     ],
 )
 def test_requests_outside_the_catalog_get_the_store_range(message, group):
@@ -163,7 +166,8 @@ def test_requests_outside_the_catalog_get_the_store_range(message, group):
 
 @pytest.mark.parametrize(
     "message",
-    ["tư vấn đồ đẹp", "do dep cho nam", "khi nao nhan hang", "quần jeans và giày", "áo khoác có mũ", "áo sơ mi nam"],
+    ["tư vấn đồ đẹp", "do dep cho nam", "khi nao nhan hang", "quần jeans và giày", "áo khoác có mũ", "áo sơ mi nam",
+     "quan jeans va giay"],
 )
 def test_requests_the_store_can_serve_are_not_out_of_scope(message):
     from medusa_ai.shopping_help import out_of_scope
