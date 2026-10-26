@@ -312,6 +312,14 @@ Tiếp tục làm sâu agent tư vấn sản phẩm (`vi-related-v1` trong `foll
 
 Đánh giá: 5 hội thoại mới trong `catalog-ui-fpi-v1` (size không mang sang, nhớ số đo, hỏi từ trang sản phẩm, mẫu tương tự, phối đồ), 9/9 đạt trên giao diện thật (9 lần gọi; báo cáo mục 6.7).
 
+## Đường nhanh không gọi LLM cho câu hỏi đầu rõ ràng (26/10/2026)
+
+Lỗi chính khi chạy thật là gateway chậm (p95 18,5 s, vài lượt quá hạn 20 s), trong khi nhiều câu hỏi đầu ("áo sơ mi nam size M dưới 30 đô") luật đã đọc được trọn. `fastpath.py` (`vi-fastpath-v1`) lập kế hoạch cho những câu đó **không cần Coordinator LLM**:
+- **Bảo thủ**: chỉ khi chưa có điều kiện và chưa hiện sản phẩm nào (câu hỏi đầu), và **mọi từ** trong câu đều được nhận ra: đúng một loại hàng, nam/nữ (kể cả "cho bố", "bạn gái"), một màu có dấu ("do" có thể là đỏ hay đó), "size M"/"size 32", ngân sách USD có đơn vị ("dưới 30 đô", "không quá 25 usd") hoặc bằng đồng, họa tiết, tay áo, dịp, "rẻ nhất", và từ đệm ("tìm", "cho", "mình", "có ... không"). Một từ lạ, một con số không phải size/ngân sách (số lượng), hai loại, hai màu, phủ định ("không" ở giữa câu), số đo cơ thể, câu nối tiếp: model lập kế hoạch như cũ.
+- Đầu ra là đúng thứ model lẽ ra trả (nhánh product, từ loại hàng và nam/nữ, màu, size, ngân sách); mọi luật phía sau (đặc tính, quy đổi VND, "rẻ nhất", hỏi lại...) chạy nguyên. Chỉ bật ở chế độ demo `AI_PYTHON_TOOL_SELECTION=server`; các cấu hình đo của protocol không đổi. "Hành trình xử lý" hiện bước "luật đọc trọn câu hỏi: không cần gọi LLM".
+
+Đánh giá: offline, 27/37 câu mở đầu của `catalog-ui-fpi-v1` đi đường nhanh và cả 27 cho điều kiện khớp kỳ vọng; 27/47 câu thật của người dùng trong DB demo đi đường nhanh. Chạy thật trên giao diện 15 hội thoại một lượt đi đường nhanh: 15/15 đạt, 67 sản phẩm, độ chính xác điều kiện 1,00, trung vị 0,17 s (trước đây khoảng 6,6 s), 0 lần gọi model (ledger giữ 1453) (`ai-evals/runs/catalog-ui-fpi-v1-20261026-fastpath/summary.json`).
+
 ## So sánh nhanh, câu trả lời rỗng nói rõ điều kiện (26/10/2026)
 
 Hai việc ở bước soạn câu trả lời của đường demo (`compose_node`, `compare.py`, không gọi model):

@@ -10,7 +10,8 @@ def request_data():
     _, _, sales, _ = base_case()
     return {
         "version": "python-chat-v1",
-        "message": "Tìm áo size M",
+        # Two pieces: the model plans it (a quantity is not read by the server fast path).
+        "message": "Tìm 2 áo size M",
         "traceId": "py01_test",
         "sales": sales,
         "state": {"conditions": None, "history": []},

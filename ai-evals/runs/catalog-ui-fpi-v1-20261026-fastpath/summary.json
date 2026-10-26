@@ -1,0 +1,176 @@
+{
+  "cases": "catalog-ui-fpi-v1, the 15 single-turn conversations the server fast path reads (vi-fastpath-v1)",
+  "runtime": "B2 Python, AI_PYTHON_TOOL_SELECTION=server, fast path on",
+  "summary": {
+    "turns": 15,
+    "passed": 15,
+    "modelCalls": 0,
+    "products": 67,
+    "constraintPrecision": 1,
+    "latencyMs": {
+      "p50": 167,
+      "max": 1046
+    },
+    "ledgerBefore": 1453,
+    "ledgerAfter": 1453
+  },
+  "offline": {
+    "firstTurnsOfAllConversations": 37,
+    "readByFastPath": 27,
+    "conditionsMatchingExpectations": 27,
+    "realUserMessagesInDemoDb": 47,
+    "readByFastPathFromThose": 27
+  },
+  "turns": [
+    {
+      "conversation": "shirt-men-check",
+      "message": "tìm áo sơ mi nam kẻ caro size M dưới 30 đô",
+      "pass": true,
+      "reason": "ok",
+      "ms": 1046,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "skirt-black-office",
+      "message": "chân váy đen công sở",
+      "pass": true,
+      "reason": "ok",
+      "ms": 234,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "jeans-women-northern-word",
+      "message": "quần bò nữ",
+      "pass": true,
+      "reason": "ok",
+      "ms": 171,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "shorts-men-no-accents",
+      "message": "quan short nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 193,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "tshirt-men-white-northern-word",
+      "message": "áo phông nam màu trắng",
+      "pass": true,
+      "reason": "ok",
+      "ms": 176,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "trousers-men-budget",
+      "message": "quần tây nam công sở dưới 20 đô",
+      "pass": true,
+      "reason": "ok",
+      "ms": 164,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "sari-party",
+      "message": "sari đi dự tiệc",
+      "pass": true,
+      "reason": "ok",
+      "ms": 142,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "kurta-women",
+      "message": "kurta nữ",
+      "pass": true,
+      "reason": "ok",
+      "ms": 172,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "top-women-pattern",
+      "message": "áo kiểu nữ họa tiết",
+      "pass": true,
+      "reason": "ok",
+      "ms": 172,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "bare-vay",
+      "message": "váy hoa",
+      "pass": true,
+      "reason": "ok",
+      "ms": 167,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "shirt-women-size-no-accents",
+      "message": "ao so mi nu size S",
+      "pass": true,
+      "reason": "ok",
+      "ms": 148,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "dress-red-tight-budget",
+      "message": "đầm đỏ dưới 10 đô",
+      "pass": true,
+      "reason": "ok",
+      "ms": 153,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 1
+    },
+    {
+      "conversation": "budget-in-dong",
+      "message": "áo sơ mi nam dưới 500k",
+      "pass": true,
+      "reason": "ok",
+      "ms": 162,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "cheapest-first",
+      "message": "áo thun nữ rẻ nhất",
+      "pass": true,
+      "reason": "ok",
+      "ms": 117,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 1
+    },
+    {
+      "conversation": "pattern-checked",
+      "message": "áo sơ mi nam kẻ caro",
+      "pass": true,
+      "reason": "ok",
+      "ms": 119,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    }
+  ]
+}

@@ -15,6 +15,7 @@ const TOOL: Record<string, string> = {
   knowledge_retrieve: "truy xuất đoạn chính sách",
 }
 const RULE: Record<string, string> = {
+  fast_path: "luật đọc trọn câu hỏi: không cần gọi LLM",
   keep_words: "giữ lại nam/nữ, loại hàng khách đã nói",
   clean_category: "sửa giá trị danh mục không hợp lệ",
   new_kind: "đổi loại hàng: bỏ bộ lọc của loại cũ",
