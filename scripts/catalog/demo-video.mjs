@@ -92,7 +92,7 @@ try {
   await ask(page, "thế còn cho nữ thì sao", "Câu 2. Đổi nam sang nữ, các điều kiện khác giữ nguyên.")
   await ask(page, "so sánh cái 1 và 2", "Câu 3. \"So sánh nhanh\" dựng từ dữ liệu Medusa: chênh giá, giống và khác nhau.")
   if (withModel) {
-    await ask(page, "mình cần một bộ mặc đi đám cưới bạn thân, kín đáo một chút",
+    await ask(page, "mình là nữ, cần một bộ đầm đi đám cưới bạn thân, kín đáo một chút, dưới 40 đô",
       "Câu 4. Câu tự do: luật nhường cho Coordinator LLM (bước tím trong Hành trình), luật phía sau vẫn chạy.")
   }
   await ask(page, "tôi cao 1m6 nặng 50kg mặc size gì", "Câu 5. Tư vấn size theo bảng size của cửa hàng.")

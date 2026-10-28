@@ -1,0 +1,567 @@
+{
+  "cases": "catalog-ui-fpi-v1, all 38 conversations / 55 turns, one run on main after PR #48 (vi-fastpath-v4, focus fix)",
+  "runtime": "B2 Python, AI_PYTHON_TOOL_SELECTION=server, fast path on, gateway model enabled (cap 1470)",
+  "summary": {
+    "turns": 55,
+    "passed": 55,
+    "modelCalls": 2,
+    "turnsWithoutModel": 53,
+    "products": 207,
+    "constraintPrecision": 1,
+    "latencyMs": {
+      "p50": 165,
+      "p95": 982,
+      "max": 2698,
+      "modelTurns": [
+        2698,
+        2027
+      ]
+    },
+    "ledgerBefore": 1453,
+    "ledgerAfter": 1455
+  },
+  "turns": [
+    {
+      "conversation": "shirt-men-check",
+      "message": "tìm áo sơ mi nam kẻ caro size M dưới 30 đô",
+      "pass": true,
+      "reason": "ok",
+      "ms": 982,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "dress-black-no-accents",
+      "message": "dam nu mau den di tiec",
+      "pass": true,
+      "reason": "ok",
+      "ms": 229,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "skirt-black-office",
+      "message": "chân váy đen công sở",
+      "pass": true,
+      "reason": "ok",
+      "ms": 179,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "jeans-women-northern-word",
+      "message": "quần bò nữ",
+      "pass": true,
+      "reason": "ok",
+      "ms": 161,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "shorts-men-no-accents",
+      "message": "quan short nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 203,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "jacket-men-hood",
+      "message": "áo khoác nam có mũ",
+      "pass": true,
+      "reason": "ok",
+      "ms": 225,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "tshirt-men-white-northern-word",
+      "message": "áo phông nam màu trắng",
+      "pass": true,
+      "reason": "ok",
+      "ms": 202,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "trousers-men-budget",
+      "message": "quần tây nam công sở dưới 20 đô",
+      "pass": true,
+      "reason": "ok",
+      "ms": 194,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "sari-party",
+      "message": "sari đi dự tiệc",
+      "pass": true,
+      "reason": "ok",
+      "ms": 124,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "kurta-women",
+      "message": "kurta nữ",
+      "pass": true,
+      "reason": "ok",
+      "ms": 172,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "top-women-pattern",
+      "message": "áo kiểu nữ họa tiết",
+      "pass": true,
+      "reason": "ok",
+      "ms": 157,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "bare-vay",
+      "message": "váy hoa",
+      "pass": true,
+      "reason": "ok",
+      "ms": 143,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "policy-returns",
+      "message": "chính sách đổi trả thế nào",
+      "pass": true,
+      "reason": "cited",
+      "ms": 2698,
+      "modelCalls": 1,
+      "products": 0
+    },
+    {
+      "conversation": "shirt-women-size-no-accents",
+      "message": "ao so mi nu size S",
+      "pass": true,
+      "reason": "ok",
+      "ms": 256,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "dress-red-tight-budget",
+      "message": "đầm đỏ dưới 10 đô",
+      "pass": true,
+      "reason": "ok",
+      "ms": 131,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 1
+    },
+    {
+      "conversation": "tshirt-typo",
+      "message": "ao thunn nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 165,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "follow-up-colour-then-gender",
+      "message": "áo sơ mi nam size M",
+      "pass": true,
+      "reason": "ok",
+      "ms": 161,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "follow-up-colour-then-gender",
+      "message": "còn màu xanh không",
+      "pass": true,
+      "reason": "ok",
+      "ms": 178,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "follow-up-colour-then-gender",
+      "message": "thế còn cho nữ thì sao",
+      "pass": true,
+      "reason": "ok",
+      "ms": 156,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 2
+    },
+    {
+      "conversation": "switch-kind-drops-colour",
+      "message": "đầm đen size M",
+      "pass": true,
+      "reason": "ok",
+      "ms": 177,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 1
+    },
+    {
+      "conversation": "switch-kind-drops-colour",
+      "message": "áo sơ mi nữ đi làm",
+      "pass": true,
+      "reason": "ok",
+      "ms": 173,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "products-then-policy",
+      "message": "quần jeans nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 187,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "products-then-policy",
+      "message": "mua rồi có được đổi trả không",
+      "pass": true,
+      "reason": "cited",
+      "ms": 2027,
+      "modelCalls": 1,
+      "products": 0
+    },
+    {
+      "conversation": "ordinal-other-size",
+      "message": "áo sơ mi nam size M",
+      "pass": true,
+      "reason": "ok",
+      "ms": 212,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "ordinal-other-size",
+      "message": "cái thứ 2 còn size L không",
+      "pass": true,
+      "reason": "ok",
+      "ms": 154,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 1
+    },
+    {
+      "conversation": "compare-first-two",
+      "message": "áo khoác nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 205,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "compare-first-two",
+      "message": "so sánh cái 1 và 2",
+      "pass": true,
+      "reason": "ok",
+      "ms": 162,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 2
+    },
+    {
+      "conversation": "cheaper",
+      "message": "quần jeans nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 184,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "cheaper",
+      "message": "có mẫu nào rẻ hơn không",
+      "pass": true,
+      "reason": "ok",
+      "ms": 194,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 1
+    },
+    {
+      "conversation": "relax-colour-after-empty",
+      "message": "đầm đỏ dưới 10 đô",
+      "pass": true,
+      "reason": "ok",
+      "ms": 193,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 1
+    },
+    {
+      "conversation": "relax-colour-after-empty",
+      "message": "bỏ điều kiện màu",
+      "pass": true,
+      "reason": "ok",
+      "ms": 195,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 4
+    },
+    {
+      "conversation": "vague-asks-back",
+      "message": "tư vấn cho tôi đồ đẹp",
+      "pass": true,
+      "reason": "asked back",
+      "ms": 86,
+      "modelCalls": 0,
+      "products": 0
+    },
+    {
+      "conversation": "vague-asks-back",
+      "message": "váy & đầm nữ",
+      "pass": true,
+      "reason": "ok",
+      "ms": 208,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "size-advice-with-kind",
+      "message": "áo sơ mi nam cho người cao 1m70 nặng 65kg",
+      "pass": true,
+      "reason": "ok",
+      "ms": 193,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "size-advice-only",
+      "message": "tôi cao 1m6 nặng 50kg thì mặc size gì",
+      "pass": true,
+      "reason": "empty (allowed)",
+      "ms": 58,
+      "modelCalls": 0,
+      "products": 0
+    },
+    {
+      "conversation": "size-not-carried-to-another-kind",
+      "message": "áo sơ mi nam size M",
+      "pass": true,
+      "reason": "ok",
+      "ms": 142,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "size-not-carried-to-another-kind",
+      "message": "quần jeans nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 162,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "measures-remembered",
+      "message": "tôi cao 1m6 nặng 50kg mặc size gì",
+      "pass": true,
+      "reason": "empty (allowed)",
+      "ms": 75,
+      "modelCalls": 0,
+      "products": 0
+    },
+    {
+      "conversation": "measures-remembered",
+      "message": "quần nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 171,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "product-page-focus",
+      "message": "Mẫu này còn size nào?",
+      "pass": true,
+      "reason": "the asked product only",
+      "ms": 295,
+      "modelCalls": 0,
+      "products": 1
+    },
+    {
+      "conversation": "similar-items",
+      "message": "áo sơ mi nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 117,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "similar-items",
+      "message": "có mẫu nào tương tự cái 1 không",
+      "pass": true,
+      "reason": "ok",
+      "ms": 126,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "outfit-basic",
+      "message": "áo thun nam",
+      "pass": true,
+      "reason": "ok",
+      "ms": 106,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "outfit-basic",
+      "message": "phối đồ với cái 1",
+      "pass": true,
+      "reason": "ok",
+      "ms": 162,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 6
+    },
+    {
+      "conversation": "not-sold",
+      "message": "giày thể thao nam",
+      "pass": true,
+      "reason": "told what the store sells",
+      "ms": 42,
+      "modelCalls": 0,
+      "products": 0
+    },
+    {
+      "conversation": "budget-in-dong",
+      "message": "áo sơ mi nam dưới 500k",
+      "pass": true,
+      "reason": "ok",
+      "ms": 115,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "cheapest-first",
+      "message": "áo thun nữ rẻ nhất",
+      "pass": true,
+      "reason": "ok",
+      "ms": 101,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 1
+    },
+    {
+      "conversation": "pattern-checked",
+      "message": "áo sơ mi nam kẻ caro",
+      "pass": true,
+      "reason": "ok",
+      "ms": 121,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "pattern-floral",
+      "message": "váy hoa",
+      "pass": true,
+      "reason": "ok",
+      "ms": 102,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "pattern-floral",
+      "message": "bỏ điều kiện họa tiết",
+      "pass": true,
+      "reason": "ok",
+      "ms": 130,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "sleeve-and-occasion",
+      "message": "đầm sát nách",
+      "pass": true,
+      "reason": "ok",
+      "ms": 123,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "sleeve-and-occasion",
+      "message": "quần tây nam đi làm",
+      "pass": true,
+      "reason": "ok",
+      "ms": 159,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "product-page-focus-after-search",
+      "message": "áo sơ mi nam size M dưới 30 đô",
+      "pass": true,
+      "reason": "ok",
+      "ms": 175,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "product-page-focus-after-search",
+      "message": "còn màu xanh không",
+      "pass": true,
+      "reason": "ok",
+      "ms": 178,
+      "modelCalls": 0,
+      "precision": 1,
+      "products": 5
+    },
+    {
+      "conversation": "product-page-focus-after-search",
+      "message": "Mẫu này còn size nào?",
+      "pass": true,
+      "reason": "the asked product only",
+      "ms": 117,
+      "modelCalls": 0,
+      "products": 1
+    }
+  ]
+}

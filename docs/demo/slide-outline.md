@@ -16,7 +16,7 @@ Bản nháp 20/10/2026, cập nhật 26/10/2026 (khớp [script](script.md)). Ch
 | 10 | Catalog thật và RAG | 240 sản phẩm có ảnh, chia đoạn, chỉ mục có phiên bản, truy xuất lai; RAG đề xuất, Medusa quyết định | design 3.7, results 6.6 |
 | 11 | Định tuyến lai | sơ đồ 3.9 và bảng số lần gọi model theo loại lượt; ba điểm giữ ranh giới | design 3.9 |
 | 12 | Demo | các câu ở [script](script.md); mở "Hành trình xử lý" sau mỗi câu; kết thúc bằng một đơn thử (giỏ, giao hàng, thanh toán thủ công) | script |
-| 13 | Đánh giá bản demo | bảng các lần chạy 6.7: 31/35 trọn bộ, độ chính xác điều kiện 1,00; 49/52 lượt không cần LLM, trung vị khoảng 0,2 s | results 6.7 |
+| 13 | Đánh giá bản demo | trước lớp luật 31/35, 37 lần gọi, trung vị 6,6 s; phiên bản cuối 55/55, 2 lần gọi, độ chính xác điều kiện 1,00, trung vị 0,17 s (một lần chạy, bộ câu của nhóm) | results 6.7 |
 | 14 | Kỹ thuật và vận hành | kiểm thử (726 backend, 657 Python), CI 4 job trên mọi PR, container, sao lưu, quan sát | [implementation](../report/implementation.md) |
 | 15 | Giới hạn | bản demo khác cấu hình đã đo; bộ câu của nhóm (nguy cơ khớp quá); một model; chưa người chấm chất lượng | [limitations](../report/limitations.md) |
 | 16 | Hướng tiếp theo | lần chạy trọn bộ trên phiên bản cuối, bộ câu của người ngoài, Advisor bằng model cho đồ án tốt nghiệp | [conclusion](../report/conclusion.md), [backlog](../implementation/backlog.md) |
