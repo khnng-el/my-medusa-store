@@ -322,6 +322,7 @@ Phần này thay cho phụ lục trong deck. Mỗi câu kèm slide để chỉ v
 | 22 | Triển khai thật được chưa? | Chưa: chạy trên một máy phát triển và CI; chưa TLS và hosting thật, nhiều instance. | 14 |
 | 23 | Khác gì đồ án tốt nghiệp? | Chuyên ngành: so sánh B0/B1/B2, catalog thật có RAG, agent tư vấn, giao diện, CI. Tốt nghiệp: bộ câu của người ngoài và người chấm, Advisor bằng model, held-out lặp, đo độ trễ gateway. | 15 |
 | 24 | Có lỗi nào còn biết không? | Hết trần thì lượt cần model báo lỗi; sau câu so sánh, câu về size có thể kèm lại "So sánh nhanh"; văn bản lỗi từ Stripe còn tiếng Anh. | 13 |
+| 25 | Có quan sát hệ thống không? Dùng Langfuse chưa? | Có, theo chuẩn OpenTelemetry sang Langfuse cục bộ, chỉ metadata đã làm sạch, không lưu nội dung, mặc định tắt. Đã chạy trên bản demo (04/11/2026): 6 lượt, 6 trace; lượt luật đọc trọn không có span model, lượt chính sách và câu tự do có đúng một. Chưa có chi phí bằng tiền, chưa nằm trong CI. | 14 |
 
 ### Nội dung của các slide đã bỏ khỏi deck, dùng khi bị hỏi
 - **Phiên, bộ nhớ, vận hành:** quyền sở hữu phiên kiểm ở Medusa trước mọi lần gọi model; replay trả kết quả đã cam kết, không gọi lại; đặt trước lượt, không claim exactly-once; bộ nhớ có đồng ý; trace đã làm sạch ra Langfuse khi bật; sao lưu và khôi phục thử cục bộ.

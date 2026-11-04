@@ -3,6 +3,8 @@
 #   scripts/catalog/demo-ui.sh up | down | status       (needs scripts/catalog/setup.sh first)
 # State (fresh tokens, cookie key, policy file, logs, pids) lives in data/catalog/demo-ui/ (git-ignored). Model calls happen
 # only when someone chats, and each one is counted in the shared ledger against the cap in apps/backend/.env.gateway.
+# AI_TELEMETRY_MODE=metadata with AI_LANGFUSE_URL/PUBLIC_KEY/SECRET_KEY in the environment (see apps/ai-service/scripts/langfuse_local.py
+# run) sends sanitised span metadata to a local Langfuse; unset, telemetry stays off.
 # CATALOG_NO_MODEL=1 caps the service at the calls already in the ledger, so it runs rules-only: any turn that needs the
 # model fails instead of spending a call (a fast-path check or a rehearsal). It never raises the cap.
 set -euo pipefail
@@ -77,6 +79,8 @@ echo "[1/3] Python AI service on 127.0.0.1:9100 (gateway, B2, server tool select
     AI_PROVIDER=openai-compatible AI_GATEWAY_BASE_URL="$AI_GATEWAY_BASE_URL" AI_GATEWAY_API_KEY="$AI_GATEWAY_API_KEY" AI_MODEL="$AI_MODEL" \
     AI_GATEWAY_MAX_MODEL_CALLS="$AI_GATEWAY_MAX_MODEL_CALLS" AI_GATEWAY_LEDGER="$ROOT/ai-evals/budget/gateway-ledger.jsonl" \
     AI_PYTHON_RETRIEVAL_MODE=bm25 AI_POLICY_DOCUMENTS="$POLICY" AI_PYTHON_CONFIGURATION=B2 AI_PYTHON_TOOL_SELECTION=server \
+    AI_TELEMETRY_MODE="${AI_TELEMETRY_MODE:-off}" AI_LANGFUSE_URL="${AI_LANGFUSE_URL:-}" \
+    AI_LANGFUSE_PUBLIC_KEY="${AI_LANGFUSE_PUBLIC_KEY:-}" AI_LANGFUSE_SECRET_KEY="${AI_LANGFUSE_SECRET_KEY:-}" \
     nohup uv run --frozen uvicorn medusa_ai.production:create_production_app --factory --host 127.0.0.1 --port 9100 --no-access-log \
     > "$STATE/logs/python.log" 2>&1 & echo $! >> "$STATE/pids" )
 
@@ -84,7 +88,9 @@ echo "[2/3] Medusa on 127.0.0.1:9000 (demo database, RAG catalog)"
 ( cd "$ROOT/apps/backend" && env CATALOG_DEMO_UI="$ROOT" DATABASE_URL="$DB" MEDUSA_DISABLE_TELEMETRY=true \
     STORE_CORS=http://localhost:8000 AUTH_CORS=http://localhost:8000,http://localhost:9000 ADMIN_CORS=http://localhost:9000 \
     AI_PYTHON_URL=http://127.0.0.1:9100 AI_SERVICE_TOKEN="$DEMO_SERVICE" AI_MEDUSA_TOOL_TOKEN="$DEMO_TOOL" \
-    AI_POLICY_DOCUMENTS="$POLICY" AI_PYTHON_RETRIEVAL_MODE=bm25 AI_PYTHON_CHECKPOINT_MODE=off AI_PYTHON_MEMORY_MODE=off AI_TELEMETRY_MODE=off \
+    AI_POLICY_DOCUMENTS="$POLICY" AI_PYTHON_RETRIEVAL_MODE=bm25 AI_PYTHON_CHECKPOINT_MODE=off AI_PYTHON_MEMORY_MODE=off \
+    AI_TELEMETRY_MODE="${AI_TELEMETRY_MODE:-off}" AI_LANGFUSE_URL="${AI_LANGFUSE_URL:-}" \
+    AI_LANGFUSE_PUBLIC_KEY="${AI_LANGFUSE_PUBLIC_KEY:-}" AI_LANGFUSE_SECRET_KEY="${AI_LANGFUSE_SECRET_KEY:-}" \
     AI_RUNTIME_CONFIGURATION=B2 AI_CATALOG_RAG=on AI_CATALOG_FILE="$SUBSET" \
     AI_CATALOG_TRANSLATIONS="$DATA_DIR/translations-vi.jsonl" AI_CATALOG_QDRANT_URL=http://127.0.0.1:56333 \
     AI_GATEWAY_API_KEY= DEEPSEEK_API_KEY= \

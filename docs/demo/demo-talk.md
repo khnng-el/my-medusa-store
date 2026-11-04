@@ -402,13 +402,24 @@ Thứ tự một lượt ở bản demo:
 - **Quy mô:** 49 PR (nay là 50) vào `main`, mỗi PR chỉ gộp khi CI đạt. Kiểm thử: 692 test Python (ruff và mypy sạch), 726 test backend (63 suite, số 26/10, kiểm lại trước buổi); suite DB và suite khởi động service thật chạy riêng.
 - **Bài học đã ghi:** đừng `git add -A` sau khi chạy script CI tại máy; chạy pytest sau khi sửa file case của `ai-evals`.
 
+### 12. Quan sát bằng Langfuse (tùy chọn, mặc định tắt)
+- **Là gì:** mỗi lượt là một trace gồm các span `medusa.turn → medusa.dispatch → python.turn → agent.* → tool / model → validation → medusa.commit`, xuất theo chuẩn OpenTelemetry sang Langfuse chạy cục bộ (`127.0.0.1:13090`). Chỉ gửi **metadata đã làm sạch** (tên bước, thời gian, số token, phiên bản prompt), **không gửi nội dung** câu hỏi hay câu trả lời. Mặc định tắt; bật bằng `AI_TELEMETRY_MODE=metadata` kèm khóa.
+- **Đã chạy trên bản demo 04/11/2026** ([evidence](../evidence/2026-11-04-langfuse-demo.md)): 6 lượt thật cho ra 6 trace. Lượt luật đọc trọn **không có span `model`**; lượt chính sách và lượt câu tự do có **đúng một** span `model` (khoảng 1,6 s và 1,9 s). Payload không chứa chữ nào của nội dung.
+- **Câu nói:** "Em mở trace của một lượt: các bước màu tím trong bảng Hành trình chính là span `model` ở đây. Lượt này luật xử lý hết nên không có span model nào."
+- **Giới hạn:** sáu lượt, một lần chạy, kiểm bằng API; chưa có chi phí bằng tiền (`costState` luôn `unknown`); Langfuse chưa nằm trong CI.
+- **Chạy lại để cho hội đồng xem:**
+  1. `uv run --project apps/ai-service --frozen python apps/ai-service/scripts/langfuse_local.py start`
+  2. `uv run --project apps/ai-service --frozen python apps/ai-service/scripts/langfuse_local.py run -- scripts/catalog/demo-ui.sh up`
+  3. Mở `http://127.0.0.1:13090`; email đăng nhập `pl09-local@example.test`, mật khẩu do script sinh nằm trong file trạng thái tạm (đường dẫn ở `docs/evidence/logs/2026-10-13-pl09-s1/langfuse-owned-path.txt`; không ghi vào tài liệu).
+  4. Xong buổi: `... langfuse_local.py stop`, rồi `scripts/catalog/demo-ui.sh up` (telemetry tắt).
+
 ## II.4 Mỗi kỹ thuật, một câu để nói khi demo
 
 | Đang chỉ vào | Câu nói |
 |---|---|
 | Thẻ sản phẩm có giá | "Giá này Medusa vừa đọc lại; mô hình không được tự viết giá." |
 | "luật đọc trọn câu hỏi: không cần gọi LLM" | "Câu rõ ràng thì luật làm hết, mô hình chỉ tham gia khi câu mơ hồ." |
-| Bước màu tím | "Đây là lần gọi mô hình duy nhất của lượt; các bước còn lại là luật và Medusa." |
+| Bước màu tím | "Đây là lần gọi mô hình duy nhất của lượt; các bước còn lại là luật và Medusa. Trong Langfuse nó là span `model`." |
 | Câu không dấu | "Tìm bằng từ khóa đã bỏ dấu kết hợp tìm theo nghĩa, gộp bằng RRF." |
 | "Cái thứ 2" / "rẻ hơn" | "Lấy từ danh sách Medusa đã ghi, không từ trí nhớ mô hình." |
 | "So sánh nhanh" | "Dựng bằng mã từ dữ liệu; thẻ không hiện thì đoạn này cũng không nói." |

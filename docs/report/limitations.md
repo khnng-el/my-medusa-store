@@ -25,6 +25,7 @@ Bản nháp 20/10/2026, cập nhật 26/10/2026 (catalog demo, agent tư vấn s
 - Chạy trên **một máy phát triển** và CI; chưa triển khai thật ngoài máy. Còn mở: nhiều cặp backend+Python, tự khởi động lại sau crash, TLS/hosting thật (BL-18). Sao lưu không mã hóa, không PITR.
 - Quota/độ trễ: trần 4 lần gọi model, 6 tool, 20 giây mỗi lượt; chưa đo phân bố độ trễ của gateway (một lần quá hạn ở pilot).
 - CI hosted không ép được "không mạng"; Playwright và Langfuse/Docker chưa nằm trong CI (BL-19).
+- Quan sát: Langfuse chỉ chạy cục bộ khi bật (mặc định tắt); trên bản demo mới kiểm 6 lượt bằng API (04/11/2026), chưa có chi phí bằng tiền (`costState` luôn `unknown`) và chưa có phân bố độ trễ ([evidence](../evidence/2026-11-04-langfuse-demo.md)).
 
 ## Bản demo và lớp luật (bổ sung 26/10/2026)
 

@@ -1,0 +1,1481 @@
+[
+ {
+  "traceId": "b51bf9685aae1684eddd4877b4f81637",
+  "name": "medusa.turn",
+  "latencyS": 1.186,
+  "observations": [
+   {
+    "name": "medusa.turn",
+    "type": "SPAN",
+    "ms": 1186000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "modelCalls",
+     "resourceAttributes",
+     "retries",
+     "role"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.dispatch",
+    "type": "SPAN",
+    "ms": 1115000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "python.turn",
+    "type": "SPAN",
+    "ms": 1104000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "modelCalls",
+     "promptVersion",
+     "resourceAttributes",
+     "retries"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "agent.coordinator",
+    "type": "SPAN",
+    "ms": 6000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "agent.product",
+    "type": "SPAN",
+    "ms": 1073000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "tool",
+    "type": "SPAN",
+    "ms": 1025000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "handoff",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "branch",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "factCount",
+     "passageCount",
+     "promptVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "tool",
+    "type": "SPAN",
+    "ms": 47000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation.finalize",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope",
+     "stage"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "branch",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "adviceStatus",
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.validation",
+    "type": "SPAN",
+    "ms": 23000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.commit",
+    "type": "SPAN",
+    "ms": 18000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   }
+  ],
+  "input": null,
+  "output": null
+ },
+ {
+  "traceId": "e2174f57709c84d575501b555adcd778",
+  "name": "medusa.turn",
+  "latencyS": 0.225,
+  "observations": [
+   {
+    "name": "medusa.turn",
+    "type": "SPAN",
+    "ms": 225000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "modelCalls",
+     "resourceAttributes",
+     "retries",
+     "role"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.dispatch",
+    "type": "SPAN",
+    "ms": 160000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "python.turn",
+    "type": "SPAN",
+    "ms": 154000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "modelCalls",
+     "promptVersion",
+     "resourceAttributes",
+     "retries"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "agent.coordinator",
+    "type": "SPAN",
+    "ms": 3000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "tool",
+    "type": "SPAN",
+    "ms": 90000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "handoff",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "branch",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "factCount",
+     "passageCount",
+     "promptVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "agent.product",
+    "type": "SPAN",
+    "ms": 135000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "tool",
+    "type": "SPAN",
+    "ms": 44000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "branch",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation.finalize",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope",
+     "stage"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "adviceStatus",
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.validation",
+    "type": "SPAN",
+    "ms": 13000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.commit",
+    "type": "SPAN",
+    "ms": 18000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   }
+  ],
+  "input": null,
+  "output": null
+ },
+ {
+  "traceId": "9a2ea64707a5da825f9ddce3bc401db3",
+  "name": "medusa.turn",
+  "latencyS": 0.121,
+  "observations": [
+   {
+    "name": "medusa.turn",
+    "type": "SPAN",
+    "ms": 121000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "modelCalls",
+     "resourceAttributes",
+     "retries",
+     "role"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.dispatch",
+    "type": "SPAN",
+    "ms": 74000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "python.turn",
+    "type": "SPAN",
+    "ms": 71000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "modelCalls",
+     "promptVersion",
+     "resourceAttributes",
+     "retries"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "agent.coordinator",
+    "type": "SPAN",
+    "ms": 5000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "agent.product",
+    "type": "SPAN",
+    "ms": 53000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "handoff",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "branch",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "factCount",
+     "passageCount",
+     "promptVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "tool",
+    "type": "SPAN",
+    "ms": 25000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "tool",
+    "type": "SPAN",
+    "ms": 28000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "adviceStatus",
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "branch",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation.finalize",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope",
+     "stage"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.validation",
+    "type": "SPAN",
+    "ms": 12000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.commit",
+    "type": "SPAN",
+    "ms": 19000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   }
+  ],
+  "input": null,
+  "output": null
+ },
+ {
+  "traceId": "8e2edfdfa636ca2ee2ac8a1503fd9eab",
+  "name": "medusa.turn",
+  "latencyS": 0.042,
+  "observations": [
+   {
+    "name": "medusa.turn",
+    "type": "SPAN",
+    "ms": 42000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "modelCalls",
+     "resourceAttributes",
+     "retries",
+     "role"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.dispatch",
+    "type": "SPAN",
+    "ms": 12000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "python.turn",
+    "type": "SPAN",
+    "ms": 10000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "modelCalls",
+     "promptVersion",
+     "resourceAttributes",
+     "retries"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "agent.coordinator",
+    "type": "SPAN",
+    "ms": 1000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "branch",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation.finalize",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope",
+     "stage"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.validation",
+    "type": "SPAN",
+    "ms": 8000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.commit",
+    "type": "SPAN",
+    "ms": 13000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   }
+  ],
+  "input": null,
+  "output": null
+ },
+ {
+  "traceId": "fce9d86b6ac0bd98063db8bc18e20c9b",
+  "name": "medusa.turn",
+  "latencyS": 3.216,
+  "observations": [
+   {
+    "name": "medusa.turn",
+    "type": "SPAN",
+    "ms": 3216000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "inputTokens",
+     "modelCalls",
+     "outputTokens",
+     "resourceAttributes"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.dispatch",
+    "type": "SPAN",
+    "ms": 1744000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "python.turn",
+    "type": "SPAN",
+    "ms": 1623000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "inputTokens",
+     "modelCalls",
+     "outputTokens",
+     "promptVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "agent.coordinator",
+    "type": "SPAN",
+    "ms": 1000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "handoff",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "branch",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "factCount",
+     "passageCount",
+     "promptVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "agent.support",
+    "type": "SPAN",
+    "ms": 1610000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "tool",
+    "type": "SPAN",
+    "ms": 9000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "model",
+    "type": "SPAN",
+    "ms": 1592000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attempt",
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "inputTokens",
+     "outputTokens",
+     "promptVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "claimCount",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "handoff",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "branch",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "factCount",
+     "passageCount",
+     "promptVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "branch",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation.finalize",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope",
+     "stage"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.validation",
+    "type": "SPAN",
+    "ms": 1410000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.commit",
+    "type": "SPAN",
+    "ms": 45000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   }
+  ],
+  "input": null,
+  "output": null
+ },
+ {
+  "traceId": "8355f184cc8062fa01b4642d3d7870a2",
+  "name": "medusa.turn",
+  "latencyS": 2.324,
+  "observations": [
+   {
+    "name": "medusa.turn",
+    "type": "SPAN",
+    "ms": 2324000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "inputTokens",
+     "modelCalls",
+     "outputTokens",
+     "resourceAttributes"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.dispatch",
+    "type": "SPAN",
+    "ms": 2173000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "python.turn",
+    "type": "SPAN",
+    "ms": 2162000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "inputTokens",
+     "modelCalls",
+     "outputTokens",
+     "promptVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "agent.coordinator",
+    "type": "SPAN",
+    "ms": 1941000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "model",
+    "type": "SPAN",
+    "ms": 1925000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attempt",
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "inputTokens",
+     "outputTokens",
+     "promptVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "agent.product",
+    "type": "SPAN",
+    "ms": 192000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "handoff",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "branch",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "factCount",
+     "passageCount",
+     "promptVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "tool",
+    "type": "SPAN",
+    "ms": 122000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "tool",
+    "type": "SPAN",
+    "ms": 69000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation.finalize",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope",
+     "stage"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "branch",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "validation",
+    "type": "SPAN",
+    "ms": 0,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "adviceStatus",
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "promptVersion",
+     "resourceAttributes",
+     "role"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.validation",
+    "type": "SPAN",
+    "ms": 20000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   },
+   {
+    "name": "medusa.commit",
+    "type": "SPAN",
+    "ms": 34000,
+    "level": "DEFAULT",
+    "model": null,
+    "metadataKeys": [
+     "attributes",
+     "configurationId",
+     "costState",
+     "durationMs",
+     "resourceAttributes",
+     "role",
+     "runtimeVersion",
+     "scope"
+    ],
+    "input": null,
+    "output": null
+   }
+  ],
+  "input": null,
+  "output": null
+ }
+]

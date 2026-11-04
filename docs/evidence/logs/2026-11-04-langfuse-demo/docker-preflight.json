@@ -1,0 +1,41 @@
+{
+  "project": "medusa-pl09-s1-f9235faf",
+  "webPort": 13090,
+  "memoryBytes": 8217059328,
+  "beforeContainers": [
+    "catalogdemo1-postgres-1",
+    "catalogdemo1-qdrant-1",
+    "yhct-local-check-mailhog-1",
+    "yhct-local-check-db-1",
+    "yhct-local-check-opensearch-1",
+    "so-hoa-tai-lieu-dong-y-web-1",
+    "so-hoa-tai-lieu-dong-y-backend-1",
+    "so-hoa-tai-lieu-dong-y-migrate-1",
+    "so-hoa-tai-lieu-dong-y-db-1",
+    "so-hoa-tai-lieu-dong-y-opensearch-1",
+    "qdrant"
+  ],
+  "beforeNetworks": [
+    "ai-voicecopy_default",
+    "ai-voicee_default",
+    "bridge",
+    "catalogdemo1_default",
+    "host",
+    "none",
+    "so-hoa-tai-lieu-dong-y_default",
+    "yhct-local-check_default"
+  ],
+  "beforeVolumes": [
+    "ai-voicecopy_qdrant_storage",
+    "ai-voicee_qdrant_storage",
+    "aiteacher-smartconversation-poc_qdrant_storage",
+    "catalogdemo1_pg",
+    "catalogdemo1_qdrant",
+    "ebb39842abfa062869eba004db56e968b1affe45b3e129838888f3b53c500bcb",
+    "so-hoa-tai-lieu-dong-y_opensearch_data",
+    "so-hoa-tai-lieu-dong-y_pgdata",
+    "so-hoa-tai-lieu-dong-y_uploads",
+    "yhct-local-check_opensearch_data",
+    "yhct-local-check_pgdata"
+  ]
+}
