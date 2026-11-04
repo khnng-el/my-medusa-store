@@ -247,6 +247,10 @@ async def compose_node(state: GraphState, runtime: Runtime[RunContext]) -> Graph
         context.record("rule", "coordinator", PROMPT_VERSIONS["coordinator"], status="ok", durationMs=0, rule="compare")
     elif not answer.product_ids and not plan.conditions.product_ids:
         note = searched_line(plan.conditions)  # nothing found: say what was searched, so it is clear what to loosen
+        if note and not state["evidence"].facts:
+            # The store has nothing matching: say so, instead of the generic "not enough evidence" line.
+            answer = parse(AssistantAnswer, {**answer.wire(), "reply": "Cửa hàng chưa có sản phẩm nào khớp đủ các điều kiện này. "
+                                                                       "Bạn thử nới màu, size, ngân sách hoặc đổi loại hàng."})
     if note:
         answer = parse(AssistantAnswer, {**answer.wire(), "reply": f"{note}\n\n{answer.reply}"})
     return {"answer": answer}

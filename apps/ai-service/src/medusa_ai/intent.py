@@ -105,7 +105,8 @@ def kinds_of(tokens: list[str]) -> tuple[list[str], list[str], list[str]]:
 
 def read_intent(text: str) -> dict[str, Any]:
     tokens = words(text)
-    men = has(tokens, MEN) or any(has_exact(tokens, p) for p in MEN_FOR)
+    # "nma"/"anm": the two letters of "nam" typed in the wrong order, the commonest slip on this word.
+    men = has(tokens, MEN) or any(has_exact(tokens, p) for p in MEN_FOR) or any(t in {"nma", "anm"} for t in tokens)
     women = has(tokens, WOMEN) or any(has_exact(tokens, p) for p in WOMEN_FOR)
     intent: dict[str, Any] = {}
     if men != women:

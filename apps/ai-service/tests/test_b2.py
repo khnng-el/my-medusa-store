@@ -72,7 +72,8 @@ async def test_b2_honest_when_evidence_is_missing():
     assert "Chưa có đủ nguồn chính sách" in no_source.reply
     none = await run_chat(request_data(), b2_runtime("product", facts=[], quotes=[]))
     assert none.product_ids == []
-    assert "Chưa có đủ bằng chứng" in none.reply
+    # Plainly that the store has nothing matching, so the shopper knows to loosen the conditions.
+    assert "Cửa hàng chưa có sản phẩm nào khớp" in none.reply
 
 
 async def test_b2_rejects_forbidden_tool_calls():

@@ -5,7 +5,7 @@ from typing import Any, Literal
 from ..contracts import ChatRequest, CoordinatorOutput, CoordinatorPlan, ProductQuery
 from ..errors import AiError
 from ..fastpath import fast_output
-from ..followup import apply_followup, is_followup, related
+from ..followup import apply_followup, is_followup, missing_references, more_from, related
 from ..grounding import parse
 from ..intent import clean_category, for_new_kind, keep_shopper_words
 from ..ports import ModelRequest
@@ -197,7 +197,14 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
         # A first question about a shown product ("mẫu này còn size nào?") has no conditions yet: start from an empty
         # query, which the follow-up below turns into the referenced products.
         conditions = parse(ProductQuery, {"terms": [], "attributes": {}, "maxBudget": None, "productIds": [], "limit": 5})
-    if not look and conditions is not None and (
+    # "Cái 7" when five products were shown: say so, instead of answering about "cái 1" alone.
+    missing = [] if look or branch not in {"product", "combined", "clarify"} else missing_references(request.message, shown)
+    if missing:
+        branch = "clarify"
+        clarification = (f"Mình mới hiện {len(shown)} sản phẩm (cái 1 đến cái {len(shown)}), chưa có cái {missing[0]}. "
+                         "Bạn muốn xem hoặc so sánh cái nào?")
+        rule("missing_reference")
+    if not look and not missing and conditions is not None and (
         branch in {"product", "combined"} or (branch == "clarify" and is_followup(request.message, shown))
     ):
         followed = apply_followup(conditions.wire(), request.message, shown, request.sales.currency)
@@ -206,6 +213,14 @@ async def coordinate(request: ChatRequest, context: RunContext) -> CoordinatorPl
             rule("followup")
             if branch == "clarify":
                 branch, clarification = "product", None
+        # "Cho tôi xem váy khác": the same search without the products already shown, over a wider result so that
+        # five are left.
+        others = more_from(request.message, shown) if branch in {"product", "combined"} and not conditions.product_ids else []
+        if others:
+            exclude = others
+            notice = "Các mẫu khác, ngoài những mẫu đã hiện ở trên."
+            conditions = parse(ProductQuery, {**conditions.wire(), "limit": min(20, len(shown) + max(conditions.limit, 5))})
+            rule("more")
     # Size advice from height/weight, and asking back when a product request names nothing specific.
     earlier = [turn.content for turn in request.state.history if turn.role == "user"]
     advice = size_advice(request.message, conditions.wire() if conditions else None, earlier) if branch != "policy" else None
