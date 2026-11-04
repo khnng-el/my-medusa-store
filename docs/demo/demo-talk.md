@@ -13,7 +13,7 @@ Bản 04/11/2026. Đọc cùng [defense-plan](defense-plan.md) (khái niệm, h�
 1. `scripts/catalog/demo-ui.sh up`, rồi `scripts/catalog/demo-ui.sh status`: ba dòng `200`.
 2. Mở `http://localhost:8000/us/assistant`, zoom 110 đến 125%.
 3. Đã đăng nhập tài khoản thử `khach.demo@example.test` (mật khẩu trong `data/catalog/demo-ui/test-account.env`, không đưa lên git). Đơn thử mã 6 nằm trong trang "Đơn hàng".
-4. Sổ gọi model: `wc -l ai-evals/budget/gateway-ledger.jsonl`. Đã dùng 1460, trần hiện tại 1570. Cả buổi tốn khoảng 2 đến 3 lần (câu 4 và 7).
+4. Sổ gọi model: `wc -l ai-evals/budget/gateway-ledger.jsonl`. Ngày 04/11/2026 sổ ở 1491, trần đã nâng lên **1770** (`AI_GATEWAY_MAX_MODEL_CALLS` trong `apps/backend/.env.gateway`, file không lên git; dịch vụ phải khởi động lại mới nhận trần mới). Cả buổi demo tốn khoảng 2 đến 3 lần (câu 4 và 7). Không đổi model khi chưa có quyết định của chủ dự án.
 5. Video dự phòng ở cửa sổ riêng: `data/catalog/demo-video/demo-2026-10-28T0307.mp4`.
 6. Tắt thông báo, đóng tab thừa, sạc đầy pin.
 
@@ -264,3 +264,158 @@ Bản 04/11/2026. Đọc cùng [defense-plan](defense-plan.md) (khái niệm, h�
 - Đặt số held-out cạnh số demo như cùng một thứ.
 - "Em đã xác minh bằng người": audit người trên dev chỉ xác nhận bảng của judge, không mù, không độc lập.
 - Hứa trước kết quả câu 4.
+
+---
+
+# PHẦN II. Giải thích toàn bộ dự án: mọi cách làm và kỹ thuật
+
+Phần này để **hiểu thật sâu** và trả lời khi bị hỏi xoáy. Mỗi mục có: nó là gì, đã làm thế nào trong dự án, vì sao chọn cách đó, và một câu nói gọn. Tên file là file thật trong kho mã. Số liệu lấy từ [project-brief](project-brief.md) và [results](../report/results.md); khi nói luôn kèm điều kiện đi kèm số.
+
+## II.1 Bài toán, phạm vi, ai làm gì
+
+- **Bài toán:** khách hỏi mua sắm bằng tiếng Việt (nhiều điều kiện trong một câu, gõ không dấu, đổi ý giữa chừng, nhắc kết quả lượt trước, hỏi chính sách). Trợ lý phải giữ đúng ngân sách, size, màu, số lượng, tiền tệ; chỉ nói điều có nguồn; nói thiếu khi thiếu dữ liệu.
+- **Đồ án chuyên ngành, không phải sản phẩm thương mại:** hệ thống chạy được, đo được, dễ trình bày. Các việc cố ý để cho đồ án tốt nghiệp: bộ câu do người ngoài viết cùng người chấm chất lượng, Advisor bằng mô hình, held-out chạy hai lần theo protocol, đo riêng độ trễ gateway, hosting thật.
+- **Của Medusa (không phải đóng góp):** catalog, giá theo vùng, tồn kho, giỏ hàng, thanh toán, xác thực khách, trang quản trị, storefront Next.js nền.
+- **Của sinh viên:** (1) dịch vụ AI Python `apps/ai-service` (LangGraph, bốn agent, bộ soạn B2, grounding, truy xuất, bộ nhớ, quan sát), khoảng 6,4 nghìn dòng; (2) logic AI phía Medusa và bộ đánh giá bằng TypeScript `apps/backend/src/lib/ai`, khoảng 5,7 nghìn dòng; (3) module phiên, tin nhắn, workflow lượt và API; (4) giao diện chat tiếng Việt; (5) catalog thật và RAG; (6) agent tư vấn sản phẩm của bản demo; (7) tích hợp, đánh giá, vận hành, CI, tài liệu.
+- **Câu nói:** "Medusa là cửa hàng. Phần của em là bộ não tư vấn đặt cạnh cửa hàng đó, cùng cách đo xem bộ não đó có đáng tin không."
+
+## II.2 Kiến trúc: bốn khối và một nguyên tắc
+
+| Khối | Công nghệ | Việc |
+|---|---|---|
+| Storefront | Next.js | Chat, thẻ sản phẩm, "Hành trình xử lý", giỏ hàng, thanh toán, tài khoản (tiếng Việt). Chỉ gọi API phía server. |
+| Medusa backend | TypeScript | **Có quyền quyết định**: xác thực khách và kênh bán, phiên hội thoại, quota, đặt trước lượt, công cụ catalog và báo giá, kiểm chứng đầu ra, lưu kết quả. |
+| Dịch vụ AI | Python, FastAPI, LangGraph | Chạy đồ thị agent, gọi mô hình, soạn câu. Chỉ nhận ngữ cảnh do Medusa cấp. |
+| Mô hình | `alitp-intl/deepseek-v4.1-flash` qua gateway | Chỉ nằm trong lớp provider; không có quyền công cụ ngoài danh sách theo vai trò. |
+| Lưu trữ | PostgreSQL, Qdrant | Phiên, tin nhắn, sở thích ở Postgres của Medusa; chỉ mục sản phẩm và chính sách ở Qdrant. |
+
+**Nguyên tắc cốt lõi:** Medusa quyết định ai được làm gì, Python chỉ thực thi trong phạm vi được cấp. Đầu vào từ người dùng, từ công cụ, từ mô hình **đều là dữ liệu không tin cậy**. Khóa gateway chỉ nằm ở backend (`apps/backend/.env.gateway`, git-ignored).
+
+### Một lượt hội thoại đi qua những đâu (nói theo thứ tự này nếu được hỏi "chạy thế nào")
+1. Khách gõ; storefront gọi API server (không chạm khóa, không chạm mô hình).
+2. Medusa xác thực, kiểm quyền sở hữu phiên **trước bất kỳ lần gọi mô hình nào**, kiểm quota, **đặt trước lượt** (ngân sách và hạn chót bền vững).
+3. Medusa gửi cho dịch vụ Python một **envelope** có lease (giấy phép một truy vấn mỗi lượt) và token.
+4. Python: kiểm "ngoài phạm vi" → "đường nhanh" nếu luật đọc trọn → nếu không thì Coordinator (một lần gọi mô hình).
+5. Lớp luật sau kế hoạch chạy luôn (giữ từ của khách, hỏi tiếp, so sánh, tương tự, size, ngân sách bằng đồng...).
+6. Product gọi **một** `catalog_search` hoặc `catalog_get` rồi `commerce_quote` qua cầu nối tới Medusa.
+7. Soạn câu trả lời (bộ soạn bằng mã ở B2); Support truy xuất chính sách nếu cần.
+8. Medusa **kiểm chứng** (ID, giá, trích dẫn, lease) rồi **cam kết** kết quả nguyên tử, ghi lại `shown`.
+9. Storefront hiện thẻ sản phẩm và bảng Hành trình xử lý.
+
+## II.3 Các kỹ thuật, từng cái một
+
+### 1. Tool grounding: dữ kiện đến từ công cụ, không từ trí nhớ mô hình
+- **Là gì:** mô hình không trả giá hay tồn kho từ "kiến thức". Nó chỉ gọi công cụ (`catalog_search`, `catalog_get`, `commerce_quote`, truy xuất chính sách); mã chạy công cụ ở Medusa; kết quả đưa lại.
+- **Trong dự án:** `medusa_tools.py` (cầu nối), `agents/product.py` (`catalog_search`, rồi `commerce_quote`). Ở bản demo **server chọn công cụ** (`AI_PYTHON_TOOL_SELECTION=server`): Product chỉ có một việc cố định là tìm rồi báo giá, nên không cần hai lần gọi mô hình cho việc đó.
+- **Vì sao:** giá và tồn kho sai làm khách mất tin; công cụ cho dữ liệu kiểm được.
+
+### 2. Agent, multi-agent, LangGraph
+- **Agent:** vòng lặp "nhìn ngữ cảnh → chọn công cụ → nhận kết quả → trả lời", có trần bước. Ở đây mỗi agent là một **vai trò có quyền công cụ hạn chế**.
+- **Bốn vai trò (B1):** Coordinator (đọc câu, chọn nhánh `clarify | product | policy | combined`, lập kế hoạch); Product (tìm và báo giá); Support (truy xuất chính sách và chọn câu có trích dẫn); Advisor (chọn và diễn đạt, nhận gợi ý bộ nhớ).
+- **LangGraph:** thư viện chạy đồ thị trạng thái; mỗi nút là một bước. Nó là **mã chạy đồ thị**, không phải agent thứ hai. Validator cũng là mã, không phải vai trò thứ năm. Không phải lượt nào cũng gọi đủ bốn vai trò: clarify 1 lần, product 4, policy 3, combined 4 (B1).
+- **Ba cấu hình thí nghiệm:** B0 một agent dùng toàn bộ công cụ; B1 bốn vai trò; B2 giống B1 nhưng **bỏ lời gọi mô hình của Advisor**, phần soạn do bộ soạn bằng mã `no-advisor-composer-v1` đảm nhận. Cùng mô hình, công cụ, dữ liệu, truy xuất, trần ngân sách, validator; chỉ prompt và vai trò khác. Cấu hình do server đọc, không bao giờ chọn theo request.
+- **Trần mỗi lượt:** 4 lần gọi mô hình, 6 lần gọi công cụ, 20 giây. Số lần gọi do **ledger** (sổ ghi) giữ; hết trần thì lượt cần mô hình báo lỗi (fail-closed).
+
+### 3. Hợp đồng dữ liệu có phiên bản
+- **Là gì:** mọi thứ đi qua biên (Medusa ↔ Python ↔ mô hình) có kiểu và phiên bản; sai kiểu thì từ chối.
+- **Trong dự án:** `contracts.py` (Pydantic, `parse` nghiêm ngặt), `commerce-semantics-v2` (giá theo số lượng, ngân sách `lt/lte`, phạm vi `unit/total`, tiền tệ, tồn kho `available/unavailable/unknown`), handoff có kiểu `ai-handoff-v1` chỉ đi qua cạnh hợp lệ. Hai bản Python và TypeScript dùng chung bộ ca (`vi-intent-parity-v1`, golden grounding) để không lệch nhau.
+- **Vì sao:** lỗi thường gặp nhất của mô hình là sai định dạng (JSON bọc hàng rào markdown, `attributes` là chuỗi thay vì mảng). Hợp đồng bắt lỗi này ngay ở biên.
+
+### 4. Kiểm chứng đầu ra bằng mã (sáu lớp)
+1. Hợp đồng có phiên bản (mục 3).
+2. **ID và giá do Medusa đọc lại:** ID sản phẩm phải nằm trong bằng chứng; giá phải khớp báo giá; kênh và tiền tệ đúng ngữ cảnh (`grounding.py`).
+3. **Trích dẫn có nguồn:** phải khớp đoạn chính sách được cấp; không có nguồn thì nói chưa có thông tin.
+4. **Một truy vấn mỗi lượt** (lease do Medusa cấp).
+5. **Hỏi tiếp dựa trên dữ liệu đã ghi:** "cái thứ 2", "rẻ hơn" dùng danh sách `shown` mà Medusa đã lưu, không tin danh sách do mô hình trả.
+6. **Trần số lần gọi mô hình** do ledger giữ, fail-closed.
+- **Không dùng mô hình thứ hai để kiểm.** Kiểm bằng mã vì mã quyết định được, lặp lại được, không bịa.
+- **Không claim miễn nhiễm prompt injection:** nguyên văn nguồn độc hại vẫn có thể hiển thị; chỉ nói đã có các lớp chặn.
+
+### 5. RAG: tìm sản phẩm và chính sách
+- **Catalog:** bộ Fashion Product Images; chọn 240 sản phẩm quần áo người lớn có ảnh người mặc; xếp 4 nhóm cửa hàng (Áo, Quần, Váy & đầm, Trang phục truyền thống), 11 loại; tên và mô tả dịch sang tiếng Việt bằng mô hình (chưa có người kiểm); thêm đặc tính lấy từ dữ liệu nguồn (họa tiết, tay áo, chất liệu, dịp mặc). **Tồn kho tổng hợp có nhãn**, giá quy từ INR sang USD theo tỷ giá cố định.
+- **Chia đoạn:** theo trường (tóm tắt; mô tả khoảng 450 ký tự, tối đa 600; đặc điểm), mỗi đoạn có tiêu đề ngữ cảnh.
+- **Embedding:** `multilingual-e5-small`, chạy cục bộ (`embeddings.py`). Văn bản thành vector; gần nghĩa thì vector gần nhau.
+- **Chỉ mục Qdrant có phiên bản:** collection tên là hash của bộ chia đoạn, mô hình và nội dung; nạp xong, kiểm số điểm, mới đổi alias. Đổi chỉ mục không làm hỏng bản đang chạy.
+- **Truy xuất lai:** vector (ngữ nghĩa) + **BM25** (từ khóa, bỏ dấu tiếng Việt, `retrieval.py`), gộp bằng **RRF** (điểm = tổng 1/(k + hạng), không cần chuẩn hóa điểm hai bên).
+- **Medusa lọc lại chính xác** theo danh mục, size, ngân sách, kênh, vùng. **RAG chỉ đề xuất ứng viên; Medusa quyết định.**
+- **Số đo tầng truy xuất** (không gọi mô hình, một lần chạy, 30 ý truy vấn, bản 600 sản phẩm trước khi thu về 240): hit@5 từ 0,53 (văn bản tiếng Anh gốc) lên 1,00 (đã dịch); hai lần đo khác cả ngôn ngữ lẫn độ dài văn bản nên không tách riêng được tác động của dịch. Đặc tính: thẻ đúng đặc tính 0,43 lên 0,63 (12 câu).
+
+### 6. Xử lý tiếng Việt
+- **Không dấu:** `normalize_text` và hàm `find` trong `intent.py`: từ có dấu phải khớp đúng; từ gõ không dấu khớp dạng không dấu. Câu không dấu giảm trọng số phần tìm bằng vector (vì mô hình embedding kém hơn với văn bản không dấu).
+- **Từ mơ hồ không dấu:** "do" (đỏ hay đó), "nhung", "hay", "dam" sau một từ màu (đậm hay đầm), "tim" (tìm hay tím) → luật nhường cho mô hình thay vì đoán.
+- **Sai chính tả:** sửa theo từ vựng catalog; sửa lặp chữ ("thunn", "jeanss"); từ hôm 04/11 đọc "nma"/"anm" là "nam".
+- **Từ địa phương:** "bóp", "nón kết", "quần bò" → từ trong catalog.
+- **Ý định (`vi-intent-v1`):** nhận nam/nữ và loại hàng; khi truy xuất lọc ngay vì mô hình hay bỏ các từ này. Hai bản TypeScript và Python chung bộ ca.
+- **Đặc tính (`vi-traits-v1`):** họa tiết, tay áo, chất liệu, dịp mặc lấy từ dữ liệu nguồn; "dịp" thành từ khóa tìm.
+
+### 7. Định tuyến lai: luật trước, mô hình khi cần
+Thứ tự một lượt ở bản demo:
+1. **Ngoài phạm vi** (giày, túi, phụ kiện, đồ trẻ em): trả lời ngay phạm vi cửa hàng, 0 lần gọi (`shopping_help.py`).
+2. **Đường nhanh (`vi-fastpath` v1 đến v4):** nếu luật nhận ra **mọi** từ trong câu (loại hàng, nam/nữ, màu, size, ngân sách USD hoặc đồng, họa tiết, tay áo, dịp, "rẻ nhất", từ đệm như "tìm", "cho", "mình"), kế hoạch được lập bằng luật, 0 lần gọi. v2 thêm câu hỏi tiếp; v3 thêm màu không dấu, lỗi một chữ, số đo cơ thể, câu quá chung; v4 thêm câu hoàn toàn không dấu.
+3. Không thì **Coordinator** (1 lần gọi mô hình).
+4. **Lớp luật sau kế hoạch** (luôn chạy, mọi luật có phiên bản và test): giữ từ của khách; đổi loại hàng thì bỏ bộ lọc cũ (`for_new_kind`); hỏi tiếp trên `shown`; tương tự và phối đồ; tư vấn size theo chiều cao, cân nặng; hỏi lại câu quá chung; ngân sách bằng đồng; "rẻ nhất".
+5. Product → soạn câu bằng mã → Support nếu hỏi chính sách → Medusa kiểm chứng.
+
+**Luật bảo thủ có chủ đích:** một từ lạ, một số không phải size/ngân sách/thứ tự, hai loại hàng, phủ định, từ không dấu hai nghĩa → nhường cho mô hình. Test bắt hai lỗi "luật quá rộng" ngay khi viết. **Mỗi luật có test cả ca nên đọc và ca phải nhường.**
+
+| Loại lượt | Lần gọi mô hình |
+|---|---|
+| Luật đọc trọn; ngoài phạm vi; quá chung (hỏi lại); chỉ có số đo | 0 |
+| Từ lạ, nhiều loại hàng, phủ định, số lượng, câu mơ hồ | 1 (Coordinator) |
+| Chỉ hỏi chính sách | 1 (Support) |
+| Sản phẩm kèm chính sách | 1 (Coordinator; Support chỉ truy xuất) |
+
+### 8. Hỏi tiếp, so sánh, tương tự, size, ngân sách (đều bằng mã)
+- **`shown` và hỏi tiếp (`followup.py`, `vi-followup-v1`):** "cái thứ 2", "cái cuối", "so sánh cái 1 và 3", "rẻ hơn", "bỏ điều kiện màu". `shown` do Medusa ghi từ câu trả lời đã kiểm chứng, nên không tin mô hình khi nói "cái thứ 2 là gì".
+- **Sửa 04/11/2026:** "rẻ hơn cái đầu" là tìm dưới giá cái đầu; "xem thêm / xem váy khác" bỏ các mẫu đã hiện và mở rộng tìm kiếm; "cái 7" khi chỉ có 5 sản phẩm thì báo không có; "thứ 7" đứng một mình không bị hiểu thành vị trí.
+- **So sánh (`compare.py`, `vi-compare-v1`):** đoạn "So sánh nhanh" và bảng dựng từ dữ liệu Medusa (chênh giá, tồn kho, thuộc tính giống và khác). Không có gì mà thẻ không hiện.
+- **Tương tự và phối đồ (`vi-related-v1`):** tìm mẫu từ loại và giới tính đã xác minh của sản phẩm; áo đi với quần hoặc chân váy, đầm đi với áo khoác. Luật cơ bản, bước nhẹ hướng tới Advisor của đồ án tốt nghiệp.
+- **Tư vấn size (`vi-size-chart-v1`):** từ chiều cao, cân nặng theo bảng size tham khảo của cửa hàng (không phải số đo thật); số đo được nhớ trong phiên.
+- **Hỏi lại câu quá chung (`vi-clarify-v1`).**
+- **Ngân sách bằng đồng:** "dưới 500k" quy đổi theo tỷ giá demo 25.000 đ/USD, ghi rõ trong câu trả lời, không hỏi lại.
+- **Câu rỗng:** nói "Đang tìm: …" (giao diện dùng dòng này để tạo nút nới điều kiện) rồi "Cửa hàng chưa có sản phẩm nào khớp đủ các điều kiện này".
+
+### 9. Phiên, bộ nhớ, quan sát, vận hành
+- **Phiên phía server:** khách đăng nhập hoặc khách ẩn danh có capability; quyền sở hữu kiểm ở Medusa trước mọi lần gọi mô hình; replay trả kết quả đã cam kết, không gọi lại mô hình; **không claim exactly-once**.
+- **Đặt trước lượt (reservation):** ngân sách và hạn chót bền vững ở Medusa, cam kết nguyên tử.
+- **Bộ nhớ sở thích:** chỉ khách đăng nhập đã đồng ý, theo kênh bán, TTL 1 đến 30 ngày, xóa khi rút đồng ý; chỉ Advisor nhận gợi ý xếp hạng; mặc định tắt. Chưa tự trích sở thích từ hội thoại; tác động lên xếp hạng chưa đo.
+- **Quan sát:** trace đã làm sạch (không lưu nội dung câu hỏi) ra Langfuse khi bật. Bảng "Hành trình xử lý" trên giao diện liệt kê các bước của lượt (luật, công cụ, kiểm chứng, lần gọi mô hình) do dịch vụ trả về cùng câu trả lời.
+- **Vận hành:** container staging cục bộ (gateway TLS, Postgres, Redis, Qdrant); sao lưu, khôi phục, rollback đã thử cục bộ (sao lưu không mã hóa, không PITR); **CI GitHub 4 job** (node, python, db, db-python) chạy trên mọi PR.
+- **Mặc định an toàn:** bộ nhớ, checkpoint, xuất trace đều tắt; cấu hình lệch phiên bản giữa Medusa và Python thì dừng.
+
+### 10. Đánh giá: cách đo
+- **Protocol `eval-protocol-v1`:** 120 kịch bản tiếng Việt có nhãn, 60 dev (tinh chỉnh prompt, truy xuất, luật) và 60 held-out (chỉ chấm cuối), mỗi bên 10 family. Kịch bản nhiều lượt và biến thể gần trùng nằm cùng split.
+- **Freeze 22/10/2026:** protocol gắn với hai file case bằng sha256; đổi một case thì kiểm `ai:protocol check` đỏ; runner **từ chối** chạy held-out khi chưa freeze; sửa sau khi xem held-out thì run mới có version mới, không ghi đè kết quả xấu.
+- **Chỉ số chính:** task success theo **oracle** (đúng mục tiêu và mọi điều kiện bắt buộc), tự động, không có mô hình chấm. Lỗi provider, timeout, đầu ra sai **nằm trong mẫu số**.
+- **Thống kê:** đơn vị là kịch bản, **family là cụm** (kịch bản cùng family tương quan); tỷ lệ kèm **khoảng Wilson 95%**; so sánh cấu hình bằng **bootstrap ghép cặp theo family** (10 000 lần, seed `pl12-s2-bootstrap-v1`), báo hiệu số kèm khoảng, không báo p-value đơn lẻ.
+- **Sai khác so với protocol:** protocol yêu cầu hai lần chạy held-out mỗi cấu hình, thực tế **một lần** vì giới hạn chi phí.
+- **Kết quả:** B0 37/60 (61,7%; 49,0–72,9), B1 19/60 (31,7%; 21,3–44,2), B2 42/60 (70,0%; 57,5–80,1). B1−B0 −30,0 [−56,7; −3,3]; B2−B1 +38,3 [+21,7; +53,3]; B2−B0 +8,3 [−15,0; +33,3] chứa 0. B1 thua chủ yếu vì quá hạn 20 giây (25 trên 41 lượt lỗi).
+- **Đánh giá bản demo (`catalog-ui-fpi-v1`, `scripts/catalog/eval-ui.mjs`):** gửi đúng qua API công khai mà giao diện dùng; mỗi sản phẩm trả về được đọc lại từ Medusa và so với kỳ vọng (loại hàng, giới tính, màu, size, ngân sách, đúng sản phẩm được nhắc), **không có mô hình chấm**. 25/10: 31/35 lượt, 37 lần gọi, trung vị 6,6 s. 28/10 (phiên bản cuối): **55/55**, 2 lần gọi, trung vị 0,17 s, độ chính xác điều kiện 1,00 trên 207 sản phẩm. Chạy lại 04/11 sau khi sửa: vẫn 55/55.
+- **Tự kiểm bằng câu mới (04/11):** 47 câu qua API công khai tìm ra 5 điểm yếu mà bộ 55 câu không bắt được; đã sửa có test. Đây là minh chứng cho giới hạn "bộ câu do nhóm viết".
+
+### 11. Cách làm (quy trình kỹ thuật)
+- **Tách kiểm thử kỹ thuật và nghiệm thu bằng mô hình thật:** test không thay cho kết quả mô hình thật.
+- **Không ghi đè bằng chứng thô:** run, manifest, ledger giữ nguyên; đổi hành vi thì có phiên bản mới.
+- **Mặc định an toàn, fail-closed**, trung thực về giới hạn (mỗi báo cáo có mục giới hạn).
+- **Gọi mô hình vừa đủ**, khớp lời khuyên *Building effective agents* của Anthropic: tìm giải pháp đơn giản nhất, chỉ tăng độ phức tạp khi cần.
+- **Viết test trước, sửa theo lỗi quan sát thật:** đọc lượt thật từ bảng `ai_message` của DB demo; mỗi luật có test cho ca nên đọc và ca nhường.
+- **Quy mô:** 49 PR (nay là 50) vào `main`, mỗi PR chỉ gộp khi CI đạt. Kiểm thử: 692 test Python (ruff và mypy sạch), 726 test backend (63 suite, số 26/10, kiểm lại trước buổi); suite DB và suite khởi động service thật chạy riêng.
+- **Bài học đã ghi:** đừng `git add -A` sau khi chạy script CI tại máy; chạy pytest sau khi sửa file case của `ai-evals`.
+
+## II.4 Mỗi kỹ thuật, một câu để nói khi demo
+
+| Đang chỉ vào | Câu nói |
+|---|---|
+| Thẻ sản phẩm có giá | "Giá này Medusa vừa đọc lại; mô hình không được tự viết giá." |
+| "luật đọc trọn câu hỏi: không cần gọi LLM" | "Câu rõ ràng thì luật làm hết, mô hình chỉ tham gia khi câu mơ hồ." |
+| Bước màu tím | "Đây là lần gọi mô hình duy nhất của lượt; các bước còn lại là luật và Medusa." |
+| Câu không dấu | "Tìm bằng từ khóa đã bỏ dấu kết hợp tìm theo nghĩa, gộp bằng RRF." |
+| "Cái thứ 2" / "rẻ hơn" | "Lấy từ danh sách Medusa đã ghi, không từ trí nhớ mô hình." |
+| "So sánh nhanh" | "Dựng bằng mã từ dữ liệu; thẻ không hiện thì đoạn này cũng không nói." |
+| Trả lời chính sách có trích nguồn | "Phải khớp đoạn tài liệu được cấp; không có thì nói chưa có thông tin." |
+| Ngoài phạm vi | "Nói thẳng không bán, không bịa sản phẩm cho đủ." |
+| Size hết hàng bị khóa | "Phần này là Medusa hoàn toàn; trợ lý không can thiệp." |
+
+## II.5 Ba điều luôn kèm theo số
+
+Held-out chỉ chạy một lần. 55/55 là bộ câu do nhóm viết, luật viết từ lỗi trên chính bộ câu đó, chấm ràng buộc cứng. Bản demo khác cấu hình đã đo ở held-out, hai bộ số không cộng gộp.
