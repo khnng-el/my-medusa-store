@@ -162,3 +162,72 @@ async def test_coordinator_runs_a_similar_search_that_leaves_the_product_out():
     assert result.usage.model_calls == 0
     assert "p1" not in result.product_ids and result.reply.startswith("Mẫu tương tự")
     assert ("coordinator", "rule", "similar") in [(s.agent, s.kind, s.name) for s in result.steps]
+
+
+# 04/11/2026 self-test of the demo (docs/demo/agent-test-results.md): follow-ups that returned the wrong thing.
+def test_cheaper_than_one_referenced_product_is_a_budget_below_that_product_not_the_product_itself():
+    out = apply_followup({"terms": ["quần", "nam"], "attributes": {}, "maxBudget": None, "productIds": [], "limit": 5},
+                         "rẻ hơn cái đầu", SHOWN, "USD")
+    assert out["maxBudget"] == {"amount": "24.08", "currency": "USD", "operator": "lt", "scope": "unit"}
+    assert out["terms"] == ["quần", "nam"] and not out["productIds"]
+    assert cheaper_budget("cái thứ 3 có cái nào rẻ hơn không", SHOWN, "USD")["amount"] == "19.27"
+    # Two products named, or a comparison: still read by id.
+    both = {"terms": [], "attributes": {}, "maxBudget": None, "productIds": [], "limit": 5}
+    assert apply_followup(both, "cái 1 và cái 3 cái nào rẻ hơn", SHOWN, "USD")["productIds"] == ["p1", "p3"]
+    assert apply_followup(both, "so sánh cái 2 rẻ hơn cái 1", SHOWN, "USD")["productIds"] == ["p2", "p1"]
+
+
+@pytest.mark.parametrize(
+    ("message", "more"),
+    [
+        ("cho tôi xem váy khác", True),
+        ("có mẫu khác không", True),
+        ("xem thêm", True),
+        ("còn mẫu nữa không", True),
+        ("cho xem cái khác", True),
+        ("màu khác", False),
+        ("cái cuối có màu khác không", False),
+        ("size khác", False),
+        ("so sánh cái 1 và 2 khác nhau gì", False),
+        ("áo sơ mi nam", False),
+    ],
+)
+def test_asking_for_other_items_leaves_out_the_shown_ones(message, more):
+    from medusa_ai.followup import more_from
+
+    assert more_from(message, SHOWN) == ([s.product_id for s in SHOWN] if more else [])
+    assert more_from(message, []) == []
+
+
+def test_a_number_beyond_the_shown_products_is_reported_not_silently_dropped():
+    from medusa_ai.followup import missing_references
+
+    assert missing_references("so sánh cái 1 và cái 7", SHOWN) == [7]
+    assert missing_references("cái thứ 9", SHOWN) == [9]
+    assert missing_references("mẫu số 8 giá bao nhiêu", SHOWN) == [8]
+    assert missing_references("cái thứ 2", SHOWN) == []
+    assert missing_references("giao thứ 7 được không", SHOWN) == []
+    assert missing_references("tìm 7 áo sơ mi nam", SHOWN) == []
+    assert missing_references("cái thứ 9", []) == []
+
+
+async def _coordinate(message, shown, plan_value):
+    from medusa_ai.agents.coordinator import coordinate
+    from medusa_ai.contracts import ChatRequest
+
+    request = request_data()
+    request["message"] = message
+    request["state"] = {"conditions": {"terms": ["áo sơ mi", "nam"], "attributes": {}, "maxBudget": None, "productIds": [], "limit": 5},
+                        "history": [], "shown": [s.wire() for s in shown]}
+    return await coordinate(ChatRequest.model_validate(request), make_runtime(steps=[response(plan_value)]))
+
+
+async def test_coordinator_says_which_numbers_do_not_exist_instead_of_answering_with_cai_1():
+    out = await _coordinate("so sánh cái 1 và cái 7", SHOWN, plan(quantity=None, conditionsUpdate={}))
+    assert out.branch == "clarify" and "cái 7" in out.clarification and "5 sản phẩm" in out.clarification
+
+
+async def test_coordinator_leaves_the_shown_products_out_when_asked_for_others_and_widens_the_search():
+    out = await _coordinate("cho tôi xem áo khác", SHOWN, plan(quantity=None, conditionsUpdate={}))
+    assert out.branch == "product" and out.exclude == [s.product_id for s in SHOWN]
+    assert out.conditions.limit >= len(SHOWN) + 3

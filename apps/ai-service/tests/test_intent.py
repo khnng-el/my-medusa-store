@@ -26,3 +26,11 @@ async def test_coordinator_drops_the_previous_kinds_colour_on_a_new_kind():
     runtime = make_runtime(steps=[response(plan(quantity=None, conditionsUpdate={"terms": ["áo sơ mi"]}))])
     out = await coordinate(ChatRequest.model_validate(request), runtime)
     assert out.conditions.terms == ["áo sơ mi", "nữ", "công sở"] and out.conditions.attributes == {}
+
+
+async def test_a_swapped_nam_is_still_the_audience_so_the_coordinator_keeps_it():
+    from medusa_ai.intent import read_intent
+
+    assert read_intent("ao so mi nma size M")["audience"] == "nam"
+    assert read_intent("áo sơ mi anm")["audience"] == "nam"
+    assert "audience" not in read_intent("ao so mi size M")

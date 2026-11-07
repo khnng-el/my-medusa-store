@@ -15,6 +15,10 @@ FOLLOWUP_VERSION = "vi-followup-v1"
 ORDINALS = {"một": 1, "nhất": 1, "hai": 2, "ba": 3, "tư": 4, "bốn": 4, "năm": 5, "sáu": 6, "bảy": 7, "tám": 8, "chín": 9, "mười": 10}
 POINTERS = ["cái", "mẫu", "sản phẩm", "chiếc", "bộ", "món", "số", "thứ"]
 CHEAPER = ["rẻ hơn", "giá thấp hơn", "giá rẻ hơn", "tiết kiệm hơn"]
+COMPARE = ["so sánh", "khác nhau", "khác gì"]  # about the products themselves, not a search for cheaper ones
+# "Cho tôi xem váy khác", "xem thêm": other products than the shown ones. "màu khác" or "size khác" is about an attribute.
+MORE = ["xem thêm", "thêm mẫu", "mẫu nữa", "xem nữa", "nữa không"]
+ATTRIBUTE_WORDS = ["màu", "size", "cỡ", "tiết", "liệu", "tay"]
 THIS = ["cái này", "cái đó", "mẫu này", "mẫu đó", "sản phẩm này", "sản phẩm đó", "nó"]
 # "Bỏ điều kiện ..." suggestions after an empty result, and the ways shoppers say the same thing.
 RELAX = {
@@ -35,38 +39,79 @@ def _number(token: str) -> int | None:
     return None
 
 
+STRICT_POINTERS = [p for p in POINTERS if p != "thứ"]  # "thứ 7" alone is a weekday, not "the 7th product"
+
+
+def _scan(message: str, count: int) -> tuple[list[int], list[int]]:
+    """(1-based positions within `count` shown products, positions asked for beyond them), in the order mentioned."""
+    tokens = words(message)
+    picked: list[int] = []
+    missing: list[int] = []
+
+    def add(index: int, strict: bool) -> None:
+        if 1 <= index <= count:
+            if index not in picked:
+                picked.append(index)
+        elif strict and index not in missing:
+            missing.append(index)
+
+    for i, token in enumerate(tokens):
+        window = tokens[max(0, i - 2) : i]
+        # "đầu tiên"/"đầu" after a pointer is the first; "cuối"/"cuối cùng" the last.
+        after_pointer = i > 0 and any(find(window, p) >= 0 for p in POINTERS)
+        strict = i > 0 and any(find(window, p) >= 0 for p in STRICT_POINTERS)
+        if after_pointer and find([token], "đầu") == 0:
+            add(1, False)
+        elif after_pointer and find([token], "cuối") == 0:
+            add(count, False)
+        elif after_pointer and (n := _number(token)) is not None:
+            add(n, strict)
+        elif token.isdigit() and picked and i > 0 and find(tokens[i - 1 : i], "và") == 0:
+            add(int(token), False)  # "so sánh cái 1 và 3"
+    return picked, missing
+
+
 def referenced(message: str, shown: list[ShownProduct]) -> list[str]:
     """Product ids the message points at, in the order mentioned; empty when it points at none."""
     if not shown:
         return []
     tokens = words(message)
-    picked: list[int] = []
-
-    def add(index: int) -> None:
-        if 1 <= index <= len(shown) and index not in picked:
-            picked.append(index)
-
-    for i, token in enumerate(tokens):
-        # "đầu tiên"/"đầu" after a pointer is the first; "cuối"/"cuối cùng" the last.
-        after_pointer = i > 0 and any(find(tokens[max(0, i - 2) : i], p) >= 0 for p in POINTERS)
-        if after_pointer and find([token], "đầu") == 0:
-            add(1)
-        elif after_pointer and find([token], "cuối") == 0:
-            add(len(shown))
-        elif after_pointer and (n := _number(token)) is not None:
-            add(n)
-        elif token.isdigit() and picked and i > 0 and find(tokens[i - 1 : i], "và") == 0:
-            add(int(token))  # "so sánh cái 1 và 3"
+    picked, _ = _scan(message, len(shown))
     if not picked and len(shown) == 1 and any(find(tokens, p) >= 0 for p in THIS):
         picked = [1]
     return [shown[i - 1].product_id for i in picked]
+
+
+def missing_references(message: str, shown: list[ShownProduct]) -> list[int]:
+    """Positions the message asks for that were not shown ("cái 7" after five products); empty when none, or when
+    nothing was shown."""
+    return _scan(message, len(shown))[1] if shown else []
+
+
+def more_from(message: str, shown: list[ShownProduct]) -> list[str]:
+    """The shown product ids to leave out when the shopper asks for other ones ("xem váy khác", "xem thêm")."""
+    if not shown:
+        return []
+    tokens = words(message)
+    if any(find(tokens, p) >= 0 for p in COMPARE):
+        return []
+    others = any(
+        find([token], "khác") == 0 and not (i > 0 and any(find([tokens[i - 1]], w) == 0 for w in ATTRIBUTE_WORDS))
+        for i, token in enumerate(tokens)
+    )
+    if others or any(find(tokens, p) >= 0 for p in MORE):
+        return [s.product_id for s in shown]
+    return []
 
 
 def cheaper_budget(message: str, shown: list[ShownProduct], currency: str) -> dict[str, Any] | None:
     """A unit budget strictly below the cheapest shown product, when the message asks for cheaper ones."""
     if not shown or not any(find(words(message), p) >= 0 for p in CHEAPER):
         return None
-    prices = [Decimal(s.amount) for s in shown if s.amount is not None and s.currency == currency]
+    # "Rẻ hơn cái đầu" is cheaper than that product; with none (or several) named it is cheaper than the cheapest shown.
+    ids = referenced(message, shown)
+    base = [s for s in shown if s.product_id in ids] if len(ids) == 1 else shown
+    prices = [Decimal(s.amount) for s in base if s.amount is not None and s.currency == currency]
     if not prices:
         return None
     return {"amount": str(min(prices)), "currency": currency, "operator": "lt", "scope": "unit"}
@@ -87,18 +132,19 @@ def apply_followup(conditions: dict[str, Any], message: str, shown: list[ShownPr
         if "maxBudget" in drop:
             conditions["maxBudget"] = None
     ids = referenced(message, shown)
+    budget = cheaper_budget(message, shown, currency)
+    compare = any(find(words(message), p) >= 0 for p in COMPARE)
+    if budget and len(ids) <= 1 and not compare:
+        return {**conditions, "maxBudget": budget}  # "rẻ hơn cái đầu": search again below that price
     if ids:
         out = {**conditions, "productIds": ids, "terms": []}
         out.pop("alternatives", None)
         return out
-    budget = cheaper_budget(message, shown, currency)
-    if budget:
-        return {**conditions, "maxBudget": budget}
     return conditions
 
 
 def is_followup(message: str, shown: list[ShownProduct]) -> bool:
-    return (bool(relaxed(message)) or bool(referenced(message, shown))
+    return (bool(relaxed(message)) or bool(referenced(message, shown)) or bool(more_from(message, shown))
             or (bool(shown) and any(find(words(message), p) >= 0 for p in CHEAPER)))
 
 

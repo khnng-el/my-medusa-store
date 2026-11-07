@@ -67,7 +67,7 @@ Cả ba dùng chung công cụ, dữ liệu, model, retrieval, trần ngân sác
 
 ## 3.6 Quan sát và vận hành
 
-Trace đã làm sạch (không lưu nội dung) xuất ra Langfuse loopback khi bật ([observability](../implementation/observability.md)); container staging local với gateway TLS, Postgres, Redis, Qdrant; sao lưu/khôi phục và rollback đã thử cục bộ ([container-runbook](../implementation/container-runbook.md)); CI trên GitHub chạy unit, kiểu, lint, các suite DB và các suite khởi động service Python ([ci-runbook](../implementation/ci-runbook.md)).
+Trace đã làm sạch (không lưu nội dung) xuất ra Langfuse loopback khi bật ([observability](../implementation/observability.md)); mỗi lượt là một trace với các span `medusa.turn → python.turn → agent → tool/model → validation → medusa.commit`, nên một lượt luật đọc trọn không có span `model` còn lượt cần mô hình có đúng một (minh họa 6 lượt trên bản demo ngày 04/11/2026: [evidence](../evidence/2026-11-04-langfuse-demo.md), mặc định vẫn tắt); container staging local với gateway TLS, Postgres, Redis, Qdrant; sao lưu/khôi phục và rollback đã thử cục bộ ([container-runbook](../implementation/container-runbook.md)); CI trên GitHub chạy unit, kiểu, lint, các suite DB và các suite khởi động service Python ([ci-runbook](../implementation/ci-runbook.md)).
 
 ## 3.7 Catalog thật và RAG sản phẩm (bổ sung 23/10/2026)
 
